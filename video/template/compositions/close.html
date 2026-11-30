@@ -1,0 +1,50 @@
+<template>
+  <link rel="stylesheet" href="assets/ceteris.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-navy, #13213a);
+    }
+    /* Closing rhetorical question: Anton, large, one word in gold. */
+    #close-question {
+      font-size: 150px;
+      line-height: 0.96;
+      letter-spacing: 0.005em;
+    }
+  </style>
+  <div id="root" data-composition-id="close" data-width="1080" data-height="1920">
+    <div class="cx-push" id="close-push">
+      <img
+        id="close-shot"
+        class="clip"
+        data-start="0"
+        data-duration="4"
+        src="assets/footage/placeholder-close.jpg"
+        alt=""
+      />
+    </div>
+    <div class="cx-fade-bottom is-tall"></div>
+
+    <div id="close-credit" class="cx-credit">Photo: [credit]</div>
+
+    <div class="cx-block">
+      <h2 id="close-question" class="cx-anton">
+        <span class="cx-w">Who</span> <span class="cx-w">blinks</span><br /><span class="cx-w cx-gold">first?</span>
+      </h2>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#close-push", { scale: 1.0 }, { scale: 1.035, duration: 4, ease: "none" }, 0);
+    // Word by word, then dead still: the question holds for the rest of the beat.
+    tl.fromTo(
+      "#close-question .cx-w",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", stagger: 0.12 },
+      0.25,
+    );
+    window.__timelines["close"] = tl;
+  </script>
+</template>

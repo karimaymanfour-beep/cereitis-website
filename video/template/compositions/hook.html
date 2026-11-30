@@ -1,0 +1,47 @@
+<template>
+  <link rel="stylesheet" href="assets/ceteris.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-navy, #13213a);
+    }
+    /* Hook headline: Anton, uppercase, two lines at most, one phrase in gold. */
+    #hook-headline {
+      font-size: 118px;
+      line-height: 0.98;
+      letter-spacing: 0.005em;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <!-- SHOT: the strongest picture of the story. Swap the src (or use a <video muted playsinline>). -->
+    <div class="cx-push" id="hook-push">
+      <img
+        id="hook-shot"
+        class="clip"
+        data-start="0"
+        data-duration="2.6"
+        src="assets/footage/placeholder-hook.jpg"
+        alt=""
+      />
+    </div>
+    <div class="cx-fade-bottom"></div>
+
+    <div id="hook-credit" class="cx-credit">Photo: [credit]</div>
+
+    <!-- HOOK: no names yet; make them want to find out. -->
+    <div class="cx-block">
+      <h1 id="hook-headline" class="cx-anton">
+        Hook headline,<br /><span class="cx-gold">this part in gold</span>
+      </h1>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Headline is on screen from frame 0: frame 0 is the thumbnail.
+    // Only the picture moves: a slow push-in on the wrapper, never on the media.
+    tl.fromTo("#hook-push", { scale: 1.0 }, { scale: 1.045, duration: 2.6, ease: "none" }, 0);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

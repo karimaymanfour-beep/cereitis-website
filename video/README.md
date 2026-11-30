@@ -1,0 +1,85 @@
+# Ceteris videos
+
+Instagram Reels and Stories for Ceteris, built with [HyperFrames](https://hyperframes.heygen.com)
+(HTML and CSS rendered to MP4, frame by frame).
+
+| File | What it is |
+| --- | --- |
+| [`STYLE-GUIDE.md`](STYLE-GUIDE.md) | The house style and editorial rules. Every video follows it. |
+| [`template/`](template/) | The starting point for every video: 9:16, five beats, brand fonts, logo and colours. |
+| [`template/frame.md`](template/frame.md) | The style guide written as exact values (hex, px, fonts, motion) for HyperFrames. |
+
+## What the template looks like
+
+A 27.5-second news video in five beats, with placeholder pictures and copy:
+
+| Beat | Time | File |
+| --- | --- | --- |
+| Hook: strongest shot, Anton headline, gold tag | 0–2.6 s | `compositions/hook.html` |
+| What happened: one sentence, highlights, big number | 2.6–8 s | `compositions/what.html` |
+| Why it matters: three beats, one line and one shot each | 8–20 s | `compositions/why-1.html`, `why-2.html`, `why-3.html` |
+| Close: rhetorical question | 20–24 s | `compositions/close.html` |
+| End card: logo, slogan, follow and DM lines, sources | 24–27.5 s | `compositions/endcard.html` |
+| Tag and logo over every beat | 0–24 s | `compositions/chrome.html` |
+
+`index.html` puts the beats in order. Shared fonts and treatments (the navy fade, the gold
+highlight band, the credit line) live in `assets/ceteris.css`.
+
+## Make a new video
+
+The quickest way is to ask Claude in this repository: *"Make a Ceteris video from this brief"*,
+attaching the brief and the photos or clips. Claude reads the style guide and starts from the
+template. To do it by hand:
+
+1. **Copy the template** to a new folder named after the date and story, and leave
+   `template/` itself unchanged:
+
+   ```bash
+   cp -r video/template video/2026-12-01-story-name
+   ```
+
+2. **Add the pictures.** Put photos and clips in `assets/footage/` and point each beat's
+   `<img src="...">` at them. For a clip, swap the `<img>` for
+   `<video ... muted playsinline>` with the same `id`, `class` and `data-` attributes. Frame
+   the subject in the centre, and fill in the `Photo: [credit]` line on every beat.
+3. **Write the copy** in each beat's file, replacing the placeholder text. Keep every number,
+   date, name and quote exactly as the brief gives it. To highlight words, copy an existing
+   `cx-hl` span and put the same words in both inner spans.
+4. **Set the tag** in `compositions/chrome.html`: `Breaking news` or `Explainer`.
+5. **Change the length if needed.** Change a beat's `data-start` and `data-duration` in
+   `index.html`, move the later beats along, and set the total on `#root`. To add a "why"
+   beat, copy `why-3.html` to `why-4.html` and rename `why3` to `why4` inside it.
+6. **Check, look, render.** Run these from inside the video's folder:
+
+   ```bash
+   npm run check
+   ```
+
+   ```bash
+   npx hyperframes snapshot --at 0,5,10,22
+   ```
+
+   ```bash
+   npx hyperframes render --quality delivery -o renders/story-name-9x16.mp4
+   ```
+
+   `npm run dev` opens the preview in a browser, where you can edit text and timing directly.
+
+7. Go through the **"Before you deliver" checklist** in the style guide.
+
+### Warnings you can expect from `npm run check`
+
+- **`outside_safe_zone`**: HyperFrames uses Meta's ad safe zone, which keeps the bottom 35%
+  of the frame clear. The style guide uses 250 px at the bottom and 200 px at the top, so the
+  text block sits lower than HyperFrames would like.
+- **`contrast_aa_failure` on a highlighted word**: the check measures the cream copy of the
+  word hidden under the gold band. What viewers see is navy on gold, which reads fine.
+- **`film_silent`**: the template has no sound. Add the voiceover and a quiet music bed as
+  `<audio id="voice" ...>` and `<audio id="music" data-volume="0.2" ...>` in `index.html`.
+
+## Fonts
+
+- **Anton** (headlines) and **Tinos** ship in `template/assets/fonts/`, both under open
+  licences. Tinos has the same letter widths as Times New Roman, and because the files are in
+  the project every computer renders the video the same way. Neither font covers Arabic script.
+- The "Ceteris" wordmark is already drawn inside the logo files, so Crimson Text isn't needed.

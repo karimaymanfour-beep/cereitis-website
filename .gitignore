@@ -6,3 +6,7 @@ dist
 .DS_Store
 .vercel
 .netlify
+
+# HyperFrames working state and renders (video/)
+.hyperframes/
+video/**/renders/

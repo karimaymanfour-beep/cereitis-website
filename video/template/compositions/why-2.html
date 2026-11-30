@@ -1,0 +1,60 @@
+<template>
+  <link rel="stylesheet" href="assets/ceteris.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-navy, #13213a);
+    }
+    /* One line per beat: Times, cream, two lines at most. */
+    #why2-line {
+      font-size: 60px;
+      line-height: 1.18;
+    }
+  </style>
+  <!-- WHY IT MATTERS, beat 2 of 3: one line, one new shot. -->
+  <div id="root" data-composition-id="why2" data-width="1080" data-height="1920">
+    <div class="cx-push" id="why2-push">
+      <img
+        id="why2-shot"
+        class="clip"
+        data-start="0"
+        data-duration="4"
+        src="assets/footage/placeholder-why-2.jpg"
+        alt=""
+      />
+    </div>
+    <div class="cx-fade-bottom"></div>
+
+    <div id="why2-credit" class="cx-credit">Photo: [credit]</div>
+
+    <div class="cx-block">
+      <p id="why2-line" class="cx-serif">
+        <span class="cx-w">What</span> <span class="cx-w">if</span> <span class="cx-w">the</span>
+        <span class="cx-w cx-hl" id="why2-hl"><span>first scenario</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>first scenario</span></span>
+        <span class="cx-w">played</span> <span class="cx-w">out?</span>
+      </p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Slow push-in on the shot's wrapper.
+    tl.fromTo("#why2-push", { scale: 1.0 }, { scale: 1.04, duration: 4, ease: "none" }, 0);
+    // The line arrives word by word just after the cut...
+    tl.fromTo(
+      "#why2-line .cx-w",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.07 },
+      0.2,
+    );
+    // ...then the key words get their gold band, left to right.
+    tl.fromTo(
+      "#why2-hl .cx-hl-fill",
+      { clipPath: "inset(6% 100% 2% 0%)" },
+      { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" },
+      1.1,
+    );
+    window.__timelines["why2"] = tl;
+  </script>
+</template>

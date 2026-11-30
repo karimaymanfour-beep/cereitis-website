@@ -1,0 +1,81 @@
+<template>
+  <link rel="stylesheet" href="assets/ceteris.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-navy, #13213a);
+    }
+    /* The one big number of the video: oversized gold Anton, label beside it. */
+    #what-number-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 26px;
+      margin-bottom: 30px;
+    }
+    #what-number {
+      font-size: 232px;
+      line-height: 0.86;
+      color: var(--color-gold, #d9a955);
+    }
+    #what-number-label {
+      font-size: 54px;
+      line-height: 1;
+      padding-bottom: 8px;
+    }
+    /* One sentence on what happened: Times, cream, 2 lines at most. */
+    #what-line {
+      font-size: 52px;
+      line-height: 1.2;
+    }
+  </style>
+  <div id="root" data-composition-id="what" data-width="1080" data-height="1920">
+    <div class="cx-push" id="what-push">
+      <img
+        id="what-shot"
+        class="clip"
+        data-start="0"
+        data-duration="5.4"
+        src="assets/footage/placeholder-what.jpg"
+        alt=""
+      />
+    </div>
+    <div class="cx-fade-bottom is-tall"></div>
+
+    <div id="what-credit" class="cx-credit">Photo: [credit]</div>
+
+    <div class="cx-block">
+      <div id="what-number-row">
+        <div id="what-number" class="cx-anton">000</div>
+        <div id="what-number-label" class="cx-anton">of 000<br />seats</div>
+      </div>
+      <p id="what-line" class="cx-serif">
+        <span class="cx-w">One</span> <span class="cx-w">sentence</span> <span class="cx-w">on</span>
+        <span class="cx-w cx-hl" id="what-hl-1"><span>what happened</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>what happened</span></span>,
+        <span class="cx-w">with</span> <span class="cx-w">the</span>
+        <span class="cx-w cx-hl" id="what-hl-2"><span>key words</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>key words</span></span>
+        <span class="cx-w">marked.</span>
+      </p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Picture: slow push-in for the whole shot.
+    tl.fromTo("#what-push", { scale: 1.0 }, { scale: 1.05, duration: 5.4, ease: "none" }, 0);
+    // Number lands first (line blur-in), then its label.
+    tl.fromTo("#what-number", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.15);
+    tl.fromTo("#what-number-label", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.3);
+    // Sentence: word by word, blur to sharp, 70 ms apart, no slide.
+    tl.fromTo(
+      "#what-line .cx-w",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.07 },
+      0.6,
+    );
+    // Highlights: gold band sweeps in left to right under the key words.
+    tl.fromTo("#what-hl-1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 1.6);
+    tl.fromTo("#what-hl-2 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 1.95);
+    window.__timelines["what"] = tl;
+  </script>
+</template>

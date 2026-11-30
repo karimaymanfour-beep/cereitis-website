@@ -1,0 +1,62 @@
+<template>
+  <link rel="stylesheet" href="assets/ceteris.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* Light navy gradient at the top so the tag and logo stay readable. */
+    #chrome-top {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 460px;
+      background: linear-gradient(
+        to bottom,
+        rgba(19, 33, 58, 0.62) 0%,
+        rgba(19, 33, 58, 0.5) 22%,
+        rgba(19, 33, 58, 0.3) 48%,
+        rgba(19, 33, 58, 0.12) 72%,
+        rgba(19, 33, 58, 0) 100%
+      );
+    }
+    /* Gold tag, top left: BREAKING NEWS or EXPLAINER. */
+    #chrome-tag {
+      position: absolute;
+      left: 72px;
+      top: 212px;
+      padding: 12px 20px 10px;
+      background: var(--color-gold, #d9a955);
+      color: var(--color-navy, #13213a);
+      font-family: "Tinos", "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    /* The Seal, top right, in cream with a soft shadow. */
+    #chrome-logo {
+      position: absolute;
+      right: 72px;
+      top: 200px;
+      width: 226px;
+      height: auto;
+      filter: drop-shadow(0 2px 10px rgba(19, 33, 58, 0.45));
+    }
+  </style>
+  <div id="root" data-composition-id="chrome" data-width="1080" data-height="1920">
+    <div id="chrome-top" data-layout-allow-occlusion></div>
+    <div id="chrome-tag">Breaking news</div>
+    <img id="chrome-logo" src="assets/brand/ceteris-logo-compact-reversed.svg" alt="Ceteris" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Present from frame 0 (the hook must read with the sound off), then step
+    // aside just before the end card brings its own logo.
+    tl.to(["#chrome-tag", "#chrome-logo", "#chrome-top"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 23.7);
+    window.__timelines["chrome"] = tl;
+  </script>
+</template>

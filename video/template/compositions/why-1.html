@@ -1,0 +1,66 @@
+<template>
+  <link rel="stylesheet" href="assets/ceteris.css" />
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-navy, #13213a);
+    }
+    /* One line per beat: Times, cream, two lines at most. */
+    #why1-line {
+      font-size: 60px;
+      line-height: 1.18;
+    }
+  </style>
+  <!--
+    WHY IT MATTERS, beat 1 of 3: one line, one new shot, hard cut on the beat.
+    "What if...?" scenarios go in these beats, built on facts from the brief and
+    worded as possibilities ("could", "would"), never predictions.
+    Add a beat: copy this file to why-4.html, rename every "why1" to "why4",
+    mount it in index.html after why-3 and push the later scenes back.
+  -->
+  <div id="root" data-composition-id="why1" data-width="1080" data-height="1920">
+    <div class="cx-push" id="why1-push">
+      <img
+        id="why1-shot"
+        class="clip"
+        data-start="0"
+        data-duration="4"
+        src="assets/footage/placeholder-why-1.jpg"
+        alt=""
+      />
+    </div>
+    <div class="cx-fade-bottom"></div>
+
+    <div id="why1-credit" class="cx-credit">Photo: [credit]</div>
+
+    <div class="cx-block">
+      <p id="why1-line" class="cx-serif">
+        <span class="cx-w">Why</span> <span class="cx-w">it</span> <span class="cx-w">matters,</span>
+        <span class="cx-w">in</span> <span class="cx-w">one</span>
+        <span class="cx-w cx-hl" id="why1-hl"><span>short line</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>short line</span></span>.
+      </p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Slow push-in on the shot's wrapper.
+    tl.fromTo("#why1-push", { scale: 1.0 }, { scale: 1.04, duration: 4, ease: "none" }, 0);
+    // The line arrives word by word just after the cut...
+    tl.fromTo(
+      "#why1-line .cx-w",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.07 },
+      0.2,
+    );
+    // ...then the key words get their gold band, left to right.
+    tl.fromTo(
+      "#why1-hl .cx-hl-fill",
+      { clipPath: "inset(6% 100% 2% 0%)" },
+      { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" },
+      1.1,
+    );
+    window.__timelines["why1"] = tl;
+  </script>
+</template>
