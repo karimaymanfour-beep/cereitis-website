@@ -9,6 +9,12 @@ Instagram Reels and Stories for Ceteris, built with [HyperFrames](https://hyperf
 | [`template/`](template/) | The starting point for every video: 9:16, five beats, brand fonts, logo and colours. |
 | [`template/frame.md`](template/frame.md) | The style guide written as exact values (hex, px, fonts, motion) for HyperFrames. |
 
+## Reels
+
+| Folder | Reel | Status |
+| --- | --- | --- |
+| [`2026-11-30-us-gas-egypt-europe/`](2026-11-30-us-gas-egypt-europe/) | Egypt and Europe are bidding for the same US gas | Test cut with placeholder footage; footage needed: see its `CLIPS.md` |
+
 ## What the template looks like
 
 A 27.5-second news video in five beats, with placeholder pictures and copy:
