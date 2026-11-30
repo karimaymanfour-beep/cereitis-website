@@ -1,0 +1,33 @@
+---
+import { ui } from '../i18n';
+import { authorRole, authorUrl, type Author } from '../lib/publications';
+import AuthorAvatar from './AuthorAvatar.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  author: Author;
+}
+const { author } = Astro.props;
+---
+
+<div class="flex gap-5 py-6">
+  <AuthorAvatar author={author} size={72} />
+  <div class="min-w-0">
+    <p class="font-serif text-xl font-semibold text-accent">
+      <a href={authorUrl(author.id)} class="hover:underline decoration-ochre underline-offset-4">{author.data.name}</a>
+    </p>
+    <p class="mt-0.5 text-sm text-muted">{authorRole(author)}</p>
+    <p class="mt-3 text-[0.95rem] leading-relaxed">{author.data.bio}</p>
+    <p class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+      <a href={authorUrl(author.id)} class="arrow-link">{ui.article.allBy(author.data.name)}</a>
+      {
+        author.data.linkedin && (
+          <a href={author.data.linkedin} class="inline-flex items-center gap-1.5 text-accent hover:underline" target="_blank" rel="noopener noreferrer">
+            <Icon name="linkedin" size={18} />
+            LinkedIn
+          </a>
+        )
+      }
+    </p>
+  </div>
+</div>

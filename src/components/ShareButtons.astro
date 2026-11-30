@@ -1,0 +1,35 @@
+---
+import { ui } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+const networks = [
+  { name: 'LinkedIn', icon: 'linkedin' as const, href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { name: 'X', icon: 'x' as const, href: `https://x.com/intent/post?url=${u}&text=${t}` },
+  { name: 'WhatsApp', icon: 'whatsapp' as const, href: `https://wa.me/?text=${t}%20${u}` },
+];
+const btn =
+  'inline-flex h-10 min-w-10 items-center justify-center gap-2 border border-rule-strong bg-paper px-2.5 text-sm font-medium text-accent transition-colors hover:border-accent';
+---
+
+<div class="flex flex-wrap items-center gap-2">
+  <span class="label me-1 text-muted">{ui.article.share}</span>
+  <button type="button" class={btn} data-copy="url" data-copied-text={ui.article.linkCopied}>
+    <Icon name="link" size={18} />
+    <span data-copy-label aria-live="polite">{ui.article.copyLink}</span>
+  </button>
+  {
+    networks.map((n) => (
+      <a href={n.href} class={btn} target="_blank" rel="noopener noreferrer" aria-label={ui.article.shareOn(n.name)}>
+        <Icon name={n.icon} size={18} />
+      </a>
+    ))
+  }
+</div>

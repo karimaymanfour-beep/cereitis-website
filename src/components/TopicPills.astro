@@ -1,0 +1,40 @@
+---
+import { topicLabel, ui } from '../i18n';
+import { topicUrl } from '../lib/publications';
+
+interface Props {
+  topics: string[];
+  /** Show at most this many pills, then "+n". Omit to show all. */
+  max?: number;
+  class?: string;
+}
+
+const { topics, max, class: className = '' } = Astro.props;
+const shown = max ? topics.slice(0, max) : topics;
+const rest = topics.slice(shown.length);
+---
+
+{
+  topics.length > 0 && (
+    <ul class={`flex flex-wrap gap-1.5 ${className}`}>
+      {shown.map((t) => (
+        <li>
+          <a href={topicUrl(t)} class="pill">
+            {topicLabel(t)}
+          </a>
+        </li>
+      ))}
+      {rest.length > 0 && (
+        <li>
+          <span
+            class="pill border-dashed text-muted"
+            title={rest.map(topicLabel).join(', ')}
+            aria-label={ui.card.moreTopicsLabel(rest.length)}
+          >
+            {ui.card.moreTopics(rest.length)}
+          </span>
+        </li>
+      )}
+    </ul>
+  )
+}

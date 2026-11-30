@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" noindex>
+  <section class="container-site py-20 md:py-28">
+    <p class="section-title">Error 404</p>
+    <h1 class="mt-4 font-serif text-5xl md:text-6xl">Page not found.</h1>
+    <p class="mt-5 max-w-xl text-lg text-muted">The page may have moved, or the link may be wrong.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/" class="btn btn-primary">Home</a>
+      <a href="/publications" class="btn btn-secondary">Publications</a>
+      <button type="button" class="btn btn-secondary" data-search-open>Search</button>
+    </div>
+  </section>
+</BaseLayout>

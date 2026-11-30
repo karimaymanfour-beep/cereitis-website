@@ -1,0 +1,19 @@
+---
+/**
+ * Pull quote for .mdx articles (available without an import):
+ *   <PullQuote>One sentence lifted from the text.</PullQuote>
+ *   <PullQuote attribution="Name, role">A quotation.</PullQuote>
+ */
+interface Props {
+  attribution?: string;
+}
+const { attribution } = Astro.props;
+---
+
+<figure class="pullquote not-prose my-10 border-y border-rule py-7">
+  <span class="mb-4 block h-2.5 w-2.5 bg-ochre" aria-hidden="true"></span>
+  <blockquote class="font-serif text-2xl leading-snug italic text-accent md:text-[1.75rem]">
+    <slot />
+  </blockquote>
+  {attribution && <figcaption class="label mt-4 text-muted">{attribution}</figcaption>}
+</figure>

@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import serifFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
+import sansFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+import { COLORS, SITE } from '../config';
+import { ui } from '../i18n';
+import Seo, { type SeoProps } from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import Analytics from '../components/Analytics.astro';
+
+type Props = SeoProps;
+
+const toVar = (key: string) => `--c-${key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`;
+const cssVars = `:root{${Object.entries(COLORS)
+  .map(([k, v]) => `${toVar(k)}:${v}`)
+  .join(';')}}`;
+---
+
+<!doctype html>
+<html lang={SITE.lang} dir={SITE.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={COLORS.accent} />
+    <meta name="generator" content={Astro.generator} />
+    <style is:inline set:html={cssVars}></style>
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} publications`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo {...Astro.props} />
+    <slot name="head" />
+    <Analytics />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only z-[60] bg-accent px-4 py-3 font-semibold text-paper focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
+    >
+      {ui.skipToContent}
+    </a>
+    <Header />
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <SearchDialog />
+    <ConsentBanner />
+    <script>
+      import '../scripts/site';
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

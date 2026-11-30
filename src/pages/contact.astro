@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { ADVISORY_FORM_URL, CONTACT_EMAIL, SOCIAL, isSet } from '../config';
+import { ui } from '../i18n';
+
+const emailReady = isSet(CONTACT_EMAIL);
+const socials = [
+  { name: 'Instagram', icon: 'instagram' as const, url: SOCIAL.instagram, text: 'Briefs turned into carousels.' },
+  { name: 'LinkedIn', icon: 'linkedin' as const, url: SOCIAL.linkedin, text: 'New publications and news.' },
+];
+---
+
+<BaseLayout title="Contact" description="Contact Ceteris about publications, submissions, research or advisory work.">
+  <PageHeader eyebrow="Contact" title="Get in touch" intro="Questions about a brief, a submission or a research project: write to us." />
+
+  <div class="container-site grid gap-12 py-14 md:py-20 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <h2 class="section-title">Email</h2>
+      {
+        emailReady ? (
+          <a href={`mailto:${CONTACT_EMAIL}`} class="mt-4 inline-flex items-center gap-3 font-serif text-2xl font-semibold text-accent hover:underline decoration-ochre underline-offset-4 md:text-3xl break-all">
+            <Icon name="mail" size={28} class="shrink-0" />
+            {CONTACT_EMAIL}
+          </a>
+        ) : (
+          <p class="todo-box mt-4" data-todo>
+            The contact email will appear here. <span class="font-mono text-xs">TODO(Karim): set CONTACT_EMAIL in src/config.ts</span>
+          </p>
+        )
+      }
+
+      <div class="mt-12 border-t border-rule pt-8">
+        <h2 class="section-title">Research &amp; advisory</h2>
+        <p class="mt-4 max-w-xl leading-relaxed">
+          For bespoke research or advisory work, send a short note about your organisation, your question and your
+          timeline. We will reply to discuss scope.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          {
+            isSet(ADVISORY_FORM_URL) ? (
+              <a href={ADVISORY_FORM_URL} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                Advisory enquiry form <Icon name="external" size={16} />
+              </a>
+            ) : (
+              emailReady && (
+                <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Advisory enquiry')}`} class="btn btn-primary">
+                  Email an enquiry
+                </a>
+              )
+            )
+          }
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-rule pt-8">
+        <h2 class="section-title">Submissions</h2>
+        <p class="mt-4 max-w-xl leading-relaxed">
+          Want to write for Ceteris? Submissions go through our form, with all the details on the Submit page.
+        </p>
+        <a href="/submit" class="arrow-link mt-4">{ui.nav.submit}</a>
+      </div>
+    </div>
+
+    <aside class="lg:col-span-4 lg:col-start-9">
+      <h2 class="section-title">{ui.footer.follow}</h2>
+      <ul class="mt-4 divide-y divide-rule border-y border-rule">
+        {
+          socials.map((s) => (
+            <li class="py-4">
+              {isSet(s.url) ? (
+                <a href={s.url} class="flex items-center gap-4 text-accent hover:underline" target="_blank" rel="noopener noreferrer">
+                  <Icon name={s.icon} size={24} />
+                  <span>
+                    <span class="block font-semibold">{s.name}</span>
+                    <span class="block text-sm text-muted">{s.text}</span>
+                  </span>
+                </a>
+              ) : (
+                <div class="flex items-center gap-4 text-muted" data-todo>
+                  <Icon name={s.icon} size={24} />
+                  <span>
+                    <span class="block font-semibold">{s.name}</span>
+                    <span class="block font-mono text-xs text-ochre-ink">TODO(Karim): {s.name} URL in src/config.ts</span>
+                  </span>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

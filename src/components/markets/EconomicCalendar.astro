@@ -1,0 +1,11 @@
+---
+import TradingViewWidget from './TradingViewWidget.astro';
+import { CALENDAR_COUNTRIES } from '../../data/markets';
+---
+
+<TradingViewWidget
+  widget="events"
+  height={560}
+  label="Economic calendar"
+  config={{ width: '100%', height: '100%', importanceFilter: '0,1', countryFilter: CALENDAR_COUNTRIES.join(',') }}
+/>

@@ -1,0 +1,11 @@
+---
+import TradingViewWidget from './TradingViewWidget.astro';
+import { CROSS_RATE_CURRENCIES } from '../../data/markets';
+---
+
+<TradingViewWidget
+  widget="forex-cross-rates"
+  height={400}
+  label="Foreign exchange cross rates"
+  config={{ width: '100%', height: '100%', currencies: CROSS_RATE_CURRENCIES }}
+/>

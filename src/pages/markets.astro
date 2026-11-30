@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import TickerTape from '../components/markets/TickerTape.astro';
+import MarketOverview from '../components/markets/MarketOverview.astro';
+import StockHeatmap from '../components/markets/StockHeatmap.astro';
+import CommoditiesAndFx from '../components/markets/CommoditiesAndFx.astro';
+import ForexCrossRates from '../components/markets/ForexCrossRates.astro';
+import EconomicCalendar from '../components/markets/EconomicCalendar.astro';
+import { REGION_TABS } from '../data/markets';
+import { ui } from '../i18n';
+
+const tab = (title: string) => REGION_TABS.find((t) => t.title === title)!;
+
+// Regions Ceteris covers come first.
+const regions = [
+  {
+    id: 'mea',
+    title: 'Middle East & Africa',
+    context: 'The markets most exposed to the stories we cover, from Cairo to the Gulf.',
+    note: 'Gulf, Turkish and South African exchange indices are not available in free market widgets, so US-listed MSCI country ETFs (priced in US dollars) stand in for them.',
+    height: 760,
+    link: { href: '/publications?region=mena', label: 'Ceteris analysis on MENA' },
+    secondaryLink: { href: '/publications?region=egypt', label: 'on Egypt' },
+  },
+  {
+    id: 'europe',
+    title: 'Europe',
+    context: 'Euro area and UK benchmarks: the European side of the EU–MENA relationship we follow.',
+    link: { href: '/publications?region=eu', label: 'Ceteris analysis on the EU' },
+  },
+  {
+    id: 'americas',
+    title: 'Americas',
+    context: 'US markets set the tone for global risk appetite and the dollar.',
+    link: { href: '/publications?region=global', label: 'Global analysis' },
+  },
+  {
+    id: 'asia',
+    title: 'Asia-Pacific',
+    context: 'The main benchmarks in Japan, China, Hong Kong, India, Australia and Korea.',
+    link: { href: '/publications?region=global', label: 'Global analysis' },
+  },
+];
+---
+
+<BaseLayout
+  title="World stock markets"
+  description="Major stock markets around the world, with a focus on Egypt, the MENA region and Europe. Market data provided by TradingView."
+>
+  <PageHeader
+    eyebrow={ui.nav.markets}
+    title="World stock markets"
+    intro="Major indices, currencies and commodities, with a focus on Egypt, the MENA region and Europe."
+  >
+    <nav class="mt-7" aria-label="Regions">
+      <ul class="flex flex-wrap gap-2">
+        {
+          regions.map((r) => (
+            <li>
+              <a href={`#${r.id}`} class="pill min-h-9 px-3.5 text-sm">
+                {r.title}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="#commodities" class="pill min-h-9 px-3.5 text-sm">Commodities &amp; FX</a></li>
+        <li><a href="#calendar" class="pill min-h-9 px-3.5 text-sm">Calendar</a></li>
+      </ul>
+    </nav>
+  </PageHeader>
+
+  <div class="border-b border-rule bg-paper">
+    <div class="container-site py-2">
+      <TickerTape />
+    </div>
+  </div>
+
+  {
+    regions.map((r, i) => (
+      <section
+        id={r.id}
+        class:list={['scroll-mt-24 border-b border-rule', i % 2 === 1 && 'bg-mist']}
+        aria-labelledby={`${r.id}-title`}
+      >
+        <div class="container-site grid gap-8 py-12 md:py-16 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-4">
+            <p class="section-title">Region</p>
+            <h2 id={`${r.id}-title`} class="mt-3 font-serif text-3xl md:text-4xl">
+              {r.title}
+            </h2>
+            <p class="mt-4 leading-relaxed text-muted">{r.context}</p>
+            {r.note && <p class="mt-3 border-s-2 border-ochre ps-3 text-sm leading-relaxed text-muted">{r.note}</p>}
+            <p class="mt-5">
+              <a href={r.link.href} class="arrow-link">
+                {r.link.label}
+              </a>
+              {r.secondaryLink && (
+                <a href={r.secondaryLink.href} class="arrow-link ms-4">
+                  {r.secondaryLink.label}
+                </a>
+              )}
+            </p>
+          </div>
+          <div class="lg:col-span-8">
+            <MarketOverview tabs={[tab(r.title)]} label={`${r.title} stock indices`} height={r.height ?? 560} />
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="border-b border-rule" aria-labelledby="heatmap-title">
+    <div class="container-site py-12 md:py-16">
+      <p class="section-title">Heatmap</p>
+      <h2 id="heatmap-title" class="mt-3 font-serif text-3xl md:text-4xl">S&amp;P 500 by sector</h2>
+      <p class="mt-3 max-w-2xl text-muted">Each block is a company, sized by market value and coloured by today's change.</p>
+      <div class="mt-8"><StockHeatmap /></div>
+    </div>
+  </section>
+
+  <section id="commodities" class="scroll-mt-24 border-b border-rule bg-mist" aria-labelledby="commodities-title">
+    <div class="container-site py-12 md:py-16">
+      <p class="section-title">Commodities &amp; FX</p>
+      <h2 id="commodities-title" class="mt-3 font-serif text-3xl md:text-4xl">Oil, gas, gold, wheat and the pound</h2>
+      <p class="mt-3 max-w-2xl text-muted">
+        Prices that matter for Egypt: energy, the wheat it imports, gold, and the Egyptian pound against the dollar and the euro.
+      </p>
+      <div class="mt-8 grid gap-8 lg:grid-cols-2">
+        <CommoditiesAndFx />
+        <ForexCrossRates />
+      </div>
+    </div>
+  </section>
+
+  <section id="calendar" class="scroll-mt-24 border-b border-rule" aria-labelledby="calendar-title">
+    <div class="container-site py-12 md:py-16">
+      <p class="section-title">Calendar</p>
+      <h2 id="calendar-title" class="mt-3 font-serif text-3xl md:text-4xl">Economic calendar</h2>
+      <p class="mt-3 max-w-2xl text-muted">Upcoming data releases and central bank decisions in the economies we follow.</p>
+      <div class="mt-8"><EconomicCalendar /></div>
+    </div>
+  </section>
+
+  <div class="container-site py-8">
+    <p class="text-sm text-muted">
+      <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" class="link">Market data provided by TradingView</a>, may
+      be delayed. For information only; not investment advice.
+    </p>
+  </div>
+</BaseLayout>

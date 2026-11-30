@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import AuthorAvatar from '../../components/AuthorAvatar.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../config';
+import { authorRole, authorsOf, getAuthorMap, getPublications, type Author, type Publication } from '../../lib/publications';
+
+export async function getStaticPaths() {
+  const [authors, pubs] = await Promise.all([getCollection('authors'), getPublications()]);
+  return authors.map((author) => ({
+    params: { slug: author.id },
+    props: { author, pubs: pubs.filter((p) => p.data.authors.some((a) => a.id === author.id)) },
+  }));
+}
+
+interface Props {
+  author: Author;
+  pubs: Publication[];
+}
+
+const { author, pubs } = Astro.props;
+const authorMap = await getAuthorMap();
+const site = Astro.site ?? new URL(SITE.url);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: author.data.name,
+  jobTitle: author.data.role,
+  description: author.data.bio,
+  url: new URL(`/authors/${author.id}/`, site).href,
+  ...(author.data.institution ? { affiliation: { '@type': 'Organization', name: author.data.institution } } : {}),
+  ...(author.data.linkedin ? { sameAs: [author.data.linkedin] } : {}),
+};
+---
+
+<BaseLayout title={author.data.name} description={`${author.data.name}, ${authorRole(author)}. ${author.data.bio}`} jsonLd={[jsonLd]}>
+  <section class="border-b border-rule bg-mist">
+    <div class="container-site flex flex-col gap-6 py-12 sm:flex-row sm:items-start md:py-16">
+      <AuthorAvatar author={author} size={112} />
+      <div class="max-w-2xl">
+        <p class="section-title">{author.data.team ?? 'Contributor'}</p>
+        <h1 class="mt-3 font-serif text-4xl leading-tight md:text-5xl">{author.data.name}</h1>
+        <p class="mt-2 text-muted">{authorRole(author)}</p>
+        <p class="mt-5 text-lg leading-relaxed">{author.data.bio}</p>
+        {
+          author.data.linkedin && (
+            <a href={author.data.linkedin} class="mt-5 inline-flex items-center gap-2 font-medium text-accent hover:underline" target="_blank" rel="noopener noreferrer">
+              <Icon name="linkedin" size={18} />
+              LinkedIn
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+  <div class="container-site py-12 md:py-16">
+    <h2 class="section-title">Publications</h2>
+    {
+      pubs.length > 0 ? (
+        <ul class="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {pubs.map((p) => <li><ArticleCard pub={p} authors={authorsOf(p, authorMap)} /></li>)}
+        </ul>
+      ) : (
+        <p class="mt-6 text-muted">No publications yet.</p>
+      )
+    }
+  </div>
+</BaseLayout>

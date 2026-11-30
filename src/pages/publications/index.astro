@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { topicLabel, ui } from '../../i18n';
+import { authorsOf, getAuthorMap, getPublications, unique } from '../../lib/publications';
+import { PUBLICATION_TYPES, REGIONS, SECTORS } from '../../lib/taxonomy';
+
+const [pubs, authorMap] = await Promise.all([getPublications(), getAuthorMap()]);
+
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+
+// Only offer filter options that have at least one publication.
+const types = PUBLICATION_TYPES.filter((t) => pubs.some((p) => p.data.type === t));
+const regions = REGIONS.filter((r) => pubs.some((p) => p.data.region.includes(r)));
+const sectors = SECTORS.filter((s) => pubs.some((p) => p.data.sector === s));
+const topics = unique(pubs.flatMap((p) => p.data.topics)).sort((a, b) => topicLabel(a).localeCompare(topicLabel(b)));
+const years = unique(pubs.map((p) => p.data.date.getUTCFullYear())).sort((a, b) => b - a);
+
+const PAGE_SIZE = 12;
+---
+
+<BaseLayout title={ui.publications.title} description={ui.publications.intro}>
+  <!-- Filters need JavaScript; without it every publication is simply listed. -->
+  <noscript slot="head"><style>[data-filters]{display:none!important}</style></noscript>
+  <PageHeader eyebrow="Ceteris" title={ui.publications.title} intro={ui.publications.intro} />
+
+  <div class="container-site py-10 md:py-14">
+    <form
+      class="grid gap-4 border-b border-rule pb-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-7"
+      role="search"
+      aria-label={ui.publications.filtersLabel}
+      data-filters
+    >
+      <div class="sm:col-span-2 lg:col-span-3 xl:col-span-2">
+        <label for="f-q" class="label text-muted">{ui.publications.searchLabel}</label>
+        <input id="f-q" name="q" type="search" class="field mt-1.5" placeholder={ui.publications.searchPlaceholder} autocomplete="off" />
+      </div>
+      <div>
+        <label for="f-type" class="label text-muted">{ui.publications.type}</label>
+        <select id="f-type" name="type" class="field mt-1.5">
+          <option value="">{ui.publications.all}</option>
+          {types.map((t) => <option value={t}>{ui.types[t]}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="f-region" class="label text-muted">{ui.publications.region}</label>
+        <select id="f-region" name="region" class="field mt-1.5">
+          <option value="">{ui.publications.all}</option>
+          {regions.map((r) => <option value={r}>{ui.regions[r]}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="f-sector" class="label text-muted">{ui.publications.sector}</label>
+        <select id="f-sector" name="sector" class="field mt-1.5">
+          <option value="">{ui.publications.all}</option>
+          {sectors.map((s) => <option value={s}>{ui.sectors[s]}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="f-topic" class="label text-muted">{ui.publications.topic}</label>
+        <select id="f-topic" name="topic" class="field mt-1.5">
+          <option value="">{ui.publications.all}</option>
+          {topics.map((t) => <option value={t}>{topicLabel(t)}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="f-year" class="label text-muted">{ui.publications.year}</label>
+        <select id="f-year" name="year" class="field mt-1.5">
+          <option value="">{ui.publications.all}</option>
+          {years.map((y) => <option value={y}>{y}</option>)}
+        </select>
+      </div>
+    </form>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-sm text-muted" role="status" aria-live="polite" data-count>
+        {ui.publications.count(pubs.length, pubs.length)}
+      </p>
+      <button type="button" class="link text-sm font-medium" data-reset hidden>{ui.publications.reset}</button>
+    </div>
+
+    <ul class="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3" data-results data-page-size={PAGE_SIZE}>
+      {
+        pubs.map((p) => {
+          const authors = authorsOf(p, authorMap);
+          return (
+            <li
+              data-type={p.data.type}
+              data-region={p.data.region.join(' ')}
+              data-sector={p.data.sector}
+              data-topics={p.data.topics.join(' ')}
+              data-year={p.data.date.getUTCFullYear()}
+              data-text={norm(
+                [p.data.title, p.data.subtitle, p.data.code, ...p.data.topics.map(topicLabel), ...authors.map((a) => a.data.name)].join(' '),
+              )}
+            >
+              <ArticleCard pub={p} authors={authors} headingLevel="h2" />
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <p class="mt-12 text-muted" data-empty hidden>{ui.publications.empty}</p>
+
+    <div class="mt-12 flex justify-center">
+      <button type="button" class="btn btn-secondary" data-more hidden>{ui.publications.loadMore}</button>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { ui } from '../../i18n';
+
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  const list = document.querySelector<HTMLElement>('[data-results]');
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  const more = document.querySelector<HTMLButtonElement>('[data-more]');
+  const reset = document.querySelector<HTMLButtonElement>('[data-reset]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const items = Array.from(list?.children ?? []) as HTMLElement[];
+  const pageSize = Number(list?.dataset.pageSize) || 12;
+  const fields = ['q', 'type', 'region', 'sector', 'topic', 'year'] as const;
+  let limit = pageSize;
+
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '');
+
+  function values() {
+    const fd = new FormData(form!);
+    return Object.fromEntries(fields.map((f) => [f, String(fd.get(f) ?? '').trim()])) as Record<
+      (typeof fields)[number],
+      string
+    >;
+  }
+
+  function matches(el: HTMLElement, v: ReturnType<typeof values>) {
+    const d = el.dataset;
+    if (v.type && d.type !== v.type) return false;
+    if (v.region && !(d.region ?? '').split(' ').includes(v.region)) return false;
+    if (v.sector && d.sector !== v.sector) return false;
+    if (v.topic && !(d.topics ?? '').split(' ').includes(v.topic)) return false;
+    if (v.year && d.year !== v.year) return false;
+    if (v.q) {
+      const terms = norm(v.q).split(/\s+/);
+      if (!terms.every((t) => (d.text ?? '').includes(t))) return false;
+    }
+    return true;
+  }
+
+  function apply(updateUrl = true) {
+    if (!form) return;
+    const v = values();
+    const matching = items.filter((el) => matches(el, v));
+    items.forEach((el) => (el.hidden = true));
+    matching.slice(0, limit).forEach((el) => (el.hidden = false));
+    const shown = Math.min(limit, matching.length);
+    if (count) count.textContent = ui.publications.count(shown, matching.length);
+    if (more) more.hidden = matching.length <= limit;
+    if (empty) empty.hidden = matching.length > 0;
+    const active = fields.some((f) => v[f]);
+    if (reset) reset.hidden = !active;
+
+    if (updateUrl) {
+      const params = new URLSearchParams();
+      fields.forEach((f) => v[f] && params.set(f, v[f]));
+      const qs = params.toString();
+      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+    }
+  }
+
+  if (form) {
+    // Start from the URL, e.g. /publications?region=mena (used by links from Markets and article pages).
+    const params = new URLSearchParams(location.search);
+    fields.forEach((f) => {
+      const el = form.elements.namedItem(f) as HTMLInputElement | HTMLSelectElement | null;
+      const value = params.get(f);
+      if (el && value) {
+        if (el instanceof HTMLSelectElement && !Array.from(el.options).some((o) => o.value === value)) return;
+        el.value = value;
+      }
+    });
+    form.addEventListener('input', () => {
+      limit = pageSize;
+      apply();
+    });
+    form.addEventListener('submit', (e) => e.preventDefault());
+    more?.addEventListener('click', () => {
+      const firstNew = items.filter((el) => !el.hidden).length;
+      limit += pageSize;
+      apply(false);
+      // Move focus to the first newly shown card for keyboard and screen-reader users.
+      items.filter((el) => !el.hidden)[firstNew]?.querySelector<HTMLAnchorElement>('h2 a')?.focus();
+    });
+    reset?.addEventListener('click', () => {
+      form.reset();
+      limit = pageSize;
+      apply();
+      form.querySelector<HTMLInputElement>('input')?.focus();
+    });
+    apply(false);
+  }
+</script>

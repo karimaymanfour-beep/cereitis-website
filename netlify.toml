@@ -1,0 +1,14 @@
+# Netlify settings, read automatically when the site is imported.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Astro 7 needs Node 22.23.4 or newer; "22" installs the latest 22.x.
+  NODE_VERSION = "22"
+
+# Built files in /_astro/ have a content hash in their names, so browsers can cache them for a year.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { ANALYTICS, CONTACT_EMAIL, isSet } from '../config';
+---
+
+<BaseLayout title="Privacy policy" description="How the Ceteris website handles personal data and cookies.">
+  <PageHeader eyebrow="Legal" title="Privacy policy" intro="What this website collects, what it doesn't, and the third-party services it uses." />
+  <div class="container-site py-12 md:py-16">
+    <div class="prose-ceteris">
+      <p class="todo-box" data-todo>
+        TODO(Karim): review this policy before launch, ideally with someone familiar with the GDPR, and add the date and
+        a postal address if required.
+      </p>
+
+      <h2>In short</h2>
+      <p>
+        Ceteris does not set cookies of its own, does not use advertising trackers and does not sell or share personal data.
+      </p>
+
+      <h2>Market data (TradingView)</h2>
+      <p>
+        The market widgets on the home page and the Markets page are provided by TradingView, which may set cookies. They
+        only load after you click “Accept” in the cookie banner. If you click “Deny”, they don't load. You can change
+        your choice at any time with “Cookie settings” in the footer. Your choice is stored in your browser only.
+        See <a href="https://www.tradingview.com/privacy-policy/" target="_blank" rel="noopener noreferrer">TradingView's privacy policy</a>.
+      </p>
+
+      <h2>Submissions (Google Forms)</h2>
+      <p>
+        Submissions are collected through Google Forms. The information you enter (such as your name, email,
+        institution, bio and text) is processed by Google and shared with the Ceteris editorial team so it can review your
+        work. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>.
+      </p>
+
+      <h2>Newsletter</h2>
+      <p>
+        If you subscribe to the newsletter, your email address is handled by our newsletter provider, under its own
+        privacy policy. You can unsubscribe at any time from any newsletter email.
+      </p>
+
+      <h2>Analytics</h2>
+      {
+        ANALYTICS.provider === 'none' ? (
+          <p>This website does not currently use analytics.</p>
+        ) : (
+          <p>
+            We use privacy-friendly, cookie-free analytics ({ANALYTICS.provider === 'plausible' ? 'Plausible' : 'Vercel Web Analytics'})
+            to count page views. It does not identify individual visitors.
+          </p>
+        )
+      }
+
+      <h2>Hosting</h2>
+      <p>
+        Like any website, our hosting provider processes technical data, such as IP addresses, to deliver pages and keep
+        the site secure.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For any question about your data, contact us
+        {isSet(CONTACT_EMAIL) ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <a href="/contact">via the Contact page</a>}.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

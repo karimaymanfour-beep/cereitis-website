@@ -1,0 +1,33 @@
+[
+  {
+    "id": "karim-abouelela",
+    "name": "Karim Abouelela",
+    "role": "Law & political science student",
+    "institution": "University of Strasbourg",
+    "bio": "Karim Abouelela founded Ceteris and studies law and political science at the University of Strasbourg.",
+    "team": "Founder",
+    "order": 1
+  },
+  {
+    "id": "sample-student",
+    "name": "Alex Sample",
+    "role": "Master's student in economics",
+    "institution": "Example University",
+    "bio": "Sample author used to preview the site. Not a real person: remove with npm run remove-samples."
+  },
+  {
+    "id": "sample-academic",
+    "name": "Dr Sam Example",
+    "role": "Lecturer in international relations",
+    "institution": "Sample Institute",
+    "photo": "../assets/authors/sample-academic.jpg",
+    "bio": "Sample author used to preview the site, including how an author photo looks. Not a real person: remove with npm run remove-samples."
+  },
+  {
+    "id": "sample-researcher",
+    "name": "Jo Placeholder",
+    "role": "Doctoral researcher in law",
+    "institution": "Example School of Law",
+    "bio": "Sample author used to preview the site. Not a real person: remove with npm run remove-samples."
+  }
+]

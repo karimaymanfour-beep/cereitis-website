@@ -1,0 +1,245 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import Icon from '../../components/Icon.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import TopicPills from '../../components/TopicPills.astro';
+import RepublishNote from '../../components/RepublishNote.astro';
+import PullQuote from '../../components/mdx/PullQuote.astro';
+import Figure from '../../components/mdx/Figure.astro';
+import { INDEPENDENCE_STATEMENT, SITE } from '../../config';
+import { formatDate, topicLabel, ui } from '../../i18n';
+import {
+  authorRole,
+  authorUrl,
+  authorsOf,
+  citation,
+  getAuthorMap,
+  getPublications,
+  pdfUrl,
+  pubUrl,
+  readingTime,
+  relatedTo,
+  type Publication,
+} from '../../lib/publications';
+
+export async function getStaticPaths() {
+  const pubs = await getPublications();
+  return pubs.map((pub) => ({ params: { slug: pub.id }, props: { pub } }));
+}
+
+interface Props {
+  pub: Publication;
+}
+
+const { pub } = Astro.props;
+const { data } = pub;
+const [all, authorMap] = await Promise.all([getPublications(), getAuthorMap()]);
+const authors = authorsOf(pub, authorMap);
+const related = relatedTo(pub, all, 3);
+const { Content } = await render(pub);
+const minutes = readingTime(pub.body);
+const pdf = pdfUrl(pub);
+const site = Astro.site ?? new URL(SITE.url);
+const url = new URL(pubUrl(pub), site).href;
+const cite = citation(pub, authors, url);
+const isoDate = data.date.toISOString().slice(0, 10);
+
+const ogImage = data.image
+  ? (await getImage({ src: data.image, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src
+  : '/og-default.png';
+const ogImageUrl = new URL(ogImage, site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.subtitle,
+  datePublished: data.date.toISOString(),
+  inLanguage: data.lang,
+  url,
+  mainEntityOfPage: url,
+  image: [ogImageUrl],
+  articleSection: ui.types[data.type],
+  keywords: data.topics.map(topicLabel).join(', '),
+  author: authors.map((a) => ({
+    '@type': 'Person',
+    name: a.data.name,
+    url: new URL(authorUrl(a.id), site).href,
+    ...(a.data.institution ? { affiliation: { '@type': 'Organization', name: a.data.institution } } : {}),
+  })),
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.publisher,
+    url: site.href,
+    logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', site).href },
+  },
+};
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.subtitle}
+  image={ogImage}
+  imageAlt={data.imageAlt}
+  type="article"
+  noindex={data.draft}
+  article={{
+    publishedTime: data.date,
+    authors: authors.map((a) => a.data.name),
+    tags: data.topics.map(topicLabel),
+    section: ui.types[data.type],
+  }}
+  jsonLd={[jsonLd]}
+>
+  <article lang={data.lang} dir={data.lang === 'ar' ? 'rtl' : undefined}>
+    <header class="border-b border-rule bg-mist">
+      <div class="container-site py-10 md:py-14">
+        <div class="max-w-3xl">
+          <p class="label text-ochre-ink">
+            <a href={`/publications?type=${data.type}`} class="hover:underline">{ui.types[data.type]}</a>
+            <span class="text-muted" aria-hidden="true">&nbsp;·&nbsp;</span>
+            <span class="text-muted">{data.code}</span>
+            {data.draft && <span class="ms-2 bg-ochre px-1.5 py-0.5 text-paper">{ui.article.draft}</span>}
+          </p>
+          <h1 class="mt-4 font-serif text-[2.1rem] leading-[1.12] md:text-5xl">{data.title}</h1>
+          <p class="mt-4 text-lg leading-relaxed text-muted md:text-xl">{data.subtitle}</p>
+
+          <ul class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
+            {
+              authors.map((a) => (
+                <li>
+                  <a href={authorUrl(a.id)} class="font-semibold text-accent hover:underline decoration-ochre underline-offset-4">
+                    {a.data.name}
+                  </a>
+                  <span class="block text-sm text-muted">{authorRole(a)}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+            <time datetime={isoDate}>{formatDate(data.date)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{ui.article.readingTime(minutes)}</span>
+            {
+              data.lang !== 'en' && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{ui.langs[data.lang]}</span>
+                </>
+              )
+            }
+          </p>
+
+          <TopicPills topics={data.topics} class="mt-5" />
+
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            {
+              pdf && (
+                <a href={pdf} class="btn btn-primary" download={`Ceteris-${data.code.replace(/\s+/g, '-')}.pdf`}>
+                  <Icon name="download" size={18} />
+                  {ui.article.downloadPdf}
+                </a>
+              )
+            }
+            <ShareButtons url={url} title={data.title} />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    {
+      data.image && (
+        <figure class="container-site mt-8 md:mt-10">
+          <div class="aspect-[16/9] max-h-[34rem] w-full overflow-hidden bg-cream md:aspect-[21/9]">
+            <Image
+              src={data.image}
+              alt={data.imageAlt ?? ''}
+              widths={[640, 960, 1280, 1600]}
+              sizes="(min-width: 1200px) 1136px, 100vw"
+              class="h-full w-full object-cover"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          {data.imageCredit && <figcaption class="mt-2 text-xs text-muted">{data.imageCredit}</figcaption>}
+        </figure>
+      )
+    }
+
+    <div class="container-site py-10 md:py-14">
+      <div class="mx-auto max-w-[70ch]">
+        {
+          data.keyTakeaways && data.keyTakeaways.length > 0 && (
+            <aside class="mb-10 border-t-2 border-accent bg-mist px-5 py-6 md:px-7" aria-labelledby="takeaways-title">
+              <h2 id="takeaways-title" class="section-title">
+                {ui.article.keyTakeaways}
+              </h2>
+              <ul class="mt-4 space-y-3">
+                {data.keyTakeaways.map((item) => (
+                  <li class="flex gap-3 text-[1.02rem] leading-relaxed">
+                    <span class="mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-ochre" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )
+        }
+
+        <div class="prose-ceteris">
+          <Content components={{ PullQuote, Figure }} />
+        </div>
+
+        <p class="mt-12 border-t border-rule pt-5 text-sm italic text-muted">{INDEPENDENCE_STATEMENT}</p>
+
+        <section class="mt-10 border border-rule bg-mist p-5 md:p-6" aria-labelledby="cite-title">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="cite-title" class="section-title">{ui.article.citeTitle}</h2>
+            <button
+              type="button"
+              class="inline-flex h-9 items-center gap-2 border border-rule-strong bg-paper px-3 text-sm font-medium text-accent hover:border-accent"
+              data-copy-from="#citation-text"
+              data-copied-text={ui.article.citationCopied}
+            >
+              <Icon name="check" size={16} />
+              <span data-copy-label aria-live="polite">{ui.article.copyCitation}</span>
+            </button>
+          </div>
+          <p id="citation-text" class="mt-3 text-sm leading-relaxed break-words">{cite}</p>
+        </section>
+
+        <section class="mt-12" aria-labelledby="authors-title">
+          <h2 id="authors-title" class="section-title">
+            {authors.length > 1 ? ui.article.aboutAuthors : ui.article.aboutAuthor}
+          </h2>
+          <div class="mt-2 divide-y divide-rule border-b border-rule">
+            {authors.map((a) => <AuthorBox author={a} />)}
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="border-t border-rule bg-mist" aria-labelledby="related-title">
+        <div class="container-site py-12 md:py-16">
+          <h2 id="related-title" class="section-title">
+            {ui.article.related}
+          </h2>
+          <div class="mt-8 grid gap-10 md:grid-cols-3">
+            {related.map((p) => (
+              <ArticleCard pub={p} authors={authorsOf(p, authorMap)} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+  <RepublishNote />
+</BaseLayout>

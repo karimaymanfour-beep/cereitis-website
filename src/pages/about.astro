@@ -1,0 +1,199 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthorAvatar from '../components/AuthorAvatar.astro';
+import Icon from '../components/Icon.astro';
+import { INDEPENDENCE_STATEMENT, SITE } from '../config';
+import { authorRole, authorUrl, getPublications, unique } from '../lib/publications';
+
+const [authors, pubs] = await Promise.all([getCollection('authors'), getPublications()]);
+const published = pubs.filter((p) => !p.data.draft);
+const publishedIds = new Set(published.flatMap((p) => p.data.authors.map((a) => a.id)));
+
+// Team members always appear; other authors appear once they have published.
+const team = authors.filter((a) => a.data.team).sort((a, b) => a.data.order - b.data.order);
+const contributors = authors
+  .filter((a) => !a.data.team && publishedIds.has(a.id))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+const institutions = unique(
+  [...team, ...contributors].map((a) => a.data.institution).filter((i): i is string => Boolean(i)),
+).sort();
+
+const sectors = ['Politics', 'Economics & markets', 'Hospitality & tourism', 'Fashion', 'Energy', 'Law & institutions'];
+---
+
+<BaseLayout title="About us" description={SITE.description}>
+  <section class="border-b border-rule bg-mist">
+    <div class="container-site py-12 md:py-20">
+      <p class="section-title">About us</p>
+      <h1 class="mt-4 max-w-4xl font-serif text-4xl leading-[1.08] md:text-6xl">
+        An independent research hub on Egypt, MENA and Europe.
+      </h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-muted md:text-xl">
+        Ceteris is an independent research hub and advisory practice focused on political and economic risk. We start
+        with Egypt, widen to the MENA region, and follow the region's relationship with the European Union. Our briefs
+        are written by students and academics, and anyone can submit work.
+      </p>
+    </div>
+  </section>
+
+  <!-- What we do -->
+  <section class="container-site py-14 md:py-20" aria-labelledby="what-title">
+    <p class="section-title">What we do</p>
+    <h2 id="what-title" class="mt-3 font-serif text-3xl md:text-4xl">Two arms, one standard</h2>
+    <div class="mt-10 grid gap-px border border-rule bg-rule md:grid-cols-2">
+      <div class="flex flex-col bg-paper p-7 md:p-10" data-reveal>
+        <p class="label text-ochre-ink">01 · Media</p>
+        <h3 class="mt-3 font-serif text-2xl md:text-3xl">Independent analysis</h3>
+        <p class="mt-4 leading-relaxed text-muted">
+          Published briefs, analyses, sector notes and commentary, free to read. A graphic designer turns briefs into
+          carousels for our Instagram, so the analysis reaches readers where they are.
+        </p>
+        <a href="/publications" class="arrow-link mt-auto pt-6">Read the publications</a>
+      </div>
+      <div class="flex flex-col bg-paper p-7 md:p-10" data-reveal>
+        <p class="label text-ochre-ink">02 · Think tank</p>
+        <h3 class="mt-3 font-serif text-2xl md:text-3xl">Research &amp; advisory</h3>
+        <p class="mt-4 leading-relaxed text-muted">
+          Bespoke research and consulting for organisations that need to understand political and economic risk in
+          Egypt, the MENA region and their ties with Europe.
+        </p>
+        <a href="/contact" class="arrow-link mt-auto pt-6">Discuss a project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Focus -->
+  <section class="border-y border-rule bg-mist" aria-labelledby="focus-title">
+    <div class="container-site grid gap-12 py-14 md:py-20 lg:grid-cols-2">
+      <div>
+        <p class="section-title">Our focus</p>
+        <h2 id="focus-title" class="mt-3 font-serif text-3xl md:text-4xl">From Egypt outwards</h2>
+        <ol class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          {
+            ['Egypt', 'MENA', 'European Union'].map((step, i) => (
+              <>
+                <li class="border border-accent bg-paper px-5 py-3 font-serif text-xl font-semibold text-accent">{step}</li>
+                {i < 2 && (
+                  <li class="ps-5 text-ochre-ink sm:ps-0" aria-hidden="true">
+                    <span class="hidden sm:inline">→</span>
+                    <span class="sm:hidden">↓</span>
+                  </li>
+                )}
+              </>
+            ))
+          }
+        </ol>
+      </div>
+      <div>
+        <h3 class="label text-accent">Beyond politics</h3>
+        <p class="mt-3 leading-relaxed text-muted">
+          Politics and economics come first. Sector briefs extend the analysis to the industries that shape the region.
+        </p>
+        <ul class="mt-5 flex flex-wrap gap-2.5">
+          {sectors.map((s) => <li class="pill min-h-10 px-4 text-sm">{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach / independence -->
+  <section class="container-site py-14 md:py-20" aria-labelledby="approach-title">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="section-title">Our approach</p>
+        <h2 id="approach-title" class="mt-3 font-serif text-3xl md:text-4xl">Independence</h2>
+      </div>
+      <div class="lg:col-span-8">
+        <blockquote class="border-s-2 border-ochre ps-6 font-serif text-2xl leading-snug text-accent md:text-3xl">
+          {INDEPENDENCE_STATEMENT}
+        </blockquote>
+        <p class="mt-6 max-w-2xl leading-relaxed text-muted">
+          Ceteris is not activist and not partisan. Every piece is signed, sourced and written in an analytical tone,
+          so readers can weigh the argument on its merits.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="border-t border-rule bg-mist" aria-labelledby="team-title">
+    <div class="container-site py-14 md:py-20">
+      <p class="section-title">People</p>
+      <h2 id="team-title" class="mt-3 font-serif text-3xl md:text-4xl">Team</h2>
+
+      <ul class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          team.map((a) => (
+            <li class="flex gap-5 border border-rule bg-paper p-6">
+              <AuthorAvatar author={a} size={96} />
+              <div class="min-w-0">
+                <p class="label text-ochre-ink">{a.data.team}</p>
+                <h3 class="mt-1.5 font-serif text-2xl">
+                  <a href={authorUrl(a.id)} class="hover:underline decoration-ochre underline-offset-4">
+                    {a.data.name}
+                  </a>
+                </h3>
+                <p class="mt-1 text-sm text-muted">{authorRole(a)}</p>
+                <p class="mt-3 leading-relaxed">{a.data.bio}</p>
+                {a.data.linkedin && (
+                  <a href={a.data.linkedin} class="mt-3 inline-flex items-center gap-1.5 text-sm text-accent hover:underline" target="_blank" rel="noopener noreferrer">
+                    <Icon name="linkedin" size={16} /> LinkedIn
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        contributors.length > 0 && (
+          <>
+            <h3 class="label mt-14 text-accent">Contributors</h3>
+            <ul class="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {contributors.map((a) => (
+                <li class="flex items-start gap-4" data-reveal>
+                  <AuthorAvatar author={a} size={56} />
+                  <div class="min-w-0">
+                    <a href={authorUrl(a.id)} class="font-serif text-lg font-semibold text-accent hover:underline decoration-ochre underline-offset-4">
+                      {a.data.name}
+                    </a>
+                    <p class="mt-0.5 text-sm text-muted">{authorRole(a)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+
+      {
+        institutions.length > 0 && (
+          <div class="mt-14 border-t border-rule pt-8">
+            <h3 class="label text-muted">Our authors study and work at</h3>
+            <ul class="mt-4 flex flex-wrap gap-x-8 gap-y-3 font-serif text-lg text-accent">
+              {institutions.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="on-dark bg-accent text-cream">
+    <div class="container-site flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
+      <div>
+        <h2 class="font-serif text-3xl text-paper md:text-4xl">Work with Ceteris</h2>
+        <p class="mt-3 max-w-xl text-cream/85">Write a brief for us, or talk to us about research and advisory work.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/submit" class="btn btn-light">Submit your work</a>
+        <a href="/contact" class="btn btn-ghost-light">Contact us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

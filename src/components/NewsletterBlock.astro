@@ -1,0 +1,51 @@
+---
+/**
+ * Newsletter sign-up. No backend: the form sends the visitor to NEWSLETTER_URL
+ * (set in src/config.ts) with ?email=... appended, which Substack and
+ * Buttondown use to prefill their sign-up form.
+ */
+import { NEWSLETTER_URL, isSet } from '../config';
+import { ui } from '../i18n';
+
+const ready = isSet(NEWSLETTER_URL);
+---
+
+<section class="border-y border-rule bg-cream" aria-labelledby="newsletter-title">
+  <div class="container-site grid items-center gap-8 py-12 md:grid-cols-2 md:py-16">
+    <div>
+      <h2 id="newsletter-title" class="font-serif text-3xl leading-tight">{ui.newsletter.title}</h2>
+      <p class="mt-3 max-w-md text-muted">{ui.newsletter.text}</p>
+    </div>
+    <div>
+      <form
+        class="flex flex-col gap-3 sm:flex-row"
+        action={ready ? NEWSLETTER_URL : undefined}
+        method="get"
+        target="_blank"
+        data-newsletter
+      >
+        <label for="newsletter-email" class="sr-only">{ui.newsletter.emailLabel}</label>
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder={ui.newsletter.emailLabel}
+          class="field flex-1"
+          disabled={!ready}
+        />
+        <button type="submit" class="btn btn-primary" disabled={!ready} aria-disabled={!ready}>
+          {ui.newsletter.button}
+        </button>
+      </form>
+      {
+        !ready && (
+          <p class="todo-box mt-3" data-todo>
+            {ui.newsletter.notYetSet} <span class="font-mono text-xs">TODO(Karim): set NEWSLETTER_URL in src/config.ts</span>
+          </p>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import TradingViewWidget from './TradingViewWidget.astro';
+import { COMMODITIES } from '../../data/markets';
+---
+
+<TradingViewWidget
+  widget="market-quotes"
+  height={520}
+  label="Commodities and currency quotes"
+  config={{
+    width: '100%',
+    height: '100%',
+    showSymbolLogo: false,
+    symbolsGroups: COMMODITIES.map((g) => ({ name: g.name, originalName: g.name, symbols: g.symbols })),
+  }}
+/>

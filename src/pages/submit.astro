@@ -1,0 +1,303 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { GOOGLE_FORM_URL, REPUBLISHING_LICENCE, isSet } from '../config';
+import { CHECKLIST, FAQ, FORMATS, GUIDELINES, RESPONSE_TIME, STEPS, TOPICS, WHO, WHY } from '../data/submit';
+import { ui } from '../i18n';
+
+const formReady = isSet(GOOGLE_FORM_URL);
+let embedUrl: string | undefined;
+if (formReady) {
+  const u = new URL(GOOGLE_FORM_URL);
+  u.searchParams.set('embedded', 'true');
+  embedUrl = u.href;
+}
+const formHref = formReady ? GOOGLE_FORM_URL : '#form';
+const formTarget = formReady ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+
+const toc = [
+  ['formats', 'What we publish'],
+  ['topics', 'Topics'],
+  ['guidelines', 'Guidelines'],
+  ['process', 'How it works'],
+  ['prepare', 'What to prepare'],
+  ['form', 'The form'],
+  ['faq', 'FAQ'],
+  ['rights', 'Rights'],
+];
+---
+
+<BaseLayout
+  title="Submit your work"
+  description="Write for Ceteris: students, teachers and researchers can submit briefs, analyses, sector notes and commentary on Egypt, the MENA region and Europe."
+>
+  <!-- 1. Intro -->
+  <section class="border-b border-rule bg-mist">
+    <div class="container-site grid gap-10 py-12 md:py-16 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <p class="section-title">Submit your work</p>
+        <h1 class="mt-4 font-serif text-5xl leading-[1.05] md:text-6xl">Write for Ceteris.</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
+          Ceteris publishes briefs and analysis by students and academics. If you have a sound argument about Egypt, the
+          MENA region or Europe, we want to read it.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={formHref} class="btn btn-primary" {...formTarget}>
+            {ui.nav.submit}
+            {formReady && <Icon name="external" size={16} />}
+          </a>
+          <a href="#formats" class="btn btn-secondary">See what we publish</a>
+        </div>
+
+        <div class="mt-12 grid gap-8 sm:grid-cols-2">
+          <div>
+            <h2 class="label text-accent">Who can submit</h2>
+            <ul class="mt-3 space-y-2">
+              {
+                WHO.map((w) => (
+                  <li class="flex items-center gap-3">
+                    <span class="h-1.5 w-1.5 shrink-0 bg-ochre" aria-hidden="true" />
+                    {w}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div>
+            <h2 class="label text-accent">Why submit</h2>
+            <ul class="mt-3 space-y-3">
+              {
+                WHY.map((w) => (
+                  <li>
+                    <span class="font-semibold">{w.title}.</span> <span class="text-muted">{w.text}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <nav class="hidden lg:col-span-3 lg:col-start-10 lg:block" aria-label="On this page">
+        <p class="label text-muted">On this page</p>
+        <ol class="mt-3 border-s border-rule-strong">
+          {
+            toc.map(([id, label]) => (
+              <li>
+                <a href={`#${id}`} class="-ms-px block border-s border-transparent py-1.5 ps-4 text-[0.95rem] text-accent hover:border-ochre">
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 2. Formats -->
+  <section id="formats" class="container-site scroll-mt-24 py-14 md:py-20" aria-labelledby="formats-title">
+    <p class="section-title">Formats</p>
+    <h2 id="formats-title" class="mt-3 font-serif text-3xl md:text-4xl">What we publish</h2>
+    <ul class="mt-8 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+      {
+        FORMATS.map((f) => (
+          <li class="flex flex-col bg-paper p-6" data-reveal>
+            <h3 class="font-serif text-2xl">{f.name}</h3>
+            <p class="label mt-2 text-ochre-ink">{f.length}</p>
+            <p class="mt-4 leading-relaxed text-muted">{f.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 3. Topics + 4. Guidelines -->
+  <section class="border-y border-rule bg-mist">
+    <div class="container-site grid gap-14 py-14 md:py-20 lg:grid-cols-2 lg:gap-20">
+      <div id="topics" class="scroll-mt-24">
+        <p class="section-title">Topics</p>
+        <h2 class="mt-3 font-serif text-3xl md:text-4xl">What we're looking for</h2>
+        <ul class="mt-7 flex flex-wrap gap-2.5">
+          {TOPICS.map((t) => <li class="pill min-h-10 px-4 text-sm">{t}</li>)}
+        </ul>
+        <p class="mt-6 text-muted">
+          Politics and economics come first, but sector pieces are welcome. If your topic isn't listed, submit anyway and
+          tell us why it matters for the region.
+        </p>
+      </div>
+      <div id="guidelines" class="scroll-mt-24">
+        <p class="section-title">Guidelines</p>
+        <h2 class="mt-3 font-serif text-3xl md:text-4xl">Editorial guidelines</h2>
+        <ul class="mt-7 space-y-3.5">
+          {
+            GUIDELINES.map((g) => (
+              <li class="flex gap-3 leading-relaxed">
+                <Icon name="check" size={20} class="mt-0.5 shrink-0 text-ochre-ink" />
+                <span>{g}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. How it works -->
+  <section id="process" class="container-site scroll-mt-24 py-14 md:py-20" aria-labelledby="process-title">
+    <p class="section-title">Process</p>
+    <h2 id="process-title" class="mt-3 font-serif text-3xl md:text-4xl">How it works</h2>
+    <ol class="relative mt-10 grid gap-8 md:grid-cols-4 md:gap-6">
+      {
+        STEPS.map((s, i) => (
+          <li class="relative ps-14 md:ps-0 md:pt-14" data-reveal>
+            {i < STEPS.length - 1 && (
+              <span
+                class="absolute start-[1.2rem] top-11 bottom-[-2rem] w-px bg-rule-strong md:start-11 md:end-[-1.5rem] md:top-5 md:bottom-auto md:h-px md:w-auto"
+                aria-hidden="true"
+              />
+            )}
+            <span class="absolute start-0 top-0 flex h-10 w-10 items-center justify-center bg-accent font-serif text-lg font-semibold text-cream">
+              {i + 1}
+            </span>
+            <h3 class="font-serif text-xl">{s.title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="mt-10 text-muted">
+      Indicative response time:
+      {
+        isSet(RESPONSE_TIME) ? (
+          <strong class="text-ink">{RESPONSE_TIME}</strong>
+        ) : (
+          <span class="todo-box inline-block px-2 py-0.5" data-todo>
+            to be confirmed (TODO(Karim): RESPONSE_TIME in src/data/submit.ts)
+          </span>
+        )
+      }
+    </p>
+  </section>
+
+  <!-- 6. What to prepare -->
+  <section id="prepare" class="scroll-mt-24 border-y border-rule bg-cream" aria-labelledby="prepare-title">
+    <div class="container-site grid gap-10 py-14 md:py-20 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="section-title">Before you start</p>
+        <h2 id="prepare-title" class="mt-3 font-serif text-3xl md:text-4xl">What to prepare before opening the form</h2>
+        <p class="mt-4 text-muted">Gather these first, so you can complete the form in one go.</p>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+        {
+          CHECKLIST.map((item) => (
+            <li class="flex items-center gap-3 border border-rule bg-paper px-4 py-3.5">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center border border-accent text-accent" aria-hidden="true">
+                <Icon name="check" size={14} />
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. The form -->
+  <section id="form" class="container-site scroll-mt-24 py-14 md:py-20" aria-labelledby="form-title">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="section-title justify-center">The form</p>
+      <h2 id="form-title" class="mt-3 font-serif text-3xl md:text-4xl">Submit your work</h2>
+      <p class="mt-4 text-muted">
+        Submissions go through a Google Form. Open it in a new tab, or fill it in below.
+      </p>
+      <a href={formHref} class="btn btn-primary mt-7 min-h-14 px-8 text-base" {...formTarget}>
+        Open the submission form
+        {formReady && <Icon name="external" size={18} />}
+      </a>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-3xl">
+      {
+        formReady && embedUrl ? (
+          <>
+            <div class="h-[75vh] min-h-[32rem] w-full border border-rule bg-mist" data-lenis-prevent>
+              <iframe
+                src={embedUrl}
+                title="Ceteris submission form"
+                class="h-full w-full"
+                loading="lazy"
+              >
+                Loading…
+              </iframe>
+            </div>
+            <p class="mt-3 text-center text-sm text-muted">
+              Form not showing?{' '}
+              <a href={GOOGLE_FORM_URL} class="link" target="_blank" rel="noopener noreferrer">
+                Open it in a new tab
+              </a>
+              .
+            </p>
+          </>
+        ) : (
+          <div class="todo-box flex min-h-60 flex-col items-center justify-center gap-2 text-center" data-todo>
+            <p class="font-semibold">The submission form will appear here.</p>
+            <p class="font-mono text-xs">TODO(Karim): set GOOGLE_FORM_URL in src/config.ts</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section id="faq" class="scroll-mt-24 border-t border-rule bg-mist" aria-labelledby="faq-title">
+    <div class="container-site grid gap-10 py-14 md:py-20 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="section-title">FAQ</p>
+        <h2 id="faq-title" class="mt-3 font-serif text-3xl md:text-4xl">Questions</h2>
+      </div>
+      <div class="divide-y divide-rule border-y border-rule lg:col-span-8">
+        {
+          FAQ.map((item) => (
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-serif text-lg font-semibold text-accent [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <span class="shrink-0 transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  <Icon name="plus" />
+                </span>
+              </summary>
+              <div class="pb-6 leading-relaxed text-ink">
+                {item.a ? (
+                  <p>{item.a}</p>
+                ) : (
+                  <p class="todo-box" data-todo>
+                    Answer to be confirmed. <span class="font-mono text-xs">TODO(Karim): src/data/submit.ts</span>
+                  </p>
+                )}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Rights -->
+  <section id="rights" class="container-site scroll-mt-24 py-14 md:py-16" aria-labelledby="rights-title">
+    <div class="max-w-3xl border-s-2 border-ochre ps-6">
+      <h2 id="rights-title" class="section-title">Rights &amp; republishing</h2>
+      <p class="mt-4 leading-relaxed">
+        Authors keep the copyright of their work and grant Ceteris a licence to publish it. Readers may republish
+        Ceteris briefs under{' '}
+        <a href={REPUBLISHING_LICENCE.url} class="link" target="_blank" rel="noopener noreferrer license">
+          {REPUBLISHING_LICENCE.name}
+        </a>
+        , with credit to the author and a link to the original.
+      </p>
+      <p class="mt-3 text-sm text-muted">
+        <span class="font-mono text-xs text-ochre-ink" data-todo>TODO(Karim): confirm this wording.</span>
+        <a href="/republishing" class="arrow-link ms-3">Republishing policy</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

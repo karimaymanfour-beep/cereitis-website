@@ -1,0 +1,34 @@
+---
+import { SOCIAL, isSet } from '../config';
+import { ui } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Classes for each icon link. */
+  itemClass?: string;
+  size?: number;
+}
+
+const { itemClass = '', size = 20 } = Astro.props;
+
+const links = [
+  { name: 'instagram' as const, url: SOCIAL.instagram, label: ui.social.instagram },
+  { name: 'linkedin' as const, url: SOCIAL.linkedin, label: ui.social.linkedin },
+];
+---
+
+{
+  links.map((l) =>
+    isSet(l.url) ? (
+      <a href={l.url} class={itemClass} aria-label={l.label} target="_blank" rel="noopener noreferrer">
+        <Icon name={l.name} size={size} />
+      </a>
+    ) : (
+      // TODO(Karim): placeholder until the URL is set in src/config.ts.
+      <span class={`${itemClass} opacity-40 cursor-not-allowed`} title={`${l.label}: ${ui.social.notYetSet}`} data-todo>
+        <Icon name={l.name} size={size} />
+        <span class="sr-only">{`${l.label}: ${ui.social.notYetSet}`}</span>
+      </span>
+    ),
+  )
+}

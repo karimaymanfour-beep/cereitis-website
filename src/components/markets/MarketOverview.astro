@@ -1,0 +1,39 @@
+---
+/**
+ * Market overview: a chart plus a list of indices. Pass one region for a
+ * single-region panel, or several to get tabs (e.g. tabs={REGION_TABS}).
+ */
+import TradingViewWidget from './TradingViewWidget.astro';
+import type { MarketSymbol } from '../../data/markets';
+
+interface Props {
+  tabs: { title: string; symbols: MarketSymbol[] }[];
+  label: string;
+  height?: number;
+}
+
+const { tabs, label, height = 460 } = Astro.props;
+---
+
+<TradingViewWidget
+  widget="market-overview"
+  height={height}
+  label={label}
+  config={{
+    dateRange: '12M',
+    showChart: true,
+    width: '100%',
+    height: '100%',
+    showSymbolLogo: false,
+    showFloatingTooltip: true,
+    plotLineColorGrowing: 'rgba(19, 33, 58, 1)',
+    plotLineColorFalling: 'rgba(184, 135, 59, 1)',
+    belowLineFillColorGrowing: 'rgba(19, 33, 58, 0.08)',
+    belowLineFillColorFalling: 'rgba(184, 135, 59, 0.08)',
+    belowLineFillColorGrowingBottom: 'rgba(19, 33, 58, 0)',
+    belowLineFillColorFallingBottom: 'rgba(184, 135, 59, 0)',
+    gridLineColor: 'rgba(226, 221, 210, 0.6)',
+    scaleFontColor: 'rgba(90, 84, 70, 1)',
+    tabs: tabs.map((t) => ({ title: t.title, originalTitle: t.title, symbols: t.symbols.map(({ s, d }) => ({ s, d })) })),
+  }}
+/>

@@ -1,0 +1,82 @@
+---
+import { CONTACT_EMAIL, INDEPENDENCE_STATEMENT, SITE, isSet } from '../config';
+import { ui } from '../i18n';
+import { NAV } from '../lib/nav';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+
+const year = new Date().getFullYear();
+const linkClass = 'text-cream/85 hover:text-paper underline-offset-4 hover:underline';
+---
+
+<footer class="on-dark mt-auto bg-accent text-cream">
+  <div class="container-site grid gap-12 py-14 md:grid-cols-12 md:py-16">
+    <div class="md:col-span-5">
+      <a href="/" aria-label="Ceteris, home" class="inline-block">
+        <img src="/brand/ceteris-logo-reversed.svg" alt="Ceteris" width="200" height="61" class="h-14 w-auto" loading="lazy" />
+      </a>
+      <p class="mt-5 max-w-sm font-serif text-lg leading-snug text-paper">{SITE.tagline}.</p>
+      <p class="mt-5 max-w-sm border-s-2 border-ochre ps-4 text-sm leading-relaxed text-cream/80">
+        {INDEPENDENCE_STATEMENT}
+      </p>
+    </div>
+
+    <nav aria-label={ui.footer.explore} class="md:col-span-3">
+      <h2 class="label font-sans text-ochre">{ui.footer.explore}</h2>
+      <ul class="mt-4 space-y-2.5 text-[0.95rem]">
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={item.href} class={linkClass}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="md:col-span-4">
+      <h2 class="label font-sans text-ochre">{ui.footer.writeForUs}</h2>
+      <p class="mt-4 text-[0.95rem] leading-relaxed text-cream/85">
+        Students, teachers and researchers: send us your brief, analysis or sector note.
+      </p>
+      <a href="/submit" class="btn btn-light mt-4">{ui.nav.submit}</a>
+
+      <h2 class="label mt-10 font-sans text-ochre">{ui.footer.contact}</h2>
+      <p class="mt-4 text-[0.95rem]">
+        {
+          isSet(CONTACT_EMAIL) ? (
+            <a href={`mailto:${CONTACT_EMAIL}`} class={`${linkClass} inline-flex items-center gap-2`}>
+              <Icon name="mail" size={18} />
+              {CONTACT_EMAIL}
+            </a>
+          ) : (
+            <a href="/contact" class={linkClass}>
+              {ui.nav.contact}
+            </a>
+          )
+        }
+      </p>
+      <div class="mt-3 -ms-3 flex items-center">
+        <SocialLinks itemClass="inline-flex h-11 w-11 items-center justify-center text-cream hover:text-paper" />
+        <a href="/rss.xml" class="inline-flex h-11 w-11 items-center justify-center text-cream hover:text-paper" aria-label={ui.footer.rss}>
+          <Icon name="rss" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-cream/15">
+    <div class="container-site flex flex-col gap-3 py-6 text-sm text-cream/75 md:flex-row md:items-center md:justify-between">
+      <p>{ui.footer.rights(year)}</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li><a href="/republishing" class={linkClass}>{ui.footer.republishing}</a></li>
+        <li><a href="/privacy" class={linkClass}>{ui.footer.privacy}</a></li>
+        <li>
+          <button type="button" class={`${linkClass} cursor-pointer`} data-cookie-settings>{ui.footer.cookieSettings}</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>

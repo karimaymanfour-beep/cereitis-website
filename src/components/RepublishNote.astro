@@ -1,0 +1,15 @@
+---
+import { REPUBLISHING_LICENCE } from '../config';
+---
+
+<aside class="border-t border-rule bg-paper" aria-label="Republishing">
+  <div class="container-site flex flex-col gap-2 py-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
+    <p>
+      <span class="label me-2 text-accent">Republishing</span>
+      Ceteris briefs may be republished under{' '}
+      <a href={REPUBLISHING_LICENCE.url} class="link" target="_blank" rel="noopener noreferrer license">{REPUBLISHING_LICENCE.name}</a>,
+      with credit to the author and a link to the original.
+    </p>
+    <a href="/republishing" class="arrow-link shrink-0">Read the policy</a>
+  </div>
+</aside>

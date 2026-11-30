@@ -1,0 +1,133 @@
+---
+/**
+ * Generic wrapper for a TradingView embeddable widget. Each widget only loads
+ * when (1) the visitor has accepted third-party cookies and (2) it scrolls
+ * near the viewport. To swap a widget for another provider later, replace the
+ * component that uses this wrapper; pages don't need to change.
+ */
+import { ui } from '../../i18n';
+
+interface Props {
+  /** Widget id from the TradingView embed URL, e.g. 'ticker-tape' for embed-widget-ticker-tape.js. */
+  widget: string;
+  config: Record<string, unknown>;
+  /** Reserved height in px, so the page doesn't jump when the widget loads. */
+  height: number;
+  /** Accessible name for the region. */
+  label: string;
+  class?: string;
+}
+
+const { widget, config, height, label, class: className = '' } = Astro.props;
+const fullConfig = { colorTheme: 'light', isTransparent: true, locale: 'en', ...config };
+// Short widgets (the ticker tape) get a one-line placeholder and size themselves.
+const compact = height < 120;
+// TradingView replaces the inner container's height with 100%, so the wrapper
+// needs a fixed height or the iframe collapses to 150px.
+const sizeStyle = compact ? `min-height:${height}px` : `height:${height}px`;
+---
+
+<div
+  class={`relative ${className}`}
+  style={sizeStyle}
+  role="region"
+  aria-label={label}
+  data-tv-widget
+  data-tv-src={`https://s3.tradingview.com/external-embedding/embed-widget-${widget}.js`}
+  data-tv-config={JSON.stringify(fullConfig)}
+>
+  <div class="tradingview-widget-container" style={`height:${height}px;width:100%`}>
+    <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+  </div>
+  <div
+    class:list={[
+      'flex items-center justify-center border border-dashed border-rule-strong bg-mist px-4 text-center text-sm text-muted',
+      compact ? 'absolute inset-x-0 top-0 min-h-full flex-wrap gap-x-4 gap-y-1 py-1.5' : 'absolute inset-0 flex-col gap-3',
+    ]}
+    data-tv-status
+    data-compact={compact ? '' : undefined}
+  >
+    <p data-tv-msg>{ui.markets.loading}</p>
+    <button type="button" class="btn btn-secondary min-h-9 px-3 py-1.5 text-sm" data-tv-enable hidden>{ui.markets.enable}</button>
+  </div>
+</div>
+
+<script>
+  import { getConsent, onConsentChange, setConsent } from '../../scripts/consent';
+  import { ui } from '../../i18n';
+
+  const widgets = Array.from(document.querySelectorAll<HTMLElement>('[data-tv-widget]'));
+  const loaded = new WeakSet<HTMLElement>();
+
+  function status(el: HTMLElement, message: string, showButton: boolean) {
+    const box = el.querySelector<HTMLElement>('[data-tv-status]');
+    if (box?.hasAttribute('data-compact')) {
+      if (message === ui.markets.consentText) message = ui.markets.consentShort;
+      if (message === ui.markets.blocked) message = ui.markets.blockedShort;
+    }
+    const msg = el.querySelector<HTMLElement>('[data-tv-msg]');
+    const btn = el.querySelector<HTMLButtonElement>('[data-tv-enable]');
+    if (box) box.hidden = false;
+    if (msg) msg.textContent = message;
+    if (btn) btn.hidden = !showButton;
+  }
+
+  function inject(el: HTMLElement) {
+    if (loaded.has(el)) return;
+    loaded.add(el);
+    status(el, ui.markets.loading, false);
+    const container = el.querySelector('.tradingview-widget-container');
+    if (!container) return;
+    const script = document.createElement('script');
+    script.type = 'text/javascript';
+    script.async = true;
+    script.src = el.dataset.tvSrc ?? '';
+    script.textContent = el.dataset.tvConfig ?? '{}';
+    container.appendChild(script);
+    // Hide the placeholder once TradingView has inserted its iframe.
+    const observer = new MutationObserver(() => {
+      if (container.querySelector('iframe')) {
+        el.querySelector<HTMLElement>('[data-tv-status]')?.setAttribute('hidden', '');
+        observer.disconnect();
+      }
+    });
+    observer.observe(container, { childList: true, subtree: true });
+    script.addEventListener('error', () => status(el, 'Market data could not be loaded.', false));
+  }
+
+  const io =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries) =>
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && getConsent() === 'granted') {
+                inject(entry.target as HTMLElement);
+                io?.unobserve(entry.target);
+              }
+            }),
+          { rootMargin: '300px 0px' },
+        )
+      : null;
+
+  function update() {
+    const consent = getConsent();
+    widgets.forEach((el) => {
+      if (loaded.has(el)) return;
+      if (consent === 'granted') {
+        status(el, ui.markets.loading, false);
+        if (io) io.observe(el);
+        else inject(el);
+      } else if (consent === 'denied') {
+        status(el, ui.markets.blocked, true);
+      } else {
+        status(el, ui.markets.consentText, true);
+      }
+    });
+  }
+
+  widgets.forEach((el) =>
+    el.querySelector('[data-tv-enable]')?.addEventListener('click', () => setConsent('granted')),
+  );
+  onConsentChange(update);
+  update();
+</script>

@@ -1,0 +1,21 @@
+---
+/**
+ * Captioned image for .mdx articles (available without an import):
+ *   import chart from './chart.png';
+ *   <Figure src={chart} alt="What the image shows" caption="Figure 1. ... Source: ..." />
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+}
+const { src, alt, caption } = Astro.props;
+---
+
+<figure class="my-8">
+  <Image src={src} alt={alt} widths={[640, 960, 1280]} sizes="(min-width: 768px) 70ch, 100vw" class="w-full" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

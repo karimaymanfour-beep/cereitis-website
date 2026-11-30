@@ -1,0 +1,93 @@
+---
+import { ui } from '../i18n';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import { NAV } from '../lib/nav';
+
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+
+const iconBtn =
+  'inline-flex h-11 w-11 items-center justify-center rounded-sm text-accent transition-colors hover:bg-cream';
+---
+
+<header class="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur-sm supports-[backdrop-filter]:bg-paper/85">
+  <div class="container-site flex h-16 items-center justify-between gap-4 lg:h-[4.75rem]">
+    <a href="/" class="flex shrink-0 items-center" aria-label="Ceteris, home">
+      <img
+        src="/brand/ceteris-logo-compact.svg"
+        alt="Ceteris"
+        width="128"
+        height="41"
+        class="h-9 w-auto lg:h-[2.6rem]"
+        fetchpriority="high"
+      />
+    </a>
+
+    <nav aria-label={ui.nav.mainLabel} class="hidden lg:block">
+      <ul class="flex items-center gap-1 xl:gap-2">
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class="relative inline-flex h-11 items-center px-2.5 text-[0.92rem] font-medium text-ink transition-colors hover:text-accent aria-[current=page]:text-accent after:absolute after:inset-x-2.5 after:bottom-1.5 after:h-px after:bg-ochre after:opacity-0 after:transition-opacity hover:after:opacity-100 aria-[current=page]:after:opacity-100 aria-[current=page]:after:h-0.5"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-0.5">
+      <button type="button" class={iconBtn} data-search-open aria-label={ui.search.open} aria-haspopup="dialog">
+        <Icon name="search" />
+      </button>
+      <div class="hidden items-center gap-0.5 sm:flex">
+        <SocialLinks itemClass={iconBtn} />
+      </div>
+      <button
+        type="button"
+        class={`${iconBtn} lg:hidden`}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+        data-label-open={ui.nav.openMenu}
+        data-label-close={ui.nav.closeMenu}
+        aria-label={ui.nav.openMenu}
+      >
+        <span data-menu-icon="open"><Icon name="menu" size={22} /></span>
+        <span data-menu-icon="close" hidden><Icon name="close" size={22} /></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="border-t border-rule bg-paper lg:hidden" hidden data-lenis-prevent>
+    <nav aria-label={ui.nav.mainLabel} class="container-site py-3">
+      <ul class="divide-y divide-rule">
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                class="flex min-h-12 items-center justify-between py-3 font-serif text-xl text-accent aria-[current=page]:font-semibold"
+              >
+                {item.label}
+                {isCurrent(item.href) && <span class="h-2 w-2 bg-ochre" aria-hidden="true" />}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-3 flex items-center gap-1 border-t border-rule pt-3 sm:hidden">
+        <SocialLinks itemClass={iconBtn} />
+      </div>
+    </nav>
+  </div>
+</header>

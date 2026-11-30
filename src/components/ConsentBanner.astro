@@ -1,0 +1,59 @@
+---
+/**
+ * Minimal cookie banner. Ceteris itself sets no cookies; the only thing that
+ * may is the TradingView market widgets. The banner therefore only appears on
+ * pages that contain a widget (or when "Cookie settings" is clicked), and the
+ * widgets only load after "Accept".
+ */
+import { ui } from '../i18n';
+---
+
+<div
+  id="consent-banner"
+  role="region"
+  aria-label={ui.markets.consentTitle}
+  class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl border border-rule bg-paper p-5 shadow-xl sm:inset-x-6 sm:bottom-6"
+  hidden
+>
+  <p class="font-serif text-lg font-semibold text-accent">{ui.markets.consentTitle}</p>
+  <p class="mt-1.5 text-sm leading-relaxed text-muted">
+    {ui.markets.consentText}{' '}
+    <a href="/privacy" class="link">Privacy policy</a>.
+  </p>
+  <div class="mt-4 flex gap-3">
+    <button type="button" class="btn btn-primary" data-consent="granted">{ui.markets.accept}</button>
+    <button type="button" class="btn btn-secondary" data-consent="denied">{ui.markets.deny}</button>
+  </div>
+</div>
+
+<script>
+  import { getConsent, onConsentChange, setConsent } from '../scripts/consent';
+
+  const banner = document.getElementById('consent-banner');
+  const needsConsent = () => document.querySelector('[data-tv-widget]') !== null;
+
+  function show() {
+    banner?.removeAttribute('hidden');
+  }
+  function hide() {
+    banner?.setAttribute('hidden', '');
+  }
+
+  if (needsConsent() && getConsent() === null) show();
+  // A choice made elsewhere (e.g. a widget's own button) also closes the banner.
+  onConsentChange(hide);
+
+  banner?.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      setConsent(btn.dataset.consent === 'granted' ? 'granted' : 'denied');
+      hide();
+    }),
+  );
+
+  document.querySelectorAll('[data-cookie-settings]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      show();
+      banner?.querySelector<HTMLButtonElement>('[data-consent]')?.focus();
+    }),
+  );
+</script>

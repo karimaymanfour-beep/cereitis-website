@@ -1,0 +1,146 @@
+---
+import { ui } from '../i18n';
+import Icon from './Icon.astro';
+---
+
+<dialog
+  id="search-dialog"
+  class="m-0 mx-auto mt-[8vh] w-[calc(100%-2rem)] max-w-2xl border border-rule bg-paper p-0 text-ink shadow-2xl backdrop:bg-accent/40 backdrop:backdrop-blur-[2px]"
+  aria-labelledby="search-dialog-title"
+  data-lenis-prevent
+>
+  <div class="flex items-center gap-3 border-b border-rule px-4 py-3">
+    <Icon name="search" class="shrink-0 text-muted" />
+    <h2 id="search-dialog-title" class="sr-only">{ui.search.label}</h2>
+    <label for="search-input" class="sr-only">{ui.search.label}</label>
+    <input
+      id="search-input"
+      type="search"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder={ui.search.placeholder}
+      class="h-11 w-full bg-transparent text-lg outline-none placeholder:text-muted/70"
+      aria-describedby="search-status"
+      aria-controls="search-results"
+    />
+    <button
+      type="button"
+      class="inline-flex h-10 w-10 shrink-0 items-center justify-center text-accent hover:bg-cream"
+      data-search-close
+      aria-label={ui.search.close}
+    >
+      <Icon name="close" />
+    </button>
+  </div>
+  <p id="search-status" class="px-4 pt-3 text-sm text-muted" role="status" aria-live="polite">{ui.search.hint}</p>
+  <ul id="search-results" class="max-h-[60vh] overflow-y-auto px-2 pb-3" data-no-results={ui.search.noResults}></ul>
+</dialog>
+
+<script>
+  import { ui } from '../i18n';
+
+  type Item = {
+    title: string;
+    subtitle: string;
+    url: string;
+    label: string;
+    date: string;
+    haystack: string;
+  };
+
+  const dialog = document.getElementById('search-dialog') as HTMLDialogElement | null;
+  const input = document.getElementById('search-input') as HTMLInputElement | null;
+  const results = document.getElementById('search-results');
+  const status = document.getElementById('search-status');
+  let index: Item[] | null = null;
+
+  async function loadIndex() {
+    if (index) return index;
+    const res = await fetch('/search.json');
+    index = (await res.json()) as Item[];
+    return index;
+  }
+
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '');
+
+  function render(items: Item[], query: string) {
+    if (!results || !status) return;
+    results.replaceChildren();
+    if (!query) {
+      status.textContent = ui.search.hint;
+      return;
+    }
+    if (items.length === 0) {
+      status.textContent = ui.search.noResults;
+      return;
+    }
+    status.textContent = ui.search.results(items.length);
+    for (const item of items.slice(0, 20)) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.className = 'block rounded-sm px-3 py-3 hover:bg-cream focus-visible:bg-cream';
+      const meta = document.createElement('span');
+      meta.className = 'label block text-ochre-ink';
+      meta.textContent = `${item.label} · ${item.date}`;
+      const title = document.createElement('span');
+      title.className = 'mt-1 block font-serif text-lg font-semibold leading-snug text-accent';
+      title.textContent = item.title;
+      const sub = document.createElement('span');
+      sub.className = 'mt-0.5 block text-sm text-muted line-clamp-1';
+      sub.textContent = item.subtitle;
+      a.append(meta, title, sub);
+      li.append(a);
+      results.append(li);
+    }
+  }
+
+  async function search() {
+    if (!input) return;
+    const q = norm(input.value.trim());
+    if (!q) return render([], '');
+    const all = await loadIndex();
+    const terms = q.split(/\s+/);
+    render(
+      all.filter((item) => terms.every((t) => item.haystack.includes(t))),
+      q,
+    );
+  }
+
+  function open() {
+    if (!dialog || !input) return;
+    dialog.showModal();
+    document.documentElement.classList.add('dialog-open');
+    input.focus();
+    input.select();
+    loadIndex();
+  }
+
+  document.querySelectorAll('[data-search-open]').forEach((btn) => btn.addEventListener('click', open));
+  dialog?.querySelector('[data-search-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('close', () => document.documentElement.classList.remove('dialog-open'));
+  // Close when clicking the backdrop.
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  input?.addEventListener('input', search);
+  // Escape closes the dialog straight away (a search field would otherwise clear itself first).
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      dialog?.close();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    const target = e.target as HTMLElement;
+    const typing = target.closest('input, textarea, select, [contenteditable]');
+    if (e.key === '/' && !typing && !dialog?.open) {
+      e.preventDefault();
+      open();
+    }
+  });
+</script>

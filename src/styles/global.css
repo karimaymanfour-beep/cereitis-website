@@ -1,0 +1,459 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+/*
+ * Colours are NOT defined here. They come from COLORS in src/config.ts, which
+ * BaseLayout writes as --c-* variables on :root. These tokens map Tailwind
+ * classes (bg-accent, text-muted, border-rule...) onto those variables.
+ */
+@theme inline {
+  --color-ink: var(--c-ink);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-ochre: var(--c-ochre);
+  --color-ochre-ink: var(--c-ochre-ink);
+  --color-paper: var(--c-paper);
+  --color-cream: var(--c-cream);
+  --color-mist: var(--c-mist);
+  --color-rule: var(--c-rule);
+  --color-rule-strong: var(--c-rule-strong);
+  --color-muted: var(--c-muted);
+}
+
+@theme {
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --container-site: 75rem;
+  --container-prose: 70ch;
+}
+
+@layer base {
+  html {
+    color: var(--c-ink);
+    background: var(--c-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--c-paper);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: var(--c-accent);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--c-ochre) 30%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--c-ochre);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .container-site {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Small uppercase labels for content types, section names and metadata. */
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  /* Section heading with the logo's ochre square as a marker. */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c-accent);
+  }
+  .section-title::before {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    background: var(--c-ochre);
+    flex: none;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--c-accent);
+    color: var(--c-paper);
+  }
+  .btn-primary:hover {
+    background: var(--c-accent-soft);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--c-accent);
+    border-color: var(--c-accent);
+  }
+  .btn-secondary:hover {
+    background: var(--c-accent);
+    color: var(--c-paper);
+  }
+  .btn-light {
+    background: var(--c-paper);
+    color: var(--c-accent);
+  }
+  .btn-light:hover {
+    background: var(--c-cream);
+  }
+  .btn-ghost-light {
+    background: transparent;
+    color: var(--c-paper);
+    border-color: color-mix(in srgb, var(--c-paper) 55%, transparent);
+  }
+  .btn-ghost-light:hover {
+    border-color: var(--c-paper);
+    background: color-mix(in srgb, var(--c-paper) 10%, transparent);
+  }
+
+  /* Text link with an ochre underline. */
+  .link {
+    color: var(--c-accent);
+    text-decoration: underline;
+    text-decoration-color: var(--c-ochre);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .link:hover {
+    text-decoration-color: var(--c-accent);
+  }
+
+  /* "Read more →" style links. */
+  .arrow-link {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--c-accent);
+  }
+  .arrow-link::after {
+    content: '→';
+    display: inline-block;
+    margin-inline-start: 0.4em;
+    transition: transform 0.2s ease;
+  }
+  .arrow-link:hover::after {
+    transform: translateX(3px);
+  }
+  [dir='rtl'] .arrow-link::after {
+    content: '←';
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--c-accent);
+    background: var(--c-paper);
+    border: 1px solid var(--c-rule-strong);
+    border-radius: 999px;
+    white-space: nowrap;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  a.pill:hover {
+    border-color: var(--c-accent);
+    background: var(--c-mist);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 1rem;
+    color: var(--c-ink);
+    background: var(--c-paper);
+    border: 1px solid var(--c-rule-strong);
+    border-radius: 2px;
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 0;
+    border-color: var(--c-accent);
+  }
+  select.field {
+    appearance: none;
+    padding-inline-end: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2313213A' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+  }
+  [dir='rtl'] select.field {
+    background-position: left 0.8rem center;
+  }
+
+  /* Placeholder for a value Karim still has to provide. */
+  .todo-box {
+    border: 1px dashed var(--c-ochre);
+    background: color-mix(in srgb, var(--c-ochre) 7%, var(--c-paper));
+    color: var(--c-ochre-ink);
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+/*
+ * Long-form article typography.
+ * In Markdown, an image followed by a paragraph that is only *italic text*
+ * renders that paragraph as the image caption.
+ */
+@layer components {
+  .prose-ceteris {
+    max-width: var(--container-prose);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--c-ink);
+  }
+  @media (min-width: 48rem) {
+    .prose-ceteris {
+      font-size: 1.125rem;
+    }
+  }
+  .prose-ceteris > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-ceteris h2 {
+    font-size: 1.6em;
+    line-height: 1.25;
+    margin-top: 2.2em;
+  }
+  .prose-ceteris h3 {
+    font-size: 1.25em;
+    line-height: 1.3;
+    margin-top: 1.8em;
+  }
+  .prose-ceteris h2 + *,
+  .prose-ceteris h3 + * {
+    margin-top: 0.6em;
+  }
+  .prose-ceteris a {
+    color: var(--c-accent);
+    text-decoration: underline;
+    text-decoration-color: var(--c-ochre);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .prose-ceteris a:hover {
+    text-decoration-color: var(--c-accent);
+  }
+  .prose-ceteris strong {
+    font-weight: 650;
+  }
+  .prose-ceteris ul,
+  .prose-ceteris ol {
+    padding-inline-start: 1.35em;
+  }
+  .prose-ceteris ul {
+    list-style: disc;
+  }
+  .prose-ceteris ol {
+    list-style: decimal;
+  }
+  .prose-ceteris li + li {
+    margin-top: 0.4em;
+  }
+  .prose-ceteris li::marker {
+    color: var(--c-ochre-ink);
+  }
+  .prose-ceteris blockquote {
+    border-inline-start: 2px solid var(--c-ochre);
+    padding-inline-start: 1.25em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--c-muted);
+  }
+  .prose-ceteris .pullquote blockquote {
+    border: 0;
+    padding: 0;
+    color: var(--c-accent);
+  }
+  .prose-ceteris hr {
+    border: 0;
+    border-top: 1px solid var(--c-rule);
+    margin-block: 2.5em;
+  }
+  .prose-ceteris img {
+    width: 100%;
+    height: auto;
+  }
+  .prose-ceteris figure figcaption,
+  .prose-ceteris p:has(> img:only-child) + p:has(> em:only-child) {
+    margin-top: 0.6em;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--c-muted);
+  }
+  .prose-ceteris p:has(> img:only-child) + p:has(> em:only-child) em {
+    font-style: normal;
+  }
+  .prose-ceteris code {
+    font-size: 0.88em;
+    background: var(--c-mist);
+    border: 1px solid var(--c-rule);
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+  }
+  .prose-ceteris pre {
+    overflow-x: auto;
+    padding: 1em;
+    border: 1px solid var(--c-rule);
+    font-size: 0.85em;
+  }
+  .prose-ceteris pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  /* Tables scroll sideways on small screens instead of breaking the layout. */
+  .prose-ceteris table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-ceteris thead th {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-accent);
+    border-bottom: 1.5px solid var(--c-accent);
+  }
+  .prose-ceteris th,
+  .prose-ceteris td {
+    padding: 0.6em 1em 0.6em 0;
+    text-align: start;
+    vertical-align: top;
+  }
+  .prose-ceteris tbody td {
+    border-bottom: 1px solid var(--c-rule);
+  }
+  /* Footnotes (GitHub-flavoured Markdown: text[^1] ... [^1]: note). */
+  .prose-ceteris sup a {
+    text-decoration: none;
+    font-weight: 600;
+    padding-inline: 0.1em;
+  }
+  .prose-ceteris .footnotes {
+    margin-top: 3em;
+    padding-top: 1.25em;
+    border-top: 1px solid var(--c-rule);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--c-muted);
+  }
+  .prose-ceteris .footnotes ol {
+    padding-inline-start: 1.25em;
+  }
+  .prose-ceteris .footnotes p {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Scroll reveal. Elements with data-reveal start hidden only when the motion
+ * script is about to run (html.motion, set in <head>). If the script fails,
+ * they appear anyway after 2.5s.
+ */
+html.motion:not(.motion-ready) [data-reveal] {
+  opacity: 0;
+  animation: reveal-fallback 0s 2.5s forwards;
+}
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
+  }
+}

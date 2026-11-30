@@ -1,0 +1,20 @@
+---
+import TradingViewWidget from './TradingViewWidget.astro';
+import { TICKER } from '../../data/markets';
+
+interface Props {
+  class?: string;
+}
+---
+
+<TradingViewWidget
+  widget="ticker-tape"
+  height={58}
+  label="Ticker of world stock indices, currencies and commodities"
+  class={Astro.props.class}
+  config={{
+    symbols: TICKER.map((t) => ({ proName: t.s, title: t.d })),
+    showSymbolLogo: false,
+    displayMode: 'adaptive',
+  }}
+/>

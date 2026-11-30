@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { INDEPENDENCE_STATEMENT, REPUBLISHING_LICENCE, SITE } from '../config';
+---
+
+<BaseLayout title="Republishing policy" description="How to republish Ceteris briefs and analysis.">
+  <PageHeader eyebrow="Legal" title="Republishing policy" intro="Ceteris wants its analysis to be read widely. Here is how to republish it." />
+  <div class="container-site py-12 md:py-16">
+    <div class="prose-ceteris">
+      <p class="todo-box" data-todo>TODO(Karim): confirm this wording and the licence.</p>
+
+      <h2>The licence</h2>
+      <p>
+        Unless stated otherwise, Ceteris publications are available under the Creative Commons
+        <a href={REPUBLISHING_LICENCE.url} target="_blank" rel="noopener noreferrer license">{REPUBLISHING_LICENCE.name}</a>
+        licence. Authors keep the copyright of their work and grant Ceteris a licence to publish it.
+      </p>
+
+      <h2>When you republish</h2>
+      <ul>
+        <li>Credit the author(s) and {SITE.name}.</li>
+        <li>Link to the original article on this website.</li>
+        <li>Publish the text in full and unchanged. Translations and edited versions need our agreement first.</li>
+        <li>Mention the licence.</li>
+        <li>Images may be under a different licence; check the credit under each one.</li>
+      </ul>
+
+      <h2>Example credit</h2>
+      <p><em>This article was first published by Ceteris (link to the original) under a {REPUBLISHING_LICENCE.name} licence.</em></p>
+
+      <h2>Questions</h2>
+      <p>For translations, excerpts or any other use, <a href="/contact">contact us</a>.</p>
+
+      <p>{INDEPENDENCE_STATEMENT}</p>
+    </div>
+  </div>
+</BaseLayout>

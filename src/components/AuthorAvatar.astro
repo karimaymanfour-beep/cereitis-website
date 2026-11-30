@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import type { Author } from '../lib/publications';
+
+interface Props {
+  author: Author;
+  size?: number;
+  class?: string;
+}
+
+const { author, size = 64, class: className = '' } = Astro.props;
+const initials = author.data.name
+  .split(/\s+/)
+  .filter((p) => !/^(dr|prof)\.?$/i.test(p))
+  .map((p) => p.charAt(0))
+  .slice(0, 2)
+  .join('');
+---
+
+{
+  author.data.photo ? (
+    <Image
+      src={author.data.photo}
+      alt={author.data.name}
+      width={size * 2}
+      height={size * 2}
+      class={`shrink-0 bg-cream object-cover ${className}`}
+      style={`width:${size}px;height:${size}px`}
+      loading="lazy"
+    />
+  ) : (
+    <span
+      class={`inline-flex shrink-0 items-center justify-center bg-accent font-serif font-semibold text-cream ${className}`}
+      style={`width:${size}px;height:${size}px;font-size:${Math.round(size * 0.36)}px`}
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+  )
+}

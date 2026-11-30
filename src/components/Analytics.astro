@@ -1,0 +1,14 @@
+---
+/**
+ * Privacy-friendly analytics hook. Off by default: set ANALYTICS in
+ * src/config.ts to switch it on. Neither option sets cookies.
+ */
+import { ANALYTICS } from '../config';
+---
+
+{
+  ANALYTICS.provider === 'plausible' && ANALYTICS.plausibleDomain && (
+    <script is:inline defer data-domain={ANALYTICS.plausibleDomain} src="https://plausible.io/js/script.js" />
+  )
+}
+{ANALYTICS.provider === 'vercel' && <script is:inline defer src="/_vercel/insights/script.js" />}
