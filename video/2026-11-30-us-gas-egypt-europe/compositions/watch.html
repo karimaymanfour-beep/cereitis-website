@@ -30,20 +30,21 @@
     <div class="cx-block">
       <div id="watch-copy">
         <div id="watch-kicker">What to watch:</div>
-        <p id="watch-l1" class="cx-serif cx-line  clip" data-start="0.45" data-duration="4.35" style="font-size:50px"><span class="cx-w">1</span> <span class="cx-w">Jan</span> <span class="cx-w">2027,</span> <span class="cx-w">the</span> <span class="cx-w">EU's</span> <span class="cx-w">ban</span> <span class="cx-w">on</span> <span class="cx-w cx-hl" id="watch-l1-hl1"><span>Russian LNG</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>Russian LNG</span></span> <span class="cx-w">under</span> <span class="cx-w">long-term</span> <span class="cx-w">contracts</span> <span class="cx-w">begins.</span></p>
+        <p id="watch-l1" class="cx-serif cx-line  clip" data-start="1.67" data-duration="4.68" style="font-size:50px"><span class="cx-w">1</span> <span class="cx-w">Jan</span> <span class="cx-w">2027,</span> <span class="cx-w">the</span> <span class="cx-w">EU's</span> <span class="cx-w">ban</span> <span class="cx-w">on</span> <span class="cx-w cx-hl" id="watch-l1-hl1"><span>Russian LNG</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>Russian LNG</span></span> <span class="cx-w">under</span> <span class="cx-w">long-term</span> <span class="cx-w">contracts</span> <span class="cx-w">begins.</span></p>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#watch-cal", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0);
-    tl.fromTo("#watch-kicker", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.2);
+    tl.fromTo("#watch-kicker", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.16);
     // One page turns over its top edge.
-    tl.fromTo("#watch-old", { rotationX: 0 }, { rotationX: 100, duration: 0.6, ease: "power2.in" }, 0.85);
-    tl.fromTo("#watch-old", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 1.42);
-    tl.fromTo("#watch-shade", { opacity: 0.35 }, { opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, 0.85);
-    tl.fromTo("#watch-l1 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.06 }, 0.57);
-    tl.fromTo("#watch-l1-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 1.58);
+    // The page turns as the voice says "January".
+    tl.fromTo("#watch-old", { rotationX: 0 }, { rotationX: 100, duration: 0.6, ease: "power2.in" }, 2.03);
+    tl.fromTo("#watch-old", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 2.6);
+    tl.fromTo("#watch-shade", { opacity: 0.35 }, { opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, 2.03);
+    tl.fromTo("#watch-l1 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.06 }, 1.79);
+    tl.fromTo("#watch-l1-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 3.81);
     window.__timelines["watch"] = tl;
   </script>
 </template>

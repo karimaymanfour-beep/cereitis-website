@@ -22,13 +22,13 @@
     <div class="map-fade"></div>
     <div id="reroute-credit" class="cx-credit">Map: Natural Earth</div>
     <div class="cx-block">
-      <p id="reroute-l1" class="cx-serif cx-line  clip" data-start="0.15" data-duration="3.45" style="font-size:56px"><span class="cx-w">Gas</span> <span class="cx-w">sold</span> <span class="cx-w">for</span> <span class="cx-w cx-hl" id="reroute-l1-hl1"><span>about $28/MMBtu</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>about $28/MMBtu</span></span> <span class="cx-w">in</span> <span class="cx-w">Europe</span> <span class="cx-w">and</span> <span class="cx-w">Asia</span> <span class="cx-w">in</span> <span class="cx-w">October.</span></p>
-      <p id="reroute-l2" class="cx-serif cx-line  clip" data-start="3.6" data-duration="3.3000000000000003" style="font-size:56px"><span class="cx-w">Some</span> <span class="cx-w">US</span> <span class="cx-w">cargoes</span> <span class="cx-w">have</span> <span class="cx-w">since</span> <span class="cx-w">been</span> <span class="cx-w cx-hl" id="reroute-l2-hl1"><span>rerouted</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>rerouted</span></span> <span class="cx-w">from</span> <span class="cx-w">Egypt</span> <span class="cx-w">to</span> <span class="cx-w">Europe.</span></p>
+      <p id="reroute-l1" class="cx-serif cx-line  clip" data-start="0.15" data-duration="2.87" style="font-size:56px"><span class="cx-w">Gas</span> <span class="cx-w">sold</span> <span class="cx-w">for</span> <span class="cx-w cx-hl" id="reroute-l1-hl1"><span>about $28/MMBtu</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>about $28/MMBtu</span></span> <span class="cx-w">in</span> <span class="cx-w">Europe</span> <span class="cx-w">and</span> <span class="cx-w">Asia</span> <span class="cx-w">in</span> <span class="cx-w">October.</span></p>
+      <p id="reroute-l2" class="cx-serif cx-line  clip" data-start="3.02" data-duration="3.3" style="font-size:56px"><span class="cx-w">Some</span> <span class="cx-w">US</span> <span class="cx-w">cargoes</span> <span class="cx-w">have</span> <span class="cx-w">since</span> <span class="cx-w">been</span> <span class="cx-w cx-hl" id="reroute-l2-hl1"><span>rerouted</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>rerouted</span></span> <span class="cx-w">from</span> <span class="cx-w">Egypt</span> <span class="cx-w">to</span> <span class="cx-w">Europe.</span></p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.to("#reroute-map", { attr: { viewBox: "588.25 -665.74 2006.43 3566.98" }, duration: 6.9, ease: "none" }, 0);
+    tl.to("#reroute-map", { attr: { viewBox: "588.25 -665.74 2006.43 3566.98" }, duration: 6.32, ease: "none" }, 0);
     tl.fromTo(["#reroute-dot-egypt", "#reroute-dot-europe", "#reroute-lab-egypt", "#reroute-lab-europe"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.1);
     // The tanker's track: sampled once, then placed from timeline progress only (seek-safe).
     const sail = document.querySelector("#reroute-sail"), turn = document.querySelector("#reroute-turn"), leg = document.querySelector("#reroute-egypt-leg");
@@ -41,17 +41,17 @@
     const ship = { p: 0 };
     place(0);
     tl.fromTo(["#reroute-tanker", "#reroute-egypt-leg"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2);
-    tl.fromTo(ship, { p: 0 }, { p: share, duration: 3.0, ease: "none", onUpdate: () => place(ship.p) }, 0.3);
-    tl.fromTo(sail, { strokeDashoffset: +sail.dataset.len }, { strokeDashoffset: 0, duration: 3.0, ease: "none" }, 0.3);
-    // The turn lands with "rerouted".
-    tl.fromTo(ship, { p: share }, { p: 1, duration: 2.6, ease: "power1.inOut", immediateRender: false, onUpdate: () => place(ship.p) }, 3.65);
-    tl.fromTo(turn, { strokeDashoffset: +turn.dataset.len }, { strokeDashoffset: 0, duration: 2.6, ease: "power1.inOut" }, 3.65);
-    tl.to(leg, { opacity: 0.35, duration: 0.6, ease: "power2.out" }, 3.8);
+    tl.fromTo(ship, { p: 0 }, { p: share, duration: 3.11, ease: "none", onUpdate: () => place(ship.p) }, 0.3);
+    tl.fromTo(sail, { strokeDashoffset: +sail.dataset.len }, { strokeDashoffset: 0, duration: 3.11, ease: "none" }, 0.3);
+    // The turn starts on the voice's "rerouted".
+    tl.fromTo(ship, { p: share }, { p: 1, duration: 2.6, ease: "power1.inOut", immediateRender: false, onUpdate: () => place(ship.p) }, 3.46);
+    tl.fromTo(turn, { strokeDashoffset: +turn.dataset.len }, { strokeDashoffset: 0, duration: 2.6, ease: "power1.inOut" }, 3.46);
+    tl.to(leg, { opacity: 0.35, duration: 0.6, ease: "power2.out" }, 3.61);
     tl.fromTo("#reroute-l1 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.06 }, 0.27);
     tl.fromTo("#reroute-l1-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 1.16);
-    tl.to("#reroute-l1 .cx-w", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 3.44);
-    tl.fromTo("#reroute-l2 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.06 }, 3.72);
-    tl.fromTo("#reroute-l2-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 4.67);
+    tl.to("#reroute-l1 .cx-w", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 2.86);
+    tl.fromTo("#reroute-l2 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.06 }, 3.14);
+    tl.fromTo("#reroute-l2-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 4.04);
     window.__timelines["reroute"] = tl;
   </script>
 </template>

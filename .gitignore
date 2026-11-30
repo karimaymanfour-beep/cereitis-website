@@ -10,3 +10,4 @@ dist
 # HyperFrames working state and renders (video/)
 .hyperframes/
 video/**/renders/
+video/**/assets/audio/*.wav

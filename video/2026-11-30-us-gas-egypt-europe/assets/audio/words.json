@@ -1,0 +1,563 @@
+{
+ "model": "medium.en",
+ "words": [
+  {
+   "text": " US",
+   "start": 0.0,
+   "end": 0.36,
+   "p": 0.042
+  },
+  {
+   "text": " gas",
+   "start": 0.36,
+   "end": 0.64,
+   "p": 0.912
+  },
+  {
+   "text": " tankers",
+   "start": 0.64,
+   "end": 1.16,
+   "p": 0.973
+  },
+  {
+   "text": " just",
+   "start": 1.16,
+   "end": 1.48,
+   "p": 0.946
+  },
+  {
+   "text": " turned",
+   "start": 1.48,
+   "end": 1.68,
+   "p": 0.996
+  },
+  {
+   "text": " away",
+   "start": 1.68,
+   "end": 1.92,
+   "p": 0.989
+  },
+  {
+   "text": " from",
+   "start": 1.92,
+   "end": 2.1,
+   "p": 0.992
+  },
+  {
+   "text": " Egypt.",
+   "start": 2.1,
+   "end": 2.46,
+   "p": 0.941
+  },
+  {
+   "text": " Here's",
+   "start": 4.02,
+   "end": 4.3,
+   "p": 0.959
+  },
+  {
+   "text": " why.",
+   "start": 4.3,
+   "end": 4.66,
+   "p": 0.994
+  },
+  {
+   "text": " Since",
+   "start": 5.46,
+   "end": 5.68,
+   "p": 0.61
+  },
+  {
+   "text": " February,",
+   "start": 5.68,
+   "end": 6.1,
+   "p": 0.967
+  },
+  {
+   "text": " gas",
+   "start": 6.28,
+   "end": 6.46,
+   "p": 0.971
+  },
+  {
+   "text": " shipping",
+   "start": 6.46,
+   "end": 6.8,
+   "p": 0.961
+  },
+  {
+   "text": " through",
+   "start": 6.8,
+   "end": 7.02,
+   "p": 0.975
+  },
+  {
+   "text": " the",
+   "start": 7.02,
+   "end": 7.2,
+   "p": 0.991
+  },
+  {
+   "text": " Strait",
+   "start": 7.2,
+   "end": 7.34,
+   "p": 0.427
+  },
+  {
+   "text": " of",
+   "start": 7.34,
+   "end": 7.5,
+   "p": 0.996
+  },
+  {
+   "text": " Hormuz",
+   "start": 7.5,
+   "end": 7.88,
+   "p": 0.76
+  },
+  {
+   "text": " has",
+   "start": 7.88,
+   "end": 8.1,
+   "p": 0.975
+  },
+  {
+   "text": " been",
+   "start": 8.1,
+   "end": 8.26,
+   "p": 0.994
+  },
+  {
+   "text": " disrupted,",
+   "start": 8.26,
+   "end": 9.0,
+   "p": 0.996
+  },
+  {
+   "text": " and",
+   "start": 9.48,
+   "end": 9.9,
+   "p": 0.987
+  },
+  {
+   "text": " Qatar",
+   "start": 9.9,
+   "end": 10.22,
+   "p": 0.964
+  },
+  {
+   "text": " is",
+   "start": 10.22,
+   "end": 10.38,
+   "p": 0.975
+  },
+  {
+   "text": " exporting",
+   "start": 10.38,
+   "end": 10.82,
+   "p": 0.941
+  },
+  {
+   "text": " about",
+   "start": 10.82,
+   "end": 11.58,
+   "p": 0.737
+  },
+  {
+   "text": " half",
+   "start": 11.58,
+   "end": 11.78,
+   "p": 0.977
+  },
+  {
+   "text": " its",
+   "start": 11.78,
+   "end": 12.0,
+   "p": 0.935
+  },
+  {
+   "text": " usual",
+   "start": 12.0,
+   "end": 12.3,
+   "p": 0.995
+  },
+  {
+   "text": " volume.",
+   "start": 12.3,
+   "end": 12.72,
+   "p": 0.998
+  },
+  {
+   "text": " Egypt",
+   "start": 13.92,
+   "end": 14.14,
+   "p": 0.981
+  },
+  {
+   "text": " and",
+   "start": 14.14,
+   "end": 14.3,
+   "p": 0.99
+  },
+  {
+   "text": " Europe",
+   "start": 14.3,
+   "end": 14.58,
+   "p": 0.997
+  },
+  {
+   "text": " turn",
+   "start": 14.58,
+   "end": 14.84,
+   "p": 0.822
+  },
+  {
+   "text": " to",
+   "start": 14.84,
+   "end": 15.02,
+   "p": 0.908
+  },
+  {
+   "text": " the",
+   "start": 15.02,
+   "end": 15.18,
+   "p": 0.993
+  },
+  {
+   "text": " same",
+   "start": 15.18,
+   "end": 15.3,
+   "p": 0.997
+  },
+  {
+   "text": " supplier,",
+   "start": 15.3,
+   "end": 15.68,
+   "p": 0.986
+  },
+  {
+   "text": " the",
+   "start": 15.84,
+   "end": 15.94,
+   "p": 0.953
+  },
+  {
+   "text": " United",
+   "start": 15.94,
+   "end": 16.14,
+   "p": 0.916
+  },
+  {
+   "text": " States.",
+   "start": 16.14,
+   "end": 16.62,
+   "p": 0.995
+  },
+  {
+   "text": " With",
+   "start": 17.24,
+   "end": 17.36,
+   "p": 0.954
+  },
+  {
+   "text": " winter",
+   "start": 17.36,
+   "end": 17.56,
+   "p": 0.83
+  },
+  {
+   "text": " coming,",
+   "start": 17.56,
+   "end": 17.94,
+   "p": 0.99
+  },
+  {
+   "text": " Europe",
+   "start": 18.3,
+   "end": 18.36,
+   "p": 0.998
+  },
+  {
+   "text": " is",
+   "start": 18.36,
+   "end": 18.58,
+   "p": 0.995
+  },
+  {
+   "text": " taking",
+   "start": 18.58,
+   "end": 18.84,
+   "p": 0.989
+  },
+  {
+   "text": " more.",
+   "start": 18.84,
+   "end": 19.2,
+   "p": 0.996
+  },
+  {
+   "text": " Prices",
+   "start": 19.9,
+   "end": 19.9,
+   "p": 0.257
+  },
+  {
+   "text": " decide",
+   "start": 19.9,
+   "end": 20.34,
+   "p": 0.933
+  },
+  {
+   "text": " where",
+   "start": 20.34,
+   "end": 20.58,
+   "p": 0.993
+  },
+  {
+   "text": " the",
+   "start": 20.58,
+   "end": 20.7,
+   "p": 0.963
+  },
+  {
+   "text": " ships",
+   "start": 20.7,
+   "end": 20.86,
+   "p": 0.991
+  },
+  {
+   "text": " go,",
+   "start": 20.86,
+   "end": 21.2,
+   "p": 0.994
+  },
+  {
+   "text": " and",
+   "start": 21.78,
+   "end": 21.86,
+   "p": 0.98
+  },
+  {
+   "text": " some",
+   "start": 21.86,
+   "end": 22.02,
+   "p": 0.974
+  },
+  {
+   "text": " have",
+   "start": 22.02,
+   "end": 22.18,
+   "p": 0.977
+  },
+  {
+   "text": " been",
+   "start": 22.18,
+   "end": 22.32,
+   "p": 0.991
+  },
+  {
+   "text": " rerouted",
+   "start": 22.32,
+   "end": 22.7,
+   "p": 0.95
+  },
+  {
+   "text": " from",
+   "start": 22.7,
+   "end": 23.0,
+   "p": 0.993
+  },
+  {
+   "text": " Egypt",
+   "start": 23.0,
+   "end": 23.18,
+   "p": 0.99
+  },
+  {
+   "text": " to",
+   "start": 23.18,
+   "end": 23.4,
+   "p": 0.996
+  },
+  {
+   "text": " Europe.",
+   "start": 23.4,
+   "end": 23.74,
+   "p": 0.998
+  },
+  {
+   "text": " Egypt",
+   "start": 24.6,
+   "end": 24.82,
+   "p": 0.996
+  },
+  {
+   "text": " has",
+   "start": 24.82,
+   "end": 25.06,
+   "p": 0.987
+  },
+  {
+   "text": " lined",
+   "start": 25.06,
+   "end": 25.32,
+   "p": 0.991
+  },
+  {
+   "text": " up",
+   "start": 25.32,
+   "end": 25.72,
+   "p": 0.977
+  },
+  {
+   "text": " around",
+   "start": 25.72,
+   "end": 26.1,
+   "p": 0.917
+  },
+  {
+   "text": " 80",
+   "start": 26.1,
+   "end": 26.42,
+   "p": 0.975
+  },
+  {
+   "text": " American",
+   "start": 26.42,
+   "end": 26.88,
+   "p": 0.974
+  },
+  {
+   "text": " cargos,",
+   "start": 26.88,
+   "end": 27.32,
+   "p": 0.777
+  },
+  {
+   "text": " worth",
+   "start": 27.4,
+   "end": 27.66,
+   "p": 0.993
+  },
+  {
+   "text": " about",
+   "start": 27.66,
+   "end": 27.94,
+   "p": 0.925
+  },
+  {
+   "text": " 4",
+   "start": 27.94,
+   "end": 28.16,
+   "p": 0.551
+  },
+  {
+   "text": " billion",
+   "start": 28.16,
+   "end": 28.42,
+   "p": 0.907
+  },
+  {
+   "text": " dollars.",
+   "start": 28.42,
+   "end": 28.92,
+   "p": 0.97
+  },
+  {
+   "text": " What",
+   "start": 30.04,
+   "end": 30.6,
+   "p": 0.75
+  },
+  {
+   "text": " to",
+   "start": 30.6,
+   "end": 30.8,
+   "p": 0.938
+  },
+  {
+   "text": " watch?",
+   "start": 30.8,
+   "end": 31.08,
+   "p": 0.593
+  },
+  {
+   "text": " Next",
+   "start": 32.32,
+   "end": 32.5,
+   "p": 0.94
+  },
+  {
+   "text": " on",
+   "start": 32.5,
+   "end": 32.68,
+   "p": 0.567
+  },
+  {
+   "text": " January",
+   "start": 32.68,
+   "end": 33.06,
+   "p": 0.978
+  },
+  {
+   "text": " 1st,",
+   "start": 33.06,
+   "end": 33.62,
+   "p": 0.919
+  },
+  {
+   "text": " the",
+   "start": 33.64,
+   "end": 33.7,
+   "p": 0.972
+  },
+  {
+   "text": " EU's",
+   "start": 33.7,
+   "end": 33.98,
+   "p": 0.974
+  },
+  {
+   "text": " ban",
+   "start": 33.98,
+   "end": 34.18,
+   "p": 0.996
+  },
+  {
+   "text": " on",
+   "start": 34.18,
+   "end": 34.36,
+   "p": 0.994
+  },
+  {
+   "text": " Russian",
+   "start": 34.36,
+   "end": 34.62,
+   "p": 0.986
+  },
+  {
+   "text": " LNG",
+   "start": 34.62,
+   "end": 35.08,
+   "p": 0.989
+  },
+  {
+   "text": " takes",
+   "start": 35.08,
+   "end": 35.74,
+   "p": 0.965
+  },
+  {
+   "text": " full",
+   "start": 35.74,
+   "end": 35.98,
+   "p": 0.997
+  },
+  {
+   "text": " effect.",
+   "start": 35.98,
+   "end": 36.4,
+   "p": 0.997
+  }
+ ]
+}

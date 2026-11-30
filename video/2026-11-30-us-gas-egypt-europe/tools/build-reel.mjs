@@ -12,7 +12,7 @@
 // Re-running overwrites the compositions: make copy and timing changes HERE, then re-run.
 
 import { createRequire } from "node:module";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,15 +47,59 @@ function same(key, ...parts) {
   if (got !== BRIEF[key]) throw new Error(`Text drift in ${key}:\n  brief: ${BRIEF[key]}\n  reel:  ${got}`);
 }
 
-// ───────────────────────────── timing (seconds) ─────────────────────────────
+// ───────────────────────────── timing: the voice is the clock ─────────────────────────────
+// assets/audio/vo.json comes from tools/process-vo.py: each line's clip length and the time
+// of every word inside it. Beats start on the word that says them; on-screen lines still get
+// their reading time, because they carry more than the voice says.
+const VO_PATH = join(ROOT, "assets/audio/vo.json");
+if (!existsSync(VO_PATH)) throw new Error("assets/audio/vo.json is missing: run tools/process-vo.py first");
+const VO = JSON.parse(readFileSync(VO_PATH, "utf8"));
+const vo = (n) => VO.lines[n - 1];
+const at = (n, word, k = 1) => {
+  let c = 0;
+  for (const w of vo(n).words) if (w.text.replace(/[.,?!:;]/g, "").toLowerCase() === word.toLowerCase() && ++c === k) return w.start;
+  throw new Error(`word "${word}" not found in voice line ${n}`);
+};
+const r2 = (v) => +v.toFixed(2);
+const V = {}; // where each voice line starts, in its scene's own time
+V.hook = 0.05;
+V.why = 0.08;
+V.gulf = r2(V.why + vo(2).dur + 0.1);
+V.routes = 0.15;
+V.bars = 0.25;
+V.reroute = 1.2;
+V.egypt = 0.15;
+V.watch = 0.1;
+const G = {
+  s1: r2(V.gulf + at(3, "Since") - 0.05),
+  s2: r2(V.gulf + at(3, "and") - 0.05),
+  land: r2(V.gulf + 1.0),
+  hormuz: r2(V.gulf + at(3, "Hormuz") - 0.1),
+  qatar: r2(V.gulf + at(3, "Qatar")),
+  hl1: r2(V.gulf + at(3, "disrupted")),
+  hl2: r2(V.gulf + at(3, "about")),
+};
+const R = { l2: 3.3, big: 5.8, hl1: r2(V.routes + at(4, "same")) };
+const X = {
+  s2: r2(V.reroute + at(6, "and") - 0.05),
+  turn: r2(V.reroute + at(6, "rerouted") - 0.15),
+  hl2: r2(V.reroute + at(6, "rerouted")),
+};
+const E = { hl1: r2(V.egypt + at(7, "80")), hl2: r2(V.egypt + at(7, "4")) };
+const WT = {
+  kicker: r2(V.watch + at(8, "What")),
+  line: r2(V.watch + at(8, "Next") - 0.1),
+  flip: r2(V.watch + at(8, "January") - 0.1),
+  hl: r2(V.watch + at(8, "Russian")),
+};
 const SCENES = [
-  { id: "hook", dur: 3.0 },
-  { id: "gulf", dur: 7.6 },
-  { id: "routes", dur: 9.1 },
-  { id: "bars", dur: 4.8 },
-  { id: "reroute", dur: 6.9 },
-  { id: "egypt", dur: 4.4 },
-  { id: "watch", dur: 4.8 },
+  { id: "hook", dur: r2(V.hook + vo(1).dur + 0.05) },
+  { id: "gulf", dur: r2(Math.max(V.gulf + vo(3).dur + 0.25, G.s2 + 3.0)) },
+  { id: "routes", dur: 8.5 },
+  { id: "bars", dur: r2(Math.max(3.8, V.bars + vo(5).dur + 0.5)) },
+  { id: "reroute", dur: r2(Math.max(V.reroute + vo(6).dur + 0.4, X.s2 + 3.3, X.turn + 2.7)) },
+  { id: "egypt", dur: r2(Math.max(4.4, V.egypt + vo(7).dur + 0.35)) },
+  { id: "watch", dur: r2(Math.max(V.watch + vo(8).dur + 0.35, WT.line + 4.4)) },
   { id: "endcard", dur: 3.0 },
 ];
 let t = 0;
@@ -146,7 +190,7 @@ function words(markup, hlPrefix) {
   return { html: out.join(" "), highlights: n };
 }
 // A timed line of serif copy, bottom-anchored. Returns markup + its GSAP script.
-function textLine({ id, markup, start, dur, size = 58, last = false, cls = "" }) {
+function textLine({ id, markup, start, dur, size = 58, last = false, cls = "", hlAt = [] }) {
   const { html, highlights } = words(markup, id);
   const nWords = (html.match(/class="cx-w/g) || []).length;
   const tIn = start + 0.12;
@@ -155,7 +199,8 @@ function textLine({ id, markup, start, dur, size = 58, last = false, cls = "" })
     `tl.fromTo("#${id} .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.06 }, ${tIn.toFixed(2)});`,
   ];
   for (let i = 1; i <= highlights; i++) {
-    js.push(`tl.fromTo("#${id}-hl${i} .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, ${(done + 0.15 + (i - 1) * 0.3).toFixed(2)});`);
+    const when = hlAt[i - 1] != null ? Math.max(hlAt[i - 1], done + 0.1) : done + 0.15 + (i - 1) * 0.3;
+    js.push(`tl.fromTo("#${id}-hl${i} .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, ${when.toFixed(2)});`);
   }
   if (!last) js.push(`tl.to("#${id} .cx-w", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, ${(start + dur - 0.16).toFixed(2)});`);
   return {
@@ -236,8 +281,8 @@ const files = {};
 // 2-3 · HERE'S WHY → the Gulf. Hard cut to a dark map, then fly in to Hormuz.
 {
   same("why", "Here's why.");
-  const l1 = textLine({ id: "gulf-l1", markup: "Since February, LNG shipping through Hormuz has been [[disrupted.]]", start: 1.6, dur: 3.0 });
-  const l2 = textLine({ id: "gulf-l2", markup: "Qatar is exporting [[about half]] its pre-war volume.", start: 4.6, dur: 3.0, last: true });
+  const l1 = textLine({ id: "gulf-l1", markup: "Since February, LNG shipping through Hormuz has been [[disrupted.]]", start: G.s1, dur: r2(G.s2 - G.s1), hlAt: [G.hl1] });
+  const l2 = textLine({ id: "gulf-l2", markup: "Qatar is exporting [[about half]] its pre-war volume.", start: G.s2, dur: r2(S.gulf.dur - G.s2), last: true, hlAt: [G.hl2] });
   same("hormuz1", "Since February, LNG shipping through Hormuz has been [[disrupted.]]");
   same("hormuz2", "Qatar is exporting [[about half]] its pre-war volume.");
   const rest = tighter(F.gulf);
@@ -256,21 +301,21 @@ const files = {};
     ])}
     <div class="map-fade"></div>
     ${credit("gulf", "Map: Natural Earth")}
-    <h2 id="gulf-why" class="cx-anton clip" data-start="0" data-duration="1.35"><span id="gulf-why-text">Here’s why.</span></h2>
+    <h2 id="gulf-why" class="cx-anton clip" data-start="0" data-duration="${V.gulf}"><span id="gulf-why-text">Here’s why.</span></h2>
     <div class="cx-block">
       ${l1.html}
       ${l2.html}
     </div>`,
     js: `// Hard cut: the map is dim and wide, the line is already there.
-    tl.fromTo("#gulf-map", { opacity: 0.4 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 1.0);
-    tl.to("#gulf-why-text", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 1.15);
+    tl.fromTo("#gulf-map", { opacity: 0.4 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, ${r2(V.gulf - 0.45)});
+    tl.to("#gulf-why-text", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, ${r2(V.gulf - 0.22)});
     // Fly in to the Gulf, then a slow push while the camera holds.
-    tl.fromTo("#gulf-map", { attr: { viewBox: "${F.wideDim.str}" } }, { attr: { viewBox: "${F.gulf.str}" }, duration: 1.4, ease: "power2.inOut" }, 0.9);
-    tl.to("#gulf-map", { attr: { viewBox: "${rest.str}" }, duration: ${(S.gulf.dur - 2.3).toFixed(2)}, ease: "none" }, 2.3);
-    // Hormuz greys out at 5 s (scene 2.0 s), then its label; Qatar after.
-    tl.fromTo("#gulf-hormuz", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 2.0);
-    tl.fromTo("#gulf-lab-hormuz", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.25);
-    tl.fromTo(["#gulf-dot-qatar", "#gulf-lab-qatar"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.5);
+    tl.fromTo("#gulf-map", { attr: { viewBox: "${F.wideDim.str}" } }, { attr: { viewBox: "${F.gulf.str}" }, duration: 1.4, ease: "power2.inOut" }, ${r2(G.land - 1.4)});
+    tl.to("#gulf-map", { attr: { viewBox: "${rest.str}" }, duration: ${r2(S.gulf.dur - G.land)}, ease: "none" }, ${G.land});
+    // Hormuz greys out as the voice says "Hormuz", then its label; Qatar on "Qatar".
+    tl.fromTo("#gulf-hormuz", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, ${Math.max(G.hormuz, G.land + 0.05).toFixed(2)});
+    tl.fromTo("#gulf-lab-hormuz", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, ${(Math.max(G.hormuz, G.land + 0.05) + 0.25).toFixed(2)});
+    tl.fromTo(["#gulf-dot-qatar", "#gulf-lab-qatar"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, ${G.qatar});
     ${l1.js}
     ${l2.js}`,
   });
@@ -283,8 +328,8 @@ const files = {};
   same("routes1", m1);
   same("routes2", m2);
   same("routes3", "2026: ~60% of EU LNG imports came from the US.");
-  const l1 = textLine({ id: "routes-l1", markup: m1, start: 0.15, dur: 3.25 });
-  const l2 = textLine({ id: "routes-l2", markup: m2, start: 3.4, dur: 2.7 });
+  const l1 = textLine({ id: "routes-l1", markup: m1, start: 0.15, dur: r2(R.l2 - 0.15), hlAt: [R.hl1] });
+  const l2 = textLine({ id: "routes-l2", markup: m2, start: R.l2, dur: r2(R.big - R.l2) });
   const rest = tighter(F.wide, 0.03);
   files["routes"] = scene({
     id: "routes",
@@ -316,7 +361,7 @@ const files = {};
     <div class="cx-block">
       ${l1.html}
       ${l2.html}
-      <div id="routes-big" class="clip" data-start="6.1" data-duration="${(S.routes.dur - 6.1).toFixed(2)}">
+      <div id="routes-big" class="clip" data-start="${R.big}" data-duration="${r2(S.routes.dur - R.big)}">
         <div id="routes-big-row"><span id="routes-year" class="cx-anton">2026:</span><span id="routes-pct" class="cx-anton">~60%</span></div>
         <p id="routes-rest" class="cx-serif">of EU LNG imports came from the US.</p>
       </div>
@@ -337,9 +382,9 @@ const files = {};
     ${l1.js}
     ${l2.js}
     // The one big number of the reel.
-    tl.fromTo("#routes-year", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 6.2);
-    tl.fromTo("#routes-pct", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 6.32);
-    tl.fromTo("#routes-rest", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 6.6);`,
+    tl.fromTo("#routes-year", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, ${r2(R.big + 0.1)});
+    tl.fromTo("#routes-pct", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, ${r2(R.big + 0.22)});
+    tl.fromTo("#routes-rest", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, ${r2(R.big + 0.5)});`,
   });
 }
 
@@ -387,8 +432,8 @@ const files = {};
   const m2 = "Some US cargoes have since been [[rerouted]] from Egypt to Europe.";
   same("price1", m1);
   same("price2", m2);
-  const l1 = textLine({ id: "reroute-l1", markup: m1, start: 0.15, dur: 3.45, size: 56 });
-  const l2 = textLine({ id: "reroute-l2", markup: m2, start: 3.6, dur: S.reroute.dur - 3.6, size: 56, last: true });
+  const l1 = textLine({ id: "reroute-l1", markup: m1, start: 0.15, dur: r2(X.s2 - 0.15), size: 56 });
+  const l2 = textLine({ id: "reroute-l2", markup: m2, start: X.s2, dur: r2(S.reroute.dur - X.s2), size: 56, last: true, hlAt: [X.hl2] });
   const rest = tighter(F.atlantic, 0.03);
   files["reroute"] = scene({
     id: "reroute",
@@ -424,12 +469,12 @@ const files = {};
     const ship = { p: 0 };
     place(0);
     tl.fromTo(["#reroute-tanker", "#reroute-egypt-leg"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2);
-    tl.fromTo(ship, { p: 0 }, { p: share, duration: 3.0, ease: "none", onUpdate: () => place(ship.p) }, 0.3);
-    tl.fromTo(sail, { strokeDashoffset: +sail.dataset.len }, { strokeDashoffset: 0, duration: 3.0, ease: "none" }, 0.3);
-    // The turn lands with "rerouted".
-    tl.fromTo(ship, { p: share }, { p: 1, duration: 2.6, ease: "power1.inOut", immediateRender: false, onUpdate: () => place(ship.p) }, 3.65);
-    tl.fromTo(turn, { strokeDashoffset: +turn.dataset.len }, { strokeDashoffset: 0, duration: 2.6, ease: "power1.inOut" }, 3.65);
-    tl.to(leg, { opacity: 0.35, duration: 0.6, ease: "power2.out" }, 3.8);
+    tl.fromTo(ship, { p: 0 }, { p: share, duration: ${r2(X.turn - 0.35)}, ease: "none", onUpdate: () => place(ship.p) }, 0.3);
+    tl.fromTo(sail, { strokeDashoffset: +sail.dataset.len }, { strokeDashoffset: 0, duration: ${r2(X.turn - 0.35)}, ease: "none" }, 0.3);
+    // The turn starts on the voice's "rerouted".
+    tl.fromTo(ship, { p: share }, { p: 1, duration: 2.6, ease: "power1.inOut", immediateRender: false, onUpdate: () => place(ship.p) }, ${X.turn});
+    tl.fromTo(turn, { strokeDashoffset: +turn.dataset.len }, { strokeDashoffset: 0, duration: 2.6, ease: "power1.inOut" }, ${X.turn});
+    tl.to(leg, { opacity: 0.35, duration: 0.6, ease: "power2.out" }, ${r2(X.turn + 0.15)});
     ${l1.js}
     ${l2.js}`,
   });
@@ -439,7 +484,7 @@ const files = {};
 {
   const m = "Egypt has lined up about [[80 US cargoes,]] worth [[~$4bn,]] for 2026–27.";
   same("egypt", m);
-  const l1 = textLine({ id: "egypt-l1", markup: m, start: 0.15, dur: S.egypt.dur - 0.15, size: 54, last: true });
+  const l1 = textLine({ id: "egypt-l1", markup: m, start: 0.15, dur: r2(S.egypt.dur - 0.15), size: 54, last: true, hlAt: [E.hl1, E.hl2] });
   files["egypt"] = scene({
     id: "egypt",
     body: `    <!-- SHOT 7 · Egyptian import terminal (FSRU) or power lines. Swap for your clip. -->
@@ -461,7 +506,7 @@ const files = {};
   const kicker = "What to watch:";
   const m = "1 Jan 2027, the EU's ban on [[Russian LNG]] under long-term contracts begins.";
   same("watch", kicker, m);
-  const l1 = textLine({ id: "watch-l1", markup: m, start: 0.45, dur: S.watch.dur - 0.45, size: 50, last: true });
+  const l1 = textLine({ id: "watch-l1", markup: m, start: WT.line, dur: r2(S.watch.dur - WT.line), size: 50, last: true, hlAt: [WT.hl] });
   const page = (id, month, day) => `<div id="${id}" class="cal-page" data-layout-allow-occlusion>
         <div class="cal-head" data-layout-allow-overlap>${month}</div>
         <div class="cal-day" data-layout-allow-overlap>${day}</div>
@@ -490,11 +535,12 @@ const files = {};
       </div>
     </div>`,
     js: `tl.fromTo("#watch-cal", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0);
-    tl.fromTo("#watch-kicker", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.2);
+    tl.fromTo("#watch-kicker", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, ${WT.kicker});
     // One page turns over its top edge.
-    tl.fromTo("#watch-old", { rotationX: 0 }, { rotationX: 100, duration: 0.6, ease: "power2.in" }, 0.85);
-    tl.fromTo("#watch-old", { opacity: 1 }, { opacity: 0, duration: 0.05 }, 1.42);
-    tl.fromTo("#watch-shade", { opacity: 0.35 }, { opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, 0.85);
+    // The page turns as the voice says "January".
+    tl.fromTo("#watch-old", { rotationX: 0 }, { rotationX: 100, duration: 0.6, ease: "power2.in" }, ${WT.flip});
+    tl.fromTo("#watch-old", { opacity: 1 }, { opacity: 0, duration: 0.05 }, ${r2(WT.flip + 0.57)});
+    tl.fromTo("#watch-shade", { opacity: 0.35 }, { opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, ${WT.flip});
     ${l1.js}`,
   });
 }
@@ -556,6 +602,17 @@ files["chrome"] = `<template>
 `;
 
 // ───────────────────────────── root ─────────────────────────────
+// Voice lines on one lane, each placed in its scene.
+const VOICE = [
+  [1, S.hook.start + V.hook],
+  [2, S.gulf.start + V.why],
+  [3, S.gulf.start + V.gulf],
+  [4, S.routes.start + V.routes],
+  [5, S.bars.start + V.bars],
+  [6, S.reroute.start + V.reroute],
+  [7, S.egypt.start + V.egypt],
+  [8, S.watch.start + V.watch],
+];
 const host = (id, start, dur, track = 1) => `      <div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${start}" data-duration="${dur}" data-track-index="${track}" data-track-kind="graphics" data-width="1080" data-height="1920"></div>`;
 const index = `<!doctype html>
 <!-- Generated by tools/build-reel.mjs. "Egypt and Europe are bidding for the same US gas". -->
@@ -591,6 +648,7 @@ ${SCENES.map((s) => `      ${s.id.padEnd(8)} ${s.start.toFixed(1).padStart(5)} -
       <div id="ground"></div>
 ${SCENES.map((s) => host(s.id, s.start, s.dur)).join("\n")}
 ${host("chrome", 0, CHROME_END, 2)}
+${VOICE.map(([n, t0]) => `      <audio id="vo-${n}" class="clip" src="${vo(n).file}" data-start="${r2(t0)}" data-duration="${vo(n).dur}" data-track-index="3" data-volume="1"></audio>`).join("\n")}
     </div>
     <script>
       window.__timelines = window.__timelines || {};

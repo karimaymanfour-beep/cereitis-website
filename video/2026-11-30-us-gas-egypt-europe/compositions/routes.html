@@ -36,9 +36,9 @@
     <div class="map-fade"></div>
     <div id="routes-credit" class="cx-credit">Map: Natural Earth</div>
     <div class="cx-block">
-      <p id="routes-l1" class="cx-serif cx-line  clip" data-start="0.15" data-duration="3.25" style="font-size:58px"><span class="cx-w">Egypt</span> <span class="cx-w">and</span> <span class="cx-w">Europe</span> <span class="cx-w">turned</span> <span class="cx-w">to</span> <span class="cx-w cx-hl" id="routes-l1-hl1"><span>the same supplier:</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>the same supplier:</span></span> <span class="cx-w">the</span> <span class="cx-w">US.</span></p>
-      <p id="routes-l2" class="cx-serif cx-line  clip" data-start="3.4" data-duration="2.7" style="font-size:58px"><span class="cx-w">July:</span> <span class="cx-w cx-hl" id="routes-l2-hl1"><span>21 US cargoes</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>21 US cargoes</span></span> <span class="cx-w">to</span> <span class="cx-w">Egypt,</span> <span class="cx-w">a</span> <span class="cx-w">record.</span></p>
-      <div id="routes-big" class="clip" data-start="6.1" data-duration="3.00">
+      <p id="routes-l1" class="cx-serif cx-line  clip" data-start="0.15" data-duration="3.15" style="font-size:58px"><span class="cx-w">Egypt</span> <span class="cx-w">and</span> <span class="cx-w">Europe</span> <span class="cx-w">turned</span> <span class="cx-w">to</span> <span class="cx-w cx-hl" id="routes-l1-hl1"><span>the same supplier:</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>the same supplier:</span></span> <span class="cx-w">the</span> <span class="cx-w">US.</span></p>
+      <p id="routes-l2" class="cx-serif cx-line  clip" data-start="3.3" data-duration="2.5" style="font-size:58px"><span class="cx-w">July:</span> <span class="cx-w cx-hl" id="routes-l2-hl1"><span>21 US cargoes</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>21 US cargoes</span></span> <span class="cx-w">to</span> <span class="cx-w">Egypt,</span> <span class="cx-w">a</span> <span class="cx-w">record.</span></p>
+      <div id="routes-big" class="clip" data-start="5.8" data-duration="2.7">
         <div id="routes-big-row"><span id="routes-year" class="cx-anton">2026:</span><span id="routes-pct" class="cx-anton">~60%</span></div>
         <p id="routes-rest" class="cx-serif">of EU LNG imports came from the US.</p>
       </div>
@@ -48,7 +48,7 @@
     const tl = gsap.timeline({ paused: true });
     // Pull back from the Gulf to the whole supply line.
     tl.fromTo("#routes-map", { attr: { viewBox: "2661.59 847.67 274.39 487.8" } }, { attr: { viewBox: "-151.97 -1213.96 2828.33 5028.14" }, duration: 1.3, ease: "power2.inOut" }, 0);
-    tl.to("#routes-map", { attr: { viewBox: "-109.55 -1155.82 2743.48 4877.3" }, duration: 7.80, ease: "none" }, 1.3);
+    tl.to("#routes-map", { attr: { viewBox: "-109.55 -1155.82 2743.48 4877.3" }, duration: 7.20, ease: "none" }, 1.3);
     // Routes draw on together, then their ends and names.
     const routes = ["#routes-route-egypt", "#routes-route-europe"].map((s) => document.querySelector(s));
     routes.forEach((r) => { const L = r.getTotalLength(); r.style.strokeDasharray = L + " " + L; r.dataset.len = L; });
@@ -60,15 +60,15 @@
     tl.to(["#routes-lab-hormuz-near", "#routes-lab-qatar", "#routes-dot-qatar"], { opacity: 0, duration: 0.3, ease: "power2.in" }, 0.1);
 
     tl.fromTo("#routes-l1 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.06 }, 0.27);
-    tl.fromTo("#routes-l1-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 1.04);
-    tl.to("#routes-l1 .cx-w", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 3.24);
-    tl.fromTo("#routes-l2 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.06 }, 3.52);
-    tl.fromTo("#routes-l2-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 4.17);
-    tl.to("#routes-l2 .cx-w", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 5.94);
+    tl.fromTo("#routes-l1-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 1.47);
+    tl.to("#routes-l1 .cx-w", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 3.14);
+    tl.fromTo("#routes-l2 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.06 }, 3.42);
+    tl.fromTo("#routes-l2-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 4.07);
+    tl.to("#routes-l2 .cx-w", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 5.64);
     // The one big number of the reel.
-    tl.fromTo("#routes-year", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 6.2);
-    tl.fromTo("#routes-pct", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 6.32);
-    tl.fromTo("#routes-rest", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 6.6);
+    tl.fromTo("#routes-year", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 5.9);
+    tl.fromTo("#routes-pct", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 6.02);
+    tl.fromTo("#routes-rest", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 6.3);
     window.__timelines["routes"] = tl;
   </script>
 </template>
