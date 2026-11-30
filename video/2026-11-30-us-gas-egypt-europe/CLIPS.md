@@ -7,7 +7,7 @@ media; the map, the chart and the calendar are drawn in the project.
 
 Karim's recording, transcribed with Whisper (medium.en) and cut into the eight script lines
 by `tools/process-vo.py`: denoised, lightly EQ'd and compressed, long pauses shortened
-(about 1.8 s removed), levelled to -16 LUFS with peaks at -1.5 dBTP. No "umm"s were found.
+(about 1.8 s removed), levelled to -14 LUFS in the stereo mix (Instagram's reference) with peaks at -1.5 dBTP. No "umm"s were found.
 The picture is timed to the voice from `assets/audio/vo.json`.
 
 The voice files (`assets/audio/*.wav`) are kept out of git because this repository is

@@ -11,7 +11,8 @@ What it does, in order:
   2. Splits the take into the script's lines at the anchor words below.
   3. Inside each line, shortens silent stretches longer than 0.28 s to a natural pause
      (0.20 s, or 0.40 s after a question), with short crossfades so no cut clicks.
-  4. Sets one gain for all lines so the voice sits at -16 LUFS, with a -1.5 dBTP limiter.
+  4. Sets one gain for all lines so the mono voice sits at -17 LUFS (-14 LUFS once the reel
+     plays it on both stereo channels, Instagram's reference), with a -1.5 dBTP limiter.
   5. Writes vo-01.wav ... vo-08.wav (48 kHz, 24-bit) and vo.json: each line's length and
      every word's time inside its clip, which tools/build-reel.mjs uses to time the picture.
 """
@@ -162,13 +163,14 @@ for L in lines:
     L["removed"] = round((L["t1"] - L["t0"]) - len(y) / SR, 2)
     out.append(L)
 
-# 3 · one gain for every line: the voice at -16 LUFS, peaks limited to -1.5 dBTP
+# 3 · one gain for every line: mono -17 LUFS (= -14 LUFS as dual-mono stereo), peaks at -1.5 dBTP
+TARGET = -17.0
 gap = np.zeros(int(0.3 * SR), dtype=np.float32)
 joined = np.concatenate([np.concatenate([L["audio"], gap]) for L in out])
 I0, _ = lufs(joined)
-gain = 10 ** ((-16.0 - I0) / 20)
+gain = 10 ** ((TARGET - I0) / 20)
 LIMIT = "alimiter=limit=0.84:attack=3:release=50:level=disabled"
-manifest = {"lufs_before": I0, "gain_db": round(-16.0 - I0, 2), "lines": []}
+manifest = {"lufs_before": I0, "gain_db": round(TARGET - I0, 2), "lines": []}
 for L in out:
     p = out_dir / f"vo-{L['n']:02d}.wav"
     ffmpeg_write(p, L["audio"] * gain, LIMIT)
