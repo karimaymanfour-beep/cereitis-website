@@ -263,18 +263,20 @@ const files = {};
   const head = hook.replace(/ \{\{(.+?)\}\}/, '<br /><span class="cx-gold">$1</span>');
   files["hook"] = scene({
     id: "hook",
-    style: `    #hook-headline { font-size: 88px; line-height: 0.98; letter-spacing: 0.004em; }`,
+    style: `    #hook-headline { font-size: 88px; line-height: 0.98; letter-spacing: 0.004em; }
+    #hook-push { overflow: visible; } /* the pan moves this wrapper; the scene root still clips */
+    #hook-shot { width: 1300px; left: -110px; }`,
     body: `    <!-- SHOT 1 · LNG tanker at sea (aerial or bow level). Swap for your clip: <video ... muted playsinline>. -->
     <div class="cx-push" id="hook-push">
-      <img id="hook-shot" class="clip" data-start="0" data-duration="${S.hook.dur}" src="assets/footage/placeholder-tanker.jpg" alt="" />
+      <img id="hook-shot" class="clip" data-start="0" data-duration="${S.hook.dur}" src="assets/footage/hook-lng-tanker.jpg" alt="LNG tanker at sea" />
     </div>
     <div class="cx-fade-bottom"></div>
-    ${credit("hook", "Footage: [credit]")}
+    ${credit("hook", "Photo: Reuters")}
     <div class="cx-block">
       <h1 id="hook-headline" class="cx-anton">${head}</h1>
     </div>`,
     js: `// Frame 0 is the cover: the headline is already there. Only the picture moves.
-    tl.fromTo("#hook-push", { scale: 1.0 }, { scale: 1.06, duration: ${S.hook.dur}, ease: "none" }, 0);`,
+    tl.fromTo("#hook-push", { scale: 1.0, x: 36 }, { scale: 1.06, x: -36, duration: ${S.hook.dur}, ease: "none" }, 0);`,
   });
 }
 
@@ -487,16 +489,21 @@ const files = {};
   const l1 = textLine({ id: "egypt-l1", markup: m, start: 0.15, dur: r2(S.egypt.dur - 0.15), size: 54, last: true, hlAt: [E.hl1, E.hl2] });
   files["egypt"] = scene({
     id: "egypt",
+    style: `    /* An 800 px source: shown as a wide block, not stretched to fill 9:16. */
+    #egypt-shot { top: 360px; height: 830px; object-fit: cover; }
+    #egypt-fade-top { position: absolute; left: 0; right: 0; top: 320px; height: 190px; background: linear-gradient(to bottom, #13213a 0%, #13213a 28%, rgba(19, 33, 58, 0.55) 55%, rgba(19, 33, 58, 0) 100%); }
+    #egypt-fade-bottom { position: absolute; left: 0; right: 0; top: 990px; height: 250px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0%, rgba(19, 33, 58, 0.45) 34%, rgba(19, 33, 58, 0.85) 62%, #13213a 84%, #13213a 100%); }`,
     body: `    <!-- SHOT 7 · Egyptian import terminal (FSRU) or power lines. Swap for your clip. -->
     <div class="cx-push" id="egypt-push">
-      <img id="egypt-shot" class="clip" data-start="0" data-duration="${S.egypt.dur}" src="assets/footage/placeholder-terminal.jpg" alt="" />
+      <img id="egypt-shot" class="clip" data-start="0" data-duration="${S.egypt.dur}" src="assets/footage/egypt-lng-terminal.jpg" alt="LNG import terminal" />
     </div>
-    <div class="cx-fade-bottom"></div>
-    ${credit("egypt", "Footage: [credit]")}
+    <div id="egypt-fade-top"></div>
+    <div id="egypt-fade-bottom"></div>
+    ${credit("egypt", "Photo: Energy Intelligence")}
     <div class="cx-block">
       ${l1.html}
     </div>`,
-    js: `tl.fromTo("#egypt-push", { scale: 1.0 }, { scale: 1.05, duration: ${S.egypt.dur}, ease: "none" }, 0);
+    js: `tl.fromTo("#egypt-push", { scale: 1.0, transformOrigin: "50% 40%" }, { scale: 1.04, duration: ${S.egypt.dur}, ease: "none" }, 0);
     ${l1.js}`,
   });
 }
@@ -568,7 +575,7 @@ const files = {};
     </div>
     <div id="end-small" class="cx-serif">
       <p id="end-sources">${esc(BRIEF.sources)}</p>
-      <p id="end-credits">Footage: [credits] · Map: Natural Earth</p>
+      <p id="end-credits">Photos: Reuters, Energy Intelligence · Map: Natural Earth · Music: Radiohead</p>
     </div>`,
     js: `tl.fromTo("#end-ground", { backgroundColor: "#13213A" }, { backgroundColor: "#F4F1EA", duration: 0.4, ease: "power2.inOut" }, 0);
     tl.fromTo("#end-logo", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.25);
@@ -649,6 +656,7 @@ ${SCENES.map((s) => `      ${s.id.padEnd(8)} ${s.start.toFixed(1).padStart(5)} -
 ${SCENES.map((s) => host(s.id, s.start, s.dur)).join("\n")}
 ${host("chrome", 0, CHROME_END, 2)}
 ${VOICE.map(([n, t0]) => `      <audio id="vo-${n}" class="clip" src="${vo(n).file}" data-start="${r2(t0)}" data-duration="${vo(n).dur}" data-track-index="3" data-volume="1"></audio>`).join("\n")}
+      <audio id="music" class="clip" src="assets/audio/music-bed.wav" data-start="0" data-duration="${TOTAL}" data-track-index="4" data-volume="1"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
@@ -661,6 +669,8 @@ ${VOICE.map(([n, t0]) => `      <audio id="vo-${n}" class="clip" src="${vo(n).fi
 mkdirSync(join(ROOT, "compositions"), { recursive: true });
 for (const [name, html] of Object.entries(files)) writeFileSync(join(ROOT, "compositions", `${name}.html`), html);
 writeFileSync(join(ROOT, "index.html"), index);
+// For tools/make-music-bed.py: when the voice plays, so the music ducks under it.
+writeFileSync(join(ROOT, "assets/audio/voice-timeline.json"), JSON.stringify({ total: TOTAL, voice: VOICE.map(([n, t0]) => [r2(t0), r2(t0 + vo(n).dur)]) }, null, 1));
 console.log(`wrote ${Object.keys(files).length} compositions + index.html · ${TOTAL} s`);
 console.log(SCENES.map((s) => `${s.id}@${s.start}`).join("  "));
 console.log("framings k:", Object.fromEntries(Object.entries(F).map(([n, f]) => [n, +f.k.toFixed(3)])), "land path kB:", (landD.length / 1024).toFixed(0));

@@ -4,22 +4,26 @@
   <link rel="stylesheet" href="assets/reel.css" />
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-navy, #13213a); }
-
+    /* An 800 px source: shown as a wide block, not stretched to fill 9:16. */
+    #egypt-shot { top: 360px; height: 830px; object-fit: cover; }
+    #egypt-fade-top { position: absolute; left: 0; right: 0; top: 320px; height: 190px; background: linear-gradient(to bottom, #13213a 0%, #13213a 28%, rgba(19, 33, 58, 0.55) 55%, rgba(19, 33, 58, 0) 100%); }
+    #egypt-fade-bottom { position: absolute; left: 0; right: 0; top: 990px; height: 250px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0%, rgba(19, 33, 58, 0.45) 34%, rgba(19, 33, 58, 0.85) 62%, #13213a 84%, #13213a 100%); }
   </style>
   <div id="root" data-composition-id="egypt" data-width="1080" data-height="1920">
     <!-- SHOT 7 · Egyptian import terminal (FSRU) or power lines. Swap for your clip. -->
     <div class="cx-push" id="egypt-push">
-      <img id="egypt-shot" class="clip" data-start="0" data-duration="5.06" src="assets/footage/placeholder-terminal.jpg" alt="" />
+      <img id="egypt-shot" class="clip" data-start="0" data-duration="5.06" src="assets/footage/egypt-lng-terminal.jpg" alt="LNG import terminal" />
     </div>
-    <div class="cx-fade-bottom"></div>
-    <div id="egypt-credit" class="cx-credit">Footage: [credit]</div>
+    <div id="egypt-fade-top"></div>
+    <div id="egypt-fade-bottom"></div>
+    <div id="egypt-credit" class="cx-credit">Photo: Energy Intelligence</div>
     <div class="cx-block">
       <p id="egypt-l1" class="cx-serif cx-line  clip" data-start="0.15" data-duration="4.91" style="font-size:54px"><span class="cx-w">Egypt</span> <span class="cx-w">has</span> <span class="cx-w">lined</span> <span class="cx-w">up</span> <span class="cx-w">about</span> <span class="cx-w cx-hl" id="egypt-l1-hl1"><span>80 US cargoes,</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>80 US cargoes,</span></span> <span class="cx-w">worth</span> <span class="cx-w cx-hl" id="egypt-l1-hl2"><span>~$4bn,</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>~$4bn,</span></span> <span class="cx-w">for</span> <span class="cx-w">2026–27.</span></p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#egypt-push", { scale: 1.0 }, { scale: 1.05, duration: 5.06, ease: "none" }, 0);
+    tl.fromTo("#egypt-push", { scale: 1.0, transformOrigin: "50% 40%" }, { scale: 1.04, duration: 5.06, ease: "none" }, 0);
     tl.fromTo("#egypt-l1 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.06 }, 0.27);
     tl.fromTo("#egypt-l1-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 1.71);
     tl.fromTo("#egypt-l1-hl2 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 3.55);
