@@ -1,5 +1,6 @@
 ---
-# TEMPLATE: copy this file to start a new article. Files starting with "_" are ignored.
+# TEMPLATE for writing an article by hand (the admin at /admin does this for you).
+# Copy this file into src/content/publications/ to start a new article.
 #
 # Simple article:  src/content/publications/my-brief-title.md
 # With images/PDF: src/content/publications/my-brief-title/index.md  (+ cover.jpg, brief.pdf in the same folder)
@@ -9,7 +10,7 @@ subtitle: "One-sentence summary shown on cards and under the title."
 code: "CB 02 2026"            # Brief CB, Analysis CA, Sector note CS, Op-ed CO, Dataset CD + number + year
 type: brief                    # brief | analysis | sector-note | op-ed | dataset
 date: 2026-12-01
-authors: [karim-abouelela]     # ids from src/data/authors.json (add new authors there first)
+authors: [karim-abouelela]     # file names from src/content/authors (add new authors there first)
 region: [egypt]                # any of: egypt, mena, eu, global
 topics: [economy]              # free tags, lowercase-with-hyphens; shown as pills
 sector: economy                # politics | economy | hospitality | fashion | energy | law | other

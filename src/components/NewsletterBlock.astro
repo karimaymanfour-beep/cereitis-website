@@ -4,12 +4,15 @@
  * (set in src/config.ts) with ?email=... appended, which Substack and
  * Buttondown use to prefill their sign-up form.
  */
-import { NEWSLETTER_URL, isSet } from '../config';
+import { NEWSLETTER_URL, SHOW_TODOS, isSet } from '../config';
 import { ui } from '../i18n';
 
 const ready = isSet(NEWSLETTER_URL);
+// Hidden on the public site until a sign-up link is set; shown with a TODO note in `npm run dev`.
+const visible = ready || SHOW_TODOS;
 ---
 
+{visible && (
 <section class="border-y border-rule bg-cream" aria-labelledby="newsletter-title">
   <div class="container-site grid items-center gap-8 py-12 md:grid-cols-2 md:py-16">
     <div>
@@ -42,10 +45,11 @@ const ready = isSet(NEWSLETTER_URL);
       {
         !ready && (
           <p class="todo-box mt-3" data-todo>
-            {ui.newsletter.notYetSet} <span class="font-mono text-xs">TODO(Karim): set NEWSLETTER_URL in src/config.ts</span>
+            {ui.newsletter.notYetSet} <span class="font-mono text-xs">TODO(Karim): set the newsletter link in /admin → Site settings</span>
           </p>
         )
       }
     </div>
   </div>
 </section>
+)}

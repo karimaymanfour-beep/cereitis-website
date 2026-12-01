@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { INDEPENDENCE_STATEMENT, REPUBLISHING_LICENCE, SITE } from '../config';
+import { INDEPENDENCE_STATEMENT, REPUBLISHING_LICENCE, SHOW_TODOS, SITE } from '../config';
 ---
 
 <BaseLayout title="Republishing policy" description="How to republish Ceteris briefs and analysis.">
   <PageHeader eyebrow="Legal" title="Republishing policy" intro="Ceteris wants its analysis to be read widely. Here is how to republish it." />
   <div class="container-site py-12 md:py-16">
     <div class="prose-ceteris">
-      <p class="todo-box" data-todo>TODO(Karim): confirm this wording and the licence.</p>
+      {SHOW_TODOS && <p class="todo-box" data-todo>TODO(Karim): confirm this wording and the licence.</p>}
 
       <h2>The licence</h2>
       <p>

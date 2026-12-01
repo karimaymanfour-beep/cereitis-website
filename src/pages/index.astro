@@ -5,7 +5,7 @@ import ArticleCard from '../components/ArticleCard.astro';
 import NewsletterBlock from '../components/NewsletterBlock.astro';
 import RepublishNote from '../components/RepublishNote.astro';
 import TickerTape from '../components/markets/TickerTape.astro';
-import { REACH_EXTRA, SITE, VALUE_BLOCKS, isSet } from '../config';
+import { REACH_EXTRA, SHOW_TODOS, SITE, VALUE_BLOCKS, isSet } from '../config';
 import { formatDate, ui } from '../i18n';
 import { authorsOf, getAuthorMap, getPublications, joinNames, pubUrl, unique } from '../lib/publications';
 
@@ -22,7 +22,8 @@ const icymi = rest.slice(6, 9);
 const counters = [
   { label: ui.home.briefsPublished, value: String(published.length) },
   { label: ui.home.contributors, value: String(unique(published.flatMap((p) => p.data.authors.map((a) => a.id))).length) },
-  ...REACH_EXTRA,
+  // Extra counters without a value are hidden on the public site (shown as "—" in `npm run dev`).
+  ...REACH_EXTRA.filter((c) => isSet(c.value) || SHOW_TODOS),
 ];
 
 const featuredAuthors = featured ? authorsOf(featured, authorMap) : [];
@@ -148,6 +149,28 @@ const orgJsonLd = {
       </section>
     )
   }
+  {
+    pubs.length === 0 && (
+      <section class="border-t border-rule" aria-labelledby="latest-empty-title">
+        <div class="container-site py-12 md:py-16">
+          <p class="section-title">{ui.home.latest}</p>
+          <div class="mt-6 grid gap-6 border border-rule bg-mist p-7 md:grid-cols-12 md:items-center md:p-10">
+            <div class="md:col-span-8">
+              <h2 id="latest-empty-title" class="font-serif text-2xl leading-snug md:text-3xl">
+                The first Ceteris briefs will appear here.
+              </h2>
+              <p class="mt-3 max-w-2xl text-muted">
+                Students, teachers and researchers can be among our first authors.
+              </p>
+            </div>
+            <div class="md:col-span-4 md:text-end">
+              <a href="/submit" class="btn btn-primary">{ui.home.submit}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <!-- 4. Value blocks -->
   <section class="border-y border-rule bg-mist" aria-labelledby="values-title">
@@ -176,7 +199,8 @@ const orgJsonLd = {
     <TickerTape class="mt-5 border-y border-rule" />
   </section>
 
-  <!-- 6. Reach / numbers -->
+  <!-- 6. Reach / numbers (appears once something is published) -->
+  {published.length > 0 && (
   <section class="on-dark bg-accent text-cream" aria-labelledby="reach-title">
     <div class="container-site py-14 md:py-16">
       <h2 id="reach-title" class="label text-ochre">{ui.home.reach}</h2>
@@ -193,7 +217,7 @@ const orgJsonLd = {
                     c.value
                   )
                 ) : (
-                  <span title="TODO(Karim): set in REACH_EXTRA, src/config.ts" data-todo>
+                  <span title="TODO(Karim): set in /admin → Site settings" data-todo>
                     —<span class="sr-only">{ui.todo}</span>
                   </span>
                 )}
@@ -204,6 +228,7 @@ const orgJsonLd = {
       </dl>
     </div>
   </section>
+  )}
 
   <!-- 7. Write for Ceteris -->
   <section class="container-site py-14 md:py-20" aria-labelledby="write-title">

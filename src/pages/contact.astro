@@ -2,14 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { ADVISORY_FORM_URL, CONTACT_EMAIL, SOCIAL, isSet } from '../config';
+import { ADVISORY_FORM_URL, CONTACT_EMAIL, SHOW_TODOS, SOCIAL, isSet } from '../config';
 import { ui } from '../i18n';
 
 const emailReady = isSet(CONTACT_EMAIL);
+// Links not set yet are hidden on the public site (shown as TODOs in `npm run dev`).
 const socials = [
   { name: 'Instagram', icon: 'instagram' as const, url: SOCIAL.instagram, text: 'Briefs turned into carousels.' },
   { name: 'LinkedIn', icon: 'linkedin' as const, url: SOCIAL.linkedin, text: 'New publications and news.' },
-];
+].filter((s) => isSet(s.url) || SHOW_TODOS);
 ---
 
 <BaseLayout title="Contact" description="Contact Ceteris about publications, submissions, research or advisory work.">
@@ -24,10 +25,12 @@ const socials = [
             <Icon name="mail" size={28} class="shrink-0" />
             {CONTACT_EMAIL}
           </a>
-        ) : (
+        ) : SHOW_TODOS ? (
           <p class="todo-box mt-4" data-todo>
-            The contact email will appear here. <span class="font-mono text-xs">TODO(Karim): set CONTACT_EMAIL in src/config.ts</span>
+            The contact email will appear here. <span class="font-mono text-xs">TODO(Karim): set it in /admin → Site settings</span>
           </p>
+        ) : (
+          <p class="mt-4 text-lg text-muted">Our contact address will be published here shortly.</p>
         )
       }
 
@@ -37,7 +40,7 @@ const socials = [
           For bespoke research or advisory work, send a short note about your organisation, your question and your
           timeline. We will reply to discuss scope.
         </p>
-        <div class="mt-5 flex flex-wrap gap-3">
+        {(isSet(ADVISORY_FORM_URL) || emailReady) && <div class="mt-5 flex flex-wrap gap-3">
           {
             isSet(ADVISORY_FORM_URL) ? (
               <a href={ADVISORY_FORM_URL} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
@@ -51,7 +54,7 @@ const socials = [
               )
             )
           }
-        </div>
+        </div>}
       </div>
 
       <div class="mt-12 border-t border-rule pt-8">
@@ -63,6 +66,7 @@ const socials = [
       </div>
     </div>
 
+    {socials.length > 0 && (
     <aside class="lg:col-span-4 lg:col-start-9">
       <h2 class="section-title">{ui.footer.follow}</h2>
       <ul class="mt-4 divide-y divide-rule border-y border-rule">
@@ -82,7 +86,7 @@ const socials = [
                   <Icon name={s.icon} size={24} />
                   <span>
                     <span class="block font-semibold">{s.name}</span>
-                    <span class="block font-mono text-xs text-ochre-ink">TODO(Karim): {s.name} URL in src/config.ts</span>
+                    <span class="block font-mono text-xs text-ochre-ink">TODO(Karim): {s.name} link in /admin → Site settings</span>
                   </span>
                 </div>
               )}
@@ -91,5 +95,6 @@ const socials = [
         }
       </ul>
     </aside>
+    )}
   </div>
 </BaseLayout>

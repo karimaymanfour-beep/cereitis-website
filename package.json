@@ -7,7 +7,6 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "remove-samples": "node scripts/remove-samples.mjs",
     "og-image": "node scripts/make-og-image.mjs"
   },
   "dependencies": {

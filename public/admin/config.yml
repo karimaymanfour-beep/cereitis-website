@@ -1,0 +1,275 @@
+# Decap CMS: the Ceteris admin at /admin.
+# Sign-in uses GitHub (through Netlify). Every "Publish" saves a commit to the
+# repository, and Netlify then rebuilds the site (about a minute).
+# Docs: https://decapcms.org/docs/configuration-options/
+
+backend:
+  name: github
+  repo: karimaymanfour-beep/cereitis-website
+  branch: main
+  base_url: https://api.netlify.com
+  commit_messages:
+    create: 'Add {{collection}} "{{slug}}" (via admin)'
+    update: 'Update {{collection}} "{{slug}}" (via admin)'
+    delete: 'Delete {{collection}} "{{slug}}" (via admin)'
+    uploadMedia: 'Upload "{{path}}" (via admin)'
+    deleteMedia: 'Delete "{{path}}" (via admin)'
+
+# Lets you use the admin on your own computer without signing in:
+# run `npx decap-server` and `npm run dev`, then open http://localhost:4321/admin/
+local_backend: true
+
+locale: en
+logo_url: /brand/ceteris-logo-primary.svg
+
+# Default upload folder (each collection below stores files next to its entries instead).
+media_folder: public/uploads
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
+collections:
+  - name: publications
+    label: Publications
+    label_singular: Publication
+    description: >-
+      Briefs, analyses, sector notes, op-eds and datasets. Each one gets its own page at
+      /publications/<title>. Tick "Draft" to save without publishing.
+    folder: src/content/publications
+    path: '{{slug}}/index'
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    # Images and PDFs are stored in the article's own folder.
+    media_folder: ''
+    public_folder: ''
+    summary: '{{code}} · {{title}}'
+    sortable_fields: ['date', 'title', 'code']
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Featured, field: featured, pattern: true }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Summary
+        name: subtitle
+        widget: text
+        hint: One sentence. Shown on cards and under the title.
+      - label: Code
+        name: code
+        widget: string
+        hint: 'Type letters + number + year. Brief CB, Analysis CA, Sector note CS, Op-ed CO, Dataset CD. Example: CB 03 2026'
+        pattern: ['^[A-Z]{1,4} \d{1,3} \d{4}$', 'Use a code like "CB 03 2026": capital letters, a number and the year, separated by spaces']
+      - label: Type
+        name: type
+        widget: select
+        default: brief
+        options:
+          - { label: Brief, value: brief }
+          - { label: Analysis, value: analysis }
+          - { label: Sector note, value: sector-note }
+          - { label: Op-ed, value: op-ed }
+          - { label: Dataset, value: dataset }
+      - label: Publication date
+        name: date
+        widget: datetime
+        default: '{{now}}'
+        format: 'YYYY-MM-DD'
+        date_format: 'DD/MM/YYYY'
+        time_format: false
+      - label: Authors
+        name: authors
+        widget: relation
+        collection: authors
+        value_field: '{{slug}}'
+        search_fields: ['name', 'institution']
+        display_fields: ['name']
+        multiple: true
+        min: 1
+        hint: 'Missing someone? Add them under "Authors" first.'
+      - label: Region
+        name: region
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - { label: Egypt, value: egypt }
+          - { label: MENA, value: mena }
+          - { label: European Union, value: eu }
+          - { label: Global, value: global }
+      - label: Sector
+        name: sector
+        widget: select
+        default: economy
+        options:
+          - { label: Politics, value: politics }
+          - { label: Economy, value: economy }
+          - { label: Hospitality & tourism, value: hospitality }
+          - { label: Fashion, value: fashion }
+          - { label: Energy, value: energy }
+          - { label: Law & institutions, value: law }
+          - { label: Other, value: other }
+      - label: Topics
+        name: topics
+        widget: list
+        required: false
+        hint: 'Separate with commas, e.g. economy, IMF, tourism. Shown as clickable tags.'
+      - label: Featured on the home page
+        name: featured
+        widget: boolean
+        default: false
+        required: false
+        hint: Shown large at the top of the home page. If several are featured, the newest wins.
+      - label: Cover image
+        name: image
+        widget: image
+        required: false
+        hint: Wide images (16:9) work best. Optional.
+      - label: Cover image description
+        name: imageAlt
+        widget: string
+        required: false
+        hint: Describe the image in a few words, for readers using screen readers.
+      - { label: Image credit, name: imageCredit, widget: string, required: false, hint: 'e.g. Photo: Name / Source' }
+      - label: Key takeaways
+        name: keyTakeaways
+        widget: list
+        required: false
+        hint: Optional box at the top of the article. One sentence each.
+        field: { label: Takeaway, name: takeaway, widget: string }
+      - label: PDF version
+        name: pdf
+        widget: file
+        required: false
+        hint: Optional. Adds a "Download PDF" button.
+      - label: Language
+        name: lang
+        widget: select
+        default: en
+        options:
+          - { label: English, value: en }
+          - { label: French, value: fr }
+          - { label: Arabic, value: ar }
+      - label: Draft
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+        hint: Switch on to save without publishing. Switch off and publish again when it's ready.
+      - label: Article
+        name: body
+        widget: markdown
+        hint: 'For footnotes and tables, switch the editor to "Markdown" (toggle at the top right of this box).'
+
+  - name: authors
+    label: Authors
+    label_singular: Author
+    description: Authors and team members. Team members (with a role such as "Founder" or "Editor") always appear on the About page; other authors appear once they have published.
+    folder: src/content/authors
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug: '{{name}}'
+    media_folder: ''
+    public_folder: ''
+    summary: '{{name}} · {{institution}}'
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Role, name: role, widget: string, hint: 'Shown in bylines, e.g. "Master''s student in economics"' }
+      - { label: Institution, name: institution, widget: string, required: false }
+      - { label: Short bio, name: bio, widget: text, hint: Two lines. }
+      - { label: Photo, name: photo, widget: image, required: false, hint: 'Square photo, at least 400×400 pixels. Optional; initials are shown otherwise.' }
+      - label: LinkedIn profile link
+        name: linkedin
+        widget: string
+        required: false
+        pattern: ['^(https?://.+)?$', 'Paste the full link, starting with https://']
+      - { label: Team role, name: team, widget: string, required: false, hint: 'Only for the Ceteris team, e.g. "Founder" or "Editor". Leave empty for contributors.' }
+      - { label: Order on the About page, name: order, widget: number, value_type: int, default: 100, required: false, hint: Lower numbers come first. }
+
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: general
+        label: General (contact, links, home page)
+        file: src/data/settings.json
+        fields:
+          - { label: Contact email, name: contactEmail, widget: string, required: false }
+          - label: Submission form link (Google Form)
+            name: googleFormUrl
+            widget: string
+            required: false
+            hint: 'The long link ending in /viewform (in Google Forms: Send → link icon, without "Shorten URL").'
+          - { label: Newsletter sign-up link, name: newsletterUrl, widget: string, required: false, hint: 'e.g. your Substack /subscribe page. The newsletter block appears once this is set.' }
+          - { label: Advisory enquiry form link, name: advisoryFormUrl, widget: string, required: false, hint: 'Leave empty to use the contact email.' }
+          - { label: Instagram link, name: instagramUrl, widget: string, required: false }
+          - { label: LinkedIn link, name: linkedinUrl, widget: string, required: false }
+          - { label: Independence statement, name: independenceStatement, widget: text, hint: 'Shown in the footer, on About and under every article.' }
+          - label: Home page value blocks
+            name: valueBlocks
+            widget: list
+            min: 4
+            max: 4
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+          - label: Extra home page counters
+            name: reachExtra
+            widget: list
+            required: false
+            hint: 'Briefs published and contributors are counted automatically. A counter without a value is hidden.'
+            summary: '{{fields.label}}: {{fields.value}}'
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Value, name: value, widget: string, required: false }
+          - label: Site address (advanced)
+            name: siteUrl
+            widget: string
+            required: false
+            hint: 'Leave empty: the address Netlify uses (including your own domain once connected) is picked up automatically.'
+
+      - name: submit
+        label: Submit page
+        file: src/data/submit.json
+        fields:
+          - { label: Who can submit, name: who, widget: list, field: { label: Group, name: item, widget: string } }
+          - label: Why submit
+            name: why
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+          - label: Formats
+            name: formats
+            widget: list
+            summary: '{{fields.name}} ({{fields.length}})'
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Length, name: length, widget: string }
+              - { label: Description, name: text, widget: text }
+          - { label: Topics we're looking for, name: topics, widget: list, field: { label: Topic, name: item, widget: string } }
+          - { label: Editorial guidelines, name: guidelines, widget: list, field: { label: Guideline, name: item, widget: string } }
+          - label: How it works (steps)
+            name: steps
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+          - { label: Indicative response time, name: responseTime, widget: string, required: false, hint: 'e.g. "within two weeks". Hidden while empty.' }
+          - { label: What to prepare (checklist), name: checklist, widget: list, field: { label: Item, name: item, widget: string } }
+          - label: FAQ
+            name: faq
+            widget: list
+            hint: Questions without an answer are hidden on the site.
+            summary: '{{fields.question}}'
+            fields:
+              - { label: Question, name: question, widget: string }
+              - { label: Answer, name: answer, widget: text, required: false }

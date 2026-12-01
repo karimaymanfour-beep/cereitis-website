@@ -1,0 +1,34 @@
+{
+  "siteUrl": "",
+  "contactEmail": "",
+  "googleFormUrl": "",
+  "newsletterUrl": "",
+  "advisoryFormUrl": "",
+  "instagramUrl": "",
+  "linkedinUrl": "",
+  "independenceStatement": "Ceteris takes no institutional standpoint. Authors write in a personal capacity.",
+  "valueBlocks": [
+    {
+      "title": "Independent by nature",
+      "text": "Ceteris takes no institutional standpoint. Every brief is signed, and authors write in a personal capacity."
+    },
+    {
+      "title": "Students and academics",
+      "text": "Briefs are written by students, teachers and researchers. Anyone with a sound argument can submit work."
+    },
+    {
+      "title": "Egypt, MENA & the EU",
+      "text": "We start with Egypt, widen to the MENA region and follow its relationship with the European Union."
+    },
+    {
+      "title": "Beyond politics",
+      "text": "Politics and economics first, with sector notes on tourism and hospitality, fashion, energy and more."
+    }
+  ],
+  "reachExtra": [
+    {
+      "label": "Countries covered",
+      "value": ""
+    }
+  ]
+}

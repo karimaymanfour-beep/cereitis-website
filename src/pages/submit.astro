@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { GOOGLE_FORM_URL, REPUBLISHING_LICENCE, isSet } from '../config';
+import { GOOGLE_FORM_URL, REPUBLISHING_LICENCE, SHOW_TODOS, isSet } from '../config';
 import { CHECKLIST, FAQ, FORMATS, GUIDELINES, RESPONSE_TIME, STEPS, TOPICS, WHO, WHY } from '../data/submit';
 import { ui } from '../i18n';
 
@@ -14,6 +14,8 @@ if (formReady) {
 }
 const formHref = formReady ? GOOGLE_FORM_URL : '#form';
 const formTarget = formReady ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+// Unanswered questions are hidden on the public site (shown as TODOs in `npm run dev`).
+const faq = SHOW_TODOS ? FAQ : FAQ.filter((item) => isSet(item.a));
 
 const toc = [
   ['formats', 'What we publish'],
@@ -24,7 +26,7 @@ const toc = [
   ['form', 'The form'],
   ['faq', 'FAQ'],
   ['rights', 'Rights'],
-];
+].filter(([id]) => id !== 'faq' || faq.length > 0);
 ---
 
 <BaseLayout
@@ -166,18 +168,20 @@ const toc = [
         ))
       }
     </ol>
-    <p class="mt-10 text-muted">
-      Indicative response time:
-      {
-        isSet(RESPONSE_TIME) ? (
-          <strong class="text-ink">{RESPONSE_TIME}</strong>
-        ) : (
-          <span class="todo-box inline-block px-2 py-0.5" data-todo>
-            to be confirmed (TODO(Karim): RESPONSE_TIME in src/data/submit.ts)
-          </span>
-        )
-      }
-    </p>
+    {
+      (isSet(RESPONSE_TIME) || SHOW_TODOS) && (
+        <p class="mt-10 text-muted">
+          Indicative response time:{' '}
+          {isSet(RESPONSE_TIME) ? (
+            <strong class="text-ink">{RESPONSE_TIME}</strong>
+          ) : (
+            <span class="todo-box inline-block px-2 py-0.5" data-todo>
+              to be confirmed (TODO(Karim): /admin → Site settings → Submit page)
+            </span>
+          )}
+        </p>
+      )
+    }
   </section>
 
   <!-- 6. What to prepare -->
@@ -239,10 +243,15 @@ const toc = [
               .
             </p>
           </>
-        ) : (
+        ) : SHOW_TODOS ? (
           <div class="todo-box flex min-h-60 flex-col items-center justify-center gap-2 text-center" data-todo>
             <p class="font-semibold">The submission form will appear here.</p>
-            <p class="font-mono text-xs">TODO(Karim): set GOOGLE_FORM_URL in src/config.ts</p>
+            <p class="font-mono text-xs">TODO(Karim): set the Google Form link in /admin → Site settings</p>
+          </div>
+        ) : (
+          <div class="flex min-h-48 flex-col items-center justify-center gap-2 border border-rule bg-mist p-8 text-center">
+            <p class="font-serif text-xl font-semibold text-accent">The submission form opens soon.</p>
+            <p class="text-muted">Prepare your piece with the checklist above, and check back shortly.</p>
           </div>
         )
       }
@@ -250,6 +259,7 @@ const toc = [
   </section>
 
   <!-- 8. FAQ -->
+  {faq.length > 0 && (
   <section id="faq" class="scroll-mt-24 border-t border-rule bg-mist" aria-labelledby="faq-title">
     <div class="container-site grid gap-10 py-14 md:py-20 lg:grid-cols-12">
       <div class="lg:col-span-4">
@@ -258,7 +268,7 @@ const toc = [
       </div>
       <div class="divide-y divide-rule border-y border-rule lg:col-span-8">
         {
-          FAQ.map((item) => (
+          faq.map((item) => (
             <details class="group">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-serif text-lg font-semibold text-accent [&::-webkit-details-marker]:hidden">
                 {item.q}
@@ -271,7 +281,7 @@ const toc = [
                   <p>{item.a}</p>
                 ) : (
                   <p class="todo-box" data-todo>
-                    Answer to be confirmed. <span class="font-mono text-xs">TODO(Karim): src/data/submit.ts</span>
+                    Answer to be confirmed. <span class="font-mono text-xs">TODO(Karim): /admin → Site settings → Submit page</span>
                   </p>
                 )}
               </div>
@@ -281,6 +291,8 @@ const toc = [
       </div>
     </div>
   </section>
+
+  )}
 
   <!-- 9. Rights -->
   <section id="rights" class="container-site scroll-mt-24 py-14 md:py-16" aria-labelledby="rights-title">
@@ -295,8 +307,8 @@ const toc = [
         , with credit to the author and a link to the original.
       </p>
       <p class="mt-3 text-sm text-muted">
-        <span class="font-mono text-xs text-ochre-ink" data-todo>TODO(Karim): confirm this wording.</span>
-        <a href="/republishing" class="arrow-link ms-3">Republishing policy</a>
+        {SHOW_TODOS && <span class="me-3 font-mono text-xs text-ochre-ink" data-todo>TODO(Karim): confirm this wording.</span>}
+        <a href="/republishing" class="arrow-link">Republishing policy</a>
       </p>
     </div>
   </section>

@@ -1,5 +1,5 @@
 ---
-import { SOCIAL, isSet } from '../config';
+import { SHOW_TODOS, SOCIAL, isSet } from '../config';
 import { ui } from '../i18n';
 import Icon from './Icon.astro';
 
@@ -11,10 +11,11 @@ interface Props {
 
 const { itemClass = '', size = 20 } = Astro.props;
 
+// Links that aren't set yet are hidden on the public site (greyed out in `npm run dev`).
 const links = [
   { name: 'instagram' as const, url: SOCIAL.instagram, label: ui.social.instagram },
   { name: 'linkedin' as const, url: SOCIAL.linkedin, label: ui.social.linkedin },
-];
+].filter((l) => isSet(l.url) || SHOW_TODOS);
 ---
 
 {
@@ -24,7 +25,7 @@ const links = [
         <Icon name={l.name} size={size} />
       </a>
     ) : (
-      // TODO(Karim): placeholder until the URL is set in src/config.ts.
+      // TODO(Karim): placeholder until the link is set in /admin → Site settings.
       <span class={`${itemClass} opacity-40 cursor-not-allowed`} title={`${l.label}: ${ui.social.notYetSet}`} data-todo>
         <Icon name={l.name} size={size} />
         <span class="sr-only">{`${l.label}: ${ui.social.notYetSet}`}</span>

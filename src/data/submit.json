@@ -1,0 +1,111 @@
+{
+  "who": [
+    "Undergraduate students",
+    "Master's and PhD students",
+    "Teachers and researchers",
+    "Young professionals"
+  ],
+  "why": [
+    {
+      "title": "Get published",
+      "text": "Your work appears under your name, with your bio, on a public research platform."
+    },
+    {
+      "title": "Build a portfolio",
+      "text": "Signed briefs you can cite in applications, CVs and interviews."
+    },
+    {
+      "title": "Reach the right readers",
+      "text": "People interested in Egypt, the MENA region and Europe, on the site and through our Instagram carousels."
+    }
+  ],
+  "formats": [
+    {
+      "name": "Brief",
+      "length": "800–1,500 words",
+      "text": "One question, one clear argument."
+    },
+    {
+      "name": "Analysis",
+      "length": "1,500–3,000 words",
+      "text": "A deeper dive, with sources."
+    },
+    {
+      "name": "Sector note",
+      "length": "Length varies",
+      "text": "The economy, tourism and hospitality, fashion, energy and other sectors."
+    },
+    {
+      "name": "Op-ed / commentary",
+      "length": "600–1,000 words",
+      "text": "A signed argument, written in a measured tone."
+    }
+  ],
+  "topics": [
+    "Egypt",
+    "MENA",
+    "EU–MENA relations",
+    "Economy & markets",
+    "Hospitality & tourism",
+    "Fashion & culture",
+    "Law & institutions"
+  ],
+  "guidelines": [
+    "Original and unpublished work.",
+    "Claims are sourced, with footnotes or links.",
+    "A neutral, analytical tone, with no partisan advocacy.",
+    "Plagiarism is rejected, as is AI-generated text that is not disclosed.",
+    "A plain-English summary of 2–3 sentences.",
+    "A short author bio (2 lines) and, optionally, a photo."
+  ],
+  "steps": [
+    {
+      "title": "Submit via the form",
+      "text": "Send your text and details through the submission form."
+    },
+    {
+      "title": "Editorial review",
+      "text": "An editor reads your piece and checks it against our guidelines."
+    },
+    {
+      "title": "Edits with the author",
+      "text": "We work through edits with you until the piece is ready."
+    },
+    {
+      "title": "Publication",
+      "text": "Your brief goes live on the site and is turned into an Instagram carousel."
+    }
+  ],
+  "responseTime": "",
+  "checklist": [
+    "Title",
+    "A 2–3 sentence summary",
+    "Your text, as a Google Doc, Word or PDF link",
+    "A short bio (2 lines)",
+    "A photo (optional)",
+    "Your institution",
+    "A contact email"
+  ],
+  "faq": [
+    {
+      "question": "Can I submit in French or Arabic?",
+      "answer": ""
+    },
+    {
+      "question": "Do I keep the rights to my work?",
+      "answer": "Yes. You keep the copyright and grant Ceteris a licence to publish your piece. Readers may then republish it under CC BY-ND 4.0, with credit to you."
+    },
+    {
+      "question": "Is it paid?",
+      "answer": ""
+    },
+    {
+      "question": "Can I submit something I wrote for a class?",
+      "answer": ""
+    },
+    {
+      "question": "Can co-authors submit together?",
+      "answer": ""
+    }
+  ]
+}

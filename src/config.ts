@@ -1,19 +1,26 @@
 /**
  * Ceteris site configuration.
  *
- * Every value Karim still has to supply is marked `TODO(Karim)`. A value that is
- * still exactly 'TODO(Karim)' is treated as "not set yet" by the site (see
- * `isSet()` below): links are hidden or replaced by a clear placeholder instead
- * of pointing nowhere. The README lists all of them in one table.
+ * Values Karim can change without touching code (email, links, the Google Form,
+ * the independence statement, home page blocks) live in src/data/settings.json
+ * and can be edited in the admin at /admin → "Site settings". An empty value
+ * means "not set yet": the public site then hides that link or shows a neutral
+ * message, and `npm run dev` shows a dashed TODO box so it is easy to spot.
+ *
+ * Brand colours and technical settings stay in this file.
  */
+import settings from './data/settings.json';
 
-/** The marker used for every value that still has to be provided. */
-export const TODO = 'TODO(Karim)';
-
-/** True once a config value has been filled in (i.e. it is no longer a TODO). */
+/** True once a setting has been filled in. */
 export function isSet(value: string | null | undefined): value is string {
   return typeof value === 'string' && value.trim() !== '' && !value.startsWith('TODO');
 }
+
+/** Show "TODO" placeholders only when running the site locally (npm run dev). */
+export const SHOW_TODOS = Boolean(import.meta.env?.DEV);
+
+// On Netlify, URL is the site's main address (the custom domain once one is added).
+const netlifyUrl = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.URL;
 
 export const SITE = {
   name: 'Ceteris',
@@ -23,10 +30,10 @@ export const SITE = {
     'Ceteris is an independent research hub and advisory practice focused on political and economic risk in Egypt, the wider MENA region and their relationship with the European Union.',
   /**
    * Public URL of the site, without a trailing slash. Used for canonical URLs,
-   * the sitemap, RSS and social cards.
-   * TODO(Karim): replace with the real domain once it is bought, e.g. 'https://www.ceteris.org'.
+   * the sitemap, RSS, share links and social cards. Set "siteUrl" in
+   * settings.json to force one; otherwise Netlify's address is used.
    */
-  url: 'https://ceteris.example',
+  url: (settings.siteUrl || netlifyUrl || 'https://ceteris.example').replace(/\/$/, ''),
   /** Language and text direction of the UI. Arabic later: 'ar' + 'rtl'. */
   lang: 'en',
   dir: 'ltr' as 'ltr' | 'rtl',
@@ -37,35 +44,34 @@ export const SITE = {
 /**
  * Submission form (Google Forms). Use the full form URL ending in /viewform,
  * not a forms.gle short link: the short link cannot be embedded.
- * Example: 'https://docs.google.com/forms/d/e/1FAIpQLS.../viewform'
  */
-export const GOOGLE_FORM_URL = TODO;
+export const GOOGLE_FORM_URL = settings.googleFormUrl;
 
-/**
- * Newsletter sign-up page (Substack, Mailchimp, Buttondown, a Google Form...).
- * The newsletter block sends the visitor there with their email address
- * appended as ?email=... (Substack and Buttondown prefill it).
- */
-export const NEWSLETTER_URL = TODO;
+/** Newsletter sign-up page. The block sends visitors there with ?email=... appended. */
+export const NEWSLETTER_URL = settings.newsletterUrl;
 
 /** Public contact address, shown on the Contact page and in the footer. */
-export const CONTACT_EMAIL = TODO;
+export const CONTACT_EMAIL = settings.contactEmail;
 
-/**
- * Optional second Google Form for advisory/research enquiries.
- * Leave as TODO to use the contact email instead.
- */
-export const ADVISORY_FORM_URL = TODO;
+/** Optional second Google Form for advisory enquiries; otherwise the contact email is used. */
+export const ADVISORY_FORM_URL = settings.advisoryFormUrl;
 
 export const SOCIAL = {
-  instagram: TODO, // e.g. 'https://www.instagram.com/ceteris'
-  linkedin: TODO, // e.g. 'https://www.linkedin.com/company/ceteris'
+  instagram: settings.instagramUrl,
+  linkedin: settings.linkedinUrl,
 };
 
 /** Shown in the footer, on About and at the end of every article. */
-export const INDEPENDENCE_STATEMENT =
-  // TODO(Karim): confirm wording.
-  'Ceteris takes no institutional standpoint. Authors write in a personal capacity.';
+export const INDEPENDENCE_STATEMENT = settings.independenceStatement;
+
+/** Home page: the four value blocks. */
+export const VALUE_BLOCKS: { title: string; text: string }[] = settings.valueBlocks;
+
+/**
+ * Home page "reach" counters. Briefs published and contributors are counted
+ * automatically from the content; these are extra ones. Empty values are hidden.
+ */
+export const REACH_EXTRA: { label: string; value: string }[] = settings.reachExtra;
 
 /**
  * Brand colours. These are the only place colours are defined: the layout turns
@@ -100,45 +106,14 @@ export const COLORS = {
 /**
  * Privacy-friendly analytics, off by default.
  * - 'plausible': set plausibleDomain to your site's domain.
- * - 'vercel': enable Web Analytics in the Vercel dashboard first.
+ * - 'vercel': only if the site is hosted on Vercel with Web Analytics enabled.
  */
 export const ANALYTICS: { provider: 'none' | 'plausible' | 'vercel'; plausibleDomain: string } = {
   provider: 'none',
   plausibleDomain: '',
 };
 
-/** Home page: the four value blocks. TODO(Karim): confirm the four. */
-export const VALUE_BLOCKS = [
-  {
-    title: 'Independent by nature',
-    text: 'Ceteris takes no institutional standpoint. Every brief is signed, and authors write in a personal capacity.',
-  },
-  {
-    title: 'Students and academics',
-    text: 'Briefs are written by students, teachers and researchers. Anyone with a sound argument can submit work.',
-  },
-  {
-    title: 'Egypt, MENA & the EU',
-    text: 'We start with Egypt, widen to the MENA region and follow its relationship with the European Union.',
-  },
-  {
-    title: 'Beyond politics',
-    text: 'Politics and economics first, with sector notes on tourism and hospitality, fashion, energy and more.',
-  },
-];
-
-/**
- * Home page "reach" counters. Briefs published and contributors are counted
- * automatically from the content. Add more here; a value of TODO shows "—".
- */
-export const REACH_EXTRA: { label: string; value: string }[] = [
-  { label: 'Countries covered', value: TODO },
-];
-
-/**
- * Optional link from the footer and the Submit page to the rights page.
- * The licence readers may republish under. TODO(Karim): confirm.
- */
+/** The licence readers may republish Ceteris briefs under. */
 export const REPUBLISHING_LICENCE = {
   name: 'CC BY-ND 4.0',
   url: 'https://creativecommons.org/licenses/by-nd/4.0/',
