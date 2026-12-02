@@ -7,64 +7,76 @@
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-ne { width: 0.5em; height: 0.82em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
+    .hlx { position: relative; display: inline-block; white-space: nowrap; }
+    .hlx-band { position: absolute; left: -0.12em; right: -0.12em; top: 6%; bottom: 2%; background: var(--color-gold, #d9a955); }
+    .hlx-txt { position: relative; display: inline-block; padding: 0 0.12em; margin: 0 -0.12em; color: transparent; background-image: linear-gradient(to right, #13213a 50%, #f4f1ea 50%); background-size: 200% 100%; background-position: 100% 0%; -webkit-background-clip: text; background-clip: text; }
     .confirm-chip { display: inline-block; margin-left: 14px; padding: 4px 10px 3px; border: 2px dashed #B5483B; color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 0.15em; }
-    #booz-band { position: absolute; left: 0; top: 150px; width: 1080px; height: 672px; overflow: hidden; }
-    #booz-photo { position: absolute; left: 0; top: 0; width: 1080px; height: 672px; object-fit: cover; }
-    #booz-band-top { position: absolute; left: 0; right: 0; top: 0; height: 320px; background: linear-gradient(to bottom, #13213a 0%, #13213a 47%, rgba(19, 33, 58, 0) 100%); }
-    #booz-band-fade { position: absolute; left: 0; right: 0; top: 492px; height: 332px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0%, rgba(19, 33, 58, 0.6) 50%, #13213a 100%); }
-    #booz-credit { top: 738px; }
+    .plate { position: absolute; left: 0; top: 0; width: 1080px; height: 780px; overflow: hidden; }
+    .plate img { position: absolute; left: 0; width: 1080px; height: 780px; object-fit: cover; }
+    .plate-bleed { position: absolute; left: 0; top: 0; width: 1080px; height: 782px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.92) 0px, rgba(19, 33, 58, 0.42) 230px, rgba(19, 33, 58, 0.3) 360px, rgba(19, 33, 58, 0.55) 500px, rgba(19, 33, 58, 0.88) 650px, #13213a 780px); }
     #booz-net { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
-    .net-link { stroke: var(--color-gold, #d9a955); stroke-width: 8; stroke-linecap: round; }
-    #booz-arrow { fill: #B5483B; }
-    .booz-card { position: absolute; width: 280px; height: 148px; top: 886px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
-    #booz-flag { left: 92px; outline: 3px solid var(--color-cream, #f4f1ea); }
-    #booz-flag img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    #booz-co { left: 708px; background: var(--color-cream, #f4f1ea); display: flex; align-items: center; justify-content: center; }
-    #booz-co img { height: 124px; width: auto; }
-    #booz-doc { position: absolute; left: 470px; top: 868px; width: 140px; height: 184px; background: var(--color-cream, #f4f1ea); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4); }
-    .doc-bar { position: absolute; left: 18px; height: 8px; background: #c9c3b4; }
-    #booz-strike { position: absolute; left: 430px; top: 952px; width: 220px; height: 16px; background: #B5483B; }
+    .net-link { stroke: var(--color-gold, #d9a955); stroke-width: 6; stroke-linecap: round; }
+    .doc path { fill: none; stroke: var(--color-cream, #f4f1ea); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .doc path.doc-body { fill: #13213a; }
+    #booz-strike { stroke: var(--color-gold, #d9a955); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 212 260; }
+    #booz-arrow { fill: none; stroke: var(--color-gold, #d9a955); stroke-width: 5; stroke-linejoin: round; }
+    .booz-card { position: absolute; top: 886px; width: 280px; height: 148px; }
+    #booz-flagcard { left: 92px; }
+    .flag { display: block; }
+    .flag-stripes rect, .flag-stars use { fill: var(--color-cream, #f4f1ea); }
+    .flag-canton { fill: #13213a; }
+    .flag-frame { fill: none; stroke: var(--color-cream, #f4f1ea); stroke-width: 3; }
+    #booz-co { left: 708px; border: 3px solid var(--color-cream, #f4f1ea); background: #13213a; display: flex; align-items: center; justify-content: center; }
+    #booz-co img { height: 98px; width: auto; }
     #booz-one { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 120px; line-height: 0.95; color: var(--color-gold, #d9a955); }
-    #booz-line { font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.2; color: var(--color-cream, #f4f1ea); margin-top: 16px; }
+    #booz-line { font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.24; color: var(--color-cream, #f4f1ea); margin-top: 16px; }
   </style>
   <div id="root" data-composition-id="booz" data-width="1080" data-height="1920">
-    <div id="booz-band"><img id="booz-photo" class="clip" data-layout-allow-overflow data-start="0" data-duration="6.69" src="assets/footage/booz-building.jpg" alt="Booz Allen Hamilton building" /></div>
-    <div id="booz-band-top"></div>
-    <div id="booz-band-fade"></div>
-    <div id="booz-credit" class="cx-credit">Photo: [credit]</div>
+    <div id="booz-plate" class="plate" data-layout-allow-overflow><img id="booz-photo" class="clip" data-start="0" data-duration="6.69" src="assets/footage/booz-building.jpg" alt="Booz Allen Hamilton building" data-color-grading='{"adjust":{"exposure":-0.12,"contrast":-0.04,"temperature":-0.12,"saturation":-0.38}}' style="top:100px" data-layout-allow-overflow /></div>
+    <div id="booz-bleed" class="plate-bleed"></div>
+    <div id="booz-topfade" style="position:absolute; left:0; top:0; width:1080px; height:300px; background:linear-gradient(to bottom, #13213a 0px, #13213a 106px, rgba(19, 33, 58, 0) 300px)"></div>
     <svg id="booz-net" viewBox="0 0 1080 1920">
-      <line id="booz-link-l" class="net-link" x1="372" y1="960" x2="540" y2="960" />
-      <line id="booz-link-r" class="net-link" x1="540" y1="960" x2="708" y2="960" />
-      <path id="booz-arrow" d="M824 1064 H872 V1134 H902 L848 1200 L794 1134 H824 Z" />
+      <line id="booz-link-l" class="net-link" x1="384" y1="960" x2="540" y2="960" />
+      <line id="booz-link-r" class="net-link" x1="540" y1="960" x2="696" y2="960" />
+      <g id="booz-doc" class="doc">
+        <path class="doc-body" d="M478 878 H572 L602 908 V1042 H478 Z" />
+        <path d="M572 878 V908 H602" />
+        <path d="M498 908 H548 M498 940 H582 M498 962 H582 M498 984 H566" />
+        <path d="M500 1016 c8 -16 14 -16 18 0 s10 10 16 -4 s10 -8 16 4 M552 1024 H582" />
+      </g>
+      <line id="booz-strike" x1="456" y1="1024" x2="624" y2="896" />
+      <path id="booz-arrow" d="M826 1068 H870 V1134 H898 L848 1196 L798 1134 H826 Z" />
     </svg>
-    <div id="booz-flag" class="booz-card"><img src="assets/logos/us-flag.png" alt="Flag of the United States" /></div>
-    <div id="booz-co" class="booz-card"><img src="assets/logos/booz-allen.png" alt="Booz Allen logo" /></div>
-    <div id="booz-doc"><div class="doc-bar" style="top:24px; width:70px; height:12px; background:#13213a"></div><div class="doc-bar" style="top:52px; width:88px"></div><div class="doc-bar" style="top:72px; width:72px"></div><div class="doc-bar" style="top:92px; width:104px"></div><div class="doc-bar" style="top:112px; width:88px"></div><div class="doc-bar" style="top:132px; width:72px"></div><div class="doc-bar" style="top:156px; width:50px"></div></div>
-    <div id="booz-strike" data-layout-allow-occlusion></div>
+    <div id="booz-flagcard" class="booz-card"><svg id="booz-flag" class="flag" viewBox="0 0 280 148" width="280" height="148" aria-label="Flag of the United States"><defs><polygon id="booz-flag-star" points="0,-3.6 0.85,-1.16 3.42,-1.11 1.37,0.44 2.12,2.91 0,1.44 -2.12,2.91 -1.37,0.44 -3.42,-1.11 -0.85,-1.16" /></defs><g class="flag-stripes"><rect x="0" y="0" width="280" height="11.38" /><rect x="0" y="22.77" width="280" height="11.38" /><rect x="0" y="45.54" width="280" height="11.38" /><rect x="0" y="68.31" width="280" height="11.38" /><rect x="0" y="91.08" width="280" height="11.38" /><rect x="0" y="113.85" width="280" height="11.38" /><rect x="0" y="136.62" width="280" height="11.38" /></g><rect class="flag-canton" x="0" y="0" width="112" height="79.69" /><g class="flag-stars"><use href="#booz-flag-star" x="9.33" y="7.97" /><use href="#booz-flag-star" x="28" y="7.97" /><use href="#booz-flag-star" x="46.67" y="7.97" /><use href="#booz-flag-star" x="65.33" y="7.97" /><use href="#booz-flag-star" x="84" y="7.97" /><use href="#booz-flag-star" x="102.67" y="7.97" /><use href="#booz-flag-star" x="18.67" y="15.94" /><use href="#booz-flag-star" x="37.33" y="15.94" /><use href="#booz-flag-star" x="56" y="15.94" /><use href="#booz-flag-star" x="74.67" y="15.94" /><use href="#booz-flag-star" x="93.33" y="15.94" /><use href="#booz-flag-star" x="9.33" y="23.91" /><use href="#booz-flag-star" x="28" y="23.91" /><use href="#booz-flag-star" x="46.67" y="23.91" /><use href="#booz-flag-star" x="65.33" y="23.91" /><use href="#booz-flag-star" x="84" y="23.91" /><use href="#booz-flag-star" x="102.67" y="23.91" /><use href="#booz-flag-star" x="18.67" y="31.88" /><use href="#booz-flag-star" x="37.33" y="31.88" /><use href="#booz-flag-star" x="56" y="31.88" /><use href="#booz-flag-star" x="74.67" y="31.88" /><use href="#booz-flag-star" x="93.33" y="31.88" /><use href="#booz-flag-star" x="9.33" y="39.84" /><use href="#booz-flag-star" x="28" y="39.84" /><use href="#booz-flag-star" x="46.67" y="39.84" /><use href="#booz-flag-star" x="65.33" y="39.84" /><use href="#booz-flag-star" x="84" y="39.84" /><use href="#booz-flag-star" x="102.67" y="39.84" /><use href="#booz-flag-star" x="18.67" y="47.81" /><use href="#booz-flag-star" x="37.33" y="47.81" /><use href="#booz-flag-star" x="56" y="47.81" /><use href="#booz-flag-star" x="74.67" y="47.81" /><use href="#booz-flag-star" x="93.33" y="47.81" /><use href="#booz-flag-star" x="9.33" y="55.78" /><use href="#booz-flag-star" x="28" y="55.78" /><use href="#booz-flag-star" x="46.67" y="55.78" /><use href="#booz-flag-star" x="65.33" y="55.78" /><use href="#booz-flag-star" x="84" y="55.78" /><use href="#booz-flag-star" x="102.67" y="55.78" /><use href="#booz-flag-star" x="18.67" y="63.75" /><use href="#booz-flag-star" x="37.33" y="63.75" /><use href="#booz-flag-star" x="56" y="63.75" /><use href="#booz-flag-star" x="74.67" y="63.75" /><use href="#booz-flag-star" x="93.33" y="63.75" /><use href="#booz-flag-star" x="9.33" y="71.72" /><use href="#booz-flag-star" x="28" y="71.72" /><use href="#booz-flag-star" x="46.67" y="71.72" /><use href="#booz-flag-star" x="65.33" y="71.72" /><use href="#booz-flag-star" x="84" y="71.72" /><use href="#booz-flag-star" x="102.67" y="71.72" /></g><rect class="flag-frame" x="1.5" y="1.5" width="277" height="145" /></svg></div>
+    <div id="booz-co" class="booz-card"><img class="co-logo" src="assets/logos/booz-allen-mono.png" alt="Booz Allen logo" /></div>
     <div class="cx-block">
       <div id="booz-one">One customer.</div>
-      <p id="booz-line"><span id="booz-l1"><span class="cx-w">26</span> <span class="cx-w">Jan</span> <span class="cx-w">2026:</span> <span class="cx-w">US</span> <span class="cx-w">Treasury</span> <span class="cx-w">cancels</span> <span class="cx-w">all</span> <span class="cx-w">Booz</span> <span class="cx-w">Allen</span> <span class="cx-w">contracts</span></span> <span id="booz-l2"><span class="cx-w"><svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg></span> <span class="cx-w cx-gold">shares</span> <span class="cx-w cx-gold">fall</span> <span class="cx-w cx-gold">sharply</span></span></p>
+      <p id="booz-line"><span id="booz-l1"><span class="cx-w">26</span> <span class="cx-w">Jan</span> <span class="cx-w">2026:</span> <span class="cx-w">US</span> <span class="cx-w">Treasury</span> <span class="cx-w hlx" id="booz1-hl1"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>cancels all</span></span> <span class="cx-w">Booz</span> <span class="cx-w">Allen</span> <span class="cx-w">contracts</span></span> <span id="booz-l2"><span class="cx-w"><svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg></span> <span class="cx-w hlx" id="booz2-hl1"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>shares fall sharply</span></span></span></p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#booz-photo", { scale: 1.0 }, { scale: 1.06, duration: 6.69, ease: "none" }, 0);
-    tl.fromTo(["#booz-flag", "#booz-co"], { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)", stagger: 0.12 }, 0.15);
+    tl.fromTo(["#booz-flagcard", "#booz-co"], { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)", stagger: 0.12 }, 0.15);
     // "depend on one customer": the contract joins them.
     tl.fromTo("#booz-link-l", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.51);
     tl.fromTo("#booz-link-r", { scaleX: 0, transformOrigin: "100% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.51);
     tl.fromTo("#booz-doc", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.81);
     tl.fromTo("#booz-one", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.91);
     tl.fromTo("#booz-l1 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 2.91);
-    // "cancelled": the contract is struck and the link snaps.
-    tl.fromTo("#booz-strike", { scaleX: 0, rotation: -28, transformOrigin: "0% 50%" }, { scaleX: 1, rotation: -28, duration: 0.25, ease: "power3.out" }, 3.65);
-    tl.to("#booz-link-l", { rotation: 14, stroke: "#B5483B", opacity: 0.7, duration: 0.4, ease: "power2.in" }, 3.8);
-    tl.to("#booz-link-r", { rotation: -14, stroke: "#B5483B", opacity: 0.7, duration: 0.4, ease: "power2.in" }, 3.8);
-    tl.to("#booz-doc", { opacity: 0.55, duration: 0.4 }, 3.85);
+    // "cancelled": the contract is struck out and the links break.
+    tl.fromTo("#booz-strike", { strokeDashoffset: 230 }, { strokeDashoffset: 0, duration: 0.3, ease: "power3.out" }, 3.65);
+    tl.fromTo("#booz1-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 3.7);
+    tl.fromTo("#booz1-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.4, ease: "power2.inOut" }, 3.7);
+    tl.to("#booz-link-l", { rotation: 14, stroke: "#6F6F6F", duration: 0.4, ease: "power2.in" }, 3.8);
+    tl.to("#booz-link-r", { rotation: -14, stroke: "#6F6F6F", duration: 0.4, ease: "power2.in" }, 3.8);
+    tl.to("#booz-doc", { opacity: 0.5, duration: 0.4 }, 3.85);
     // "shares fall sharply"
     tl.fromTo("#booz-arrow", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 5.39);
-    tl.to("#booz-co", { opacity: 0.55, y: 22, duration: 0.45, ease: "power2.in" }, 5.39);
+    tl.to("#booz-co", { opacity: 0.5, y: 22, duration: 0.45, ease: "power2.in" }, 5.39);
     tl.fromTo("#booz-l2 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 5.39);
+    tl.fromTo("#booz2-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 5.64);
+    tl.fromTo("#booz2-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.4, ease: "power2.inOut" }, 5.64);
     window.__timelines["booz"] = tl;
   </script>
 </template>

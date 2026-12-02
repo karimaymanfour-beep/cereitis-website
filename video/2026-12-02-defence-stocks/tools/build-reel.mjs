@@ -41,7 +41,7 @@ const BRIEF = {
 };
 // Figures from the brief's body, used in graphics (Rheinmetall Q3 2026 statement, brief source [3]).
 const FACTS = { backlogPrev: "€56.7bn", backlogNow: "€78bn", backlogPrevDate: "Sep 2025", backlogNowDate: "Sep 2026" };
-const plain = (m) => m.replace(/\[\[|\]\]|\{\{|\}\}|\*\*/g, "");
+const plain = (m) => m.replace(/\[\[|\]\]|\{\{|\}\}|\*\*|==/g, "");
 function same(key, ...parts) {
   const got = parts.map(plain).join(" ").replace(/\s+/g, " ").trim();
   if (got !== BRIEF[key]) throw new Error(`Text drift in ${key}:\n  brief: ${BRIEF[key]}\n  reel:  ${got}`);
@@ -102,25 +102,34 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const NE = `<svg class="glyph glyph-ne" viewBox="0 0 60 100" aria-label="≠"><rect x="4" y="33" width="52" height="11" /><rect x="4" y="56" width="52" height="11" /><path d="M39 14 L49 19 L21 86 L11 81 Z" /></svg>`;
 const ARROW = `<svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg>`;
 const glyph = (s) => s.replace(/≠/g, NE).replace(/→/g, ARROW);
-// Words arrive one by one; **bold** runs are gold.
-function words(markup) {
+// Words arrive one by one; **bold** runs are gold; ==phrase== gets the gold highlight band
+// (the brand's cx-hl), id'd `${pfx}-hl1`, `-hl2`… so it can sweep in on the spoken word.
+// One copy of the words: a gold band sweeps in under them while their colour wipes from cream
+// to navy in step (background-clip: text), so the band and the colour move together.
+const hl = (id, text) => `<span class="cx-w hlx" id="${id}"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>${esc(text)}</span></span>`;
+function words(markup, pfx = "w") {
   const out = [];
-  const re = /\*\*(.+?)\*\*|(\S+)/g;
-  let m;
+  const re = /==(.+?)==|\*\*(.+?)\*\*|(\S+)/g;
+  let m, k = 0;
   while ((m = re.exec(markup))) {
-    if (m[1]) out.push(...m[1].split(" ").map((w) => `<span class="cx-w cx-gold">${glyph(esc(w))}</span>`));
-    else out.push(`<span class="cx-w">${glyph(esc(m[2]))}</span>`);
+    if (m[1]) out.push(hl(`${pfx}-hl${++k}`, m[1]));
+    else if (m[2]) out.push(...m[2].split(" ").map((w) => `<span class="cx-w cx-gold">${glyph(esc(w))}</span>`));
+    else out.push(`<span class="cx-w">${glyph(esc(m[3]))}</span>`);
   }
   return out.join(" ");
 }
+const sweep = (id, t0) => `tl.fromTo("#${id} .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, ${r2(t0)});
+    tl.fromTo("#${id} .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.4, ease: "power2.inOut" }, ${r2(t0)});`;
 const wordsIn = (sel, t0) => `tl.fromTo("${sel} .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, ${r2(t0)});`;
 const fadeIn = (sel, t0, d = 0.3) => `tl.fromTo(${JSON.stringify(sel)}, { opacity: 0 }, { opacity: 1, duration: ${d}, ease: "power2.out" }, ${r2(t0)});`;
 const blurIn = (sel, t0) => `tl.fromTo(${JSON.stringify(sel)}, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, ${r2(t0)});`;
-const credit = (id, text) => `<div id="${id}-credit" class="cx-credit">${esc(text)}</div>`;
 const chip = (id) => `<span id="${id}" class="confirm-chip">To confirm</span>`;
 const GLYPH_CSS = `    .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-ne { width: 0.5em; height: 0.82em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
+    .hlx { position: relative; display: inline-block; white-space: nowrap; }
+    .hlx-band { position: absolute; left: -0.12em; right: -0.12em; top: 6%; bottom: 2%; background: var(--color-gold, #d9a955); }
+    .hlx-txt { position: relative; display: inline-block; padding: 0 0.12em; margin: 0 -0.12em; color: transparent; background-image: linear-gradient(to right, #13213a 50%, #f4f1ea 50%); background-size: 200% 100%; background-position: 100% 0%; -webkit-background-clip: text; background-clip: text; }
     .confirm-chip { display: inline-block; margin-left: 14px; padding: 4px 10px 3px; border: 2px dashed ${BRICK}; color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 0.15em; }`;
 function scene({ id, style = "", body, js }) {
   return `<template>
@@ -144,7 +153,20 @@ ${body}
 `;
 }
 const shot = (id, file, alt, start, dur) => `<img id="${id}" class="clip" data-start="${start}" data-duration="${dur}" src="assets/footage/${file}" alt="${esc(alt)}" />`;
-const topShade = (id) => `<div id="${id}-topshade" style="position:absolute; left:0; right:0; top:0; height:560px; background:linear-gradient(to bottom, rgba(19,33,58,0.85) 0%, rgba(19,33,58,0.74) 32%, rgba(19,33,58,0.6) 52%, rgba(19,33,58,0.28) 74%, rgba(19,33,58,0) 100%)"></div>`;
+// Photos sit in a 1080 × 780 band at the top of their beat and bleed into the navy below.
+// The grade (cooler, darker, less saturated, so they sit in the palette) is a HyperFrames
+// media treatment; the fade is the brand's navy fade. Credits are on the end card.
+const GRADING = JSON.stringify({ adjust: { exposure: -0.12, contrast: -0.04, temperature: -0.12, saturation: -0.38 } });
+const PLATE_H = 780;
+const plate = (id, file, alt, dur, shift = 0) => `<div id="${id}-plate" class="plate" data-layout-allow-overflow><img id="${id}-photo" class="clip" data-start="0" data-duration="${dur}" src="assets/footage/${file}" alt="${esc(alt)}" data-color-grading='${GRADING}' style="top:${shift}px" data-layout-allow-overflow /></div>
+    <div id="${id}-bleed" class="plate-bleed"></div>${shift ? `
+    <div id="${id}-topfade" style="position:absolute; left:0; top:0; width:1080px; height:${shift + 200}px; background:linear-gradient(to bottom, #13213a 0px, #13213a ${shift + 6}px, rgba(19, 33, 58, 0) ${shift + 200}px)"></div>` : ""}`;
+const plateJs = (id, dur) => `tl.fromTo("#${id}-photo", { scale: 1.0 }, { scale: 1.06, duration: ${dur}, ease: "none" }, 0);`;
+const PLATE_CSS = `    .plate { position: absolute; left: 0; top: 0; width: 1080px; height: ${PLATE_H}px; overflow: hidden; }
+    .plate img { position: absolute; left: 0; width: 1080px; height: ${PLATE_H}px; object-fit: cover; }
+    .plate-bleed { position: absolute; left: 0; top: 0; width: 1080px; height: ${PLATE_H + 2}px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.92) 0px, rgba(19, 33, 58, 0.42) 230px, rgba(19, 33, 58, 0.3) 360px, rgba(19, 33, 58, 0.55) 500px, rgba(19, 33, 58, 0.88) 650px, #13213a ${PLATE_H}px); }`;
+// One-colour logos (tools/make-logos.py): cream marks, no tiles.
+const logo = (file, alt) => `<img class="co-logo" src="assets/logos/${file}" alt="${esc(alt)}" />`;
 const files = {};
 
 // ───────────────────────────── price charts ─────────────────────────────
@@ -166,7 +188,7 @@ const pct = (a, b) => ((b / a - 1) * 100).toFixed(1);
 const money = (cur, v) => cur + Math.round(v).toLocaleString("en-GB");
 const D0 = day("2026-01-01"), D1 = day("2026-12-02");
 // The plot leaves the right edge free for the price axis and the price tags, as trading screens do.
-const BOX = { x0: 72, x1: 876, y0: 640, y1: 1060 };
+const BOX = { x0: 72, x1: 876, y0: 830, y1: 1200 };
 const TAG_W = 122;
 function niceTicks(a, b, n = 5) {
   const raw = (b - a) / n, mag = 10 ** Math.floor(Math.log10(raw));
@@ -256,12 +278,10 @@ const CHART_CSS = `    .chart { position: absolute; inset: 0; }
     .chart-tag.is-peak text { fill: var(--color-cream, #f4f1ea); }
     .chart-placeholder { position: absolute; left: 80px; right: 80px; top: ${(BOX.y0 + BOX.y1) / 2 - 34}px; padding: 14px 10px 12px; text-align: center; border: 3px dashed ${BRICK}; background: rgba(19, 33, 58, 0.8); color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }
     .chart-source { position: absolute; left: 72px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.78); }
-    .co-head { position: absolute; left: 72px; top: 364px; display: flex; align-items: center; gap: 26px; }
-    .co-logo { flex: none; width: 96px; height: 96px; }
-    .co-logo.is-tile { background: #ffffff; border-radius: 14px; object-fit: contain; }
-    .co-logo.is-round { border-radius: 50%; box-shadow: 0 0 0 3px var(--color-cream, #f4f1ea); }
+    .co-head { position: absolute; left: 72px; top: 548px; display: flex; align-items: center; gap: 26px; }
+    .co-logo { flex: none; height: 92px; width: auto; }
     .co-name { font-family: "Anton", sans-serif; font-size: 84px; line-height: 1; color: var(--color-cream, #f4f1ea); text-transform: uppercase; }
-    .co-sub { position: absolute; left: 72px; top: 478px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; color: rgba(244, 241, 234, 0.82); }
+    .co-sub { position: absolute; left: 72px; top: 662px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; color: rgba(244, 241, 234, 0.82); }
     .facts { position: absolute; left: 72px; right: 72px; bottom: 340px; }
     .fact { font-family: "Tinos", "Times New Roman", serif; font-size: 48px; line-height: 1.2; color: var(--color-cream, #f4f1ea); margin-top: 14px; }
     .fact .cx-gold { font-weight: 700; }`;
@@ -279,7 +299,6 @@ const CHART_CSS = `    .chart { position: absolute; inset: 0; }
       ${shot("hook-ticker", "placeholder-ticker.jpg", "Exchange ticker board", 0, S.hook.dur)}
     </div>
     <div class="cx-fade-bottom is-tall"></div>
-    ${credit("hook", "Footage: [credit]")}
     <div class="cx-block">
       <h1 class="cx-anton"><span id="hook-a">Are defence stocks</span><span id="hook-b">a cheat code</span><span id="hook-c">for investors?</span></h1>
     </div>`,
@@ -292,14 +311,14 @@ const CHART_CSS = `    .chart { position: absolute; inset: 0; }
 
 // ───────────────────────────── 2 · THE CASE: bars ─────────────────────────────
 {
-  same("nato", "NATO allies: **5% of GDP** by 2035");
+  same("nato", "NATO allies: ==5% of GDP== by 2035");
   same("bars", "European defence stocks +450% vs MSCI Europe +40%");
   same("barsLabel", BRIEF.barsLabel);
-  const BASE = 1270, MAXH = 600, W = 300;
+  const BASE = 1270, MAXH = 450, W = 300;
   const hDef = MAXH, hMsci = Math.round((40 / 450) * MAXH);
   files.case = scene({
     id: "case",
-    style: `    #case-nato { position: absolute; left: 72px; right: 72px; top: 370px; font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 66px; line-height: 1.04; color: var(--color-cream, #f4f1ea); }
+    style: `    #case-nato { position: absolute; left: 72px; right: 72px; top: 520px; font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 66px; line-height: 1.04; color: var(--color-cream, #f4f1ea); }
     .bar { position: absolute; width: ${W}px; bottom: ${1920 - BASE}px; }
     #case-bar-def { left: 150px; height: ${hDef}px; background: var(--color-gold, #d9a955); }
     #case-bar-msci { left: 630px; height: ${hMsci}px; background: var(--color-cream, #f4f1ea); }
@@ -310,8 +329,10 @@ const CHART_CSS = `    .chart { position: absolute; inset: 0; }
     #case-name-def { left: 130px; }
     #case-name-msci { left: 610px; }
     #case-base { position: absolute; left: 72px; right: 72px; top: ${BASE}px; height: 3px; background: rgba(244, 241, 234, 0.45); }
+${PLATE_CSS}
     #case-label { position: absolute; left: 72px; right: 72px; top: ${BASE + 120}px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 30px; color: rgba(244, 241, 234, 0.8); }`,
-    body: `    <div id="case-nato">NATO allies: <span class="cx-gold">5% of GDP</span> by 2035</div>
+    body: `    ${plate("case", "nato-hall.jpg", "NATO council hall", S.case.dur)}
+    <div id="case-nato">${words("NATO allies: ==5% of GDP== by 2035", "case")}</div>
     <div id="case-bar-def" class="bar"></div>
     <div id="case-bar-msci" class="bar"></div>
     <div id="case-base"></div>
@@ -320,7 +341,9 @@ const CHART_CSS = `    .chart { position: absolute; inset: 0; }
     <div id="case-name-def" class="bar-name">European defence stocks</div>
     <div id="case-name-msci" class="bar-name">MSCI Europe</div>
     <div id="case-label">${esc(BRIEF.barsLabel)}</div>`,
-    js: `${blurIn("#case-nato", T.nato)}
+    js: `${plateJs("case", S.case.dur)}
+    ${blurIn("#case-nato", T.nato)}
+    ${sweep("case-hl1", V.cas + at(2, "5"))}
     ${fadeIn(["#case-base", "#case-name-def", "#case-name-msci", "#case-label"], T.bars - 0.2)}
     tl.fromTo("#case-bar-def", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: ${r2(T.bars450 - T.bars)}, ease: "power2.inOut" }, ${T.bars});
     tl.fromTo("#case-bar-msci", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.6, ease: "power3.out" }, ${r2(T.bars + 0.3)});
@@ -334,9 +357,9 @@ const CHECKS = [];
 const RHM = loadPrices("rheinmetall-xetra-2026.csv");
 const LMT = loadPrices("lockheed-nyse-2026.csv");
 {
-  same("rhm1", "Backlog: **€78bn** (record)");
-  same("rhm2", "2026 sales outlook **cut twice**");
-  same("rhm3", "Shares **about −60%** from January peak");
+  same("rhm1", "Backlog: ==€78bn== (record)");
+  same("rhm2", "2026 sales outlook ==cut twice==");
+  same("rhm3", "Shares ==about −60%== from January peak");
   const data = RHM;
   let confirmed = false;
   if (data) {
@@ -354,34 +377,32 @@ const LMT = loadPrices("lockheed-nyse-2026.csv");
     // The brief's three markers (sources [4] [5] [7]).
     markers: [{ date: "2026-03-11", label: "11 Mar", note: "2026 guidance" }, { date: "2026-08-06", label: "6 Aug", note: "1st outlook cut" }, { date: "2026-11-05", label: "5 Nov", note: "2nd outlook cut" }],
   });
-  // The hall photo fills the frame for the name, then dims behind the chart.
-  const tDim = 1.1, tDraw = 1.5;
+  const tDraw = 0.45;
   files.rheinmetall = scene({
     id: "rheinmetall",
     style: `${CHART_CSS}
-    #rhm-dim { position: absolute; inset: 0; background: #13213a; }`,
-    body: `    <div class="cx-push" id="rhm-push" data-layout-allow-overflow>${shot("rhm-photo", "rheinmetall-hall.jpg", "Rheinmetall hall", 0, S.rheinmetall.dur)}</div>
-    <div id="rhm-dim"></div>
-    ${topShade("rhm")}
-    ${credit("rhm", "Photo: [credit]")}
-    <div id="rhm-head" class="co-head"><img class="co-logo is-tile" src="assets/logos/rheinmetall.png" alt="Rheinmetall logo" /><div id="rhm-name" class="co-name">Rheinmetall</div></div>
+${PLATE_CSS}`,
+    body: `    ${plate("rhm", "rheinmetall-hall.jpg", "Rheinmetall hall", S.rheinmetall.dur)}
+    <div id="rhm-head" class="co-head">${logo("rheinmetall-mono.png", "Rheinmetall logo")}<div id="rhm-name" class="co-name">Rheinmetall</div></div>
     <div id="rhm-sub" class="co-sub">Share price, 2026</div>
     ${chart.html}
     <div class="facts">
-      <p id="rhm-f1" class="fact">${words("Backlog: **€78bn** (record)")}</p>
-      <p id="rhm-f2" class="fact">${words("2026 sales outlook **cut twice**")}</p>
-      <p id="rhm-f3" class="fact">${words("Shares **about −60%** from January peak")}${confirmed ? "" : chip("rhm-chip")}</p>
+      <p id="rhm-f1" class="fact">${words("Backlog: ==€78bn== (record)", "rhm1")}</p>
+      <p id="rhm-f2" class="fact">${words("2026 sales outlook ==cut twice==", "rhm2")}</p>
+      <p id="rhm-f3" class="fact">${words("Shares ==about −60%== from January peak", "rhm3")}${confirmed ? "" : chip("rhm-chip")}</p>
     </div>`,
-    js: `tl.fromTo("#rhm-push", { scale: 1.0 }, { scale: 1.07, duration: ${S.rheinmetall.dur}, ease: "none" }, 0);
-    tl.fromTo("#rhm-dim", { opacity: 0.22 }, { opacity: 0.86, duration: 0.5, ease: "power2.inOut" }, ${tDim});
+    js: `${plateJs("rhm", S.rheinmetall.dur)}
     ${blurIn("#rhm-head", 0.05)}
-    ${fadeIn("#rhm-sub", tDim + 0.3)}
-    ${chart.js(tDraw, 1.3)}
+    ${fadeIn("#rhm-sub", 0.25)}
+    ${chart.js(tDraw, 1.5)}
     ${fadeIn(chart.markerIds[0], tDraw + 0.35)}
     ${wordsIn("#rhm-f1", T.rhmBacklog)}
+    ${sweep("rhm1-hl1", T.rhmBacklog + 0.3)}
     ${wordsIn("#rhm-f2", T.rhmCuts)}
+    ${sweep("rhm2-hl1", V.rhm + at(3, "cuts"))}
     ${fadeIn(chart.markerIds.slice(1), T.rhmCuts + 0.15)}
     ${wordsIn("#rhm-f3", T.rhmDrop)}
+    ${sweep("rhm3-hl1", V.rhm + at(3, "60"))}
     ${chart.drop(T.rhmDrop + 0.1)}
     ${confirmed ? "" : fadeIn("#rhm-chip", T.rhmDrop + 0.5)}`,
   });
@@ -389,9 +410,9 @@ const LMT = loadPrices("lockheed-nyse-2026.csv");
 
 // ───────────────────────────── 4 · LOCKHEED MARTIN ─────────────────────────────
 {
-  same("lmt1", "Peak: **$692** (2 March)");
-  same("lmt2", "Q1 results below forecasts");
-  same("lmt3", "**4 Nov: −6.5%** after the US midterms");
+  same("lmt1", "Peak: ==$692== (2 March)");
+  same("lmt2", "Q1 results ==below forecasts==");
+  same("lmt3", "==4 Nov: −6.5%== after the US midterms");
   const data = LMT;
   let confirmed = false, peakNote = "2026 peak";
   if (data) {
@@ -410,90 +431,108 @@ const LMT = loadPrices("lockheed-nyse-2026.csv");
   });
   files.lockheed = scene({
     id: "lockheed",
-    style: CHART_CSS,
-    body: `    <div id="lmt-head" class="co-head"><img class="co-logo is-round" src="assets/logos/lockheed-martin.png" alt="Lockheed Martin logo" /><div id="lmt-name" class="co-name">Lockheed Martin</div></div>
+    style: `${CHART_CSS}
+${PLATE_CSS}`,
+    body: `    ${plate("lmt", "lockheed-sign.jpg", "Lockheed Martin Aeronautics sign", S.lockheed.dur)}
+    <div id="lmt-head" class="co-head">${logo("lockheed-martin-mono.png", "Lockheed Martin logo")}<div id="lmt-name" class="co-name">Lockheed Martin</div></div>
     <div id="lmt-sub" class="co-sub">Share price, 2026</div>
     ${chart.html}
     <div class="facts">
-      <p id="lmt-f1" class="fact">${words("Peak: **$692** (2 March)")}${confirmed ? "" : chip("lmt-chip")}</p>
-      <p id="lmt-f2" class="fact">${words("Q1 results below forecasts")}</p>
-      <p id="lmt-f3" class="fact">${words("**4 Nov: −6.5%** after the US midterms")}</p>
+      <p id="lmt-f1" class="fact">${words("Peak: ==$692== (2 March)", "lmt1")}${confirmed ? "" : chip("lmt-chip")}</p>
+      <p id="lmt-f2" class="fact">${words("Q1 results ==below forecasts==", "lmt2")}</p>
+      <p id="lmt-f3" class="fact">${words("==4 Nov: −6.5%== after the US midterms", "lmt3")}</p>
     </div>`,
-    js: `${blurIn("#lmt-head", 0.05)}
+    js: `${plateJs("lmt", S.lockheed.dur)}
+    ${blurIn("#lmt-head", 0.05)}
     ${fadeIn("#lmt-sub", 0.2)}
     ${chart.js(0.25, 1.4)}
     ${fadeIn(chart.markerIds[0], T.lmtPeak)}
     ${wordsIn("#lmt-f1", T.lmtPeak + 0.05)}
+    ${sweep("lmt1-hl1", T.lmtPeak + 0.35)}
     ${confirmed ? "" : fadeIn("#lmt-chip", T.lmtPeak + 0.4)}
     ${wordsIn("#lmt-f2", T.lmtQ1)}
+    ${sweep("lmt2-hl1", V.lmt + at(4, "missed"))}
     ${fadeIn(chart.markerIds[1], T.lmtNov)}
-    ${wordsIn("#lmt-f3", T.lmtNov + 0.05)}`,
+    ${wordsIn("#lmt-f3", T.lmtNov + 0.05)}
+    ${sweep("lmt3-hl1", T.lmtNov + 0.4)}`,
   });
 }
 
 // ───────────────────────────── 5 · BOOZ ALLEN HAMILTON ─────────────────────────────
+// The US flag, one colour: 13 stripes, 50 stars, cream on navy.
+function flagSvg(id, w, h) {
+  const sh = h / 13, cw = r2(w * 0.4), ch = r2(sh * 7);
+  const star = (R) => Array.from({ length: 10 }, (_, k) => { const a = (-90 + k * 36) * Math.PI / 180, r = k % 2 ? R * 0.4 : R; return `${r2(r * Math.cos(a))},${r2(r * Math.sin(a))}`; }).join(" ");
+  const stripes = [0, 2, 4, 6, 8, 10, 12].map((i) => `<rect x="0" y="${r2(i * sh)}" width="${w}" height="${r2(sh)}" />`).join("");
+  const stars = [];
+  for (let r = 0; r < 9; r++) for (let c = 0; c < (r % 2 ? 5 : 6); c++) stars.push(`<use href="#${id}-star" x="${r2((cw * ((r % 2 ? 2 : 1) + c * 2)) / 12)}" y="${r2((ch * (r + 1)) / 10)}" />`);
+  return `<svg id="${id}" class="flag" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-label="Flag of the United States"><defs><polygon id="${id}-star" points="${star(3.6)}" /></defs><g class="flag-stripes">${stripes}</g><rect class="flag-canton" x="0" y="0" width="${cw}" height="${ch}" /><g class="flag-stars">${stars.join("")}</g><rect class="flag-frame" x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" /></svg>`;
+}
 {
   same("booz1", BRIEF.booz1);
-  const before = "26 Jan 2026: US Treasury cancels all Booz Allen contracts", after = "→ **shares fall sharply**";
+  const before = "26 Jan 2026: US Treasury ==cancels all== Booz Allen contracts", after = "→ ==shares fall sharply==";
   same("booz2", before, after);
   // The building across the top; below it the customer (the US flag) and the contractor (the
-  // Booz Allen logo), joined by a contract that snaps.
-  // The band starts below the tag and the Seal, so the building's lettering stays clear of them.
-  const NY = 960, TX = 232, BX = 848, CW = 280, CH = 148, BAND = 672, BTOP = 150;
+  // Booz Allen logo), joined by a contract that is struck out. All one-colour line work.
+  const NY = 960, TX = 232, BX = 848, CW = 280, CH = 148;
+  const D = { x0: 478, y0: NY - 82, x1: 602, y1: NY + 82, fold: 30 };
   files.booz = scene({
     id: "booz",
-    style: `    #booz-band { position: absolute; left: 0; top: ${BTOP}px; width: 1080px; height: ${BAND}px; overflow: hidden; }
-    #booz-photo { position: absolute; left: 0; top: 0; width: 1080px; height: ${BAND}px; object-fit: cover; }
-    #booz-band-top { position: absolute; left: 0; right: 0; top: 0; height: ${BTOP + 170}px; background: linear-gradient(to bottom, #13213a 0%, #13213a ${Math.round((BTOP / (BTOP + 170)) * 100)}%, rgba(19, 33, 58, 0) 100%); }
-    #booz-band-fade { position: absolute; left: 0; right: 0; top: ${BTOP + BAND - 330}px; height: 332px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0%, rgba(19, 33, 58, 0.6) 50%, #13213a 100%); }
-    #booz-credit { top: ${BTOP + BAND - 84}px; }
+    style: `${PLATE_CSS}
     #booz-net { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
-    .net-link { stroke: var(--color-gold, #d9a955); stroke-width: 8; stroke-linecap: round; }
-    #booz-arrow { fill: ${BRICK}; }
-    .booz-card { position: absolute; width: ${CW}px; height: ${CH}px; top: ${NY - CH / 2}px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
-    #booz-flag { left: ${TX - CW / 2}px; outline: 3px solid var(--color-cream, #f4f1ea); }
-    #booz-flag img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    #booz-co { left: ${BX - CW / 2}px; background: var(--color-cream, #f4f1ea); display: flex; align-items: center; justify-content: center; }
-    #booz-co img { height: 124px; width: auto; }
-    #booz-doc { position: absolute; left: ${540 - 70}px; top: ${NY - 92}px; width: 140px; height: 184px; background: var(--color-cream, #f4f1ea); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4); }
-    .doc-bar { position: absolute; left: 18px; height: 8px; background: #c9c3b4; }
-    #booz-strike { position: absolute; left: ${540 - 110}px; top: ${NY - 8}px; width: 220px; height: 16px; background: ${BRICK}; }
+    .net-link { stroke: var(--color-gold, #d9a955); stroke-width: 6; stroke-linecap: round; }
+    .doc path { fill: none; stroke: var(--color-cream, #f4f1ea); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .doc path.doc-body { fill: #13213a; }
+    #booz-strike { stroke: var(--color-gold, #d9a955); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 212 260; }
+    #booz-arrow { fill: none; stroke: var(--color-gold, #d9a955); stroke-width: 5; stroke-linejoin: round; }
+    .booz-card { position: absolute; top: ${NY - CH / 2}px; width: ${CW}px; height: ${CH}px; }
+    #booz-flagcard { left: ${TX - CW / 2}px; }
+    .flag { display: block; }
+    .flag-stripes rect, .flag-stars use { fill: var(--color-cream, #f4f1ea); }
+    .flag-canton { fill: #13213a; }
+    .flag-frame { fill: none; stroke: var(--color-cream, #f4f1ea); stroke-width: 3; }
+    #booz-co { left: ${BX - CW / 2}px; border: 3px solid var(--color-cream, #f4f1ea); background: #13213a; display: flex; align-items: center; justify-content: center; }
+    #booz-co img { height: 98px; width: auto; }
     #booz-one { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 120px; line-height: 0.95; color: var(--color-gold, #d9a955); }
-    #booz-line { font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.2; color: var(--color-cream, #f4f1ea); margin-top: 16px; }`,
-    body: `    <div id="booz-band"><img id="booz-photo" class="clip" data-layout-allow-overflow data-start="0" data-duration="${S.booz.dur}" src="assets/footage/booz-building.jpg" alt="Booz Allen Hamilton building" /></div>
-    <div id="booz-band-top"></div>
-    <div id="booz-band-fade"></div>
-    ${credit("booz", "Photo: [credit]")}
+    #booz-line { font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.24; color: var(--color-cream, #f4f1ea); margin-top: 16px; }`,
+    body: `    ${plate("booz", "booz-building.jpg", "Booz Allen Hamilton building", S.booz.dur, 100)}
     <svg id="booz-net" viewBox="0 0 1080 1920">
-      <line id="booz-link-l" class="net-link" x1="${TX + CW / 2}" y1="${NY}" x2="540" y2="${NY}" />
-      <line id="booz-link-r" class="net-link" x1="540" y1="${NY}" x2="${BX - CW / 2}" y2="${NY}" />
-      <path id="booz-arrow" d="M${BX - 24} ${NY + CH / 2 + 30} H${BX + 24} V${NY + CH / 2 + 100} H${BX + 54} L${BX} ${NY + CH / 2 + 166} L${BX - 54} ${NY + CH / 2 + 100} H${BX - 24} Z" />
+      <line id="booz-link-l" class="net-link" x1="${TX + CW / 2 + 12}" y1="${NY}" x2="540" y2="${NY}" />
+      <line id="booz-link-r" class="net-link" x1="540" y1="${NY}" x2="${BX - CW / 2 - 12}" y2="${NY}" />
+      <g id="booz-doc" class="doc">
+        <path class="doc-body" d="M${D.x0} ${D.y0} H${D.x1 - D.fold} L${D.x1} ${D.y0 + D.fold} V${D.y1} H${D.x0} Z" />
+        <path d="M${D.x1 - D.fold} ${D.y0} V${D.y0 + D.fold} H${D.x1}" />
+        <path d="M${D.x0 + 20} ${D.y0 + 30} H${D.x0 + 70} M${D.x0 + 20} ${D.y0 + 62} H${D.x1 - 20} M${D.x0 + 20} ${D.y0 + 84} H${D.x1 - 20} M${D.x0 + 20} ${D.y0 + 106} H${D.x1 - 36}" />
+        <path d="M${D.x0 + 22} ${D.y1 - 26} c8 -16 14 -16 18 0 s10 10 16 -4 s10 -8 16 4 M${D.x0 + 74} ${D.y1 - 18} H${D.x1 - 20}" />
+      </g>
+      <line id="booz-strike" x1="${540 - 84}" y1="${NY + 64}" x2="${540 + 84}" y2="${NY - 64}" />
+      <path id="booz-arrow" d="M${BX - 22} ${NY + CH / 2 + 34} H${BX + 22} V${NY + CH / 2 + 100} H${BX + 50} L${BX} ${NY + CH / 2 + 162} L${BX - 50} ${NY + CH / 2 + 100} H${BX - 22} Z" />
     </svg>
-    <div id="booz-flag" class="booz-card"><img src="assets/logos/us-flag.png" alt="Flag of the United States" /></div>
-    <div id="booz-co" class="booz-card"><img src="assets/logos/booz-allen.png" alt="Booz Allen logo" /></div>
-    <div id="booz-doc">${[24, 52, 72, 92, 112, 132, 156].map((y, i) => `<div class="doc-bar" style="top:${y}px; width:${i === 0 ? 70 : i === 6 ? 50 : 104 - (i % 3) * 16}px${i === 0 ? "; height:12px; background:#13213a" : ""}"></div>`).join("")}</div>
-    <div id="booz-strike" data-layout-allow-occlusion></div>
+    <div id="booz-flagcard" class="booz-card">${flagSvg("booz-flag", CW, CH)}</div>
+    <div id="booz-co" class="booz-card">${logo("booz-allen-mono.png", "Booz Allen logo")}</div>
     <div class="cx-block">
       <div id="booz-one">${esc(BRIEF.booz1)}</div>
-      <p id="booz-line"><span id="booz-l1">${words(before)}</span> <span id="booz-l2">${words(after)}</span></p>
+      <p id="booz-line"><span id="booz-l1">${words(before, "booz1")}</span> <span id="booz-l2">${words(after, "booz2")}</span></p>
     </div>`,
-    js: `tl.fromTo("#booz-photo", { scale: 1.0 }, { scale: 1.06, duration: ${S.booz.dur}, ease: "none" }, 0);
-    tl.fromTo(["#booz-flag", "#booz-co"], { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)", stagger: 0.12 }, 0.15);
+    js: `${plateJs("booz", S.booz.dur)}
+    tl.fromTo(["#booz-flagcard", "#booz-co"], { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)", stagger: 0.12 }, 0.15);
     // "depend on one customer": the contract joins them.
     tl.fromTo("#booz-link-l", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, ${r2(T.boozOne - 0.4)});
     tl.fromTo("#booz-link-r", { scaleX: 0, transformOrigin: "100% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, ${r2(T.boozOne - 0.4)});
     tl.fromTo("#booz-doc", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ${r2(T.boozOne - 0.1)});
     ${blurIn("#booz-one", T.boozOne)}
     ${wordsIn("#booz-l1", T.boozWhen)}
-    // "cancelled": the contract is struck and the link snaps.
-    tl.fromTo("#booz-strike", { scaleX: 0, rotation: -28, transformOrigin: "0% 50%" }, { scaleX: 1, rotation: -28, duration: 0.25, ease: "power3.out" }, ${T.boozStrike});
-    tl.to("#booz-link-l", { rotation: 14, stroke: "${BRICK}", opacity: 0.7, duration: 0.4, ease: "power2.in" }, ${r2(T.boozStrike + 0.15)});
-    tl.to("#booz-link-r", { rotation: -14, stroke: "${BRICK}", opacity: 0.7, duration: 0.4, ease: "power2.in" }, ${r2(T.boozStrike + 0.15)});
-    tl.to("#booz-doc", { opacity: 0.55, duration: 0.4 }, ${r2(T.boozStrike + 0.2)});
+    // "cancelled": the contract is struck out and the links break.
+    tl.fromTo("#booz-strike", { strokeDashoffset: 230 }, { strokeDashoffset: 0, duration: 0.3, ease: "power3.out" }, ${T.boozStrike});
+    ${sweep("booz1-hl1", T.boozStrike + 0.05)}
+    tl.to("#booz-link-l", { rotation: 14, stroke: "#6F6F6F", duration: 0.4, ease: "power2.in" }, ${r2(T.boozStrike + 0.15)});
+    tl.to("#booz-link-r", { rotation: -14, stroke: "#6F6F6F", duration: 0.4, ease: "power2.in" }, ${r2(T.boozStrike + 0.15)});
+    tl.to("#booz-doc", { opacity: 0.5, duration: 0.4 }, ${r2(T.boozStrike + 0.2)});
     // "shares fall sharply"
     tl.fromTo("#booz-arrow", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ${T.boozFall});
-    tl.to("#booz-co", { opacity: 0.55, y: 22, duration: 0.45, ease: "power2.in" }, ${T.boozFall});
-    ${wordsIn("#booz-l2", T.boozFall)}`,
+    tl.to("#booz-co", { opacity: 0.5, y: 22, duration: 0.45, ease: "power2.in" }, ${T.boozFall});
+    ${wordsIn("#booz-l2", T.boozFall)}
+    ${sweep("booz2-hl1", T.boozFall + 0.25)}`,
   });
 }
 
@@ -501,7 +540,8 @@ const LMT = loadPrices("lockheed-nyse-2026.csv");
 {
   const steps = ["Budget", "Contract", "Delivery", "Revenue"];
   same("flow", steps.join(" → "));
-  same("flowSmall", BRIEF.flowSmall);
+  const FLOW_SMALL = "Prices also move on ==elections, peace talks and expectations==";
+  same("flowSmall", FLOW_SMALL);
   const times = [T.fBudget, T.fContract, T.fDelivery, T.fRevenue];
   files.flow = scene({
     id: "flow",
@@ -512,10 +552,11 @@ const LMT = loadPrices("lockheed-nyse-2026.csv");
     body: `    <div id="flow-stack">
       ${steps.map((s, i) => `<div id="flow-box-${i}" class="flow-box">${s}</div>${i < 3 ? `<svg id="flow-arrow-${i}" class="flow-arrow" viewBox="0 0 60 70"><path d="M22 0 H38 V44 H56 L30 70 L4 44 H22 Z" /></svg>` : ""}`).join("\n      ")}
     </div>
-    <p id="flow-small" class="cx-serif">${words(BRIEF.flowSmall)}</p>`,
+    <p id="flow-small" class="cx-serif">${words(FLOW_SMALL, "flow")}</p>`,
     js: `${fadeIn(["#flow-box-0", "#flow-box-1", "#flow-box-2", "#flow-box-3", "#flow-arrow-0", "#flow-arrow-1", "#flow-arrow-2"], 0.0, 0.3)}
     ${times.map((tt, i) => `tl.fromTo("#flow-box-${i}", { backgroundColor: "rgba(217,169,85,0)", color: "rgba(244,241,234,0.55)", borderColor: "rgba(244,241,234,0.45)" }, { backgroundColor: "rgba(217,169,85,1)", color: "#13213A", borderColor: "#D9A955", duration: 0.3, ease: "power2.out" }, ${r2(tt)});${i < 3 ? `\n    tl.fromTo("#flow-arrow-${i}", { fill: "rgba(244,241,234,0.45)" }, { fill: "#D9A955", duration: 0.25 }, ${r2(tt + 0.15)});` : ""}`).join("\n    ")}
-    ${wordsIn("#flow-small", T.fSmall)}`,
+    ${wordsIn("#flow-small", T.fSmall)}
+    ${sweep("flow-hl1", V.flow + at(6, "elections"))}`,
   });
 }
 
@@ -553,7 +594,7 @@ const LMT = loadPrices("lockheed-nyse-2026.csv");
     .end-blab { position: absolute; top: ${BASE + 18}px; width: 220px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; color: rgba(244, 241, 234, 0.8); }
     .end-base { position: absolute; top: ${BASE}px; height: 3px; background: rgba(244, 241, 234, 0.45); }
     #end-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
-    #end-pline { fill: none; stroke: ${BRICK}; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+    #end-pline { fill: none; stroke: var(--color-cream, #f4f1ea); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
     .end-dot { fill: var(--color-cream, #f4f1ea); stroke: #13213a; stroke-width: 3; }
     .end-val { position: absolute; font-family: "Anton", sans-serif; font-size: 54px; line-height: 1; color: var(--color-cream, #f4f1ea); }
     #end-ne { position: absolute; left: 510px; top: 840px; width: 60px; font-size: 120px; line-height: 1; color: var(--color-gold, #d9a955); text-align: center; }
@@ -619,7 +660,7 @@ const LMT = loadPrices("lockheed-nyse-2026.csv");
     <div id="ec-small" class="cx-serif">
       <p id="ec-sources">${esc(BRIEF.sources)}</p>
       <p id="ec-date">${esc(BRIEF.dateLine)}</p>
-      <p id="ec-credits">Photos and footage: [credits]</p>
+      <p id="ec-credits">Photos: [credits]</p>
     </div>`,
     js: `tl.fromTo("#ec-ground", { backgroundColor: "#13213A" }, { backgroundColor: "#F4F1EA", duration: 0.4, ease: "power2.inOut" }, 0);
     ${blurIn("#ec-logo", 0.2)}

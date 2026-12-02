@@ -7,6 +7,9 @@
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-ne { width: 0.5em; height: 0.82em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
+    .hlx { position: relative; display: inline-block; white-space: nowrap; }
+    .hlx-band { position: absolute; left: -0.12em; right: -0.12em; top: 6%; bottom: 2%; background: var(--color-gold, #d9a955); }
+    .hlx-txt { position: relative; display: inline-block; padding: 0 0.12em; margin: 0 -0.12em; color: transparent; background-image: linear-gradient(to right, #13213a 50%, #f4f1ea 50%); background-size: 200% 100%; background-position: 100% 0%; -webkit-background-clip: text; background-clip: text; }
     .confirm-chip { display: inline-block; margin-left: 14px; padding: 4px 10px 3px; border: 2px dashed #B5483B; color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 0.15em; }
     #flow-stack { position: absolute; left: 190px; right: 190px; top: 380px; display: flex; flex-direction: column; align-items: center; }
     .flow-box { width: 100%; height: 132px; border: 4px solid rgba(244, 241, 234, 0.45); display: flex; align-items: center; justify-content: center; font-family: "Anton", sans-serif; font-size: 72px; text-transform: uppercase; color: rgba(244, 241, 234, 0.55); }
@@ -20,7 +23,7 @@
       <div id="flow-box-2" class="flow-box">Delivery</div><svg id="flow-arrow-2" class="flow-arrow" viewBox="0 0 60 70"><path d="M22 0 H38 V44 H56 L30 70 L4 44 H22 Z" /></svg>
       <div id="flow-box-3" class="flow-box">Revenue</div>
     </div>
-    <p id="flow-small" class="cx-serif"><span class="cx-w">Prices</span> <span class="cx-w">also</span> <span class="cx-w">move</span> <span class="cx-w">on</span> <span class="cx-w">elections,</span> <span class="cx-w">peace</span> <span class="cx-w">talks</span> <span class="cx-w">and</span> <span class="cx-w">expectations</span></p>
+    <p id="flow-small" class="cx-serif"><span class="cx-w">Prices</span> <span class="cx-w">also</span> <span class="cx-w">move</span> <span class="cx-w">on</span> <span class="cx-w hlx" id="flow-hl1"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>elections, peace talks and expectations</span></span></p>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -33,6 +36,8 @@
     tl.fromTo("#flow-arrow-2", { fill: "rgba(244,241,234,0.45)" }, { fill: "#D9A955", duration: 0.25 }, 2.39);
     tl.fromTo("#flow-box-3", { backgroundColor: "rgba(217,169,85,0)", color: "rgba(244,241,234,0.55)", borderColor: "rgba(244,241,234,0.45)" }, { backgroundColor: "rgba(217,169,85,1)", color: "#13213A", borderColor: "#D9A955", duration: 0.3, ease: "power2.out" }, 2.74);
     tl.fromTo("#flow-small .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 2.92);
+    tl.fromTo("#flow-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 3.66);
+    tl.fromTo("#flow-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.4, ease: "power2.inOut" }, 3.66);
     window.__timelines["flow"] = tl;
   </script>
 </template>

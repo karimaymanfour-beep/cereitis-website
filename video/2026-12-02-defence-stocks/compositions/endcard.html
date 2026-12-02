@@ -7,6 +7,9 @@
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-ne { width: 0.5em; height: 0.82em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
+    .hlx { position: relative; display: inline-block; white-space: nowrap; }
+    .hlx-band { position: absolute; left: -0.12em; right: -0.12em; top: 6%; bottom: 2%; background: var(--color-gold, #d9a955); }
+    .hlx-txt { position: relative; display: inline-block; padding: 0 0.12em; margin: 0 -0.12em; color: transparent; background-image: linear-gradient(to right, #13213a 50%, #f4f1ea 50%); background-size: 200% 100%; background-position: 100% 0%; -webkit-background-clip: text; background-clip: text; }
     .confirm-chip { display: inline-block; margin-left: 14px; padding: 4px 10px 3px; border: 2px dashed #B5483B; color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 0.15em; }
     #ec-ground { position: absolute; inset: 0; background: var(--color-cream, #f4f1ea); }
     #ec-stack { position: absolute; left: 72px; right: 72px; top: 560px; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--color-navy, #13213a); }
@@ -31,7 +34,7 @@
     <div id="ec-small" class="cx-serif">
       <p id="ec-sources">Sources: NATO, Rheinmetall, Reuters, Axios, exchange data</p>
       <p id="ec-date">Data as of 2 December 2026</p>
-      <p id="ec-credits">Photos and footage: [credits]</p>
+      <p id="ec-credits">Photos: [credits]</p>
     </div>
   </div>
   <script>

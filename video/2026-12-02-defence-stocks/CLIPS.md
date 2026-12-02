@@ -1,9 +1,13 @@
 # Clip list: "Are defence stocks a cheat code for investors?"
 
-Test cut 3, 44.2 s, 1080 × 1920, 30 fps. Three pictures in all: the hook shot (still a
-placeholder), the Rheinmetall hall and the Booz Allen building. Everything else is drawn from
-the brief's figures and the price data: the bars, both price charts, the flag-and-logo
-diagram, the flow, the demand-versus-price ending and the end card.
+Test cut 4, 44.2 s, 1080 × 1920, 30 fps. Every beat is drawn from the brief's figures and the
+price data: the bars, both price charts, the flag-and-logo diagram, the flow, the
+demand-versus-price ending and the end card. Four photos sit behind them as bands across the
+top of their beats, fading into the navy; the hook shot is still a placeholder.
+
+Look: one colour throughout. The logos are cream marks (no tiles), the flag is drawn in cream
+on navy, the contract is a cream outline, and the key words and figures get the brand's gold
+highlight band, swept in on the spoken word.
 
 ## Price data
 
@@ -23,42 +27,56 @@ What the data says about the brief's figures (both TO CONFIRM chips are gone):
 | Rheinmetall 5 Nov "closed 13% lower" (editor's note, Reuters) | −16.1% close to close (€1,003.40 → €841.50) | **Doesn't match.** Not on screen: the marker says only "2nd outlook cut". Worth checking with Reuters before quoting it in the caption |
 | Rheinmetall 11 Mar "fell over 7%" | −8.0% close to close | Consistent |
 
-## Pictures (two or three a reel)
+## Photos
 
-| Beat | Time | Picture | Treatment | On-screen credit | Licence to confirm |
-| --- | --- | --- | --- | --- | --- |
-| Hook | 0–2.9 s | Exchange ticker board: **placeholder, still needed** | Full frame, slow push | `Footage: [credit]` | Stock licence |
-| Rheinmetall | 11.3–18.8 s | Rheinmetall hall with the company banner and a vehicle on display (supplied) | Full frame for the name, then dimmed behind the chart | `Photo: [credit]` | **Credit and licence needed** |
-| Booz Allen | 25.5–32.2 s | Booz Allen Hamilton building with its lettering (supplied) | Band across the top, fading into navy | `Photo: [credit]` | **Credit and licence needed** |
+Each is a 1080 × 780 band at the top of its beat, graded cooler, darker and less saturated
+(a HyperFrames media treatment) and faded into the navy. There are no credits on the beats any
+more, as asked: they move to the end card's "Photos:" line, which needs filling in.
 
-The brief asks for no weapons in the footage and no vehicles "in combat or on exercises". The
-hall photo shows a vehicle standing on display, not in use. Worth a look before posting.
+| Beat | Time | Photo | Credit (end card) | Licence to confirm |
+| --- | --- | --- | --- | --- |
+| Hook | 0–2.9 s | Exchange ticker board: **placeholder, still needed**, full frame | — | Stock licence |
+| The case | 2.9–11.3 s | NATO council hall (supplied) | **needed** | **needed** |
+| Rheinmetall | 11.3–18.8 s | Rheinmetall hall with the company banner and a vehicle on display (supplied) | **needed** | **needed** |
+| Lockheed Martin | 18.8–25.5 s | Lockheed Martin Aeronautics sign (supplied) | **needed** | **needed** |
+| Booz Allen | 25.5–32.2 s | Booz Allen Hamilton building with its lettering (supplied) | **needed** | **needed** |
 
-Both photos are git-ignored (licensed, public repository). To rebuild them in a new session,
+Against the brief:
+
+- The NATO hall shows NATO emblems, a row of flags and the leaders at the table. All three are
+  on the brief's list of things never to use. It is kept as supplied; the lower half, where
+  the table is, fades into the navy.
+- The hall photo shows a vehicle standing on display, not in use. The brief asks for no weapons
+  and no vehicles "in combat or on exercises".
+- With the hook shot, that is five pictures, above the two or three a reel the house rule
+  allows. The photos only sit behind drawn beats, but the hook shot could go: a drawn hook
+  would bring it to four.
+
+All photos are git-ignored (licensed, public repository). To rebuild them in a new session,
 re-upload and run `tools/prepare-photos.sh` (arguments in the script).
 
 ## Logos and the flag
 
-| Beat | What | Where |
-| --- | --- | --- |
-| Rheinmetall | Rheinmetall logo (official file, supplied) | White tile beside the name |
-| Lockheed Martin | Lockheed Martin logo (official file, supplied) | Round badge beside the name |
-| Booz Allen | Booz Allen logo (official file, supplied) | Cream card: the contractor in the diagram |
-| Booz Allen | US flag | The customer in the diagram, in place of the "US Treasury" label, as asked. **The brief's list of things never to use includes flags.** The on-screen line still names the US Treasury |
+| Beat | What |
+| --- | --- |
+| Rheinmetall | Rheinmetall mark in cream beside the name (the official file, recoloured; the dark-blue half at 72%) |
+| Lockheed Martin | Lockheed Martin star in cream beside the name (the official file, recoloured, without the blue disc) |
+| Booz Allen | Booz Allen wordmark in cream inside a cream outline box: the contractor in the diagram |
+| Booz Allen | The US flag, drawn in cream on navy (13 stripes, 50 stars): the customer in the diagram, in place of the "US Treasury" label, as asked. **The brief's list of things never to use includes flags.** The on-screen line still names the US Treasury |
 
 Each logo appears on its own beat only. NATO, Reuters, MSCI and the exchanges stay as text.
-The files are git-ignored too.
+`tools/make-logos.py` makes the cream versions from the official files (git-ignored too).
 
 ## Made in the project
 
 | Beat | Time | What | Source on screen |
 | --- | --- | --- | --- |
-| The case | 2.9–11.3 s | "NATO allies: 5% of GDP by 2035"; two bars to scale, European defence stocks +450% vs MSCI Europe +40% | `Feb 2022 – Apr 2026, Reuters` |
-| Rheinmetall | 11.3–18.8 s | 2026 closes with a price axis and gridlines; markers on 11 Mar (2026 guidance), 6 Aug (1st outlook cut) and 5 Nov (2nd outlook cut); the latest close tagged €766; on "down about sixty percent" a dashed line runs from the €1,920 January peak to the axis | `Xetra daily closes to 1 Dec, via Yahoo Finance` |
-| Lockheed Martin | 18.8–25.5 s | 2026 closes with a price axis; markers on 2 Mar (intraday high $692) and 4 Nov (after the midterms); latest close tagged $599 | `NYSE daily closes to 1 Dec, via Yahoo Finance` |
-| Booz Allen | 25.5–32.2 s | The flag and the Booz Allen card joined by a contract; on "cancelled" the contract is struck and the link snaps red; on "shares fell sharply" the Booz Allen card drops and dims, and a red arrow falls | — |
+| The case | 2.9–11.3 s | Over the NATO hall: "NATO allies: 5% of GDP by 2035" (5% of GDP highlighted); two bars to scale, European defence stocks +450% vs MSCI Europe +40% | `Feb 2022 – Apr 2026, Reuters` |
+| Rheinmetall | 11.3–18.8 s | Under the hall photo: the cream mark and name, then 2026 closes with a price axis and gridlines; markers on 11 Mar (2026 guidance), 6 Aug (1st outlook cut) and 5 Nov (2nd outlook cut); the latest close tagged €766; on "down about sixty percent" a dashed line runs from the €1,920 January peak to the axis | `Xetra daily closes to 1 Dec, via Yahoo Finance` |
+| Lockheed Martin | 18.8–25.5 s | Under the sign photo: the cream star and name, then 2026 closes with a price axis; markers on 2 Mar (intraday high $692) and 4 Nov (after the midterms); latest close tagged $599 | `NYSE daily closes to 1 Dec, via Yahoo Finance` |
+| Booz Allen | 25.5–32.2 s | Under the building: the flag and the Booz Allen box joined by gold links and an outline contract; on "cancelled" a gold line strikes the contract out and the links break and turn grey; on "shares fell sharply" the Booz Allen box drops and dims and an outline arrow falls | — |
 | Flow | 32.2–38.3 s | Budget → Contract → Delivery → Revenue, each box lighting on the spoken word; the elections line after | — |
-| Ending | 38.3–41.2 s | Drawn, no footage. "Demand": Rheinmetall's order backlog, €56.7bn (Sep 2025) and €78bn (Sep 2026), from the brief's source [3]. "Share price": Rheinmetall's 2026 closes, €1,920 to €766. A ≠ between them, then "Strong demand ≠ a rising share price." | `Sources: Rheinmetall; Xetra closes to 1 Dec via Yahoo Finance` |
+| Ending | 38.3–41.2 s | Drawn, no footage. "Demand": Rheinmetall's order backlog, €56.7bn (Sep 2025) and €78bn (Sep 2026), from the brief's source [3]. "Share price": Rheinmetall's 2026 closes as a cream line, €1,920 to €766. A ≠ between them, then "Strong demand ≠ a rising share price." | `Sources: Rheinmetall; Xetra closes to 1 Dec via Yahoo Finance` |
 | End card | 41.2–44.2 s | Seal, sign-off, "Not investment advice", sources, "Data as of 2 December 2026" | — |
 
 ## Voiceover
@@ -75,7 +93,7 @@ in the caption.
 ## Still to add
 
 - The hook shot: an exchange ticker board (licensed stock).
-- Credits and licences for the two photos.
+- Credits and licences for the four photos (they go on the end card).
 - Music: licensed, instrumental, tense but sober (nothing that sounds like a war film).
 
 ## The brief's checks before posting
