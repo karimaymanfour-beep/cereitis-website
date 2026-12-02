@@ -13,56 +13,89 @@
     .chart-linewrap { position: absolute; inset: 0; }
     .chart-line { fill: none; stroke: #D9A955; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
     .chart-line.is-sketch { stroke: #8a8f98; stroke-dasharray: 14 12; }
+    .chart-grid { stroke: rgba(244, 241, 234, 0.16); stroke-width: 2; }
     .chart-axis { stroke: rgba(244, 241, 234, 0.45); stroke-width: 2; }
-    .chart-m { fill: rgba(244, 241, 234, 0.7); font-family: "Tinos", "Times New Roman", serif; font-size: 28px; text-anchor: middle; }
-    .chart-y { fill: rgba(244, 241, 234, 0.7); font-family: "Tinos", "Times New Roman", serif; font-size: 26px; }
+    .chart-m { fill: rgba(244, 241, 234, 0.75); font-family: "Tinos", "Times New Roman", serif; font-size: 28px; text-anchor: middle; }
+    .chart-y { fill: rgba(244, 241, 234, 0.75); font-family: "Tinos", "Times New Roman", serif; font-size: 28px; }
     .chart-mk line { stroke: rgba(244, 241, 234, 0.55); stroke-width: 2; stroke-dasharray: 4 6; }
     .chart-mk circle { fill: #D9A955; stroke: #13213a; stroke-width: 3; }
-    .chart-mk text.mk-note { font-weight: 400; font-style: italic; letter-spacing: 0; fill: rgba(244, 241, 234, 0.85); }
+    .chart-mk text.mk-note { font-weight: 400; font-style: italic; letter-spacing: 0; fill: rgba(244, 241, 234, 0.88); }
     .chart-mk text { fill: var(--color-cream, #f4f1ea); font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.06em; }
+    .chart-ref { stroke: rgba(244, 241, 234, 0.75); stroke-width: 2; stroke-dasharray: 8 8; }
+    .chart-dot { fill: var(--color-cream, #f4f1ea); stroke: #13213a; stroke-width: 3; }
+    .chart-tag rect { fill: #D9A955; }
+    .chart-tag text { fill: #13213a; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; text-anchor: middle; }
+    .chart-tag.is-peak rect { fill: #13213a; stroke: var(--color-cream, #f4f1ea); stroke-width: 2; }
+    .chart-tag.is-peak text { fill: var(--color-cream, #f4f1ea); }
     .chart-placeholder { position: absolute; left: 80px; right: 80px; top: 816px; padding: 14px 10px 12px; text-align: center; border: 3px dashed #B5483B; background: rgba(19, 33, 58, 0.8); color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }
-    .chart-source { position: absolute; left: 72px; top: 1126px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.75); }
-    .co-name { position: absolute; left: 72px; top: 372px; font-family: "Anton", sans-serif; font-size: 84px; line-height: 1; color: var(--color-cream, #f4f1ea); text-transform: uppercase; }
-    .co-sub { position: absolute; left: 72px; top: 470px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; color: rgba(244, 241, 234, 0.8); }
+    .chart-source { position: absolute; left: 72px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.78); }
+    .co-head { position: absolute; left: 72px; top: 364px; display: flex; align-items: center; gap: 26px; }
+    .co-logo { flex: none; width: 96px; height: 96px; }
+    .co-logo.is-tile { background: #ffffff; border-radius: 14px; object-fit: contain; }
+    .co-logo.is-round { border-radius: 50%; box-shadow: 0 0 0 3px var(--color-cream, #f4f1ea); }
+    .co-name { font-family: "Anton", sans-serif; font-size: 84px; line-height: 1; color: var(--color-cream, #f4f1ea); text-transform: uppercase; }
+    .co-sub { position: absolute; left: 72px; top: 478px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; color: rgba(244, 241, 234, 0.82); }
     .facts { position: absolute; left: 72px; right: 72px; bottom: 340px; }
     .fact { font-family: "Tinos", "Times New Roman", serif; font-size: 48px; line-height: 1.2; color: var(--color-cream, #f4f1ea); margin-top: 14px; }
     .fact .cx-gold { font-weight: 700; }
+    #rhm-dim { position: absolute; inset: 0; background: #13213a; }
   </style>
   <div id="root" data-composition-id="rheinmetall" data-width="1080" data-height="1920">
-    <!-- Rheinmetall's logo goes here if an official file is supplied (its own beat only). -->
-    <div id="rhm-name" class="co-name">Rheinmetall</div>
+    <div class="cx-push" id="rhm-push" data-layout-allow-overflow><img id="rhm-photo" class="clip" data-start="0" data-duration="7.5" src="assets/footage/rheinmetall-hall.jpg" alt="Rheinmetall hall" /></div>
+    <div id="rhm-dim"></div>
+    <div id="rhm-topshade" style="position:absolute; left:0; right:0; top:0; height:560px; background:linear-gradient(to bottom, rgba(19,33,58,0.85) 0%, rgba(19,33,58,0.74) 32%, rgba(19,33,58,0.6) 52%, rgba(19,33,58,0.28) 74%, rgba(19,33,58,0) 100%)"></div>
+    <div id="rhm-credit" class="cx-credit">Photo: [credit]</div>
+    <div id="rhm-head" class="co-head"><img class="co-logo is-tile" src="assets/logos/rheinmetall.png" alt="Rheinmetall logo" /><div id="rhm-name" class="co-name">Rheinmetall</div></div>
     <div id="rhm-sub" class="co-sub">Share price, 2026</div>
     <div id="rhm-chart" class="chart">
-      <div id="rhm-linewrap" class="chart-linewrap"><svg viewBox="0 0 1080 1920" class="chart-svg"><path class="chart-line is-sketch" d="M98.65,757.6L146.36,640L276.25,698.8L278.9,732.4L668.56,824.8L671.21,858.4L909.78,908.8L912.43,976L981.35,984.4" /></svg></div>
-      <svg viewBox="0 0 1080 1920" class="chart-svg">
-        <line class="chart-axis" x1="96" y1="1060" x2="984" y2="1060" />
-        <text class="chart-m" x="96" y="1100">Jan</text><text class="chart-m" x="252.39" y="1100">Mar</text><text class="chart-m" x="414.09" y="1100">May</text><text class="chart-m" x="575.79" y="1100">Jul</text><text class="chart-m" x="740.13" y="1100">Sep</text><text class="chart-m" x="901.83" y="1100">Nov</text>
-        
-        <g id="rhm-mk0" class="chart-mk"><line x1="278.9" y1="610" x2="278.9" y2="1060" /><circle cx="278.9" cy="732.4" r="9" /><text x="278.9" y="566" text-anchor="middle">11 Mar</text><text class="mk-note" x="278.9" y="598" text-anchor="middle">2026 guidance</text></g>
-        <g id="rhm-mk1" class="chart-mk"><line x1="671.21" y1="610" x2="671.21" y2="1060" /><circle cx="671.21" cy="858.4" r="9" /><text x="671.21" y="566" text-anchor="middle">6 Aug</text><text class="mk-note" x="671.21" y="598" text-anchor="middle">1st outlook cut</text></g>
-        <g id="rhm-mk2" class="chart-mk"><line x1="912.43" y1="610" x2="912.43" y2="1060" /><circle cx="912.43" cy="976" r="9" /><text x="912.43" y="566" text-anchor="middle">5 Nov</text><text class="mk-note" x="912.43" y="598" text-anchor="middle">2nd cut · −13%</text></g>
+      <svg id="rhm-back" viewBox="0 0 1080 1920" class="chart-svg">
+        <line class="chart-grid" x1="72" y1="923.51" x2="876" y2="923.51" /><text class="chart-y" x="892" y="933.51">€1,000</text>
+        <line class="chart-grid" x1="72" y1="780.84" x2="876" y2="780.84" /><text class="chart-y" x="892" y="790.84">€1,500</text>
+        <line class="chart-axis" x1="72" y1="1060" x2="876" y2="1060" />
+        <text class="chart-m" x="105.6" y="1100">Jan</text><text class="chart-m" x="247.2" y="1100">Mar</text><text class="chart-m" x="393.6" y="1100">May</text><text class="chart-m" x="540" y="1100">Jul</text><text class="chart-m" x="688.8" y="1100">Sep</text><text class="chart-m" x="835.2" y="1100">Nov</text>
       </svg>
-      <div id="rhm-placeholder" class="chart-placeholder">Placeholder sketch · awaiting Xetra data</div>
-      <div id="rhm-source" class="chart-source">Source: Deutsche Börse (Xetra), daily closes</div>
+      <div id="rhm-linewrap" class="chart-linewrap"><svg viewBox="0 0 1080 1920" class="chart-svg">
+        <defs><linearGradient id="rhm-grad" x1="0" y1="640" x2="0" y2="1060" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D9A955" stop-opacity="0.32" /><stop offset="1" stop-color="#D9A955" stop-opacity="0" /></linearGradient></defs>
+        <path class="chart-area" d="M74.4,751.74L81.6,708.94L84,712.22L86.4,688.11L88.8,680.69L91.2,666.71L98.4,669.56L100.8,665.57L103.2,666.99L105.6,662.85L108,666.14L115.2,661L117.6,664.14L120,679.98L122.4,697.95L124.8,686.68L132,697.81L134.4,680.97L136.8,682.4L139.2,696.53L141.6,700.52L148.8,715.5L151.2,706.51L153.6,729.62L156,760.58L158.4,751.03L165.6,738.33L168,744.03L170.4,754.59L172.8,758.16L175.2,749.74L182.4,746.6L184.8,749.03L187.2,725.49L189.6,711.36L192,712.36L199.2,723.35L201.6,716.78L204,728.91L206.4,731.19L208.8,734.19L216,744.46L218.4,758.02L220.8,741.32L223.2,767.43L225.6,754.45L232.8,745.18L235.2,737.19L237.6,774.99L240,766.43L242.4,754.45L249.6,745.32L252,742.32L254.4,750.74L256.8,766.58L259.2,779.99L266.4,785.69L268.8,788.98L271.2,784.7L273.6,799.11L276,815.23L283.2,806.67L285.6,796.68L288,757.59L290.4,760.73L302.4,772L304.8,758.59L307.2,766.52L309.6,791.17L316.8,782.16L319.2,784.67L321.6,776.51L324,781.64L326.4,782.21L333.6,787.75L336,800.53L338.4,802.87L340.8,807.38L343.2,832.43L350.4,824.84L352.8,825.59L355.2,827.07L357.6,821.99L367.2,812.74L369.6,799.28L372,797.51L374.4,826.04L376.8,861.2L384,870.55L386.4,877.29L388.8,888.82L391.2,882.65L393.6,889.27L400.8,874.44L403.2,864.45L405.6,856.86L408,863.76L410.4,858.68L417.6,854.01L420,855.83L422.4,857.09L424.8,842.48L427.2,839.8L434.4,864.45L436.8,869.3L439.2,866.33L441.6,869.24L444,863.65L451.2,866.5L453.6,864.39L456,867.24L458.4,860.74L460.8,864.85L468,880.66L470.4,881.97L472.8,874.95L475.2,872.55L477.6,865.7L484.8,869.47L487.2,875.98L489.6,938.07L492,938.07L494.4,938.75L501.6,931.82L504,926.23L506.4,909.08L508.8,890.7L511.2,896.86L518.4,886.42L520.8,891.67L523.2,906.74L525.6,919.75L528,925.8L535.2,929.45L537.6,929.25L540,930.33L542.4,933.82L544.8,928.02L552,926.28L554.4,924.83L556.8,921.29L559.2,918.66L561.6,912.79L568.8,909.08L571.2,898.75L573.6,879.74L576,883.68L578.4,883.57L585.6,873.58L588,866.22L590.4,866.27L592.8,878.14L595.2,881.74L602.4,882.94L604.8,882.94L607.2,875.52L609.6,876.55L612,865.88L619.2,862.45L621.6,862.51L624,872.5L626.4,877.23L628.8,879.17L636,887.79L638.4,889.79L640.8,883.91L643.2,874.09L645.6,879.4L652.8,891.9L655.2,900.74L657.6,897.72L660,903.48L662.4,913.81L669.6,917.58L672,908.73L674.4,919.98L676.8,918.83L679.2,926.2L686.4,924.46L688.8,915.35L691.2,919.8L693.6,918.89L696,920.15L703.2,920.49L705.6,925.97L708,916.38L710.4,926.37L712.8,928.54L720,933.13L722.4,934.81L724.8,935.96L727.2,938.98L729.6,935.81L736.8,929.16L739.2,936.93L741.6,944.57L744,942.09L746.4,940.89L753.6,934.3L756,936.81L758.4,928.28L760.8,916.1L763.2,897.78L770.4,906.45L772.8,908.11L775.2,917.81L777.6,919.23L780,918.09L787.2,913.76L789.6,916.32L792,920.09L794.4,909.76L796.8,912.79L804,923.51L806.4,922.14L808.8,922.54L811.2,968.74L813.6,976.96L820.8,967.63L823.2,965.37L825.6,982.27L828,988.4L830.4,990.43L837.6,989.23L840,991.74L842.4,996.5L844.8,1001.81L847.2,1011L854.4,1001.93L856.8,999.27L859.2,998.9L861.6,990.37L864,983.12L871.2,987.89L873.6,990.23L873.6,1060L74.4,1060Z" fill="url(#rhm-grad)" />
+        <path class="chart-line" d="M74.4,751.74L81.6,708.94L84,712.22L86.4,688.11L88.8,680.69L91.2,666.71L98.4,669.56L100.8,665.57L103.2,666.99L105.6,662.85L108,666.14L115.2,661L117.6,664.14L120,679.98L122.4,697.95L124.8,686.68L132,697.81L134.4,680.97L136.8,682.4L139.2,696.53L141.6,700.52L148.8,715.5L151.2,706.51L153.6,729.62L156,760.58L158.4,751.03L165.6,738.33L168,744.03L170.4,754.59L172.8,758.16L175.2,749.74L182.4,746.6L184.8,749.03L187.2,725.49L189.6,711.36L192,712.36L199.2,723.35L201.6,716.78L204,728.91L206.4,731.19L208.8,734.19L216,744.46L218.4,758.02L220.8,741.32L223.2,767.43L225.6,754.45L232.8,745.18L235.2,737.19L237.6,774.99L240,766.43L242.4,754.45L249.6,745.32L252,742.32L254.4,750.74L256.8,766.58L259.2,779.99L266.4,785.69L268.8,788.98L271.2,784.7L273.6,799.11L276,815.23L283.2,806.67L285.6,796.68L288,757.59L290.4,760.73L302.4,772L304.8,758.59L307.2,766.52L309.6,791.17L316.8,782.16L319.2,784.67L321.6,776.51L324,781.64L326.4,782.21L333.6,787.75L336,800.53L338.4,802.87L340.8,807.38L343.2,832.43L350.4,824.84L352.8,825.59L355.2,827.07L357.6,821.99L367.2,812.74L369.6,799.28L372,797.51L374.4,826.04L376.8,861.2L384,870.55L386.4,877.29L388.8,888.82L391.2,882.65L393.6,889.27L400.8,874.44L403.2,864.45L405.6,856.86L408,863.76L410.4,858.68L417.6,854.01L420,855.83L422.4,857.09L424.8,842.48L427.2,839.8L434.4,864.45L436.8,869.3L439.2,866.33L441.6,869.24L444,863.65L451.2,866.5L453.6,864.39L456,867.24L458.4,860.74L460.8,864.85L468,880.66L470.4,881.97L472.8,874.95L475.2,872.55L477.6,865.7L484.8,869.47L487.2,875.98L489.6,938.07L492,938.07L494.4,938.75L501.6,931.82L504,926.23L506.4,909.08L508.8,890.7L511.2,896.86L518.4,886.42L520.8,891.67L523.2,906.74L525.6,919.75L528,925.8L535.2,929.45L537.6,929.25L540,930.33L542.4,933.82L544.8,928.02L552,926.28L554.4,924.83L556.8,921.29L559.2,918.66L561.6,912.79L568.8,909.08L571.2,898.75L573.6,879.74L576,883.68L578.4,883.57L585.6,873.58L588,866.22L590.4,866.27L592.8,878.14L595.2,881.74L602.4,882.94L604.8,882.94L607.2,875.52L609.6,876.55L612,865.88L619.2,862.45L621.6,862.51L624,872.5L626.4,877.23L628.8,879.17L636,887.79L638.4,889.79L640.8,883.91L643.2,874.09L645.6,879.4L652.8,891.9L655.2,900.74L657.6,897.72L660,903.48L662.4,913.81L669.6,917.58L672,908.73L674.4,919.98L676.8,918.83L679.2,926.2L686.4,924.46L688.8,915.35L691.2,919.8L693.6,918.89L696,920.15L703.2,920.49L705.6,925.97L708,916.38L710.4,926.37L712.8,928.54L720,933.13L722.4,934.81L724.8,935.96L727.2,938.98L729.6,935.81L736.8,929.16L739.2,936.93L741.6,944.57L744,942.09L746.4,940.89L753.6,934.3L756,936.81L758.4,928.28L760.8,916.1L763.2,897.78L770.4,906.45L772.8,908.11L775.2,917.81L777.6,919.23L780,918.09L787.2,913.76L789.6,916.32L792,920.09L794.4,909.76L796.8,912.79L804,923.51L806.4,922.14L808.8,922.54L811.2,968.74L813.6,976.96L820.8,967.63L823.2,965.37L825.6,982.27L828,988.4L830.4,990.43L837.6,989.23L840,991.74L842.4,996.5L844.8,1001.81L847.2,1011L854.4,1001.93L856.8,999.27L859.2,998.9L861.6,990.37L864,983.12L871.2,987.89L873.6,990.23" />
+      </svg></div>
+      <svg viewBox="0 0 1080 1920" class="chart-svg">
+        <g id="rhm-mk0" class="chart-mk"><line x1="237.6" y1="610" x2="237.6" y2="1060" /><circle cx="237.6" cy="774.99" r="9" /><text x="237.6" y="566" text-anchor="middle">11 Mar</text><text class="mk-note" x="237.6" y="598" text-anchor="middle">2026 guidance</text></g>
+        <g id="rhm-mk1" class="chart-mk"><line x1="592.8" y1="610" x2="592.8" y2="1060" /><circle cx="592.8" cy="878.14" r="9" /><text x="592.8" y="566" text-anchor="middle">6 Aug</text><text class="mk-note" x="592.8" y="598" text-anchor="middle">1st outlook cut</text></g>
+        <g id="rhm-mk2" class="chart-mk"><line x1="811.2" y1="610" x2="811.2" y2="1060" /><circle cx="811.2" cy="968.74" r="9" /><text x="811.2" y="566" text-anchor="middle">5 Nov</text><text class="mk-note" x="811.2" y="598" text-anchor="middle">2nd outlook cut</text></g>
+        <line id="rhm-ref" class="chart-ref" x1="115.2" y1="661" x2="886" y2="661" />
+        <circle id="rhm-peakdot" class="chart-dot" cx="115.2" cy="661" r="9" />
+        <g id="rhm-tag-last" class="chart-tag is-last"><rect x="884" y="966.23" width="122" height="48" rx="6" /><text x="945" y="1000.23">€766</text></g>
+        <g id="rhm-tag-peak" class="chart-tag is-peak"><rect x="884" y="637" width="122" height="48" rx="6" /><text x="945" y="671">€1,920</text></g>
+      </svg>
+      
+      <div id="rhm-source" class="chart-source" style="top:1126px">Source: Xetra daily closes to 1 Dec, via Yahoo Finance</div>
     </div>
     <div class="facts">
       <p id="rhm-f1" class="fact"><span class="cx-w">Backlog:</span> <span class="cx-w cx-gold">€78bn</span> <span class="cx-w">(record)</span></p>
       <p id="rhm-f2" class="fact"><span class="cx-w">2026</span> <span class="cx-w">sales</span> <span class="cx-w">outlook</span> <span class="cx-w cx-gold">cut</span> <span class="cx-w cx-gold">twice</span></p>
-      <p id="rhm-f3" class="fact"><span class="cx-w">Shares</span> <span class="cx-w cx-gold">about</span> <span class="cx-w cx-gold">−60%</span> <span class="cx-w">from</span> <span class="cx-w">January</span> <span class="cx-w">peak</span><span id="rhm-chip" class="confirm-chip">To confirm</span></p>
+      <p id="rhm-f3" class="fact"><span class="cx-w">Shares</span> <span class="cx-w cx-gold">about</span> <span class="cx-w cx-gold">−60%</span> <span class="cx-w">from</span> <span class="cx-w">January</span> <span class="cx-w">peak</span></p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#rhm-name", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
-    tl.fromTo("#rhm-sub", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.2);
-    tl.fromTo("#rhm-linewrap", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "power1.inOut" }, 0.25);
-    tl.fromTo(["#rhm-source","#rhm-placeholder"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.25);
-    tl.fromTo("#rhm-mk0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.9);
+    tl.fromTo("#rhm-push", { scale: 1.0 }, { scale: 1.07, duration: 7.5, ease: "none" }, 0);
+    tl.fromTo("#rhm-dim", { opacity: 0.22 }, { opacity: 0.86, duration: 0.5, ease: "power2.inOut" }, 1.1);
+    tl.fromTo("#rhm-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
+    tl.fromTo("#rhm-sub", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.4);
+    tl.fromTo("#rhm-linewrap", { clipPath: "inset(0px 1008px 0px 0px)" }, { clipPath: "inset(0px 196px 0px 0px)", duration: 1.3, ease: "power1.inOut" }, 1.5);
+    tl.fromTo(["#rhm-back","#rhm-source"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.35);
+    tl.fromTo("#rhm-tag-last", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 2.7);
+    tl.fromTo("#rhm-mk0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.85);
     tl.fromTo("#rhm-f1 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 2.31);
     tl.fromTo("#rhm-f2 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 3.41);
     tl.fromTo(["#rhm-mk1","#rhm-mk2"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.56);
     tl.fromTo("#rhm-f3 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 4.71);
-    tl.fromTo("#rhm-chip", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 5.21);
+    tl.fromTo("#rhm-peakdot", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, ease: "back.out(2)" }, 4.81);
+    tl.fromTo("#rhm-ref", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power2.out" }, 4.91);
+    tl.fromTo("#rhm-tag-peak", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 5.26);
+    tl.fromTo("#rhm-tag-last", { scale: 1 }, { scale: 1.12, transformOrigin: "50% 50%", duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 5.51);
+    
     window.__timelines["rheinmetall"] = tl;
   </script>
 </template>

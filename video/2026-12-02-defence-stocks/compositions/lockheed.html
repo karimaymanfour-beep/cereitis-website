@@ -13,52 +13,73 @@
     .chart-linewrap { position: absolute; inset: 0; }
     .chart-line { fill: none; stroke: #D9A955; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
     .chart-line.is-sketch { stroke: #8a8f98; stroke-dasharray: 14 12; }
+    .chart-grid { stroke: rgba(244, 241, 234, 0.16); stroke-width: 2; }
     .chart-axis { stroke: rgba(244, 241, 234, 0.45); stroke-width: 2; }
-    .chart-m { fill: rgba(244, 241, 234, 0.7); font-family: "Tinos", "Times New Roman", serif; font-size: 28px; text-anchor: middle; }
-    .chart-y { fill: rgba(244, 241, 234, 0.7); font-family: "Tinos", "Times New Roman", serif; font-size: 26px; }
+    .chart-m { fill: rgba(244, 241, 234, 0.75); font-family: "Tinos", "Times New Roman", serif; font-size: 28px; text-anchor: middle; }
+    .chart-y { fill: rgba(244, 241, 234, 0.75); font-family: "Tinos", "Times New Roman", serif; font-size: 28px; }
     .chart-mk line { stroke: rgba(244, 241, 234, 0.55); stroke-width: 2; stroke-dasharray: 4 6; }
     .chart-mk circle { fill: #D9A955; stroke: #13213a; stroke-width: 3; }
-    .chart-mk text.mk-note { font-weight: 400; font-style: italic; letter-spacing: 0; fill: rgba(244, 241, 234, 0.85); }
+    .chart-mk text.mk-note { font-weight: 400; font-style: italic; letter-spacing: 0; fill: rgba(244, 241, 234, 0.88); }
     .chart-mk text { fill: var(--color-cream, #f4f1ea); font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.06em; }
+    .chart-ref { stroke: rgba(244, 241, 234, 0.75); stroke-width: 2; stroke-dasharray: 8 8; }
+    .chart-dot { fill: var(--color-cream, #f4f1ea); stroke: #13213a; stroke-width: 3; }
+    .chart-tag rect { fill: #D9A955; }
+    .chart-tag text { fill: #13213a; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; text-anchor: middle; }
+    .chart-tag.is-peak rect { fill: #13213a; stroke: var(--color-cream, #f4f1ea); stroke-width: 2; }
+    .chart-tag.is-peak text { fill: var(--color-cream, #f4f1ea); }
     .chart-placeholder { position: absolute; left: 80px; right: 80px; top: 816px; padding: 14px 10px 12px; text-align: center; border: 3px dashed #B5483B; background: rgba(19, 33, 58, 0.8); color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }
-    .chart-source { position: absolute; left: 72px; top: 1126px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.75); }
-    .co-name { position: absolute; left: 72px; top: 372px; font-family: "Anton", sans-serif; font-size: 84px; line-height: 1; color: var(--color-cream, #f4f1ea); text-transform: uppercase; }
-    .co-sub { position: absolute; left: 72px; top: 470px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; color: rgba(244, 241, 234, 0.8); }
+    .chart-source { position: absolute; left: 72px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.78); }
+    .co-head { position: absolute; left: 72px; top: 364px; display: flex; align-items: center; gap: 26px; }
+    .co-logo { flex: none; width: 96px; height: 96px; }
+    .co-logo.is-tile { background: #ffffff; border-radius: 14px; object-fit: contain; }
+    .co-logo.is-round { border-radius: 50%; box-shadow: 0 0 0 3px var(--color-cream, #f4f1ea); }
+    .co-name { font-family: "Anton", sans-serif; font-size: 84px; line-height: 1; color: var(--color-cream, #f4f1ea); text-transform: uppercase; }
+    .co-sub { position: absolute; left: 72px; top: 478px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; color: rgba(244, 241, 234, 0.82); }
     .facts { position: absolute; left: 72px; right: 72px; bottom: 340px; }
     .fact { font-family: "Tinos", "Times New Roman", serif; font-size: 48px; line-height: 1.2; color: var(--color-cream, #f4f1ea); margin-top: 14px; }
     .fact .cx-gold { font-weight: 700; }
   </style>
   <div id="root" data-composition-id="lockheed" data-width="1080" data-height="1920">
-    <!-- Lockheed Martin's logo goes here if an official file is supplied (its own beat only). -->
-    <div id="lmt-name" class="co-name">Lockheed Martin</div>
+    <div id="lmt-head" class="co-head"><img class="co-logo is-round" src="assets/logos/lockheed-martin.png" alt="Lockheed Martin logo" /><div id="lmt-name" class="co-name">Lockheed Martin</div></div>
     <div id="lmt-sub" class="co-sub">Share price, 2026</div>
     <div id="lmt-chart" class="chart">
-      <div id="lmt-linewrap" class="chart-linewrap"><svg viewBox="0 0 1080 1920" class="chart-svg"><path class="chart-line is-sketch" d="M98.65,829L255.04,640L384.93,707.2L390.23,782.8L907.13,816.4L909.78,875.2L981.35,883.6" /></svg></div>
-      <svg viewBox="0 0 1080 1920" class="chart-svg">
-        <line class="chart-axis" x1="96" y1="1060" x2="984" y2="1060" />
-        <text class="chart-m" x="96" y="1100">Jan</text><text class="chart-m" x="252.39" y="1100">Mar</text><text class="chart-m" x="414.09" y="1100">May</text><text class="chart-m" x="575.79" y="1100">Jul</text><text class="chart-m" x="740.13" y="1100">Sep</text><text class="chart-m" x="901.83" y="1100">Nov</text>
-        
-        <g id="lmt-mk0" class="chart-mk"><line x1="255.04" y1="610" x2="255.04" y2="1060" /><circle cx="255.04" cy="640" r="9" /><text x="255.04" y="566" text-anchor="middle">2 Mar</text><text class="mk-note" x="255.04" y="598" text-anchor="middle">2026 peak</text></g>
-        <g id="lmt-mk1" class="chart-mk"><line x1="909.78" y1="610" x2="909.78" y2="1060" /><circle cx="909.78" cy="875.2" r="9" /><text x="909.78" y="566" text-anchor="middle">4 Nov</text><text class="mk-note" x="909.78" y="598" text-anchor="middle">after the midterms</text></g>
+      <svg id="lmt-back" viewBox="0 0 1080 1920" class="chart-svg">
+        <line class="chart-grid" x1="72" y1="995.19" x2="876" y2="995.19" /><text class="chart-y" x="892" y="1005.19">$500</text>
+        <line class="chart-grid" x1="72" y1="900.62" x2="876" y2="900.62" /><text class="chart-y" x="892" y="910.62">$550</text>
+        <line class="chart-grid" x1="72" y1="711.5" x2="876" y2="711.5" /><text class="chart-y" x="892" y="721.5">$650</text>
+        <line class="chart-axis" x1="72" y1="1060" x2="876" y2="1060" />
+        <text class="chart-m" x="105.6" y="1100">Jan</text><text class="chart-m" x="247.2" y="1100">Mar</text><text class="chart-m" x="393.6" y="1100">May</text><text class="chart-m" x="540" y="1100">Jul</text><text class="chart-m" x="688.8" y="1100">Sep</text><text class="chart-m" x="835.2" y="1100">Nov</text>
       </svg>
-      <div id="lmt-placeholder" class="chart-placeholder">Placeholder sketch · awaiting NYSE data</div>
-      <div id="lmt-source" class="chart-source">Source: NYSE, daily closes</div>
+      <div id="lmt-linewrap" class="chart-linewrap"><svg viewBox="0 0 1080 1920" class="chart-svg">
+        <defs><linearGradient id="lmt-grad" x1="0" y1="640" x2="0" y2="1060" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D9A955" stop-opacity="0.32" /><stop offset="1" stop-color="#D9A955" stop-opacity="0" /></linearGradient></defs>
+        <path class="chart-area" d="M74.4,1000.73L81.6,973.31L84,953.51L86.4,1001.11L88.8,960.31L91.2,914.02L98.4,898.28L100.8,884.93L103.2,857.69L105.6,847.88L108,839.29L117.6,851.34L120,832.1L122.4,817.58L124.8,823.42L132,840.75L134.4,815.61L136.8,811.22L139.2,763.49L141.6,741.34L148.8,737.98L151.2,752.61L153.6,800.84L156,788.7L158.4,761.46L165.6,733.64L168,750.15L170.4,751.78L172.8,735.27L175.2,706.62L184.8,712.29L187.2,711.86L189.6,680.27L192,695.88L199.2,691.41L201.6,684.21L204,716.23L206.4,727.33L208.8,696.22L216,661L218.4,677.79L220.8,684.11L223.2,702.04L225.6,670.32L232.8,684.74L235.2,709.19L237.6,712.5L240,706.14L242.4,719.06L249.6,720.58L252,737.35L254.4,726.1L256.8,735.12L259.2,754.18L266.4,775.33L268.8,786.83L271.2,760.29L273.6,754.37L276,776.1L283.2,808.77L285.6,797.76L288,772.7L290.4,762.96L300,734.38L302.4,753.67L304.8,752.16L307.2,760.92L309.6,780.11L316.8,768.82L319.2,784.16L321.6,785.07L324,791.9L326.4,820.83L333.6,841.47L336,859.11L338.4,890.36L340.8,938.85L343.2,969.75L350.4,969.94L352.8,971.95L355.2,976.64L357.6,961.2L360,971.04L367.2,960.86L369.6,978.3L372,968.22L374.4,971.72L376.8,982.88L384,972.02L386.4,955.47L388.8,957.48L391.2,956.59L393.6,964.91L400.8,941.65L403.2,944.82L405.6,952.46L408,952.09L410.4,932.32L420,932.97L422.4,936.29L424.8,924.81L427.2,937.6L434.4,963.98L436.8,969.79L439.2,972.44L441.6,959.16L444,950.25L451.2,957.23L453.6,938.2L456,947.87L458.4,903.12L460.8,918.91L468,937.77L470.4,927.2L472.8,934.06L475.2,974.48L484.8,1007.29L487.2,988.25L489.6,1011L492,985.69L494.4,981.19L501.6,991.27L504,977.3L506.4,953.92L508.8,908.36L518.4,923.32L520.8,928.28L523.2,942.31L525.6,960.65L528,951.27L535.2,956.08L537.6,966.84L540,967.84L542.4,969.62L544.8,978.6L552,977.15L554.4,981.78L556.8,968.03L559.2,865.47L561.6,838.97L568.8,843.89L571.2,841.41L573.6,864.31L576,855.03L578.4,838.7L585.6,831.99L588,826.24L590.4,848.43L592.8,838.5L595.2,828.85L602.4,800.08L604.8,810.28L607.2,793.35L609.6,809.82L612,789.64L619.2,817.9L621.6,792.5L624,826.58L626.4,860L628.8,874.96L636,873.88L638.4,888.29L640.8,871.08L643.2,870.57L645.6,874.43L652.8,879.39L655.2,911.03L657.6,935.52L660,932.87L662.4,947.38L672,926.82L674.4,948.93L676.8,938.22L679.2,949.44L686.4,939.62L688.8,931.91L691.2,924.74L693.6,923.15L696,932.06L703.2,928.24L705.6,952.94L708,948.51L710.4,950.37L712.8,958.2L720,960.96L722.4,972.1L724.8,977.69L727.2,984.79L729.6,984.96L736.8,982.65L739.2,976.05L741.6,996.66L744,980.27L746.4,977.05L753.6,972.72L756,987.59L758.4,953.15L760.8,933.46L763.2,896.67L770.4,903.97L772.8,903.06L775.2,897.77L777.6,825.14L780,798.16L787.2,739.49L789.6,762.58L792,749.8L794.4,723.62L796.8,736.18L804,724.45L806.4,732.3L808.8,815.44L811.2,851.15L813.6,868.32L820.8,828.4L823.2,800.16L825.6,787.05L828,798.33L830.4,813.55L837.6,834.03L840,824.33L842.4,847.31L844.8,859.3L847.2,871.31L854.4,859.64L856.8,831.35L859.2,807.5L864,794.94L871.2,785.92L873.6,807.48L873.6,1060L74.4,1060Z" fill="url(#lmt-grad)" />
+        <path class="chart-line" d="M74.4,1000.73L81.6,973.31L84,953.51L86.4,1001.11L88.8,960.31L91.2,914.02L98.4,898.28L100.8,884.93L103.2,857.69L105.6,847.88L108,839.29L117.6,851.34L120,832.1L122.4,817.58L124.8,823.42L132,840.75L134.4,815.61L136.8,811.22L139.2,763.49L141.6,741.34L148.8,737.98L151.2,752.61L153.6,800.84L156,788.7L158.4,761.46L165.6,733.64L168,750.15L170.4,751.78L172.8,735.27L175.2,706.62L184.8,712.29L187.2,711.86L189.6,680.27L192,695.88L199.2,691.41L201.6,684.21L204,716.23L206.4,727.33L208.8,696.22L216,661L218.4,677.79L220.8,684.11L223.2,702.04L225.6,670.32L232.8,684.74L235.2,709.19L237.6,712.5L240,706.14L242.4,719.06L249.6,720.58L252,737.35L254.4,726.1L256.8,735.12L259.2,754.18L266.4,775.33L268.8,786.83L271.2,760.29L273.6,754.37L276,776.1L283.2,808.77L285.6,797.76L288,772.7L290.4,762.96L300,734.38L302.4,753.67L304.8,752.16L307.2,760.92L309.6,780.11L316.8,768.82L319.2,784.16L321.6,785.07L324,791.9L326.4,820.83L333.6,841.47L336,859.11L338.4,890.36L340.8,938.85L343.2,969.75L350.4,969.94L352.8,971.95L355.2,976.64L357.6,961.2L360,971.04L367.2,960.86L369.6,978.3L372,968.22L374.4,971.72L376.8,982.88L384,972.02L386.4,955.47L388.8,957.48L391.2,956.59L393.6,964.91L400.8,941.65L403.2,944.82L405.6,952.46L408,952.09L410.4,932.32L420,932.97L422.4,936.29L424.8,924.81L427.2,937.6L434.4,963.98L436.8,969.79L439.2,972.44L441.6,959.16L444,950.25L451.2,957.23L453.6,938.2L456,947.87L458.4,903.12L460.8,918.91L468,937.77L470.4,927.2L472.8,934.06L475.2,974.48L484.8,1007.29L487.2,988.25L489.6,1011L492,985.69L494.4,981.19L501.6,991.27L504,977.3L506.4,953.92L508.8,908.36L518.4,923.32L520.8,928.28L523.2,942.31L525.6,960.65L528,951.27L535.2,956.08L537.6,966.84L540,967.84L542.4,969.62L544.8,978.6L552,977.15L554.4,981.78L556.8,968.03L559.2,865.47L561.6,838.97L568.8,843.89L571.2,841.41L573.6,864.31L576,855.03L578.4,838.7L585.6,831.99L588,826.24L590.4,848.43L592.8,838.5L595.2,828.85L602.4,800.08L604.8,810.28L607.2,793.35L609.6,809.82L612,789.64L619.2,817.9L621.6,792.5L624,826.58L626.4,860L628.8,874.96L636,873.88L638.4,888.29L640.8,871.08L643.2,870.57L645.6,874.43L652.8,879.39L655.2,911.03L657.6,935.52L660,932.87L662.4,947.38L672,926.82L674.4,948.93L676.8,938.22L679.2,949.44L686.4,939.62L688.8,931.91L691.2,924.74L693.6,923.15L696,932.06L703.2,928.24L705.6,952.94L708,948.51L710.4,950.37L712.8,958.2L720,960.96L722.4,972.1L724.8,977.69L727.2,984.79L729.6,984.96L736.8,982.65L739.2,976.05L741.6,996.66L744,980.27L746.4,977.05L753.6,972.72L756,987.59L758.4,953.15L760.8,933.46L763.2,896.67L770.4,903.97L772.8,903.06L775.2,897.77L777.6,825.14L780,798.16L787.2,739.49L789.6,762.58L792,749.8L794.4,723.62L796.8,736.18L804,724.45L806.4,732.3L808.8,815.44L811.2,851.15L813.6,868.32L820.8,828.4L823.2,800.16L825.6,787.05L828,798.33L830.4,813.55L837.6,834.03L840,824.33L842.4,847.31L844.8,859.3L847.2,871.31L854.4,859.64L856.8,831.35L859.2,807.5L864,794.94L871.2,785.92L873.6,807.48" />
+      </svg></div>
+      <svg viewBox="0 0 1080 1920" class="chart-svg">
+        <g id="lmt-mk0" class="chart-mk"><line x1="216" y1="610" x2="216" y2="1060" /><circle cx="216" cy="661" r="9" /><text x="216" y="566" text-anchor="middle">2 Mar</text><text class="mk-note" x="216" y="598" text-anchor="middle">intraday high $692</text></g>
+        <g id="lmt-mk1" class="chart-mk"><line x1="808.8" y1="610" x2="808.8" y2="1060" /><circle cx="808.8" cy="815.44" r="9" /><text x="808.8" y="566" text-anchor="middle">4 Nov</text><text class="mk-note" x="808.8" y="598" text-anchor="middle">after the midterms</text></g>
+        
+        <g id="lmt-tag-last" class="chart-tag is-last"><rect x="884" y="783.48" width="122" height="48" rx="6" /><text x="945" y="817.48">$599</text></g>
+      </svg>
+      
+      <div id="lmt-source" class="chart-source" style="top:1126px">Source: NYSE daily closes to 1 Dec, via Yahoo Finance</div>
     </div>
     <div class="facts">
-      <p id="lmt-f1" class="fact"><span class="cx-w">Peak:</span> <span class="cx-w cx-gold">$692</span> <span class="cx-w">(2</span> <span class="cx-w">March)</span><span id="lmt-chip" class="confirm-chip">To confirm</span></p>
+      <p id="lmt-f1" class="fact"><span class="cx-w">Peak:</span> <span class="cx-w cx-gold">$692</span> <span class="cx-w">(2</span> <span class="cx-w">March)</span></p>
       <p id="lmt-f2" class="fact"><span class="cx-w">Q1</span> <span class="cx-w">results</span> <span class="cx-w">below</span> <span class="cx-w">forecasts</span></p>
       <p id="lmt-f3" class="fact"><span class="cx-w cx-gold">4</span> <span class="cx-w cx-gold">Nov:</span> <span class="cx-w cx-gold">−6.5%</span> <span class="cx-w">after</span> <span class="cx-w">the</span> <span class="cx-w">US</span> <span class="cx-w">midterms</span></p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#lmt-name", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
+    tl.fromTo("#lmt-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
     tl.fromTo("#lmt-sub", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.2);
-    tl.fromTo("#lmt-linewrap", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power1.inOut" }, 0.25);
-    tl.fromTo(["#lmt-source","#lmt-placeholder"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.25);
+    tl.fromTo("#lmt-linewrap", { clipPath: "inset(0px 1008px 0px 0px)" }, { clipPath: "inset(0px 196px 0px 0px)", duration: 1.4, ease: "power1.inOut" }, 0.25);
+    tl.fromTo(["#lmt-back","#lmt-source"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.1);
+    tl.fromTo("#lmt-tag-last", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 1.55);
     tl.fromTo("#lmt-mk0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.68);
     tl.fromTo("#lmt-f1 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 0.73);
-    tl.fromTo("#lmt-chip", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.08);
+    
     tl.fromTo("#lmt-f2 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 2.45);
     tl.fromTo("#lmt-mk1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.99);
     tl.fromTo("#lmt-f3 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 4.04);

@@ -8,20 +8,61 @@
     .glyph-ne { width: 0.5em; height: 0.82em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
     .confirm-chip { display: inline-block; margin-left: 14px; padding: 4px 10px 3px; border: 2px dashed #B5483B; color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 0.15em; }
+    .end-head { position: absolute; top: 540px; font-family: "Anton", sans-serif; font-size: 66px; line-height: 1; text-transform: uppercase; }
+    #end-h0 { left: 72px; color: var(--color-gold, #d9a955); }
+    #end-h1 { left: 576px; color: var(--color-cream, #f4f1ea); }
+    .end-sub { position: absolute; top: 624px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 30px; color: rgba(244, 241, 234, 0.82); }
+    #end-s0 { left: 72px; }
+    #end-s1 { left: 576px; }
+    .end-bar { position: absolute; bottom: 770px; width: 140px; background: var(--color-gold, #d9a955); }
+    .end-bval { position: absolute; width: 220px; text-align: center; font-family: "Anton", sans-serif; font-size: 54px; line-height: 1; color: var(--color-cream, #f4f1ea); }
+    .end-blab { position: absolute; top: 1168px; width: 220px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; color: rgba(244, 241, 234, 0.8); }
+    .end-base { position: absolute; top: 1150px; height: 3px; background: rgba(244, 241, 234, 0.45); }
+    #end-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #end-pline { fill: none; stroke: #B5483B; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+    .end-dot { fill: var(--color-cream, #f4f1ea); stroke: #13213a; stroke-width: 3; }
+    .end-val { position: absolute; font-family: "Anton", sans-serif; font-size: 54px; line-height: 1; color: var(--color-cream, #f4f1ea); }
+    #end-ne { position: absolute; left: 510px; top: 840px; width: 60px; font-size: 120px; line-height: 1; color: var(--color-gold, #d9a955); text-align: center; }
+    #end-src { position: absolute; left: 72px; right: 72px; top: 1224px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.75); }
     #end-line { font-size: 104px; line-height: 1.0; }
     #end-line .cx-gold { color: var(--color-gold, #d9a955); }
   </style>
   <div id="root" data-composition-id="ending" data-width="1080" data-height="1920">
-    <div class="cx-push" id="ending-push"><img id="ending-shot" class="clip" data-start="0" data-duration="2.9" src="assets/footage/placeholder-trading.jpg" alt="A trading screen" /></div>
-    <div class="cx-fade-bottom is-tall"></div>
-    <div id="ending-credit" class="cx-credit">Footage: [credit]</div>
+    <div id="end-h0" class="end-head">Demand</div>
+    <div id="end-s0" class="end-sub">Rheinmetall order backlog</div>
+    <div id="end-h1" class="end-head">Share price</div>
+    <div id="end-s1" class="end-sub">Rheinmetall, 2026</div>
+    <div id="end-bar0" class="end-bar" style="left:112px; height:276px"></div>
+    <div id="end-bval0" class="end-bval" style="left:72px; top:804px">€56.7bn</div>
+    <div id="end-blab0" class="end-blab" style="left:72px">Sep 2025</div>
+    <div id="end-bar1" class="end-bar" style="left:312px; height:380px"></div>
+    <div id="end-bval1" class="end-bval" style="left:272px; top:700px">€78bn</div>
+    <div id="end-blab1" class="end-blab" style="left:272px">Sep 2026</div>
+    <div class="end-base" style="left:72px; width:432px"></div>
+    <div class="end-base" style="left:576px; width:432px"></div>
+    <svg id="end-svg" viewBox="0 0 1080 1920">
+      <g id="end-pwrap"><path id="end-pline" d="M601.15,845.42L604.59,809.84L605.73,812.57L606.88,792.53L608.02,786.36L609.17,774.74L612.61,777.12L613.76,773.79L614.9,774.98L616.05,771.54L617.19,774.27L620.63,770L621.78,772.61L622.93,785.77L624.07,800.71L625.22,791.35L628.66,800.59L629.8,786.6L630.95,787.79L632.1,799.53L633.24,802.85L636.68,815.3L637.83,807.83L638.97,827.04L640.12,852.77L641.27,844.83L644.7,834.27L645.85,839.02L647,847.79L648.14,850.76L649.29,843.76L652.73,841.15L653.87,843.17L655.02,823.6L656.17,811.86L657.31,812.69L660.75,821.82L661.9,816.37L663.04,826.45L664.19,828.34L665.34,830.83L668.78,839.37L669.92,850.64L671.07,836.76L672.21,858.46L673.36,847.67L676.8,839.96L677.95,833.32L679.09,864.75L680.24,857.63L681.39,847.67L684.82,840.08L685.97,837.59L687.12,844.59L688.26,857.75L689.41,868.9L692.85,873.64L693.99,876.37L695.14,872.81L696.29,884.79L697.43,898.19L700.87,891.07L702.02,882.77L703.16,850.28L704.31,852.89L710.04,862.26L711.19,851.11L712.33,857.7L713.48,878.2L716.92,870.7L718.07,872.79L719.21,866.01L720.36,870.27L721.5,870.75L724.94,875.35L726.09,885.97L727.24,887.92L728.38,891.67L729.53,912.49L732.97,906.18L734.11,906.8L735.26,908.03L736.41,903.81L740.99,896.13L742.14,884.93L743.28,883.46L744.43,907.18L745.58,936.4L749.01,944.18L750.16,949.77L751.31,959.35L752.45,954.23L753.6,959.73L757.04,947.4L758.19,939.1L759.33,932.79L760.48,938.53L761.62,934.31L765.06,930.42L766.21,931.94L767.36,932.98L768.5,920.84L769.65,918.61L773.09,939.1L774.23,943.13L775.38,940.67L776.53,943.08L777.67,938.44L781.11,940.81L782.26,939.05L783.4,941.42L784.55,936.02L785.7,939.43L789.13,952.57L790.28,953.66L791.43,947.83L792.57,945.84L793.72,940.14L797.16,943.27L798.3,948.68L799.45,1000.29L800.6,1000.29L801.74,1000.86L805.18,995.1L806.33,990.45L807.47,976.19L808.62,960.92L809.77,966.04L813.21,957.36L814.35,961.73L815.5,974.25L816.64,985.06L817.79,990.09L821.23,993.13L822.38,992.96L823.52,993.86L824.67,996.76L825.81,991.94L829.25,990.49L830.4,989.28L831.55,986.34L832.69,984.16L833.84,979.28L837.28,976.19L838.42,967.61L839.57,951.81L840.72,955.09L841.86,954.99L845.3,946.69L846.45,940.57L847.59,940.62L848.74,950.48L849.89,953.47L853.33,954.47L854.47,954.47L855.62,948.3L856.76,949.16L857.91,940.29L861.35,937.44L862.5,937.49L863.64,945.79L864.79,949.73L865.93,951.34L869.37,958.5L870.52,960.16L871.67,955.27L872.81,947.12L873.96,951.53L877.4,961.92L878.54,969.27L879.69,966.75L880.84,971.54L881.98,980.13L885.42,983.26L886.57,975.91L887.71,985.25L888.86,984.3L890.01,990.42L893.44,988.98L894.59,981.41L895.74,985.11L896.88,984.35L898.03,985.4L901.47,985.68L902.61,990.23L903.76,982.26L904.91,990.57L906.05,992.37L909.49,996.19L910.64,997.59L911.79,998.53L912.93,1001.05L914.08,998.42L917.52,992.89L918.66,999.34L919.81,1005.7L920.96,1003.63L922.1,1002.64L925.54,997.16L926.69,999.25L927.83,992.15L928.98,982.03L930.13,966.8L933.56,974.01L934.71,975.39L935.86,983.45L937,984.64L938.15,983.69L941.59,980.08L942.73,982.22L943.88,985.35L945.03,976.76L946.17,979.28L949.61,988.19L950.76,987.06L951.9,987.39L953.05,1025.78L954.2,1032.62L957.64,1024.86L958.78,1022.99L959.93,1037.03L961.07,1042.13L962.22,1043.81L965.66,1042.81L966.81,1044.9L967.95,1048.86L969.1,1053.27L970.24,1060.91L973.68,1053.37L974.83,1051.16L975.98,1050.85L977.12,1043.76L978.27,1037.74L981.71,1041.7L982.85,1043.64" />
+        <circle id="end-pdot0" class="end-dot" cx="620.63" cy="770" r="9" />
+        <circle id="end-pdot1" class="end-dot" cx="982.85" cy="1043.64" r="9" /></g>
+    </svg>
+    <div id="end-plab0" class="end-val" style="left:596.63px; top:694px">€1,920</div>
+    <div id="end-plab1" class="end-val is-right" style="right:72px; top:1061.64px">€766</div>
+    <div id="end-ne"><svg class="glyph glyph-ne" viewBox="0 0 60 100" aria-label="≠"><rect x="4" y="33" width="52" height="11" /><rect x="4" y="56" width="52" height="11" /><path d="M39 14 L49 19 L21 86 L11 81 Z" /></svg></div>
+    <div id="end-src">Sources: Rheinmetall; Xetra closes to 1 Dec via Yahoo Finance</div>
     <div class="cx-block">
       <h2 id="end-line" class="cx-anton"><span class="cx-w">Strong</span> <span class="cx-w">demand</span> <span class="cx-w cx-gold"><svg class="glyph glyph-ne" viewBox="0 0 60 100" aria-label="≠"><rect x="4" y="33" width="52" height="11" /><rect x="4" y="56" width="52" height="11" /><path d="M39 14 L49 19 L21 86 L11 81 Z" /></svg></span><br /><span class="cx-w">a</span> <span class="cx-w">rising</span> <span class="cx-w">share</span> <span class="cx-w">price.</span></h2>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#ending-push", { scale: 1.0 }, { scale: 1.04, duration: 2.9, ease: "none" }, 0);
+    tl.fromTo(["#end-h0","#end-s0","#end-h1","#end-s1",".end-base","#end-src"], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0);
+    tl.fromTo(["#end-bar0", "#end-bar1"], { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.55, ease: "power2.out", stagger: 0.18 }, 0.12);
+    tl.fromTo("#end-bval0", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.55);
+    tl.fromTo(["#end-bval1","#end-blab0","#end-blab1"], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.72);
+    tl.fromTo("#end-pwrap", { clipPath: "inset(0px 492px 0px 0px)" }, { clipPath: "inset(0px 82px 0px 0px)", duration: 1.0, ease: "power1.inOut" }, 0.25);
+    tl.fromTo("#end-plab0", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.35);
+    tl.fromTo("#end-plab1", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 1.2);
+    tl.fromTo("#end-ne", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.9);
     tl.fromTo("#end-line .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 0.08);
     window.__timelines["ending"] = tl;
   </script>

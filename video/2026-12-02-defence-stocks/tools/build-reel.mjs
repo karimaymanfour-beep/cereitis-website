@@ -3,12 +3,12 @@
 // Every on-screen line is checked against the brief (BRIEF below); every beat is timed to the
 // ElevenLabs voiceover (assets/audio/vo.json, from tools/process-vo.py).
 //
-// Price lines: put the exchange data in data/ and re-run.
-//   data/rheinmetall-xetra-2026.csv   Date,Close  (Deutsche Börse Xetra daily closes, EUR)
-//   data/lockheed-nyse-2026.csv       Date,Close  (NYSE daily closes, USD)
-// Without them the charts are drawn as a marked placeholder sketch (no price axis), and the
-// "about −60%" and "$692" lines carry a TO CONFIRM chip. With them the real lines are drawn,
-// and both figures are checked against the data (a mismatch keeps the chip and prints why).
+// Price lines: the daily closes in data/ (tools/fetch-prices.py pulls them from Yahoo Finance).
+//   data/rheinmetall-xetra-2026.csv   Date,Close,High  (Xetra, RHM.DE, EUR)
+//   data/lockheed-nyse-2026.csv       Date,Close,High  (NYSE, LMT, USD)
+// With them the real lines are drawn with a price axis, and "about −60%" and "$692 (2 March)"
+// are checked against the data: a figure that doesn't match keeps a TO CONFIRM chip, and the
+// build prints why. Without them the charts fall back to a marked placeholder sketch.
 //
 //   node tools/build-reel.mjs      (from this reel's folder; no extra packages needed)
 
@@ -39,6 +39,8 @@ const BRIEF = {
   sources: "Sources: NATO, Rheinmetall, Reuters, Axios, exchange data",
   dateLine: "Data as of 2 December 2026",
 };
+// Figures from the brief's body, used in graphics (Rheinmetall Q3 2026 statement, brief source [3]).
+const FACTS = { backlogPrev: "€56.7bn", backlogNow: "€78bn", backlogPrevDate: "Sep 2025", backlogNowDate: "Sep 2026" };
 const plain = (m) => m.replace(/\[\[|\]\]|\{\{|\}\}|\*\*/g, "");
 function same(key, ...parts) {
   const got = parts.map(plain).join(" ").replace(/\s+/g, " ").trim();
@@ -146,67 +148,120 @@ const topShade = (id) => `<div id="${id}-topshade" style="position:absolute; lef
 const files = {};
 
 // ───────────────────────────── price charts ─────────────────────────────
-function loadCloses(name) {
+const day = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+function loadPrices(name) {
   const p = join(ROOT, "data", name);
   if (!existsSync(p)) return null;
-  const rows = readFileSync(p, "utf8").trim().split(/\r?\n/).slice(1).map((l) => l.split(","));
-  return rows.map(([d, c]) => ({ d: new Date(d + "T00:00:00Z"), c: +c })).filter((r) => !isNaN(r.c)).sort((a, b) => a.d - b.d);
+  const [head, ...rows] = readFileSync(p, "utf8").trim().split(/\r?\n/);
+  const col = head.toLowerCase().split(",").map((c) => c.trim());
+  const iD = col.indexOf("date"), iC = col.indexOf("close"), iH = col.indexOf("high");
+  return rows.map((l) => l.split(","))
+    .map((f) => ({ day: f[iD], d: day(f[iD]), c: +f[iC], h: iH < 0 ? NaN : +f[iH] }))
+    .filter((r) => !isNaN(r.c)).sort((a, b) => a.d - b.d);
 }
-const X0 = 96, X1 = 984, Y0 = 640, Y1 = 1060; // chart box
-const D0 = Date.UTC(2026, 0, 1), D1 = Date.UTC(2026, 11, 2);
-const xOf = (d) => r2(X0 + ((d - D0) / (D1 - D0)) * (X1 - X0));
-const day = (s) => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
-function priceChart({ id, data, schematic, markers, cur, source, exchange }) {
-  let line, yAt, axis = "";
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const shortDate = (iso) => `${+iso.slice(8, 10)} ${MON[+iso.slice(5, 7) - 1]}`;
+const upTo = (data) => (data ? ` to ${shortDate(data.at(-1).day)}` : "");
+const pct = (a, b) => ((b / a - 1) * 100).toFixed(1);
+const money = (cur, v) => cur + Math.round(v).toLocaleString("en-GB");
+const D0 = day("2026-01-01"), D1 = day("2026-12-02");
+// The plot leaves the right edge free for the price axis and the price tags, as trading screens do.
+const BOX = { x0: 72, x1: 876, y0: 640, y1: 1060 };
+const TAG_W = 122;
+function niceTicks(a, b, n = 5) {
+  const raw = (b - a) / n, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((v) => v >= raw);
+  const out = [];
+  for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(v);
+  return out;
+}
+// Keep a centred label inside the 72 px side margins.
+const labelX = (x, text, px = 28) => { const half = text.length * px * 0.27; return r2(Math.min(Math.max(x, 72 + half), 1008 - half)); };
+function priceChart({ id, data, schematic, markers, cur, source, exchange, peakRef = false, box = BOX }) {
+  const { x0, x1, y0, y1 } = box;
+  const xOf = (d) => r2(x0 + ((d - D0) / (D1 - D0)) * (x1 - x0));
+  let line, area = "", yAt, back = "", front = "";
   if (data) {
     const lo = Math.min(...data.map((r) => r.c)), hi = Math.max(...data.map((r) => r.c));
-    const pad = (hi - lo) * 0.08, a = lo - pad, b = hi + pad;
-    const yOf = (c) => r2(Y1 - ((c - a) / (b - a)) * (Y1 - Y0));
-    line = "M" + data.map((r) => `${xOf(+r.d)},${yOf(r.c)}`).join("L");
-    yAt = (d) => { const r = data.reduce((p, q) => (Math.abs(+q.d - d) < Math.abs(+p.d - d) ? q : p)); return yOf(r.c); };
-    axis = [lo, (lo + hi) / 2, hi].map((v) => `<text class="chart-y" x="${X1 + 6}" y="${yOf(v) + 9}">${cur}${Math.round(v).toLocaleString("en-GB")}</text>`).join("");
+    const a = lo - (hi - lo) * 0.14, b = hi + (hi - lo) * 0.06;
+    const yOf = (c) => r2(y1 - ((c - a) / (b - a)) * (y1 - y0));
+    line = "M" + data.map((r) => `${xOf(r.d)},${yOf(r.c)}`).join("L");
+    area = `${line}L${xOf(data.at(-1).d)},${y1}L${xOf(data[0].d)},${y1}Z`;
+    yAt = (d) => yOf(data.reduce((p, q) => (Math.abs(q.d - d) < Math.abs(p.d - d) ? q : p)).c);
+    const last = data.at(-1), peak = data.reduce((p, q) => (q.c > p.c ? q : p));
+    const tags = [{ key: "last", v: last.c }].concat(peakRef ? [{ key: "peak", v: peak.c }] : []);
+    const ticks = niceTicks(a, b).filter((v) => tags.every((tg) => Math.abs(yOf(v) - yOf(tg.v)) > 42));
+    back = ticks.map((v) => `<line class="chart-grid" x1="${x0}" y1="${yOf(v)}" x2="${x1}" y2="${yOf(v)}" /><text class="chart-y" x="${x1 + 16}" y="${yOf(v) + 10}">${money(cur, v)}</text>`).join("\n        ");
+    if (peakRef) front += `<line id="${id}-ref" class="chart-ref" x1="${xOf(peak.d)}" y1="${yOf(peak.c)}" x2="${x1 + 10}" y2="${yOf(peak.c)}" />
+        <circle id="${id}-peakdot" class="chart-dot" cx="${xOf(peak.d)}" cy="${yOf(peak.c)}" r="9" />`;
+    front += tags.map((tg) => `
+        <g id="${id}-tag-${tg.key}" class="chart-tag is-${tg.key}"><rect x="${x1 + 8}" y="${yOf(tg.v) - 24}" width="${TAG_W}" height="48" rx="6" /><text x="${x1 + 8 + TAG_W / 2}" y="${yOf(tg.v) + 10}">${money(cur, tg.v)}</text></g>`).join("");
   } else {
     // A sketch through the brief's event dates only: not prices, and marked as such.
-    const yOf = (v) => r2(Y1 - v * (Y1 - Y0));
+    const yOf = (v) => r2(y1 - v * (y1 - y0));
     line = "M" + schematic.map(([d, v]) => `${xOf(day(d))},${yOf(v)}`).join("L");
     yAt = (d) => { for (let i = 1; i < schematic.length; i++) { const [da, va] = schematic[i - 1], [db, vb] = schematic[i]; const ta = day(da), tb = day(db); if (d <= tb) return yOf(va + ((d - ta) / (tb - ta)) * (vb - va)); } return yOf(schematic.at(-1)[1]); };
   }
-  const months = ["Jan", "Mar", "May", "Jul", "Sep", "Nov"].map((m, i) => `<text class="chart-m" x="${xOf(Date.UTC(2026, i * 2, 1))}" y="${Y1 + 40}">${m}</text>`).join("");
+  const months = ["Jan", "Mar", "May", "Jul", "Sep", "Nov"].map((m, i) => `<text class="chart-m" x="${xOf(Date.UTC(2026, i * 2, 15))}" y="${y1 + 40}">${m}</text>`).join("");
   const mk = markers.map((m, i) => {
     const x = xOf(day(m.date)), y = yAt(day(m.date));
-    return `<g id="${id}-mk${i}" class="chart-mk"><line x1="${x}" y1="${Y0 - 30}" x2="${x}" y2="${Y1}" /><circle cx="${x}" cy="${y}" r="9" /><text x="${x}" y="${Y0 - 74}" text-anchor="middle">${esc(m.label)}</text><text class="mk-note" x="${x}" y="${Y0 - 42}" text-anchor="middle">${esc(m.note || "")}</text></g>`;
+    return `<g id="${id}-mk${i}" class="chart-mk"><line x1="${x}" y1="${y0 - 30}" x2="${x}" y2="${y1}" /><circle cx="${x}" cy="${y}" r="9" /><text x="${labelX(x, m.label)}" y="${y0 - 74}" text-anchor="middle">${esc(m.label)}</text><text class="mk-note" x="${labelX(x, m.note)}" y="${y0 - 42}" text-anchor="middle">${esc(m.note)}</text></g>`;
   }).join("\n        ");
   const html = `<div id="${id}-chart" class="chart">
-      <div id="${id}-linewrap" class="chart-linewrap"><svg viewBox="0 0 1080 1920" class="chart-svg"><path class="chart-line${data ? "" : " is-sketch"}" d="${line}" /></svg></div>
-      <svg viewBox="0 0 1080 1920" class="chart-svg">
-        <line class="chart-axis" x1="${X0}" y1="${Y1}" x2="${X1}" y2="${Y1}" />
+      <svg id="${id}-back" viewBox="0 0 1080 1920" class="chart-svg">
+        ${back}
+        <line class="chart-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" />
         ${months}
-        ${axis}
+      </svg>
+      <div id="${id}-linewrap" class="chart-linewrap"><svg viewBox="0 0 1080 1920" class="chart-svg">
+        <defs><linearGradient id="${id}-grad" x1="0" y1="${y0}" x2="0" y2="${y1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${GOLD}" stop-opacity="0.32" /><stop offset="1" stop-color="${GOLD}" stop-opacity="0" /></linearGradient></defs>
+        ${area ? `<path class="chart-area" d="${area}" fill="url(#${id}-grad)" />` : ""}
+        <path class="chart-line${data ? "" : " is-sketch"}" d="${line}" />
+      </svg></div>
+      <svg viewBox="0 0 1080 1920" class="chart-svg">
         ${mk}
+        ${front}
       </svg>
       ${data ? "" : `<div id="${id}-placeholder" class="chart-placeholder">Placeholder sketch · awaiting ${esc(exchange)} data</div>`}
-      <div id="${id}-source" class="chart-source">Source: ${esc(source)}</div>
+      <div id="${id}-source" class="chart-source" style="top:${y1 + 66}px">Source: ${esc(source)}</div>
     </div>`;
-  const js = (tDraw, dur) => `tl.fromTo("#${id}-linewrap", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: ${dur}, ease: "power1.inOut" }, ${tDraw});
-    ${fadeIn([`#${id}-source`].concat(data ? [] : [`#${id}-placeholder`]), tDraw, 0.3)}`;
-  return { html, js, markerIds: markers.map((_, i) => `#${id}-mk${i}`) };
+  // The line is revealed left to right across the plot only, so it lands on the latest close on time.
+  const js = (tDraw, dur) => `tl.fromTo("#${id}-linewrap", { clipPath: "inset(0px ${1080 - x0}px 0px 0px)" }, { clipPath: "inset(0px ${1080 - x1 - 8}px 0px 0px)", duration: ${dur}, ease: "power1.inOut" }, ${r2(tDraw)});
+    ${fadeIn([`#${id}-back`, `#${id}-source`].concat(data ? [] : [`#${id}-placeholder`]), tDraw - 0.15, 0.3)}
+    ${data ? fadeIn(`#${id}-tag-last`, tDraw + dur - 0.1, 0.25) : ""}`;
+  const drop = (t0) => (peakRef && data ? `tl.fromTo("#${id}-peakdot", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, ease: "back.out(2)" }, ${r2(t0)});
+    tl.fromTo("#${id}-ref", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power2.out" }, ${r2(t0 + 0.1)});
+    ${fadeIn(`#${id}-tag-peak`, t0 + 0.45, 0.25)}
+    tl.fromTo("#${id}-tag-last", { scale: 1 }, { scale: 1.12, transformOrigin: "50% 50%", duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, ${r2(t0 + 0.7)});` : "");
+  return { html, js, drop, markerIds: markers.map((_, i) => `#${id}-mk${i}`) };
 }
 const CHART_CSS = `    .chart { position: absolute; inset: 0; }
     .chart-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
     .chart-linewrap { position: absolute; inset: 0; }
     .chart-line { fill: none; stroke: ${GOLD}; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
     .chart-line.is-sketch { stroke: #8a8f98; stroke-dasharray: 14 12; }
+    .chart-grid { stroke: rgba(244, 241, 234, 0.16); stroke-width: 2; }
     .chart-axis { stroke: rgba(244, 241, 234, 0.45); stroke-width: 2; }
-    .chart-m { fill: rgba(244, 241, 234, 0.7); font-family: "Tinos", "Times New Roman", serif; font-size: 28px; text-anchor: middle; }
-    .chart-y { fill: rgba(244, 241, 234, 0.7); font-family: "Tinos", "Times New Roman", serif; font-size: 26px; }
+    .chart-m { fill: rgba(244, 241, 234, 0.75); font-family: "Tinos", "Times New Roman", serif; font-size: 28px; text-anchor: middle; }
+    .chart-y { fill: rgba(244, 241, 234, 0.75); font-family: "Tinos", "Times New Roman", serif; font-size: 28px; }
     .chart-mk line { stroke: rgba(244, 241, 234, 0.55); stroke-width: 2; stroke-dasharray: 4 6; }
     .chart-mk circle { fill: ${GOLD}; stroke: #13213a; stroke-width: 3; }
-    .chart-mk text.mk-note { font-weight: 400; font-style: italic; letter-spacing: 0; fill: rgba(244, 241, 234, 0.85); }
+    .chart-mk text.mk-note { font-weight: 400; font-style: italic; letter-spacing: 0; fill: rgba(244, 241, 234, 0.88); }
     .chart-mk text { fill: var(--color-cream, #f4f1ea); font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.06em; }
-    .chart-placeholder { position: absolute; left: 80px; right: 80px; top: ${(Y0 + Y1) / 2 - 34}px; padding: 14px 10px 12px; text-align: center; border: 3px dashed ${BRICK}; background: rgba(19, 33, 58, 0.8); color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }
-    .chart-source { position: absolute; left: 72px; top: ${Y1 + 66}px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.75); }
-    .co-name { position: absolute; left: 72px; top: 372px; font-family: "Anton", sans-serif; font-size: 84px; line-height: 1; color: var(--color-cream, #f4f1ea); text-transform: uppercase; }
-    .co-sub { position: absolute; left: 72px; top: 470px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; color: rgba(244, 241, 234, 0.8); }
+    .chart-ref { stroke: rgba(244, 241, 234, 0.75); stroke-width: 2; stroke-dasharray: 8 8; }
+    .chart-dot { fill: var(--color-cream, #f4f1ea); stroke: #13213a; stroke-width: 3; }
+    .chart-tag rect { fill: ${GOLD}; }
+    .chart-tag text { fill: #13213a; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; text-anchor: middle; }
+    .chart-tag.is-peak rect { fill: #13213a; stroke: var(--color-cream, #f4f1ea); stroke-width: 2; }
+    .chart-tag.is-peak text { fill: var(--color-cream, #f4f1ea); }
+    .chart-placeholder { position: absolute; left: 80px; right: 80px; top: ${(BOX.y0 + BOX.y1) / 2 - 34}px; padding: 14px 10px 12px; text-align: center; border: 3px dashed ${BRICK}; background: rgba(19, 33, 58, 0.8); color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }
+    .chart-source { position: absolute; left: 72px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.78); }
+    .co-head { position: absolute; left: 72px; top: 364px; display: flex; align-items: center; gap: 26px; }
+    .co-logo { flex: none; width: 96px; height: 96px; }
+    .co-logo.is-tile { background: #ffffff; border-radius: 14px; object-fit: contain; }
+    .co-logo.is-round { border-radius: 50%; box-shadow: 0 0 0 3px var(--color-cream, #f4f1ea); }
+    .co-name { font-family: "Anton", sans-serif; font-size: 84px; line-height: 1; color: var(--color-cream, #f4f1ea); text-transform: uppercase; }
+    .co-sub { position: absolute; left: 72px; top: 478px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; color: rgba(244, 241, 234, 0.82); }
     .facts { position: absolute; left: 72px; right: 72px; bottom: 340px; }
     .fact { font-family: "Tinos", "Times New Roman", serif; font-size: 48px; line-height: 1.2; color: var(--color-cream, #f4f1ea); margin-top: 14px; }
     .fact .cx-gold { font-weight: 700; }`;
@@ -214,23 +269,21 @@ const CHART_CSS = `    .chart { position: absolute; inset: 0; }
 // ───────────────────────────── 1 · HOOK ─────────────────────────────
 {
   same("hook", "Are defence stocks", "a cheat code", "for investors?");
-  // Two cuts: footage is kept to two or three shots per reel.
-  const cuts = [["hook-ticker", "placeholder-ticker.jpg", "Exchange ticker board"], ["hook-factory", "placeholder-factory.jpg", "A factory hall"]];
-  const seg = S.hook.dur / 2;
+  // One shot: footage is kept to three per reel (this, the Rheinmetall hall, the Booz Allen building).
   files.hook = scene({
     id: "hook",
     style: `    #hook-a, #hook-c { display: block; font-size: 66px; line-height: 1.02; }
     #hook-b { display: block; font-size: 150px; line-height: 0.95; color: var(--color-gold, #d9a955); }`,
-    body: `    <!-- HOOK · fast cuts (ticker board, exchange floor, factory hall), then the question. -->
-    <div class="cx-push" id="hook-push">
-      ${cuts.map(([id, f, alt], i) => shot(id, f, alt, r2(i * seg), r2(i === 1 ? S.hook.dur - r2(seg) : seg))).join("\n      ")}
+    body: `    <!-- HOOK · an exchange ticker board, then the question. -->
+    <div class="cx-push" id="hook-push" data-layout-allow-overflow>
+      ${shot("hook-ticker", "placeholder-ticker.jpg", "Exchange ticker board", 0, S.hook.dur)}
     </div>
     <div class="cx-fade-bottom is-tall"></div>
     ${credit("hook", "Footage: [credit]")}
     <div class="cx-block">
       <h1 class="cx-anton"><span id="hook-a">Are defence stocks</span><span id="hook-b">a cheat code</span><span id="hook-c">for investors?</span></h1>
     </div>`,
-    js: `tl.fromTo("#hook-push", { scale: 1.0 }, { scale: 1.08, duration: ${S.hook.dur}, ease: "power1.out" }, 0);
+    js: `tl.fromTo("#hook-push", { scale: 1.0 }, { scale: 1.1, duration: ${S.hook.dur}, ease: "power1.out" }, 0);
     ${blurIn("#hook-a", 0.05)}
     ${blurIn("#hook-b", T.hook2)}
     ${blurIn("#hook-c", T.hook2 + 0.12)}`,
@@ -278,29 +331,40 @@ const CHART_CSS = `    .chart { position: absolute; inset: 0; }
 
 // ───────────────────────────── 3 · RHEINMETALL ─────────────────────────────
 const CHECKS = [];
+const RHM = loadPrices("rheinmetall-xetra-2026.csv");
+const LMT = loadPrices("lockheed-nyse-2026.csv");
 {
   same("rhm1", "Backlog: **€78bn** (record)");
   same("rhm2", "2026 sales outlook **cut twice**");
   same("rhm3", "Shares **about −60%** from January peak");
-  const data = loadCloses("rheinmetall-xetra-2026.csv");
+  const data = RHM;
   let confirmed = false;
   if (data) {
-    const jan = data.filter((r) => r.d.getUTCMonth() === 0);
-    const peak = Math.max(...jan.map((r) => r.c)), last = data.at(-1).c, drop = (last / peak - 1) * 100;
+    const jan = data.filter((r) => r.day.startsWith("2026-01"));
+    const peak = jan.reduce((p, q) => (q.c > p.c ? q : p)), high = jan.reduce((p, q) => (q.h > p.h ? q : p)), last = data.at(-1);
+    const drop = +pct(peak.c, last.c);
     confirmed = Math.abs(drop - -60) <= 2.5;
-    CHECKS.push(`Rheinmetall: January peak ${peak}, latest close ${last} (${data.at(-1).d.toISOString().slice(0, 10)}): ${drop.toFixed(1)}% ${confirmed ? "matches" : "does NOT match"} "about −60%"`);
+    CHECKS.push(`Rheinmetall: January peak close €${peak.c} (${peak.day}; intraday high €${high.h} on ${high.day}), latest close €${last.c} (${last.day}): ${drop}% from the peak close, ${pct(high.h, last.c)}% from the intraday high: ${confirmed ? "matches" : "does NOT match"} "about −60%"`);
+    const move = (d) => { const i = data.findIndex((r) => r.day === d); return i > 0 ? `${pct(data[i - 1].c, data[i].c)}% (close to close)` : "no data"; };
+    CHECKS.push(`Rheinmetall day moves: 11 Mar ${move("2026-03-11")} [brief: fell over 7%]; 6 Aug ${move("2026-08-06")}; 5 Nov ${move("2026-11-05")} [brief: closed 13% lower, Reuters]`);
   }
   const chart = priceChart({
-    id: "rhm", data, cur: "€", source: "Deutsche Börse (Xetra), daily closes", exchange: "Xetra",
+    id: "rhm", data, cur: "€", source: `Xetra daily closes${upTo(RHM)}, via Yahoo Finance`, exchange: "Xetra", peakRef: true,
     schematic: [["2026-01-02", 0.72], ["2026-01-20", 1.0], ["2026-03-10", 0.86], ["2026-03-11", 0.78], ["2026-08-05", 0.56], ["2026-08-06", 0.48], ["2026-11-04", 0.36], ["2026-11-05", 0.2], ["2026-12-01", 0.18]],
-    // Notes from the brief's editor notes and sources [4] [5] [7].
-    markers: [{ date: "2026-03-11", label: "11 Mar", note: "2026 guidance" }, { date: "2026-08-06", label: "6 Aug", note: "1st outlook cut" }, { date: "2026-11-05", label: "5 Nov", note: "2nd cut · −13%" }],
+    // The brief's three markers (sources [4] [5] [7]).
+    markers: [{ date: "2026-03-11", label: "11 Mar", note: "2026 guidance" }, { date: "2026-08-06", label: "6 Aug", note: "1st outlook cut" }, { date: "2026-11-05", label: "5 Nov", note: "2nd outlook cut" }],
   });
+  // The hall photo fills the frame for the name, then dims behind the chart.
+  const tDim = 1.1, tDraw = 1.5;
   files.rheinmetall = scene({
     id: "rheinmetall",
-    style: CHART_CSS,
-    body: `    <!-- Rheinmetall's logo goes here if an official file is supplied (its own beat only). -->
-    <div id="rhm-name" class="co-name">Rheinmetall</div>
+    style: `${CHART_CSS}
+    #rhm-dim { position: absolute; inset: 0; background: #13213a; }`,
+    body: `    <div class="cx-push" id="rhm-push" data-layout-allow-overflow>${shot("rhm-photo", "rheinmetall-hall.jpg", "Rheinmetall hall", 0, S.rheinmetall.dur)}</div>
+    <div id="rhm-dim"></div>
+    ${topShade("rhm")}
+    ${credit("rhm", "Photo: [credit]")}
+    <div id="rhm-head" class="co-head"><img class="co-logo is-tile" src="assets/logos/rheinmetall.png" alt="Rheinmetall logo" /><div id="rhm-name" class="co-name">Rheinmetall</div></div>
     <div id="rhm-sub" class="co-sub">Share price, 2026</div>
     ${chart.html}
     <div class="facts">
@@ -308,14 +372,17 @@ const CHECKS = [];
       <p id="rhm-f2" class="fact">${words("2026 sales outlook **cut twice**")}</p>
       <p id="rhm-f3" class="fact">${words("Shares **about −60%** from January peak")}${confirmed ? "" : chip("rhm-chip")}</p>
     </div>`,
-    js: `${blurIn("#rhm-name", 0.05)}
-    ${fadeIn("#rhm-sub", 0.2)}
-    ${chart.js(0.25, 1.5)}
-    ${fadeIn(chart.markerIds[0], 0.9)}
+    js: `tl.fromTo("#rhm-push", { scale: 1.0 }, { scale: 1.07, duration: ${S.rheinmetall.dur}, ease: "none" }, 0);
+    tl.fromTo("#rhm-dim", { opacity: 0.22 }, { opacity: 0.86, duration: 0.5, ease: "power2.inOut" }, ${tDim});
+    ${blurIn("#rhm-head", 0.05)}
+    ${fadeIn("#rhm-sub", tDim + 0.3)}
+    ${chart.js(tDraw, 1.3)}
+    ${fadeIn(chart.markerIds[0], tDraw + 0.35)}
     ${wordsIn("#rhm-f1", T.rhmBacklog)}
     ${wordsIn("#rhm-f2", T.rhmCuts)}
     ${fadeIn(chart.markerIds.slice(1), T.rhmCuts + 0.15)}
     ${wordsIn("#rhm-f3", T.rhmDrop)}
+    ${chart.drop(T.rhmDrop + 0.1)}
     ${confirmed ? "" : fadeIn("#rhm-chip", T.rhmDrop + 0.5)}`,
   });
 }
@@ -325,25 +392,26 @@ const CHECKS = [];
   same("lmt1", "Peak: **$692** (2 March)");
   same("lmt2", "Q1 results below forecasts");
   same("lmt3", "**4 Nov: −6.5%** after the US midterms");
-  const data = loadCloses("lockheed-nyse-2026.csv");
-  let confirmed = false;
+  const data = LMT;
+  let confirmed = false, peakNote = "2026 peak";
   if (data) {
-    const peak = data.reduce((p, q) => (q.c > p.c ? q : p));
-    const pd = peak.d.toISOString().slice(0, 10);
-    confirmed = pd === "2026-03-02" && Math.abs(peak.c - 692) < 1;
-    CHECKS.push(`Lockheed: 2026 peak ${peak.c} on ${pd}: ${confirmed ? "matches" : "does NOT match"} "$692 (2 March)"`);
+    // "$692" is the intraday high (the High column); the chart line is daily closes.
+    const mar2 = data.find((r) => r.day === "2026-03-02"), top = data.reduce((p, q) => (q.h > p.h ? q : p)), last = data.at(-1);
+    confirmed = !!mar2 && Math.abs(mar2.h - 692) < 1 && top.day === "2026-03-02";
+    if (confirmed) peakNote = "intraday high $692";
+    const i4 = data.findIndex((r) => r.day === "2026-11-04");
+    CHECKS.push(`Lockheed: 2 March intraday high $${mar2?.h}, close $${mar2?.c}; 2026's highest intraday high $${top.h} on ${top.day}: ${confirmed ? "matches" : "does NOT match"} "$692 (2 March)". Latest close $${last.c} (${last.day}). 4 Nov ${i4 > 0 ? pct(data[i4 - 1].c, data[i4].c) + "% close to close" : "no data"} [brief: −6.5% in morning trading, Reuters]`);
   }
   const chart = priceChart({
-    id: "lmt", data, cur: "$", source: "NYSE, daily closes", exchange: "NYSE",
+    id: "lmt", data, cur: "$", source: `NYSE daily closes${upTo(LMT)}, via Yahoo Finance`, exchange: "NYSE",
     schematic: [["2026-01-02", 0.55], ["2026-03-02", 1.0], ["2026-04-20", 0.84], ["2026-04-22", 0.66], ["2026-11-03", 0.58], ["2026-11-04", 0.44], ["2026-12-01", 0.42]],
-    // Notes from the brief's sources [9] [11].
-    markers: [{ date: "2026-03-02", label: "2 Mar", note: "2026 peak" }, { date: "2026-11-04", label: "4 Nov", note: "after the midterms" }],
+    // The brief's two markers (sources [9] [11]).
+    markers: [{ date: "2026-03-02", label: "2 Mar", note: peakNote }, { date: "2026-11-04", label: "4 Nov", note: "after the midterms" }],
   });
   files.lockheed = scene({
     id: "lockheed",
     style: CHART_CSS,
-    body: `    <!-- Lockheed Martin's logo goes here if an official file is supplied (its own beat only). -->
-    <div id="lmt-name" class="co-name">Lockheed Martin</div>
+    body: `    <div id="lmt-head" class="co-head"><img class="co-logo is-round" src="assets/logos/lockheed-martin.png" alt="Lockheed Martin logo" /><div id="lmt-name" class="co-name">Lockheed Martin</div></div>
     <div id="lmt-sub" class="co-sub">Share price, 2026</div>
     ${chart.html}
     <div class="facts">
@@ -351,7 +419,7 @@ const CHECKS = [];
       <p id="lmt-f2" class="fact">${words("Q1 results below forecasts")}</p>
       <p id="lmt-f3" class="fact">${words("**4 Nov: −6.5%** after the US midterms")}</p>
     </div>`,
-    js: `${blurIn("#lmt-name", 0.05)}
+    js: `${blurIn("#lmt-head", 0.05)}
     ${fadeIn("#lmt-sub", 0.2)}
     ${chart.js(0.25, 1.4)}
     ${fadeIn(chart.markerIds[0], T.lmtPeak)}
@@ -368,43 +436,49 @@ const CHECKS = [];
   same("booz1", BRIEF.booz1);
   const before = "26 Jan 2026: US Treasury cancels all Booz Allen contracts", after = "→ **shares fall sharply**";
   same("booz2", before, after);
-  // A graphic, no footage: one customer and one contractor, joined by a contract that snaps.
-  const NY = 780, TX = 230, BX = 850, R = 130;
+  // The building across the top; below it the customer (the US flag) and the contractor (the
+  // Booz Allen logo), joined by a contract that snaps.
+  // The band starts below the tag and the Seal, so the building's lettering stays clear of them.
+  const NY = 960, TX = 232, BX = 848, CW = 280, CH = 148, BAND = 672, BTOP = 150;
   files.booz = scene({
     id: "booz",
-    style: `    #booz-name { position: absolute; left: 72px; top: 372px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 34px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(244, 241, 234, 0.9); }
+    style: `    #booz-band { position: absolute; left: 0; top: ${BTOP}px; width: 1080px; height: ${BAND}px; overflow: hidden; }
+    #booz-photo { position: absolute; left: 0; top: 0; width: 1080px; height: ${BAND}px; object-fit: cover; }
+    #booz-band-top { position: absolute; left: 0; right: 0; top: 0; height: ${BTOP + 170}px; background: linear-gradient(to bottom, #13213a 0%, #13213a ${Math.round((BTOP / (BTOP + 170)) * 100)}%, rgba(19, 33, 58, 0) 100%); }
+    #booz-band-fade { position: absolute; left: 0; right: 0; top: ${BTOP + BAND - 330}px; height: 332px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0%, rgba(19, 33, 58, 0.6) 50%, #13213a 100%); }
+    #booz-credit { top: ${BTOP + BAND - 84}px; }
     #booz-net { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
     .net-link { stroke: var(--color-gold, #d9a955); stroke-width: 8; stroke-linecap: round; }
-    #booz-node-t { fill: #13213a; stroke: var(--color-cream, #f4f1ea); stroke-width: 4; }
-    #booz-node-b { fill: var(--color-gold, #d9a955); }
     #booz-arrow { fill: ${BRICK}; }
-    .net-label { position: absolute; transform: translate(-50%, -50%); text-align: center; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 34px; line-height: 1.15; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-cream, #f4f1ea); }
-    #booz-lab-b { color: #13213a; }
+    .booz-card { position: absolute; width: ${CW}px; height: ${CH}px; top: ${NY - CH / 2}px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+    #booz-flag { left: ${TX - CW / 2}px; outline: 3px solid var(--color-cream, #f4f1ea); }
+    #booz-flag img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #booz-co { left: ${BX - CW / 2}px; background: var(--color-cream, #f4f1ea); display: flex; align-items: center; justify-content: center; }
+    #booz-co img { height: 124px; width: auto; }
     #booz-doc { position: absolute; left: ${540 - 70}px; top: ${NY - 92}px; width: 140px; height: 184px; background: var(--color-cream, #f4f1ea); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4); }
     .doc-bar { position: absolute; left: 18px; height: 8px; background: #c9c3b4; }
     #booz-strike { position: absolute; left: ${540 - 110}px; top: ${NY - 8}px; width: 220px; height: 16px; background: ${BRICK}; }
     #booz-one { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 120px; line-height: 0.95; color: var(--color-gold, #d9a955); }
     #booz-line { font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.2; color: var(--color-cream, #f4f1ea); margin-top: 16px; }`,
-    body: `    <!-- Booz Allen Hamilton's logo goes here if an official file is supplied (its own beat only). -->
-    <div id="booz-name">Booz Allen Hamilton</div>
+    body: `    <div id="booz-band"><img id="booz-photo" class="clip" data-layout-allow-overflow data-start="0" data-duration="${S.booz.dur}" src="assets/footage/booz-building.jpg" alt="Booz Allen Hamilton building" /></div>
+    <div id="booz-band-top"></div>
+    <div id="booz-band-fade"></div>
+    ${credit("booz", "Photo: [credit]")}
     <svg id="booz-net" viewBox="0 0 1080 1920">
-      <line id="booz-link-l" class="net-link" x1="${TX + R}" y1="${NY}" x2="540" y2="${NY}" />
-      <line id="booz-link-r" class="net-link" x1="540" y1="${NY}" x2="${BX - R}" y2="${NY}" />
-      <circle id="booz-node-t" cx="${TX}" cy="${NY}" r="${R}" />
-      <circle id="booz-node-b" cx="${BX}" cy="${NY}" r="${R}" />
-      <path id="booz-arrow" d="M${BX - 24} ${NY + R + 34} H${BX + 24} V${NY + R + 104} H${BX + 54} L${BX} ${NY + R + 170} L${BX - 54} ${NY + R + 104} H${BX - 24} Z" />
+      <line id="booz-link-l" class="net-link" x1="${TX + CW / 2}" y1="${NY}" x2="540" y2="${NY}" />
+      <line id="booz-link-r" class="net-link" x1="540" y1="${NY}" x2="${BX - CW / 2}" y2="${NY}" />
+      <path id="booz-arrow" d="M${BX - 24} ${NY + CH / 2 + 30} H${BX + 24} V${NY + CH / 2 + 100} H${BX + 54} L${BX} ${NY + CH / 2 + 166} L${BX - 54} ${NY + CH / 2 + 100} H${BX - 24} Z" />
     </svg>
-    <div id="booz-lab-t" class="net-label" style="left:${TX}px; top:${NY}px">US<br />Treasury</div>
-    <div id="booz-lab-b" class="net-label" style="left:${BX}px; top:${NY}px">Booz<br />Allen</div>
+    <div id="booz-flag" class="booz-card"><img src="assets/logos/us-flag.png" alt="Flag of the United States" /></div>
+    <div id="booz-co" class="booz-card"><img src="assets/logos/booz-allen.png" alt="Booz Allen logo" /></div>
     <div id="booz-doc">${[24, 52, 72, 92, 112, 132, 156].map((y, i) => `<div class="doc-bar" style="top:${y}px; width:${i === 0 ? 70 : i === 6 ? 50 : 104 - (i % 3) * 16}px${i === 0 ? "; height:12px; background:#13213a" : ""}"></div>`).join("")}</div>
     <div id="booz-strike" data-layout-allow-occlusion></div>
     <div class="cx-block">
       <div id="booz-one">${esc(BRIEF.booz1)}</div>
       <p id="booz-line"><span id="booz-l1">${words(before)}</span> <span id="booz-l2">${words(after)}</span></p>
     </div>`,
-    js: `${fadeIn("#booz-name", 0.1)}
-    tl.fromTo(["#booz-node-t", "#booz-node-b"], { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(1.4)", stagger: 0.12 }, 0.15);
-    ${fadeIn(["#booz-lab-t", "#booz-lab-b"], 0.45, 0.25)}
+    js: `tl.fromTo("#booz-photo", { scale: 1.0 }, { scale: 1.06, duration: ${S.booz.dur}, ease: "none" }, 0);
+    tl.fromTo(["#booz-flag", "#booz-co"], { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)", stagger: 0.12 }, 0.15);
     // "depend on one customer": the contract joins them.
     tl.fromTo("#booz-link-l", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, ${r2(T.boozOne - 0.4)});
     tl.fromTo("#booz-link-r", { scaleX: 0, transformOrigin: "100% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, ${r2(T.boozOne - 0.4)});
@@ -418,7 +492,7 @@ const CHECKS = [];
     tl.to("#booz-doc", { opacity: 0.55, duration: 0.4 }, ${r2(T.boozStrike + 0.2)});
     // "shares fall sharply"
     tl.fromTo("#booz-arrow", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ${T.boozFall});
-    tl.to("#booz-node-b", { fill: "#8C6E3C", duration: 0.4 }, ${T.boozFall});
+    tl.to("#booz-co", { opacity: 0.55, y: 22, duration: 0.45, ease: "power2.in" }, ${T.boozFall});
     ${wordsIn("#booz-l2", T.boozFall)}`,
   });
 }
@@ -448,17 +522,71 @@ const CHECKS = [];
 // ───────────────────────────── 7 · ENDING ─────────────────────────────
 {
   same("ending", "Strong demand ≠", "a rising share price.");
+  // Drawn, no footage: Rheinmetall's demand (its order backlog, the brief's two figures) beside
+  // its share price (2026 closes).
+  const BASE = 1150, BH = 380, BW = 140;
+  const prev = 56.7, now = 78.0; // FACTS.backlogPrev / FACTS.backlogNow, in €bn
+  if (FACTS.backlogPrev !== `€${prev}bn` || FACTS.backlogNow !== `€${Math.round(now)}bn`) throw new Error("ending bars drift from FACTS");
+  const bars = [[FACTS.backlogPrevDate, prev, FACTS.backlogPrev, 112], [FACTS.backlogNowDate, now, FACTS.backlogNow, 312]];
+  const L = { x0: 600, x1: 984, y0: 770, y1: 1090 };
+  let mini = "", peakLab = "", lastLab = "";
+  if (RHM) {
+    const lo = Math.min(...RHM.map((r) => r.c)), hi = Math.max(...RHM.map((r) => r.c)), a = lo - (hi - lo) * 0.1;
+    const xOf = (d) => r2(L.x0 + ((d - D0) / (D1 - D0)) * (L.x1 - L.x0)), yOf = (c) => r2(L.y1 - ((c - a) / (hi - a)) * (L.y1 - L.y0));
+    const peak = RHM.reduce((p, q) => (q.c > p.c ? q : p)), last = RHM.at(-1);
+    mini = `<path id="end-pline" d="M${RHM.map((r) => `${xOf(r.d)},${yOf(r.c)}`).join("L")}" />
+        <circle id="end-pdot0" class="end-dot" cx="${xOf(peak.d)}" cy="${yOf(peak.c)}" r="9" />
+        <circle id="end-pdot1" class="end-dot" cx="${xOf(last.d)}" cy="${yOf(last.c)}" r="9" />`;
+    peakLab = `<div id="end-plab0" class="end-val" style="left:${xOf(peak.d) - 24}px; top:${yOf(peak.c) - 76}px">${money("€", peak.c)}</div>`;
+    lastLab = `<div id="end-plab1" class="end-val is-right" style="right:${1080 - 1008}px; top:${yOf(last.c) + 18}px">${money("€", last.c)}</div>`;
+  }
   files.ending = scene({
     id: "ending",
-    style: `    #end-line { font-size: 104px; line-height: 1.0; }
+    style: `    .end-head { position: absolute; top: 540px; font-family: "Anton", sans-serif; font-size: 66px; line-height: 1; text-transform: uppercase; }
+    #end-h0 { left: 72px; color: var(--color-gold, #d9a955); }
+    #end-h1 { left: 576px; color: var(--color-cream, #f4f1ea); }
+    .end-sub { position: absolute; top: 624px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 30px; color: rgba(244, 241, 234, 0.82); }
+    #end-s0 { left: 72px; }
+    #end-s1 { left: 576px; }
+    .end-bar { position: absolute; bottom: ${1920 - BASE}px; width: ${BW}px; background: var(--color-gold, #d9a955); }
+    .end-bval { position: absolute; width: 220px; text-align: center; font-family: "Anton", sans-serif; font-size: 54px; line-height: 1; color: var(--color-cream, #f4f1ea); }
+    .end-blab { position: absolute; top: ${BASE + 18}px; width: 220px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; color: rgba(244, 241, 234, 0.8); }
+    .end-base { position: absolute; top: ${BASE}px; height: 3px; background: rgba(244, 241, 234, 0.45); }
+    #end-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #end-pline { fill: none; stroke: ${BRICK}; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+    .end-dot { fill: var(--color-cream, #f4f1ea); stroke: #13213a; stroke-width: 3; }
+    .end-val { position: absolute; font-family: "Anton", sans-serif; font-size: 54px; line-height: 1; color: var(--color-cream, #f4f1ea); }
+    #end-ne { position: absolute; left: 510px; top: 840px; width: 60px; font-size: 120px; line-height: 1; color: var(--color-gold, #d9a955); text-align: center; }
+    #end-src { position: absolute; left: 72px; right: 72px; top: ${BASE + 74}px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.75); }
+    #end-line { font-size: 104px; line-height: 1.0; }
     #end-line .cx-gold { color: var(--color-gold, #d9a955); }`,
-    body: `    <div class="cx-push" id="ending-push">${shot("ending-shot", "placeholder-trading.jpg", "A trading screen", 0, S.ending.dur)}</div>
-    <div class="cx-fade-bottom is-tall"></div>
-    ${credit("ending", "Footage: [credit]")}
+    body: `    <div id="end-h0" class="end-head">Demand</div>
+    <div id="end-s0" class="end-sub">Rheinmetall order backlog</div>
+    <div id="end-h1" class="end-head">Share price</div>
+    <div id="end-s1" class="end-sub">Rheinmetall, 2026</div>
+    ${bars.map(([lab, v, txt, x], i) => `<div id="end-bar${i}" class="end-bar" style="left:${x}px; height:${Math.round((v / now) * BH)}px"></div>
+    <div id="end-bval${i}" class="end-bval" style="left:${x + BW / 2 - 110}px; top:${BASE - Math.round((v / now) * BH) - 70}px">${esc(txt)}</div>
+    <div id="end-blab${i}" class="end-blab" style="left:${x + BW / 2 - 110}px">${esc(lab)}</div>`).join("\n    ")}
+    <div class="end-base" style="left:72px; width:432px"></div>
+    <div class="end-base" style="left:576px; width:432px"></div>
+    <svg id="end-svg" viewBox="0 0 1080 1920">
+      <g id="end-pwrap">${mini}</g>
+    </svg>
+    ${peakLab}
+    ${lastLab}
+    <div id="end-ne">${NE}</div>
+    <div id="end-src">Sources: Rheinmetall; Xetra closes${upTo(RHM)} via Yahoo Finance</div>
     <div class="cx-block">
       <h2 id="end-line" class="cx-anton">${words("Strong demand **≠**")}<br />${words("a rising share price.")}</h2>
     </div>`,
-    js: `tl.fromTo("#ending-push", { scale: 1.0 }, { scale: 1.04, duration: ${S.ending.dur}, ease: "none" }, 0);
+    js: `${fadeIn(["#end-h0", "#end-s0", "#end-h1", "#end-s1", ".end-base", "#end-src"], 0.0, 0.25)}
+    tl.fromTo(["#end-bar0", "#end-bar1"], { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.55, ease: "power2.out", stagger: 0.18 }, 0.12);
+    ${fadeIn("#end-bval0", 0.55, 0.2)}
+    ${fadeIn(["#end-bval1", "#end-blab0", "#end-blab1"], 0.72, 0.2)}
+    tl.fromTo("#end-pwrap", { clipPath: "inset(0px ${1080 - L.x0 + 12}px 0px 0px)" }, { clipPath: "inset(0px ${1080 - L.x1 - 14}px 0px 0px)", duration: 1.0, ease: "power1.inOut" }, 0.25);
+    ${RHM ? fadeIn("#end-plab0", 0.35, 0.2) : ""}
+    ${RHM ? fadeIn("#end-plab1", 1.2, 0.2) : ""}
+    tl.fromTo("#end-ne", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.9);
     ${wordsIn("#end-line", 0.08)}`,
   });
 }
@@ -491,7 +619,7 @@ const CHECKS = [];
     <div id="ec-small" class="cx-serif">
       <p id="ec-sources">${esc(BRIEF.sources)}</p>
       <p id="ec-date">${esc(BRIEF.dateLine)}</p>
-      <p id="ec-credits">Footage: [credits]</p>
+      <p id="ec-credits">Photos and footage: [credits]</p>
     </div>`,
     js: `tl.fromTo("#ec-ground", { backgroundColor: "#13213A" }, { backgroundColor: "#F4F1EA", duration: 0.4, ease: "power2.inOut" }, 0);
     ${blurIn("#ec-logo", 0.2)}

@@ -12,10 +12,9 @@
     #hook-b { display: block; font-size: 150px; line-height: 0.95; color: var(--color-gold, #d9a955); }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
-    <!-- HOOK · fast cuts (ticker board, exchange floor, factory hall), then the question. -->
-    <div class="cx-push" id="hook-push">
-      <img id="hook-ticker" class="clip" data-start="0" data-duration="1.45" src="assets/footage/placeholder-ticker.jpg" alt="Exchange ticker board" />
-      <img id="hook-factory" class="clip" data-start="1.45" data-duration="1.45" src="assets/footage/placeholder-factory.jpg" alt="A factory hall" />
+    <!-- HOOK · an exchange ticker board, then the question. -->
+    <div class="cx-push" id="hook-push" data-layout-allow-overflow>
+      <img id="hook-ticker" class="clip" data-start="0" data-duration="2.9" src="assets/footage/placeholder-ticker.jpg" alt="Exchange ticker board" />
     </div>
     <div class="cx-fade-bottom is-tall"></div>
     <div id="hook-credit" class="cx-credit">Footage: [credit]</div>
@@ -25,7 +24,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#hook-push", { scale: 1.0 }, { scale: 1.08, duration: 2.9, ease: "power1.out" }, 0);
+    tl.fromTo("#hook-push", { scale: 1.0 }, { scale: 1.1, duration: 2.9, ease: "power1.out" }, 0);
     tl.fromTo("#hook-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
     tl.fromTo("#hook-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.42);
     tl.fromTo("#hook-c", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.54);
