@@ -1,0 +1,64 @@
+# Clip list: "The region's tourists fell away. Egypt's still grew."
+
+Test cut, 44.6 s, 1080 × 1920, 30 fps. The map, the chart, the counters and the end card are
+drawn in the project; the five footage beats use labelled placeholders until the licensed stock
+arrives.
+
+## Footage needed (licensed stock only)
+
+| Beat | Time | What | Avoid |
+| --- | --- | --- | --- |
+| Hook | 0–4.3 s | Giza plateau at sunrise (or the Grand Egyptian Museum exterior), fast push-in | Identifiable people without a release |
+| Arrivals | 20.0–26.9 s | Red Sea coastline (Hurghada, Sharm El Sheikh), an aircraft landing, an arrivals hall | Airline liveries or logos |
+| Revenue | 26.9–33.0 s | Nile cruise boats at Luxor or Aswan, Karnak | Cash, notes, exchange boards |
+| Hotels | 33.0–37.2 s | Cranes over a hotel site on the coast | Named hotel brands |
+| What to watch | 37.2–41.6 s | The Nile at golden hour, calm and wide | Anything that reads as a forecast |
+
+Never: war or conflict footage, empty or closed Gulf airports, military or police, flags,
+political leaders, protests. A still works for any beat; a clip should be at least as long as
+its beat.
+
+## Made in the project
+
+| Beat | Time | What | Source on screen |
+| --- | --- | --- | --- |
+| Map | 4.3–13.7 s | Middle East base map, coastline only (no internal borders); UAE, Bahrain, Kuwait, Jordan fade to grey with their figures as the voice names them; Egypt stays gold and pulses once. Label "Air passenger arrivals, Q2 2026 vs Q2 2025" on screen for the whole beat | `Data: World Bank (OAG) · Map: Natural Earth` |
+| Chart | 13.7–20.0 s | Egypt's quarters: Q1 +16%, Q2 −7% (below the zero line), H1 +3% (outlined), each on the spoken word | `Source: UN Tourism` |
+| Counters | 20.0–37.2 s | 12.7m, $18.4bn and 185, each stopping on the spoken figure; the small line follows | — |
+| End card | 41.6–44.6 s | Seal, sign-off, "Sources: UN Tourism, World Bank, CBE, IDSC", "Data as of 2 December 2026" | — |
+
+Country shapes come from Natural Earth's de facto boundaries (Egypt's includes the Halaib
+triangle); no border lines are drawn between countries.
+
+## Voiceover
+
+The ElevenLabs take (Andrew, 54 s) is edited by `tools/process-vo.py`:
+
+- "One of Egypt's biggest sources of foreign currency." is cut, as the brief says to do first.
+- Pauses shortened to 0.2–0.3 s; the script's [pause] beats keep 0.4–0.45 s.
+- Sped up 1.2× with the pitch unchanged (about 169 words a minute, the pace the brief's
+  timing assumes), levelled to -14 LUFS in the stereo mix.
+- The take ends on "Does the gap hold?": it has no "Ceteris. All else is never equal.", so
+  the end card runs without voice.
+
+The voice files are git-ignored (licensed synthetic voice, public repository). To rebuild:
+
+```bash
+HF_HUB_DISABLE_XET=1 python3 -I tools/transcribe-vo.py elevenlabs.mp3 assets/audio/words.json medium.en
+```
+
+```bash
+python3 -I tools/process-vo.py elevenlabs.mp3 assets/audio/words.json assets/audio 1.2
+```
+
+## Still to add
+
+- Music: licensed, instrumental, sober. Send a track and it goes under the voice with the
+  gas reel's ducking (`../2026-11-30-us-gas-egypt-europe/tools/make-music-bed.py`).
+- Footage for the five beats above, with source and licence.
+
+## The brief's checks before posting
+
+- [ ] Confirm "185 hotels" on the IDSC page (source 4).
+- [ ] Check for newer UN Tourism or IDSC data; update beats 1, 3, 4 and the date line if so.
+- [ ] Clip list with licences for every shot (this table, filled in).

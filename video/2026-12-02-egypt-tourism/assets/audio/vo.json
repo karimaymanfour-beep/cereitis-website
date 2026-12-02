@@ -1,0 +1,678 @@
+{
+ "tempo": 1.2,
+ "lufs_before": -22.6,
+ "gain_db": 5.6,
+ "lines": [
+  {
+   "n": 1,
+   "file": "assets/audio/vo-01.wav",
+   "dur": 4.096,
+   "source": [
+    0.0,
+    4.92
+   ],
+   "removed_silence_s": 0.0,
+   "text": "22 % fewer tourists in the Middle East. Egypt? Got more.",
+   "words": [
+    {
+     "text": "22",
+     "start": 0.0,
+     "end": 0.567
+    },
+    {
+     "text": "%",
+     "start": 0.567,
+     "end": 0.917
+    },
+    {
+     "text": "fewer",
+     "start": 0.917,
+     "end": 1.283
+    },
+    {
+     "text": "tourists",
+     "start": 1.283,
+     "end": 1.767
+    },
+    {
+     "text": "in",
+     "start": 1.767,
+     "end": 1.933
+    },
+    {
+     "text": "the",
+     "start": 1.933,
+     "end": 2.033
+    },
+    {
+     "text": "Middle",
+     "start": 2.033,
+     "end": 2.133
+    },
+    {
+     "text": "East.",
+     "start": 2.133,
+     "end": 2.467
+    },
+    {
+     "text": "Egypt?",
+     "start": 2.9,
+     "end": 3.167
+    },
+    {
+     "text": "Got",
+     "start": 3.583,
+     "end": 3.7
+    },
+    {
+     "text": "more.",
+     "start": 3.7,
+     "end": 4.0
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "file": "assets/audio/vo-02.wav",
+   "dur": 8.753,
+   "source": [
+    5.37,
+    17.11
+   ],
+   "removed_silence_s": 1.25,
+   "text": "UN tourism links the drop to the conflict in the region. Second quarter, air passenger arrivals. The UAE, down 42%. Bahrain, down 55%.",
+   "words": [
+    {
+     "text": "UN",
+     "start": 0.092,
+     "end": 0.275
+    },
+    {
+     "text": "tourism",
+     "start": 0.275,
+     "end": 0.708
+    },
+    {
+     "text": "links",
+     "start": 0.708,
+     "end": 1.042
+    },
+    {
+     "text": "the",
+     "start": 1.042,
+     "end": 1.192
+    },
+    {
+     "text": "drop",
+     "start": 1.192,
+     "end": 1.392
+    },
+    {
+     "text": "to",
+     "start": 1.392,
+     "end": 1.542
+    },
+    {
+     "text": "the",
+     "start": 1.542,
+     "end": 1.708
+    },
+    {
+     "text": "conflict",
+     "start": 1.708,
+     "end": 2.008
+    },
+    {
+     "text": "in",
+     "start": 2.008,
+     "end": 2.208
+    },
+    {
+     "text": "the",
+     "start": 2.208,
+     "end": 2.325
+    },
+    {
+     "text": "region.",
+     "start": 2.325,
+     "end": 2.625
+    },
+    {
+     "text": "Second",
+     "start": 2.9,
+     "end": 3.083
+    },
+    {
+     "text": "quarter,",
+     "start": 3.083,
+     "end": 3.433
+    },
+    {
+     "text": "air",
+     "start": 3.667,
+     "end": 3.833
+    },
+    {
+     "text": "passenger",
+     "start": 3.833,
+     "end": 4.15
+    },
+    {
+     "text": "arrivals.",
+     "start": 4.15,
+     "end": 4.683
+    },
+    {
+     "text": "The",
+     "start": 5.042,
+     "end": 5.092
+    },
+    {
+     "text": "UAE,",
+     "start": 5.092,
+     "end": 5.492
+    },
+    {
+     "text": "down",
+     "start": 5.808,
+     "end": 5.958
+    },
+    {
+     "text": "42%.",
+     "start": 5.958,
+     "end": 7.158
+    },
+    {
+     "text": "Bahrain,",
+     "start": 7.158,
+     "end": 7.658
+    },
+    {
+     "text": "down",
+     "start": 7.933,
+     "end": 8.1
+    },
+    {
+     "text": "55%.",
+     "start": 8.1,
+     "end": 8.617
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "file": "assets/audio/vo-03.wav",
+   "dur": 6.094,
+   "source": [
+    17.57,
+    25.48
+   ],
+   "removed_silence_s": 0.61,
+   "text": "Egypt felt it too. Up 16 % in the first quarter, down 7 in the second. Still up 3 over the half.",
+   "words": [
+    {
+     "text": "Egypt",
+     "start": 0.042,
+     "end": 0.408
+    },
+    {
+     "text": "felt",
+     "start": 0.408,
+     "end": 0.608
+    },
+    {
+     "text": "it",
+     "start": 0.608,
+     "end": 0.775
+    },
+    {
+     "text": "too.",
+     "start": 0.775,
+     "end": 1.158
+    },
+    {
+     "text": "Up",
+     "start": 1.45,
+     "end": 1.567
+    },
+    {
+     "text": "16",
+     "start": 1.567,
+     "end": 2.0
+    },
+    {
+     "text": "%",
+     "start": 2.0,
+     "end": 2.3
+    },
+    {
+     "text": "in",
+     "start": 2.3,
+     "end": 2.417
+    },
+    {
+     "text": "the",
+     "start": 2.417,
+     "end": 2.567
+    },
+    {
+     "text": "first",
+     "start": 2.567,
+     "end": 2.75
+    },
+    {
+     "text": "quarter,",
+     "start": 2.75,
+     "end": 3.1
+    },
+    {
+     "text": "down",
+     "start": 3.367,
+     "end": 3.533
+    },
+    {
+     "text": "7",
+     "start": 3.533,
+     "end": 3.95
+    },
+    {
+     "text": "in",
+     "start": 3.95,
+     "end": 4.1
+    },
+    {
+     "text": "the",
+     "start": 4.1,
+     "end": 4.233
+    },
+    {
+     "text": "second.",
+     "start": 4.233,
+     "end": 4.517
+    },
+    {
+     "text": "Still",
+     "start": 4.667,
+     "end": 4.967
+    },
+    {
+     "text": "up",
+     "start": 4.967,
+     "end": 5.1
+    },
+    {
+     "text": "3",
+     "start": 5.1,
+     "end": 5.383
+    },
+    {
+     "text": "over",
+     "start": 5.383,
+     "end": 5.567
+    },
+    {
+     "text": "the",
+     "start": 5.567,
+     "end": 5.733
+    },
+    {
+     "text": "half.",
+     "start": 5.733,
+     "end": 5.983
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "file": "assets/audio/vo-04.wav",
+   "dur": 6.741,
+   "source": [
+    25.3,
+    33.78
+   ],
+   "removed_silence_s": 0.41,
+   "text": "January to August, 12.7 million tourists. 4 % more than the same months of 2025. A record year.",
+   "words": [
+    {
+     "text": "January",
+     "start": 0.05,
+     "end": 0.55
+    },
+    {
+     "text": "to",
+     "start": 0.55,
+     "end": 0.75
+    },
+    {
+     "text": "August,",
+     "start": 0.75,
+     "end": 1.067
+    },
+    {
+     "text": "12.7",
+     "start": 1.467,
+     "end": 2.183
+    },
+    {
+     "text": "million",
+     "start": 2.183,
+     "end": 2.5
+    },
+    {
+     "text": "tourists.",
+     "start": 2.5,
+     "end": 3.05
+    },
+    {
+     "text": "4",
+     "start": 3.417,
+     "end": 3.533
+    },
+    {
+     "text": "%",
+     "start": 3.533,
+     "end": 3.717
+    },
+    {
+     "text": "more",
+     "start": 3.717,
+     "end": 3.967
+    },
+    {
+     "text": "than",
+     "start": 3.967,
+     "end": 4.117
+    },
+    {
+     "text": "the",
+     "start": 4.117,
+     "end": 4.25
+    },
+    {
+     "text": "same",
+     "start": 4.25,
+     "end": 4.417
+    },
+    {
+     "text": "months",
+     "start": 4.417,
+     "end": 4.667
+    },
+    {
+     "text": "of",
+     "start": 4.667,
+     "end": 4.833
+    },
+    {
+     "text": "2025.",
+     "start": 4.833,
+     "end": 5.417
+    },
+    {
+     "text": "A",
+     "start": 5.842,
+     "end": 5.925
+    },
+    {
+     "text": "record",
+     "start": 5.925,
+     "end": 6.258
+    },
+    {
+     "text": "year.",
+     "start": 6.258,
+     "end": 6.625
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "file": "assets/audio/vo-05.wav",
+   "dur": 5.897,
+   "source": [
+    34.13,
+    41.64
+   ],
+   "removed_silence_s": 0.44,
+   "text": "And the money? The central bank puts tourism revenue at $18.4 billion for the year to June, up 10%.",
+   "words": [
+    {
+     "text": "And",
+     "start": 0.042,
+     "end": 0.142
+    },
+    {
+     "text": "the",
+     "start": 0.142,
+     "end": 0.225
+    },
+    {
+     "text": "money?",
+     "start": 0.225,
+     "end": 0.408
+    },
+    {
+     "text": "The",
+     "start": 0.65,
+     "end": 0.833
+    },
+    {
+     "text": "central",
+     "start": 0.833,
+     "end": 1.067
+    },
+    {
+     "text": "bank",
+     "start": 1.067,
+     "end": 1.283
+    },
+    {
+     "text": "puts",
+     "start": 1.283,
+     "end": 1.517
+    },
+    {
+     "text": "tourism",
+     "start": 1.517,
+     "end": 1.917
+    },
+    {
+     "text": "revenue",
+     "start": 1.917,
+     "end": 2.25
+    },
+    {
+     "text": "at",
+     "start": 2.25,
+     "end": 2.517
+    },
+    {
+     "text": "$18.4",
+     "start": 2.517,
+     "end": 3.383
+    },
+    {
+     "text": "billion",
+     "start": 3.383,
+     "end": 3.717
+    },
+    {
+     "text": "for",
+     "start": 3.717,
+     "end": 4.217
+    },
+    {
+     "text": "the",
+     "start": 4.217,
+     "end": 4.35
+    },
+    {
+     "text": "year",
+     "start": 4.35,
+     "end": 4.45
+    },
+    {
+     "text": "to",
+     "start": 4.45,
+     "end": 4.617
+    },
+    {
+     "text": "June,",
+     "start": 4.617,
+     "end": 4.85
+    },
+    {
+     "text": "up",
+     "start": 4.925,
+     "end": 5.092
+    },
+    {
+     "text": "10%.",
+     "start": 5.092,
+     "end": 5.792
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "file": "assets/audio/vo-06.wav",
+   "dur": 3.932,
+   "source": [
+    44.7,
+    49.6
+   ],
+   "removed_silence_s": 0.2,
+   "text": "On the coast, the cranes are still up. 185 hotels under construction.",
+   "words": [
+    {
+     "text": "On",
+     "start": 0.05,
+     "end": 0.15
+    },
+    {
+     "text": "the",
+     "start": 0.15,
+     "end": 0.267
+    },
+    {
+     "text": "coast,",
+     "start": 0.267,
+     "end": 0.567
+    },
+    {
+     "text": "the",
+     "start": 0.8,
+     "end": 0.883
+    },
+    {
+     "text": "cranes",
+     "start": 0.883,
+     "end": 1.1
+    },
+    {
+     "text": "are",
+     "start": 1.1,
+     "end": 1.233
+    },
+    {
+     "text": "still",
+     "start": 1.233,
+     "end": 1.383
+    },
+    {
+     "text": "up.",
+     "start": 1.383,
+     "end": 1.55
+    },
+    {
+     "text": "185",
+     "start": 1.767,
+     "end": 2.267
+    },
+    {
+     "text": "hotels",
+     "start": 2.267,
+     "end": 3.05
+    },
+    {
+     "text": "under",
+     "start": 3.05,
+     "end": 3.317
+    },
+    {
+     "text": "construction.",
+     "start": 3.317,
+     "end": 3.817
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "file": "assets/audio/vo-07.wav",
+   "dur": 2.633,
+   "source": [
+    50.07,
+    53.56
+   ],
+   "removed_silence_s": 0.34,
+   "text": "Next to watch, the full year count. Does the gap hold?",
+   "words": [
+    {
+     "text": "Next",
+     "start": 0.058,
+     "end": 0.208
+    },
+    {
+     "text": "to",
+     "start": 0.208,
+     "end": 0.358
+    },
+    {
+     "text": "watch,",
+     "start": 0.358,
+     "end": 0.575
+    },
+    {
+     "text": "the",
+     "start": 0.575,
+     "end": 0.842
+    },
+    {
+     "text": "full",
+     "start": 0.842,
+     "end": 1.075
+    },
+    {
+     "text": "year",
+     "start": 1.075,
+     "end": 1.258
+    },
+    {
+     "text": "count.",
+     "start": 1.258,
+     "end": 1.558
+    },
+    {
+     "text": "Does",
+     "start": 1.842,
+     "end": 1.925
+    },
+    {
+     "text": "the",
+     "start": 1.925,
+     "end": 2.075
+    },
+    {
+     "text": "gap",
+     "start": 2.075,
+     "end": 2.225
+    },
+    {
+     "text": "hold?",
+     "start": 2.225,
+     "end": 2.508
+    }
+   ]
+  }
+ ]
+}
