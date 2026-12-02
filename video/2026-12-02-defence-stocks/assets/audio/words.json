@@ -1,0 +1,707 @@
+{
+ "model": "medium.en",
+ "words": [
+  {
+   "text": " Defense",
+   "start": 0.0,
+   "end": 0.54,
+   "p": 0.597
+  },
+  {
+   "text": " stocks.",
+   "start": 0.54,
+   "end": 0.94,
+   "p": 0.964
+  },
+  {
+   "text": " A",
+   "start": 1.98,
+   "end": 2.06,
+   "p": 0.981
+  },
+  {
+   "text": " cheat",
+   "start": 2.06,
+   "end": 2.26,
+   "p": 0.992
+  },
+  {
+   "text": " code",
+   "start": 2.26,
+   "end": 2.5,
+   "p": 0.98
+  },
+  {
+   "text": " for",
+   "start": 2.5,
+   "end": 2.74,
+   "p": 0.998
+  },
+  {
+   "text": " investors.",
+   "start": 2.74,
+   "end": 3.22,
+   "p": 0.998
+  },
+  {
+   "text": " Here's",
+   "start": 3.98,
+   "end": 4.18,
+   "p": 0.98
+  },
+  {
+   "text": " the",
+   "start": 4.18,
+   "end": 4.3,
+   "p": 0.999
+  },
+  {
+   "text": " case.",
+   "start": 4.3,
+   "end": 4.62,
+   "p": 0.999
+  },
+  {
+   "text": " NATO",
+   "start": 5.02,
+   "end": 5.32,
+   "p": 0.985
+  },
+  {
+   "text": " allies",
+   "start": 5.32,
+   "end": 5.68,
+   "p": 0.871
+  },
+  {
+   "text": " pledged",
+   "start": 5.68,
+   "end": 6.06,
+   "p": 0.997
+  },
+  {
+   "text": " 5",
+   "start": 6.06,
+   "end": 6.42,
+   "p": 0.879
+  },
+  {
+   "text": "%",
+   "start": 6.42,
+   "end": 6.66,
+   "p": 0.925
+  },
+  {
+   "text": " of",
+   "start": 6.66,
+   "end": 6.84,
+   "p": 0.996
+  },
+  {
+   "text": " GDP",
+   "start": 6.84,
+   "end": 7.14,
+   "p": 0.994
+  },
+  {
+   "text": " by",
+   "start": 7.14,
+   "end": 7.44,
+   "p": 0.998
+  },
+  {
+   "text": " 2035,",
+   "start": 7.44,
+   "end": 8.26,
+   "p": 0.999
+  },
+  {
+   "text": " and",
+   "start": 8.72,
+   "end": 8.92,
+   "p": 0.99
+  },
+  {
+   "text": " European",
+   "start": 8.92,
+   "end": 9.28,
+   "p": 0.997
+  },
+  {
+   "text": " defense",
+   "start": 9.28,
+   "end": 9.68,
+   "p": 0.93
+  },
+  {
+   "text": " stocks",
+   "start": 9.68,
+   "end": 10.04,
+   "p": 0.997
+  },
+  {
+   "text": " rose",
+   "start": 10.04,
+   "end": 10.3,
+   "p": 0.997
+  },
+  {
+   "text": " over",
+   "start": 10.3,
+   "end": 10.6,
+   "p": 0.992
+  },
+  {
+   "text": " 450",
+   "start": 10.6,
+   "end": 11.74,
+   "p": 0.991
+  },
+  {
+   "text": "%",
+   "start": 11.74,
+   "end": 12.16,
+   "p": 0.97
+  },
+  {
+   "text": " from",
+   "start": 12.16,
+   "end": 12.42,
+   "p": 0.994
+  },
+  {
+   "text": " 2022.",
+   "start": 12.42,
+   "end": 13.16,
+   "p": 0.992
+  },
+  {
+   "text": " But",
+   "start": 13.7,
+   "end": 13.82,
+   "p": 0.989
+  },
+  {
+   "text": " Rheinmetall,",
+   "start": 13.82,
+   "end": 14.4,
+   "p": 0.926
+  },
+  {
+   "text": " in",
+   "start": 14.68,
+   "end": 14.86,
+   "p": 0.998
+  },
+  {
+   "text": " 2026?",
+   "start": 14.86,
+   "end": 15.6,
+   "p": 0.997
+  },
+  {
+   "text": " A",
+   "start": 16.1,
+   "end": 16.28,
+   "p": 0.979
+  },
+  {
+   "text": " record",
+   "start": 16.28,
+   "end": 16.56,
+   "p": 0.999
+  },
+  {
+   "text": " backlog,",
+   "start": 16.56,
+   "end": 17.0,
+   "p": 0.994
+  },
+  {
+   "text": " two",
+   "start": 17.52,
+   "end": 17.68,
+   "p": 0.919
+  },
+  {
+   "text": " outlook",
+   "start": 17.68,
+   "end": 18.02,
+   "p": 0.998
+  },
+  {
+   "text": " cuts,",
+   "start": 18.02,
+   "end": 18.4,
+   "p": 0.997
+  },
+  {
+   "text": " and",
+   "start": 18.82,
+   "end": 19.04,
+   "p": 0.991
+  },
+  {
+   "text": " shares",
+   "start": 19.04,
+   "end": 19.28,
+   "p": 0.998
+  },
+  {
+   "text": " down",
+   "start": 19.28,
+   "end": 19.54,
+   "p": 0.997
+  },
+  {
+   "text": " about",
+   "start": 19.54,
+   "end": 19.8,
+   "p": 0.984
+  },
+  {
+   "text": " 60",
+   "start": 19.8,
+   "end": 20.28,
+   "p": 0.997
+  },
+  {
+   "text": "%",
+   "start": 20.28,
+   "end": 20.7,
+   "p": 0.987
+  },
+  {
+   "text": " from",
+   "start": 20.7,
+   "end": 20.96,
+   "p": 0.999
+  },
+  {
+   "text": " January's",
+   "start": 20.96,
+   "end": 21.58,
+   "p": 0.995
+  },
+  {
+   "text": " peak.",
+   "start": 21.58,
+   "end": 21.82,
+   "p": 0.998
+  },
+  {
+   "text": " Lockheed",
+   "start": 22.38,
+   "end": 22.68,
+   "p": 0.999
+  },
+  {
+   "text": " Martin",
+   "start": 22.68,
+   "end": 23.0,
+   "p": 0.977
+  },
+  {
+   "text": " peaked",
+   "start": 23.0,
+   "end": 23.32,
+   "p": 0.984
+  },
+  {
+   "text": " in",
+   "start": 23.32,
+   "end": 23.54,
+   "p": 0.999
+  },
+  {
+   "text": " March,",
+   "start": 23.54,
+   "end": 23.86,
+   "p": 0.998
+  },
+  {
+   "text": " then",
+   "start": 24.24,
+   "end": 24.44,
+   "p": 0.986
+  },
+  {
+   "text": " it",
+   "start": 24.44,
+   "end": 24.6,
+   "p": 0.989
+  },
+  {
+   "text": " slid",
+   "start": 24.6,
+   "end": 24.86,
+   "p": 0.997
+  },
+  {
+   "text": " after",
+   "start": 24.86,
+   "end": 25.16,
+   "p": 0.996
+  },
+  {
+   "text": " results",
+   "start": 25.16,
+   "end": 25.52,
+   "p": 0.996
+  },
+  {
+   "text": " missed",
+   "start": 25.52,
+   "end": 25.78,
+   "p": 0.989
+  },
+  {
+   "text": " forecasts,",
+   "start": 25.78,
+   "end": 26.46,
+   "p": 0.997
+  },
+  {
+   "text": " and",
+   "start": 26.56,
+   "end": 26.82,
+   "p": 0.997
+  },
+  {
+   "text": " fell",
+   "start": 26.82,
+   "end": 26.96,
+   "p": 1.0
+  },
+  {
+   "text": " about",
+   "start": 26.96,
+   "end": 27.24,
+   "p": 0.994
+  },
+  {
+   "text": " 6",
+   "start": 27.24,
+   "end": 27.5,
+   "p": 0.883
+  },
+  {
+   "text": ".5",
+   "start": 27.5,
+   "end": 27.82,
+   "p": 0.934
+  },
+  {
+   "text": "%",
+   "start": 27.82,
+   "end": 28.22,
+   "p": 0.991
+  },
+  {
+   "text": " after",
+   "start": 28.22,
+   "end": 28.56,
+   "p": 0.998
+  },
+  {
+   "text": " the",
+   "start": 28.56,
+   "end": 28.78,
+   "p": 0.977
+  },
+  {
+   "text": " U",
+   "start": 28.78,
+   "end": 28.84,
+   "p": 0.451
+  },
+  {
+   "text": ".S.",
+   "start": 28.84,
+   "end": 28.98,
+   "p": 0.999
+  },
+  {
+   "text": " midterms.",
+   "start": 29.06,
+   "end": 29.5,
+   "p": 0.975
+  },
+  {
+   "text": " Contractors",
+   "start": 29.5,
+   "end": 30.58,
+   "p": 0.961
+  },
+  {
+   "text": " also",
+   "start": 30.58,
+   "end": 30.96,
+   "p": 0.997
+  },
+  {
+   "text": " depend",
+   "start": 30.96,
+   "end": 31.3,
+   "p": 0.998
+  },
+  {
+   "text": " on",
+   "start": 31.3,
+   "end": 31.56,
+   "p": 0.997
+  },
+  {
+   "text": " one",
+   "start": 31.56,
+   "end": 31.78,
+   "p": 0.978
+  },
+  {
+   "text": " customer.",
+   "start": 31.78,
+   "end": 32.28,
+   "p": 0.998
+  },
+  {
+   "text": " When",
+   "start": 32.84,
+   "end": 32.92,
+   "p": 0.998
+  },
+  {
+   "text": " the",
+   "start": 32.92,
+   "end": 33.04,
+   "p": 0.991
+  },
+  {
+   "text": " U",
+   "start": 33.04,
+   "end": 33.14,
+   "p": 0.572
+  },
+  {
+   "text": ".S.",
+   "start": 33.14,
+   "end": 33.32,
+   "p": 0.997
+  },
+  {
+   "text": " Treasury",
+   "start": 33.6,
+   "end": 33.62,
+   "p": 0.931
+  },
+  {
+   "text": " canceled",
+   "start": 33.62,
+   "end": 34.06,
+   "p": 0.718
+  },
+  {
+   "text": " Booz",
+   "start": 34.06,
+   "end": 34.42,
+   "p": 0.972
+  },
+  {
+   "text": " Allen's",
+   "start": 34.42,
+   "end": 34.76,
+   "p": 0.993
+  },
+  {
+   "text": " contracts,",
+   "start": 34.76,
+   "end": 35.2,
+   "p": 0.967
+  },
+  {
+   "text": " its",
+   "start": 35.52,
+   "end": 35.62,
+   "p": 0.969
+  },
+  {
+   "text": " shares",
+   "start": 35.62,
+   "end": 35.9,
+   "p": 0.988
+  },
+  {
+   "text": " fell",
+   "start": 35.9,
+   "end": 36.14,
+   "p": 0.997
+  },
+  {
+   "text": " sharply.",
+   "start": 36.14,
+   "end": 36.7,
+   "p": 0.992
+  },
+  {
+   "text": " Budgets",
+   "start": 37.16,
+   "end": 37.46,
+   "p": 0.97
+  },
+  {
+   "text": " only",
+   "start": 37.46,
+   "end": 37.78,
+   "p": 0.993
+  },
+  {
+   "text": " become",
+   "start": 37.78,
+   "end": 38.1,
+   "p": 0.992
+  },
+  {
+   "text": " revenue",
+   "start": 38.1,
+   "end": 38.48,
+   "p": 0.998
+  },
+  {
+   "text": " through",
+   "start": 38.48,
+   "end": 38.72,
+   "p": 0.997
+  },
+  {
+   "text": " contracts",
+   "start": 38.72,
+   "end": 39.3,
+   "p": 0.998
+  },
+  {
+   "text": " and",
+   "start": 39.3,
+   "end": 39.5,
+   "p": 0.998
+  },
+  {
+   "text": " deliveries.",
+   "start": 39.5,
+   "end": 39.94,
+   "p": 0.998
+  },
+  {
+   "text": " And",
+   "start": 40.46,
+   "end": 40.54,
+   "p": 0.96
+  },
+  {
+   "text": " prices",
+   "start": 40.54,
+   "end": 40.86,
+   "p": 0.988
+  },
+  {
+   "text": " move",
+   "start": 40.86,
+   "end": 41.1,
+   "p": 0.996
+  },
+  {
+   "text": " on",
+   "start": 41.1,
+   "end": 41.28,
+   "p": 0.998
+  },
+  {
+   "text": " elections,",
+   "start": 41.28,
+   "end": 41.72,
+   "p": 0.997
+  },
+  {
+   "text": " peace",
+   "start": 42.16,
+   "end": 42.32,
+   "p": 0.982
+  },
+  {
+   "text": " talks,",
+   "start": 42.32,
+   "end": 42.68,
+   "p": 0.999
+  },
+  {
+   "text": " and",
+   "start": 43.04,
+   "end": 43.14,
+   "p": 0.994
+  },
+  {
+   "text": " expectations.",
+   "start": 43.14,
+   "end": 43.76,
+   "p": 0.999
+  },
+  {
+   "text": " Strong",
+   "start": 44.42,
+   "end": 44.7,
+   "p": 0.996
+  },
+  {
+   "text": " demand",
+   "start": 44.7,
+   "end": 45.12,
+   "p": 0.998
+  },
+  {
+   "text": " isn't",
+   "start": 45.12,
+   "end": 45.56,
+   "p": 0.997
+  },
+  {
+   "text": " the",
+   "start": 45.56,
+   "end": 45.7,
+   "p": 0.999
+  },
+  {
+   "text": " same",
+   "start": 45.7,
+   "end": 45.96,
+   "p": 1.0
+  },
+  {
+   "text": " as",
+   "start": 45.96,
+   "end": 46.1,
+   "p": 0.998
+  },
+  {
+   "text": " a",
+   "start": 46.1,
+   "end": 46.26,
+   "p": 0.99
+  },
+  {
+   "text": " rising",
+   "start": 46.26,
+   "end": 46.48,
+   "p": 0.999
+  },
+  {
+   "text": " share",
+   "start": 46.48,
+   "end": 46.76,
+   "p": 0.999
+  },
+  {
+   "text": " price.",
+   "start": 46.76,
+   "end": 47.1,
+   "p": 0.998
+  }
+ ]
+}

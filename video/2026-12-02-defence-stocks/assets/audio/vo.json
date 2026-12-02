@@ -1,0 +1,678 @@
+{
+ "tempo": 1.12,
+ "lufs_before": -22.1,
+ "gain_db": 5.1,
+ "lines": [
+  {
+   "n": 1,
+   "file": "assets/audio/vo-01.wav",
+   "dur": 2.706,
+   "source": [
+    0.0,
+    3.41
+   ],
+   "removed_silence_s": 0.4,
+   "text": "Defense stocks. A cheat code for investors.",
+   "words": [
+    {
+     "text": "Defense",
+     "start": 0.0,
+     "end": 0.482
+    },
+    {
+     "text": "stocks.",
+     "start": 0.482,
+     "end": 0.839
+    },
+    {
+     "text": "A",
+     "start": 1.411,
+     "end": 1.482
+    },
+    {
+     "text": "cheat",
+     "start": 1.482,
+     "end": 1.661
+    },
+    {
+     "text": "code",
+     "start": 1.661,
+     "end": 1.875
+    },
+    {
+     "text": "for",
+     "start": 1.875,
+     "end": 2.089
+    },
+    {
+     "text": "investors.",
+     "start": 2.089,
+     "end": 2.518
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "file": "assets/audio/vo-02.wav",
+   "dur": 8.174,
+   "source": [
+    3.91,
+    13.36
+   ],
+   "removed_silence_s": 0.27,
+   "text": "Here's the case. NATO allies pledged 5 % of GDP by 2035, and European defense stocks rose over 450 % from 2022.",
+   "words": [
+    {
+     "text": "Here's",
+     "start": 0.062,
+     "end": 0.241
+    },
+    {
+     "text": "the",
+     "start": 0.241,
+     "end": 0.348
+    },
+    {
+     "text": "case.",
+     "start": 0.348,
+     "end": 0.634
+    },
+    {
+     "text": "NATO",
+     "start": 0.973,
+     "end": 1.241
+    },
+    {
+     "text": "allies",
+     "start": 1.241,
+     "end": 1.563
+    },
+    {
+     "text": "pledged",
+     "start": 1.563,
+     "end": 1.902
+    },
+    {
+     "text": "5",
+     "start": 1.902,
+     "end": 2.223
+    },
+    {
+     "text": "%",
+     "start": 2.223,
+     "end": 2.438
+    },
+    {
+     "text": "of",
+     "start": 2.438,
+     "end": 2.598
+    },
+    {
+     "text": "GDP",
+     "start": 2.598,
+     "end": 2.866
+    },
+    {
+     "text": "by",
+     "start": 2.866,
+     "end": 3.134
+    },
+    {
+     "text": "2035,",
+     "start": 3.134,
+     "end": 3.866
+    },
+    {
+     "text": "and",
+     "start": 4.054,
+     "end": 4.232
+    },
+    {
+     "text": "European",
+     "start": 4.232,
+     "end": 4.554
+    },
+    {
+     "text": "defense",
+     "start": 4.554,
+     "end": 4.911
+    },
+    {
+     "text": "stocks",
+     "start": 4.911,
+     "end": 5.232
+    },
+    {
+     "text": "rose",
+     "start": 5.232,
+     "end": 5.464
+    },
+    {
+     "text": "over",
+     "start": 5.464,
+     "end": 5.732
+    },
+    {
+     "text": "450",
+     "start": 5.732,
+     "end": 6.75
+    },
+    {
+     "text": "%",
+     "start": 6.75,
+     "end": 7.125
+    },
+    {
+     "text": "from",
+     "start": 7.125,
+     "end": 7.357
+    },
+    {
+     "text": "2022.",
+     "start": 7.357,
+     "end": 8.018
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "file": "assets/audio/vo-03.wav",
+   "dur": 7.279,
+   "source": [
+    13.62,
+    21.94
+   ],
+   "removed_silence_s": 0.18,
+   "text": "But Rheinmetall, in 2026? A record backlog, two outlook cuts, and shares down about 60 % from January's peak.",
+   "words": [
+    {
+     "text": "But",
+     "start": 0.071,
+     "end": 0.179
+    },
+    {
+     "text": "Rheinmetall,",
+     "start": 0.179,
+     "end": 0.696
+    },
+    {
+     "text": "in",
+     "start": 0.946,
+     "end": 1.107
+    },
+    {
+     "text": "2026?",
+     "start": 1.107,
+     "end": 1.768
+    },
+    {
+     "text": "A",
+     "start": 2.17,
+     "end": 2.33
+    },
+    {
+     "text": "record",
+     "start": 2.33,
+     "end": 2.58
+    },
+    {
+     "text": "backlog,",
+     "start": 2.58,
+     "end": 2.973
+    },
+    {
+     "text": "two",
+     "start": 3.384,
+     "end": 3.527
+    },
+    {
+     "text": "outlook",
+     "start": 3.527,
+     "end": 3.83
+    },
+    {
+     "text": "cuts,",
+     "start": 3.83,
+     "end": 4.17
+    },
+    {
+     "text": "and",
+     "start": 4.482,
+     "end": 4.679
+    },
+    {
+     "text": "shares",
+     "start": 4.679,
+     "end": 4.893
+    },
+    {
+     "text": "down",
+     "start": 4.893,
+     "end": 5.125
+    },
+    {
+     "text": "about",
+     "start": 5.125,
+     "end": 5.357
+    },
+    {
+     "text": "60",
+     "start": 5.357,
+     "end": 5.786
+    },
+    {
+     "text": "%",
+     "start": 5.786,
+     "end": 6.161
+    },
+    {
+     "text": "from",
+     "start": 6.161,
+     "end": 6.393
+    },
+    {
+     "text": "January's",
+     "start": 6.393,
+     "end": 6.946
+    },
+    {
+     "text": "peak.",
+     "start": 6.946,
+     "end": 7.161
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "file": "assets/audio/vo-04.wav",
+   "dur": 6.465,
+   "source": [
+    22.27,
+    29.62
+   ],
+   "removed_silence_s": 0.12,
+   "text": "Lockheed Martin peaked in March, then it slid after results missed forecasts, and fell about 6.5 % after the U .S. midterms.",
+   "words": [
+    {
+     "text": "Lockheed",
+     "start": 0.098,
+     "end": 0.366
+    },
+    {
+     "text": "Martin",
+     "start": 0.366,
+     "end": 0.652
+    },
+    {
+     "text": "peaked",
+     "start": 0.652,
+     "end": 0.938
+    },
+    {
+     "text": "in",
+     "start": 0.938,
+     "end": 1.134
+    },
+    {
+     "text": "March,",
+     "start": 1.134,
+     "end": 1.42
+    },
+    {
+     "text": "then",
+     "start": 1.652,
+     "end": 1.83
+    },
+    {
+     "text": "it",
+     "start": 1.83,
+     "end": 1.973
+    },
+    {
+     "text": "slid",
+     "start": 1.973,
+     "end": 2.205
+    },
+    {
+     "text": "after",
+     "start": 2.205,
+     "end": 2.473
+    },
+    {
+     "text": "results",
+     "start": 2.473,
+     "end": 2.795
+    },
+    {
+     "text": "missed",
+     "start": 2.795,
+     "end": 3.027
+    },
+    {
+     "text": "forecasts,",
+     "start": 3.027,
+     "end": 3.634
+    },
+    {
+     "text": "and",
+     "start": 3.723,
+     "end": 3.955
+    },
+    {
+     "text": "fell",
+     "start": 3.955,
+     "end": 4.08
+    },
+    {
+     "text": "about",
+     "start": 4.08,
+     "end": 4.33
+    },
+    {
+     "text": "6.5",
+     "start": 4.33,
+     "end": 4.848
+    },
+    {
+     "text": "%",
+     "start": 4.848,
+     "end": 5.205
+    },
+    {
+     "text": "after",
+     "start": 5.205,
+     "end": 5.509
+    },
+    {
+     "text": "the",
+     "start": 5.509,
+     "end": 5.705
+    },
+    {
+     "text": "U",
+     "start": 5.705,
+     "end": 5.759
+    },
+    {
+     "text": ".S.",
+     "start": 5.759,
+     "end": 5.884
+    },
+    {
+     "text": "midterms.",
+     "start": 5.955,
+     "end": 6.348
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "file": "assets/audio/vo-05.wav",
+   "dur": 6.42,
+   "source": [
+    29.45,
+    36.82
+   ],
+   "removed_silence_s": 0.17,
+   "text": "Contractors also depend on one customer. When the U .S. Treasury canceled Booz Allen's contracts, its shares fell sharply.",
+   "words": [
+    {
+     "text": "Contractors",
+     "start": 0.045,
+     "end": 1.009
+    },
+    {
+     "text": "also",
+     "start": 1.009,
+     "end": 1.348
+    },
+    {
+     "text": "depend",
+     "start": 1.348,
+     "end": 1.652
+    },
+    {
+     "text": "on",
+     "start": 1.652,
+     "end": 1.884
+    },
+    {
+     "text": "one",
+     "start": 1.884,
+     "end": 2.08
+    },
+    {
+     "text": "customer.",
+     "start": 2.08,
+     "end": 2.527
+    },
+    {
+     "text": "When",
+     "start": 2.875,
+     "end": 2.946
+    },
+    {
+     "text": "the",
+     "start": 2.946,
+     "end": 3.054
+    },
+    {
+     "text": "U",
+     "start": 3.054,
+     "end": 3.143
+    },
+    {
+     "text": ".S.",
+     "start": 3.143,
+     "end": 3.304
+    },
+    {
+     "text": "Treasury",
+     "start": 3.554,
+     "end": 3.571
+    },
+    {
+     "text": "canceled",
+     "start": 3.571,
+     "end": 3.964
+    },
+    {
+     "text": "Booz",
+     "start": 3.964,
+     "end": 4.286
+    },
+    {
+     "text": "Allen's",
+     "start": 4.286,
+     "end": 4.589
+    },
+    {
+     "text": "contracts,",
+     "start": 4.589,
+     "end": 4.982
+    },
+    {
+     "text": "its",
+     "start": 5.268,
+     "end": 5.357
+    },
+    {
+     "text": "shares",
+     "start": 5.357,
+     "end": 5.607
+    },
+    {
+     "text": "fell",
+     "start": 5.607,
+     "end": 5.821
+    },
+    {
+     "text": "sharply.",
+     "start": 5.821,
+     "end": 6.321
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "file": "assets/audio/vo-06.wav",
+   "dur": 5.962,
+   "source": [
+    37.08,
+    43.93
+   ],
+   "removed_silence_s": 0.19,
+   "text": "Budgets only become revenue through contracts and deliveries. And prices move on elections, peace talks, and expectations.",
+   "words": [
+    {
+     "text": "Budgets",
+     "start": 0.071,
+     "end": 0.339
+    },
+    {
+     "text": "only",
+     "start": 0.339,
+     "end": 0.625
+    },
+    {
+     "text": "become",
+     "start": 0.625,
+     "end": 0.911
+    },
+    {
+     "text": "revenue",
+     "start": 0.911,
+     "end": 1.25
+    },
+    {
+     "text": "through",
+     "start": 1.25,
+     "end": 1.464
+    },
+    {
+     "text": "contracts",
+     "start": 1.464,
+     "end": 1.982
+    },
+    {
+     "text": "and",
+     "start": 1.982,
+     "end": 2.161
+    },
+    {
+     "text": "deliveries.",
+     "start": 2.161,
+     "end": 2.554
+    },
+    {
+     "text": "And",
+     "start": 2.848,
+     "end": 2.92
+    },
+    {
+     "text": "prices",
+     "start": 2.92,
+     "end": 3.205
+    },
+    {
+     "text": "move",
+     "start": 3.205,
+     "end": 3.42
+    },
+    {
+     "text": "on",
+     "start": 3.42,
+     "end": 3.58
+    },
+    {
+     "text": "elections,",
+     "start": 3.58,
+     "end": 3.973
+    },
+    {
+     "text": "peace",
+     "start": 4.366,
+     "end": 4.509
+    },
+    {
+     "text": "talks,",
+     "start": 4.509,
+     "end": 4.83
+    },
+    {
+     "text": "and",
+     "start": 5.152,
+     "end": 5.241
+    },
+    {
+     "text": "expectations.",
+     "start": 5.241,
+     "end": 5.795
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "file": "assets/audio/vo-07.wav",
+   "dur": 2.64,
+   "source": [
+    44.33,
+    47.28
+   ],
+   "removed_silence_s": 0.0,
+   "text": "Strong demand isn't the same as a rising share price.",
+   "words": [
+    {
+     "text": "Strong",
+     "start": 0.08,
+     "end": 0.33
+    },
+    {
+     "text": "demand",
+     "start": 0.33,
+     "end": 0.705
+    },
+    {
+     "text": "isn't",
+     "start": 0.705,
+     "end": 1.098
+    },
+    {
+     "text": "the",
+     "start": 1.098,
+     "end": 1.223
+    },
+    {
+     "text": "same",
+     "start": 1.223,
+     "end": 1.455
+    },
+    {
+     "text": "as",
+     "start": 1.455,
+     "end": 1.58
+    },
+    {
+     "text": "a",
+     "start": 1.58,
+     "end": 1.723
+    },
+    {
+     "text": "rising",
+     "start": 1.723,
+     "end": 1.92
+    },
+    {
+     "text": "share",
+     "start": 1.92,
+     "end": 2.17
+    },
+    {
+     "text": "price.",
+     "start": 2.17,
+     "end": 2.473
+    }
+   ]
+  }
+ ]
+}

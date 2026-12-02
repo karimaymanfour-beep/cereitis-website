@@ -15,6 +15,7 @@ Instagram Reels and Stories for Ceteris, built with [HyperFrames](https://hyperf
 | --- | --- | --- |
 | [`2026-11-30-us-gas-egypt-europe/`](2026-11-30-us-gas-egypt-europe/) | Egypt and Europe are bidding for the same US gas | Done: voice, photos and music in |
 | [`2026-12-02-egypt-tourism/`](2026-12-02-egypt-tourism/) | The region's tourists fell away. Egypt's still grew. | Voice and photos in; music needed: see its `CLIPS.md` |
+| [`2026-12-02-defence-stocks/`](2026-12-02-defence-stocks/) | Are defence stocks a cheat code for investors? | Test cut with voice; price data, footage and music needed: see its `CLIPS.md` |
 
 ## What the template looks like
 
