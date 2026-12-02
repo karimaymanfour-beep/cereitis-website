@@ -1,9 +1,9 @@
 # Clip list: "Are defence stocks a cheat code for investors?"
 
-Test cut 4, 44.2 s, 1080 × 1920, 30 fps. Every beat is drawn from the brief's figures and the
+Test cut 5, 44.2 s, 1080 × 1920, 30 fps. Every beat is drawn from the brief's figures and the
 price data: the bars, both price charts, the flag-and-logo diagram, the flow, the
 demand-versus-price ending and the end card. Four photos sit behind them as bands across the
-top of their beats, fading into the navy; the hook shot is still a placeholder.
+top of their beats, fading into the navy, and a fifth opens the reel behind the question.
 
 Look: one colour throughout. The logos are cream marks (no tiles), the flag is drawn in cream
 on navy, the contract is a cream outline, and the key words and figures get the brand's gold
@@ -29,13 +29,13 @@ What the data says about the brief's figures (both TO CONFIRM chips are gone):
 
 ## Photos
 
-Each is a 1080 × 780 band at the top of its beat, graded cooler, darker and less saturated
+Each is a band at the top of its beat (1080 × 780; the hook's 1080 × 1100), graded cooler, darker and less saturated
 (a HyperFrames media treatment) and faded into the navy. There are no credits on the beats any
 more, as asked: they move to the end card's "Photos:" line, which needs filling in.
 
 | Beat | Time | Photo | Credit (end card) | Licence to confirm |
 | --- | --- | --- | --- | --- |
-| Hook | 0–2.9 s | Exchange ticker board: **placeholder, still needed**, full frame | — | Stock licence |
+| Hook (and cover) | 0–2.9 s | Rheinmetall's chief executive Armin Papperger (centre) with the German and French defence ministers, Boris Pistorius (left) and Sébastien Lecornu (right), in front of a tank (supplied). A 1080 × 1100 band framed on the three of them | Alternatives Économiques | **needed** |
 | The case | 2.9–11.3 s | NATO council hall (supplied) | **needed** | **needed** |
 | Rheinmetall | 11.3–18.8 s | Rheinmetall hall with the company banner and a vehicle on display (supplied) | **needed** | **needed** |
 | Lockheed Martin | 18.8–25.5 s | Lockheed Martin Aeronautics sign (supplied) | **needed** | **needed** |
@@ -43,14 +43,16 @@ more, as asked: they move to the end card's "Photos:" line, which needs filling 
 
 Against the brief:
 
+- The hook, which is also the cover frame, shows two defence ministers and a tank. Political
+  leaders are on the brief's list of things never to use, and the hook's footage notes say
+  to avoid weapons.
 - The NATO hall shows NATO emblems, a row of flags and the leaders at the table. All three are
   on the brief's list of things never to use. It is kept as supplied; the lower half, where
   the table is, fades into the navy.
 - The hall photo shows a vehicle standing on display, not in use. The brief asks for no weapons
   and no vehicles "in combat or on exercises".
-- With the hook shot, that is five pictures, above the two or three a reel the house rule
-  allows. The photos only sit behind drawn beats, but the hook shot could go: a drawn hook
-  would bring it to four.
+- That is five pictures, above the two or three a reel the house rule allows. Four of them
+  only sit behind drawn beats; the hook is the one that carries its beat.
 
 All photos are git-ignored (licensed, public repository). To rebuild them in a new session,
 re-upload and run `tools/prepare-photos.sh` (arguments in the script).
@@ -92,8 +94,8 @@ in the caption.
 
 ## Still to add
 
-- The hook shot: an exchange ticker board (licensed stock).
-- Credits and licences for the four photos (they go on the end card).
+- Credits for four photos (the hook's, Alternatives Économiques, is on the end card) and
+  licences for all five.
 - Music: licensed, instrumental, tense but sober (nothing that sounds like a war film).
 
 ## The brief's checks before posting

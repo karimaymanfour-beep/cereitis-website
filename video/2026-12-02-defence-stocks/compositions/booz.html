@@ -13,7 +13,7 @@
     .confirm-chip { display: inline-block; margin-left: 14px; padding: 4px 10px 3px; border: 2px dashed #B5483B; color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 0.15em; }
     .plate { position: absolute; left: 0; top: 0; width: 1080px; height: 780px; overflow: hidden; }
     .plate img { position: absolute; left: 0; width: 1080px; height: 780px; object-fit: cover; }
-    .plate-bleed { position: absolute; left: 0; top: 0; width: 1080px; height: 782px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.92) 0px, rgba(19, 33, 58, 0.42) 230px, rgba(19, 33, 58, 0.3) 360px, rgba(19, 33, 58, 0.55) 500px, rgba(19, 33, 58, 0.88) 650px, #13213a 780px); }
+    .plate-bleed { position: absolute; left: 0; top: 0; width: 1080px; }
     #booz-net { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
     .net-link { stroke: var(--color-gold, #d9a955); stroke-width: 6; stroke-linecap: round; }
     .doc path { fill: none; stroke: var(--color-cream, #f4f1ea); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
@@ -32,8 +32,8 @@
     #booz-line { font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.24; color: var(--color-cream, #f4f1ea); margin-top: 16px; }
   </style>
   <div id="root" data-composition-id="booz" data-width="1080" data-height="1920">
-    <div id="booz-plate" class="plate" data-layout-allow-overflow><img id="booz-photo" class="clip" data-start="0" data-duration="6.69" src="assets/footage/booz-building.jpg" alt="Booz Allen Hamilton building" data-color-grading='{"adjust":{"exposure":-0.12,"contrast":-0.04,"temperature":-0.12,"saturation":-0.38}}' style="top:100px" data-layout-allow-overflow /></div>
-    <div id="booz-bleed" class="plate-bleed"></div>
+    <div id="booz-plate" class="plate" style="height:780px" data-layout-allow-overflow><img id="booz-photo" class="clip" data-start="0" data-duration="6.69" src="assets/footage/booz-building.jpg" alt="Booz Allen Hamilton building" data-color-grading='{"adjust":{"exposure":-0.12,"contrast":-0.04,"temperature":-0.12,"saturation":-0.38}}' style="top:100px; height:780px" data-layout-allow-overflow /></div>
+    <div id="booz-bleed" class="plate-bleed" style="height:782px; background:linear-gradient(to bottom, rgba(19, 33, 58, 0.92) 0px, rgba(19, 33, 58, 0.42) 230px, rgba(19, 33, 58, 0.3) 359px, rgba(19, 33, 58, 0.55) 499px, rgba(19, 33, 58, 0.88) 647px, #13213a 780px)"></div>
     <div id="booz-topfade" style="position:absolute; left:0; top:0; width:1080px; height:300px; background:linear-gradient(to bottom, #13213a 0px, #13213a 106px, rgba(19, 33, 58, 0) 300px)"></div>
     <svg id="booz-net" viewBox="0 0 1080 1920">
       <line id="booz-link-l" class="net-link" x1="384" y1="960" x2="540" y2="960" />

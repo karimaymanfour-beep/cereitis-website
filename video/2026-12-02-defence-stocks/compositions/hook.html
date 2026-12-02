@@ -11,22 +11,22 @@
     .hlx-band { position: absolute; left: -0.12em; right: -0.12em; top: 6%; bottom: 2%; background: var(--color-gold, #d9a955); }
     .hlx-txt { position: relative; display: inline-block; padding: 0 0.12em; margin: 0 -0.12em; color: transparent; background-image: linear-gradient(to right, #13213a 50%, #f4f1ea 50%); background-size: 200% 100%; background-position: 100% 0%; -webkit-background-clip: text; background-clip: text; }
     .confirm-chip { display: inline-block; margin-left: 14px; padding: 4px 10px 3px; border: 2px dashed #B5483B; color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 0.15em; }
+    .plate { position: absolute; left: 0; top: 0; width: 1080px; height: 780px; overflow: hidden; }
+    .plate img { position: absolute; left: 0; width: 1080px; height: 780px; object-fit: cover; }
+    .plate-bleed { position: absolute; left: 0; top: 0; width: 1080px; }
     #hook-a, #hook-c { display: block; font-size: 66px; line-height: 1.02; }
     #hook-b { display: block; font-size: 150px; line-height: 0.95; color: var(--color-gold, #d9a955); }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
-    <!-- HOOK · an exchange ticker board, then the question. -->
-    <div class="cx-push" id="hook-push" data-layout-allow-overflow>
-      <img id="hook-ticker" class="clip" data-start="0" data-duration="2.9" src="assets/footage/placeholder-ticker.jpg" alt="Exchange ticker board" />
-    </div>
-    <div class="cx-fade-bottom is-tall"></div>
+    <div id="hook-plate" class="plate" style="height:1100px" data-layout-allow-overflow><img id="hook-photo" class="clip" data-start="0" data-duration="2.9" src="assets/footage/hook-rheinmetall.jpg" alt="Rheinmetall's chief executive with the German and French defence ministers in front of a tank" data-color-grading='{"adjust":{"exposure":-0.12,"contrast":-0.04,"temperature":-0.12,"saturation":-0.38}}' style="top:0px; height:1100px" data-layout-allow-overflow /></div>
+    <div id="hook-bleed" class="plate-bleed" style="height:1102px; background:linear-gradient(to bottom, rgba(19, 33, 58, 0.92) 0px, rgba(19, 33, 58, 0.42) 230px, rgba(19, 33, 58, 0.3) 506px, rgba(19, 33, 58, 0.55) 704px, rgba(19, 33, 58, 0.88) 913px, #13213a 1100px)"></div>
     <div class="cx-block">
       <h1 class="cx-anton"><span id="hook-a">Are defence stocks</span><span id="hook-b">a cheat code</span><span id="hook-c">for investors?</span></h1>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#hook-push", { scale: 1.0 }, { scale: 1.1, duration: 2.9, ease: "power1.out" }, 0);
+    tl.fromTo("#hook-photo", { scale: 1.0 }, { scale: 1.08, transformOrigin: "50% 35%", duration: 2.9, ease: "power1.out" }, 0);
     tl.fromTo("#hook-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
     tl.fromTo("#hook-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.42);
     tl.fromTo("#hook-c", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.54);

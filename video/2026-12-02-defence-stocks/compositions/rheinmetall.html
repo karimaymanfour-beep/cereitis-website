@@ -41,11 +41,11 @@
     .fact .cx-gold { font-weight: 700; }
     .plate { position: absolute; left: 0; top: 0; width: 1080px; height: 780px; overflow: hidden; }
     .plate img { position: absolute; left: 0; width: 1080px; height: 780px; object-fit: cover; }
-    .plate-bleed { position: absolute; left: 0; top: 0; width: 1080px; height: 782px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.92) 0px, rgba(19, 33, 58, 0.42) 230px, rgba(19, 33, 58, 0.3) 360px, rgba(19, 33, 58, 0.55) 500px, rgba(19, 33, 58, 0.88) 650px, #13213a 780px); }
+    .plate-bleed { position: absolute; left: 0; top: 0; width: 1080px; }
   </style>
   <div id="root" data-composition-id="rheinmetall" data-width="1080" data-height="1920">
-    <div id="rhm-plate" class="plate" data-layout-allow-overflow><img id="rhm-photo" class="clip" data-start="0" data-duration="7.5" src="assets/footage/rheinmetall-hall.jpg" alt="Rheinmetall hall" data-color-grading='{"adjust":{"exposure":-0.12,"contrast":-0.04,"temperature":-0.12,"saturation":-0.38}}' style="top:0px" data-layout-allow-overflow /></div>
-    <div id="rhm-bleed" class="plate-bleed"></div>
+    <div id="rhm-plate" class="plate" style="height:780px" data-layout-allow-overflow><img id="rhm-photo" class="clip" data-start="0" data-duration="7.5" src="assets/footage/rheinmetall-hall.jpg" alt="Rheinmetall hall" data-color-grading='{"adjust":{"exposure":-0.12,"contrast":-0.04,"temperature":-0.12,"saturation":-0.38}}' style="top:0px; height:780px" data-layout-allow-overflow /></div>
+    <div id="rhm-bleed" class="plate-bleed" style="height:782px; background:linear-gradient(to bottom, rgba(19, 33, 58, 0.92) 0px, rgba(19, 33, 58, 0.42) 230px, rgba(19, 33, 58, 0.3) 359px, rgba(19, 33, 58, 0.55) 499px, rgba(19, 33, 58, 0.88) 647px, #13213a 780px)"></div>
     <div id="rhm-head" class="co-head"><img class="co-logo" src="assets/logos/rheinmetall-mono.png" alt="Rheinmetall logo" /><div id="rhm-name" class="co-name">Rheinmetall</div></div>
     <div id="rhm-sub" class="co-sub">Share price, 2026</div>
     <div id="rhm-chart" class="chart">

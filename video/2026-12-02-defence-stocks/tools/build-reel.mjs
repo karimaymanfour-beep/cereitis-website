@@ -158,13 +158,14 @@ const shot = (id, file, alt, start, dur) => `<img id="${id}" class="clip" data-s
 // media treatment; the fade is the brand's navy fade. Credits are on the end card.
 const GRADING = JSON.stringify({ adjust: { exposure: -0.12, contrast: -0.04, temperature: -0.12, saturation: -0.38 } });
 const PLATE_H = 780;
-const plate = (id, file, alt, dur, shift = 0) => `<div id="${id}-plate" class="plate" data-layout-allow-overflow><img id="${id}-photo" class="clip" data-start="0" data-duration="${dur}" src="assets/footage/${file}" alt="${esc(alt)}" data-color-grading='${GRADING}' style="top:${shift}px" data-layout-allow-overflow /></div>
-    <div id="${id}-bleed" class="plate-bleed"></div>${shift ? `
+const bleed = (h) => `linear-gradient(to bottom, rgba(19, 33, 58, 0.92) 0px, rgba(19, 33, 58, 0.42) 230px, rgba(19, 33, 58, 0.3) ${Math.round(h * 0.46)}px, rgba(19, 33, 58, 0.55) ${Math.round(h * 0.64)}px, rgba(19, 33, 58, 0.88) ${Math.round(h * 0.83)}px, #13213a ${h}px)`;
+const plate = (id, file, alt, dur, shift = 0, h = PLATE_H) => `<div id="${id}-plate" class="plate" style="height:${h}px" data-layout-allow-overflow><img id="${id}-photo" class="clip" data-start="0" data-duration="${dur}" src="assets/footage/${file}" alt="${esc(alt)}" data-color-grading='${GRADING}' style="top:${shift}px; height:${h}px" data-layout-allow-overflow /></div>
+    <div id="${id}-bleed" class="plate-bleed" style="height:${h + 2}px; background:${bleed(h)}"></div>${shift ? `
     <div id="${id}-topfade" style="position:absolute; left:0; top:0; width:1080px; height:${shift + 200}px; background:linear-gradient(to bottom, #13213a 0px, #13213a ${shift + 6}px, rgba(19, 33, 58, 0) ${shift + 200}px)"></div>` : ""}`;
 const plateJs = (id, dur) => `tl.fromTo("#${id}-photo", { scale: 1.0 }, { scale: 1.06, duration: ${dur}, ease: "none" }, 0);`;
 const PLATE_CSS = `    .plate { position: absolute; left: 0; top: 0; width: 1080px; height: ${PLATE_H}px; overflow: hidden; }
     .plate img { position: absolute; left: 0; width: 1080px; height: ${PLATE_H}px; object-fit: cover; }
-    .plate-bleed { position: absolute; left: 0; top: 0; width: 1080px; height: ${PLATE_H + 2}px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.92) 0px, rgba(19, 33, 58, 0.42) 230px, rgba(19, 33, 58, 0.3) 360px, rgba(19, 33, 58, 0.55) 500px, rgba(19, 33, 58, 0.88) 650px, #13213a ${PLATE_H}px); }`;
+    .plate-bleed { position: absolute; left: 0; top: 0; width: 1080px; }`;
 // One-colour logos (tools/make-logos.py): cream marks, no tiles.
 const logo = (file, alt) => `<img class="co-logo" src="assets/logos/${file}" alt="${esc(alt)}" />`;
 const files = {};
@@ -289,20 +290,19 @@ const CHART_CSS = `    .chart { position: absolute; inset: 0; }
 // ───────────────────────────── 1 · HOOK ─────────────────────────────
 {
   same("hook", "Are defence stocks", "a cheat code", "for investors?");
-  // One shot: footage is kept to three per reel (this, the Rheinmetall hall, the Booz Allen building).
+  // Rheinmetall's chief executive between the German and French defence ministers, in front
+  // of a tank, as a tall band that fades into the navy above the question.
+  const HOOK_H = 1100;
   files.hook = scene({
     id: "hook",
-    style: `    #hook-a, #hook-c { display: block; font-size: 66px; line-height: 1.02; }
+    style: `${PLATE_CSS}
+    #hook-a, #hook-c { display: block; font-size: 66px; line-height: 1.02; }
     #hook-b { display: block; font-size: 150px; line-height: 0.95; color: var(--color-gold, #d9a955); }`,
-    body: `    <!-- HOOK · an exchange ticker board, then the question. -->
-    <div class="cx-push" id="hook-push" data-layout-allow-overflow>
-      ${shot("hook-ticker", "placeholder-ticker.jpg", "Exchange ticker board", 0, S.hook.dur)}
-    </div>
-    <div class="cx-fade-bottom is-tall"></div>
+    body: `    ${plate("hook", "hook-rheinmetall.jpg", "Rheinmetall's chief executive with the German and French defence ministers in front of a tank", S.hook.dur, 0, HOOK_H)}
     <div class="cx-block">
       <h1 class="cx-anton"><span id="hook-a">Are defence stocks</span><span id="hook-b">a cheat code</span><span id="hook-c">for investors?</span></h1>
     </div>`,
-    js: `tl.fromTo("#hook-push", { scale: 1.0 }, { scale: 1.1, duration: ${S.hook.dur}, ease: "power1.out" }, 0);
+    js: `tl.fromTo("#hook-photo", { scale: 1.0 }, { scale: 1.08, transformOrigin: "50% 35%", duration: ${S.hook.dur}, ease: "power1.out" }, 0);
     ${blurIn("#hook-a", 0.05)}
     ${blurIn("#hook-b", T.hook2)}
     ${blurIn("#hook-c", T.hook2 + 0.12)}`,
@@ -660,7 +660,7 @@ function flagSvg(id, w, h) {
     <div id="ec-small" class="cx-serif">
       <p id="ec-sources">${esc(BRIEF.sources)}</p>
       <p id="ec-date">${esc(BRIEF.dateLine)}</p>
-      <p id="ec-credits">Photos: [credits]</p>
+      <p id="ec-credits">Photos: Alternatives Économiques; [credits]</p>
     </div>`,
     js: `tl.fromTo("#ec-ground", { backgroundColor: "#13213A" }, { backgroundColor: "#F4F1EA", duration: 0.4, ease: "power2.inOut" }, 0);
     ${blurIn("#ec-logo", 0.2)}
