@@ -1,14 +1,13 @@
 # Clip list: "The region's tourists fell away. Egypt's still grew."
 
 Test cut, 44.6 s, 1080 × 1920, 30 fps. The map, the chart, the counters and the end card are
-drawn in the project; the five footage beats use labelled placeholders until the licensed stock
+drawn in the project; the three footage beats use labelled placeholders until the licensed stock
 arrives.
 
 ## Footage needed (licensed stock only)
 
 | Beat | Time | What | Avoid |
 | --- | --- | --- | --- |
-| Arrivals | 20.0–26.9 s | Red Sea coastline (Hurghada, Sharm El Sheikh), an aircraft landing, an arrivals hall | Airline liveries or logos |
 | Revenue | 26.9–33.0 s | Nile cruise boats at Luxor or Aswan, Karnak | Cash, notes, exchange boards |
 | Hotels | 33.0–37.2 s | Cranes over a hotel site on the coast | Named hotel brands |
 | What to watch | 37.2–41.6 s | The Nile at golden hour, calm and wide | Anything that reads as a forecast |
@@ -24,6 +23,7 @@ its beat.
 | Hook | 0–4.3 s | Map of UN Tourism's Middle East region: neutral on frame 0, turns red east to west on "fewer tourists" with "MIDDLE EAST −22%", then Egypt turns gold with "EGYPT +3%" on "got more" | `Data: UN Tourism · Map: Natural Earth` |
 | Map | 4.3–13.7 s | Picks up from the hook's last frame: the camera moves in on the Gulf as the red fades back to neutral. UAE, Bahrain, Kuwait, Jordan fade to grey with their figures as the voice names them; Egypt stays gold and pulses once. Label "Air passenger arrivals, Q2 2026 vs Q2 2025" on screen for the whole beat | `Data: World Bank (OAG) · Map: Natural Earth` |
 | Chart | 13.7–20.0 s | Egypt's quarters: Q1 +16%, Q2 −7% (below the zero line), H1 +3% (outlined), each on the spoken word | `Source: UN Tourism` |
+| Arrivals | 20.0–26.9 s | A globe centred on Egypt: 14 flight arcs (Europe, Russia, the Gulf, Asia, Africa, and over the horizon from the Americas and East Asia) land in Cairo, Hurghada and Sharm El Sheikh as the counter stops on 12.7m. The origins are illustrative: the brief gives no breakdown by market | `Map: Natural Earth · Routes illustrative` |
 | Counters | 20.0–37.2 s | 12.7m, $18.4bn and 185, each stopping on the spoken figure; the small line follows | — |
 | End card | 41.6–44.6 s | Seal, sign-off, "Sources: UN Tourism, World Bank, CBE, IDSC", "Data as of 2 December 2026" | — |
 

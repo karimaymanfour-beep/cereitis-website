@@ -19,6 +19,7 @@ const req = createRequire(join(process.env.NODE_PATH_MAPGEN || process.cwd(), "n
 const d3geo = req("d3-geo");
 const topojson = req("topojson-client");
 const landTopo = req("world-atlas/land-50m.json");
+const land110 = req("world-atlas/land-110m.json");
 const countriesTopo = req("world-atlas/countries-50m.json");
 
 // ───────────────────────────── the brief's on-screen text (fixed) ─────────────────────────────
@@ -347,13 +348,13 @@ const files = {};
 }
 
 // 4-6 · COUNTERS over footage: arrivals, revenue, hotels.
-const counterScene = ({ id, file, alt, creditText, num, numFrom, numTo, fmt, unit, line, small, tStart, tLand, tLine, tSmall, dur }) => scene({
+const counterScene = ({ id, file, alt, creditText, num, numFrom, numTo, fmt, unit, line, small, tStart, tLand, tLine, tSmall, dur, visual }) => scene({
   id,
   style: `    .ctr-num { font-family: "Anton", sans-serif; font-size: 210px; line-height: 0.86; color: var(--color-gold, #d9a955); }
     .ctr-unit { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 76px; line-height: 1; color: var(--color-cream, #f4f1ea); margin-top: 6px; }
     .ctr-line { font-family: "Tinos", "Times New Roman", serif; font-size: 50px; line-height: 1.18; color: var(--color-cream, #f4f1ea); margin-top: 18px; }
-    .ctr-small { font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; line-height: 1.2; color: rgba(244, 241, 234, 0.85); margin-top: 18px; }`,
-  body: `${shot(id, file, alt, dur)}
+    .ctr-small { font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; line-height: 1.2; color: rgba(244, 241, 234, 0.85); margin-top: 18px; }${visual ? "\n" + visual.style : ""}`,
+  body: `${visual ? visual.body : shot(id, file, alt, dur)}
     ${credit(id, creditText)}
     <div class="cx-block">
       <div id="${id}-num" class="ctr-num">${esc(num)}</div>
@@ -361,17 +362,88 @@ const counterScene = ({ id, file, alt, creditText, num, numFrom, numTo, fmt, uni
       ${line ? `<div id="${id}-line" class="ctr-line">${esc(line)}</div>` : ""}
       <div id="${id}-small" class="ctr-small">${esc(small)}</div>
     </div>`,
-  js: `${push(id, dur)}
+  js: `${visual ? visual.js : push(id, dur)}
     ${fadeIn(`#${id}-num`, tStart, 0.2)}
     ${counter(`#${id}-num`, numFrom, numTo, fmt, tStart, tLand)}
     ${unit ? fadeIn(`#${id}-unit`, tStart + 0.1) : ""}
     ${line ? fadeIn(`#${id}-line`, tLine) : ""}
     ${fadeIn(`#${id}-small`, tSmall)}`,
 });
+// 4 · ARRIVALS — flights from around the world land in Egypt as the counter stops on 12.7m.
+// The origins are illustrative: the brief gives no breakdown by market.
+const GLOBE = { cx: 540, cy: 745, r: 395 };
+const ortho = d3geo.geoOrthographic().scale(GLOBE.r).translate([GLOBE.cx, GLOBE.cy]).rotate([-30, -28]).clipAngle(90).precision(0.2);
+const gpath = d3geo.geoPath(ortho).digits(1);
+const DEST = { cairo: [31.24, 30.04], hurghada: [33.81, 27.26], sharm: [34.33, 27.91] };
+const ORIGINS = [
+  ["newyork", [-74.0, 40.7], "cairo"], ["saopaulo", [-46.6, -23.55], "cairo"], ["tokyo", [139.7, 35.7], "cairo"],
+  ["beijing", [116.4, 39.9], "cairo"], ["london", [-0.12, 51.5], "sharm"], ["madrid", [-3.7, 40.42], "cairo"],
+  ["johannesburg", [28.05, -26.2], "cairo"], ["moscow", [37.62, 55.75], "sharm"], ["mumbai", [72.88, 19.08], "cairo"],
+  ["berlin", [13.4, 52.52], "hurghada"], ["warsaw", [21.0, 52.23], "hurghada"], ["rome", [12.5, 41.9], "cairo"],
+  ["dubai", [55.27, 25.2], "cairo"], ["riyadh", [46.72, 24.71], "cairo"],
+];
+const centre = [30, 28];
+const visible = (ll) => d3geo.geoDistance(centre, ll) < Math.PI / 2 - 0.05;
+// A flight arc: from where the route first shows on the globe (the city, or the horizon for
+// a city on the far side) to Egypt, bowing upward over its chord like a flight-map arc.
+const unit = d3geo.geoOrthographic().scale(1).translate([0, 0]).rotate([-30, -28]);
+const toG = (ll) => { const [x, y] = unit(ll); return [GLOBE.cx + x * GLOBE.r, GLOBE.cy + y * GLOBE.r]; };
+function flightArc(o, dest) {
+  const along = d3geo.geoInterpolate(o, dest);
+  let t0 = 0;
+  while (t0 < 1 && !visible(along(t0))) t0 += 0.005;
+  const [sx, sy] = toG(along(t0)), [ex, ey] = toG(dest);
+  const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy);
+  if (len < 4) return "";
+  let nx = -dy / len, ny = dx / len;
+  if (Math.abs(ny) > 0.2 ? ny > 0 : nx < 0) { nx = -nx; ny = -ny; }
+  const bow = 0.22 * len;
+  const cx = (sx + ex) / 2 + nx * bow, cy = (sy + ey) / 2 + ny * bow;
+  return `M${r2(sx)},${r2(sy)} Q${r2(cx)},${r2(cy)} ${r2(ex)},${r2(ey)}`;
+}
+const arcs = ORIGINS.map(([id, o, d]) => ({ id, o, d: flightArc(o, DEST[d]), dot: visible(o) ? ortho(o).map(r2) : null })).filter((a) => a.d);
+const globe = {
+  style: `    .globe-ocean { fill: #1b2b4a; stroke: rgba(244, 241, 234, 0.22); stroke-width: 1.5; }
+    .globe-grat { fill: none; stroke: rgba(244, 241, 234, 0.07); stroke-width: 1; }
+    .globe-land { fill: #2b3e62; stroke: rgba(244, 241, 234, 0.22); stroke-width: 0.8; stroke-linejoin: round; }
+    .globe-egypt { fill: ${GOLD}; stroke: ${GOLD}; stroke-width: 1; }
+    .globe-arc { fill: none; stroke: #f4f1ea; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .globe-origin { fill: #f4f1ea; }
+    .globe-dest { fill: #13213a; stroke: #f4f1ea; stroke-width: 2.5; }`,
+  body: `    <!-- ARRIVALS · a globe centred on Egypt; flight paths are illustrative, not a market breakdown. -->
+    <div id="arrivals-cam" style="position:absolute; inset:0">
+      <svg id="arrivals-globe" class="map" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <circle class="globe-ocean" cx="${GLOBE.cx}" cy="${GLOBE.cy}" r="${GLOBE.r}" />
+        <path class="globe-grat" d="${gpath(d3geo.geoGraticule10())}" />
+        <path class="globe-land" d="${gpath(topojson.feature(land110, land110.objects.land))}" />
+        <path class="globe-egypt" d="${gpath(countries.find((c) => c.properties.name === "Egypt"))}" />
+        <g id="arrivals-arcs">
+          ${arcs.map((a) => `<path id="arrivals-arc-${a.id}" class="globe-arc" d="${a.d}" />`).join("\n          ")}
+        </g>
+        ${arcs.filter((a) => a.dot).map((a) => `<circle id="arrivals-o-${a.id}" class="globe-origin" cx="${a.dot[0]}" cy="${a.dot[1]}" r="5" />`).join("\n        ")}
+        ${Object.entries(DEST).map(([k, ll]) => `<circle id="arrivals-d-${k}" class="globe-dest" cx="${r2(ortho(ll)[0])}" cy="${r2(ortho(ll)[1])}" r="6" />`).join("\n        ")}
+      </svg>
+    </div>
+    <div class="map-fade"></div>`,
+  js: `tl.fromTo("#arrivals-cam", { scale: 1.0, transformOrigin: "50% 40%" }, { scale: 1.04, duration: ${S.arrivals.dur}, ease: "none" }, 0);
+    ${fadeIn(arcs.filter((a) => a.dot).map((a) => `#arrivals-o-${a.id}`), 0.05, 0.25)}
+    // Every path draws at the same speed and lands as the counter stops: the long ones leave first.
+    { const LAND = ${T.arrLand};
+      const paths = [...document.querySelectorAll("#arrivals-arcs path")];
+      paths.forEach((p, i) => {
+        const L = p.getTotalLength();
+        p.style.strokeDasharray = L + " " + L;
+        const d = 0.55 + L / 1400;
+        const end = LAND - 0.04 * (paths.length - 1 - i);
+        tl.fromTo(p, { strokeDashoffset: L, opacity: 0.95 }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, Math.max(0.12, end - d));
+        tl.to(p, { opacity: 0.32, duration: 0.6, ease: "power2.out" }, end + 0.15);
+      }); }
+    tl.fromTo(${JSON.stringify(Object.keys(DEST).map((k) => `#arrivals-d-${k}`))}, { opacity: 0 }, { opacity: 1, duration: 0.25 }, ${r2(T.arrLand - 0.3)});`,
+};
 same("arrivals", "12.7m", "tourists", "Jan–Aug 2026, +4.1%.");
 same("arrivalsSmall", BRIEF.arrivalsSmall);
 files.arrivals = counterScene({
-  id: "arrivals", file: "placeholder-redsea.jpg", alt: "Red Sea coastline, aircraft landing, arrivals hall", creditText: "Footage: [credit]",
+  id: "arrivals", visual: globe, creditText: "Map: Natural Earth · Routes illustrative",
   num: "12.7m", numFrom: 0, numTo: 12.7, fmt: "(v) => v.toFixed(1) + 'm'", unit: "tourists", line: "Jan–Aug 2026, +4.1%.", small: BRIEF.arrivalsSmall,
   tStart: 0.25, tLand: T.arrLand, tLine: Math.max(T.arrLine, T.arrLand + 0.2), tSmall: Math.max(T.arrSmall, T.arrLand + 0.4), dur: S.arrivals.dur,
 });
