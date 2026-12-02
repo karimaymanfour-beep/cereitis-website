@@ -62,7 +62,9 @@ const LEAD = 0.08, TAIL = 0.12;
 const V = { hook: 0.05, map: LEAD, chart: LEAD, arrivals: LEAD, revenue: LEAD, hotels: LEAD, watch: LEAD };
 const T = {
   // hook
-  hookEgypt: r2(V.hook + at(1, "got")),
+  hookRed: r2(V.hook + at(1, "fewer") - 0.05),
+  hookME: r2(V.hook + at(1, "Middle") - 0.05),
+  hookEgypt: r2(V.hook + at(1, "got") - 0.03),
   // map: UAE and Bahrain on their names, Kuwait and Jordan right after, then Egypt pulses
   uae: r2(V.map + at(2, "UAE") - 0.05),
   bahrain: r2(V.map + at(2, "Bahrain") - 0.05),
@@ -112,10 +114,12 @@ function framing(lon0, lat0, lon1, lat1) {
   const vb = [cx - (FRAME.x0 + FRAME.x1) / 2 / k, cy - (FRAME.y0 + FRAME.y1) / 2 / k, 1080 / k, 1920 / k];
   return { k, vb, str: vb.map((v) => +v.toFixed(2)).join(" ") };
 }
-const F = framing(23.5, 16, 58.5, 36.5);
+const F = framing(23.5, 16, 58.5, 36.5); // the map beat: Egypt to the Gulf
+const FH = framing(12, 11, 61, 38.5); // the hook: Libya to Oman
 const toScreen = ([x, y]) => [r2((x - F.vb[0]) * F.k), r2((y - F.vb[1]) * F.k)];
-const clipProj = d3geo.geoMercator().scale(projection.scale()).translate(projection.translate())
-  .clipExtent([[F.vb[0] - 100, F.vb[1] - 100], [F.vb[0] + F.vb[2] + 100, F.vb[1] + F.vb[3] + 100]]);
+const toScreenH = ([x, y]) => [r2((x - FH.vb[0]) * FH.k), r2((y - FH.vb[1]) * FH.k)];
+const EXT = [[Math.min(F.vb[0], FH.vb[0]) - 100, Math.min(F.vb[1], FH.vb[1]) - 100], [Math.max(F.vb[0] + F.vb[2], FH.vb[0] + FH.vb[2]) + 100, Math.max(F.vb[1] + F.vb[3], FH.vb[1] + FH.vb[3]) + 100]];
+const clipProj = d3geo.geoMercator().scale(projection.scale()).translate(projection.translate()).clipExtent(EXT);
 const path = d3geo.geoPath(clipProj).digits(1);
 const landD = path(topojson.feature(landTopo, landTopo.objects.land));
 const countries = topojson.feature(countriesTopo, countriesTopo.objects.countries).features;
@@ -133,6 +137,14 @@ const TAGS = [
 ];
 same("mapTags", TAGS.map(([, , l, f]) => `${l} ${f}`).join(" · "));
 const EGYPT_LABEL_AT = toScreen(P(29.6, 26.4));
+// UN Tourism's Middle East region, the area the −22% covers, Egypt included. Palestine is in
+// the group and Israel is not (UN Tourism counts it in Europe): both stay neutral, so the map
+// draws no line between them.
+const ME = ["Bahrain", "Iraq", "Jordan", "Kuwait", "Lebanon", "Libya", "Oman", "Qatar", "Saudi Arabia", "Syria", "United Arab Emirates", "Yemen", "Egypt"];
+const RED = "#B5483B", MUTED = "#213354", GOLD = "#D9A955", GREY = "#8A8F98";
+const slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, "-");
+const TAG_ID = Object.fromEntries(TAGS.map(([id, ne]) => [ne, id]));
+const meEastToWest = ME.map((n) => ({ n, lon: d3geo.geoCentroid(countries.find((c) => c.properties.name === n))[0] })).sort((a, b) => b.lon - a.lon).map((c) => c.n);
 
 // ───────────────────────────── shared helpers ─────────────────────────────
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -191,35 +203,54 @@ const counter = (sel, from, to, fmt, t0, t1) =>
 
 const files = {};
 
-// 1 · HOOK — Giza at sunrise; the line is there on frame 0, the two numbers land.
+// 1 · HOOK — the region turns red on "fewer tourists"; Egypt turns gold on "got more".
 {
   same("hook", "22% fewer tourists in the Middle East.", "Egypt got more.");
   same("hookStats", "Middle East −22% · Egypt +3%");
+  const [mx, my] = toScreenH(P(44.8, 23.2));
+  const [ex, ey] = toScreenH(P(29.8, 24.2));
+  const [etx, ety] = toScreenH(P(27.4, 13.6));
   files.hook = scene({
     id: "hook",
-    style: `    #hook-stats { position: absolute; left: 72px; right: 72px; bottom: 600px; display: flex; gap: 64px; }
-    .hook-stat-label { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-cream, #f4f1ea); }
-    .hook-stat-value { font-family: "Anton", sans-serif; font-size: 150px; line-height: 0.95; color: var(--color-cream, #f4f1ea); }
-    #hook-egypt .hook-stat-value { color: var(--color-gold, #d9a955); }
-    #hook-egypt .hook-stat-label { color: var(--color-gold, #d9a955); }
-    #hook-small { position: absolute; left: 72px; right: 72px; bottom: 552px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }
+    style: `    #hook-cam { position: absolute; inset: 0; }
+    .hook-country { fill: ${MUTED}; stroke: ${MUTED}; stroke-width: 1.6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    .hook-tag { position: absolute; transform: translate(-50%, -50%); padding: 12px 22px 14px; background: rgba(19, 33, 58, 0.92); border-left: 5px solid ${RED}; white-space: nowrap; }
+    #hook-tag-egypt { border-left-color: var(--color-gold, #d9a955); }
+    .hook-tag-name { display: block; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.9); }
+    .hook-tag-fig { display: block; font-family: "Anton", sans-serif; font-size: 112px; line-height: 0.95; color: var(--color-cream, #f4f1ea); }
+    #hook-tag-egypt .hook-tag-name, #hook-tag-egypt .hook-tag-fig { color: var(--color-gold, #d9a955); }
+    #hook-leader { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #hook-leader line { stroke: rgba(217, 169, 85, 0.85); stroke-width: 2; }
+    #hook-small { position: absolute; left: 72px; right: 72px; bottom: 556px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }
     #hook-a { font-size: 58px; line-height: 1.02; }
     #hook-b { font-size: 132px; line-height: 0.95; color: var(--color-gold, #d9a955); }`,
-    body: `${shot("hook", "placeholder-giza.jpg", "Giza plateau at sunrise", S.hook.dur)}
-    ${credit("hook", "Footage: [credit]")}
-    <div id="hook-stats">
-      <div id="hook-me" class="hook-stat"><div class="hook-stat-label">Middle East</div><div class="hook-stat-value">−22%</div></div>
-      <div id="hook-egypt" class="hook-stat"><div class="hook-stat-label">Egypt</div><div class="hook-stat-value">+3%</div></div>
+    body: `    <!-- HOOK · UN Tourism's Middle East region; no internal border lines are drawn. -->
+    <div id="hook-cam">
+      <svg id="hook-svg" class="map" viewBox="${FH.str}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <path class="map-land" d="${landD}" />
+        ${ME.map((n) => `<path id="hook-c-${slug(n)}" class="hook-country" d="${country(n)}" />`).join("\n        ")}
+        <path class="map-coast" d="${landD}" />
+      </svg>
+      <svg id="hook-leader" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><line id="hook-leader-egypt" x1="${ex}" y1="${ey}" x2="${etx}" y2="${ety}" /></svg>
+      <div id="hook-tag-me" class="hook-tag" style="left:${mx}px; top:${my}px"><span class="hook-tag-name">Middle East</span><span class="hook-tag-fig">−22%</span></div>
+      <div id="hook-tag-egypt" class="hook-tag" style="left:${etx}px; top:${ety}px"><span class="hook-tag-name">Egypt</span><span class="hook-tag-fig">+3%</span></div>
     </div>
+    <div class="map-fade"></div>
+    ${credit("hook", "Data: UN Tourism · Map: Natural Earth")}
     <div id="hook-small">${esc(BRIEF.hookSmall)}</div>
     <div class="cx-block">
       <h1 class="cx-anton"><span id="hook-a">22% fewer tourists in the Middle East.</span><br /><span id="hook-b">Egypt got more.</span></h1>
     </div>`,
-    js: `// Frame 0 is the cover: the line is already there. Fast push-in on the plateau.
-    tl.fromTo("#hook-push", { scale: 1.0 }, { scale: 1.08, duration: ${S.hook.dur}, ease: "power1.out" }, 0);
-    ${blurIn("#hook-me", 0.3)}
-    ${fadeIn("#hook-small", 0.55)}
-    ${blurIn("#hook-egypt", T.hookEgypt)}`,
+    js: `// Frame 0 is the cover: a neutral map, the line already there.
+    tl.fromTo("#hook-cam", { scale: 1.0, transformOrigin: "50% 40%" }, { scale: 1.04, duration: ${S.hook.dur}, ease: "power1.out" }, 0);
+    // "fewer tourists": the Middle East turns red, east to west. Egypt too: it is inside the −22%.
+    tl.fromTo(${JSON.stringify(meEastToWest.map((n) => `#hook-c-${slug(n)}`))}, { fill: "${MUTED}", stroke: "${MUTED}" }, { fill: "${RED}", stroke: "${RED}", duration: 0.35, ease: "power2.out", stagger: 0.05 }, ${T.hookRed});
+    ${blurIn("#hook-tag-me", T.hookME)}
+    ${fadeIn("#hook-small", T.hookME + 0.15)}
+    // "got more": Egypt turns gold and its figure lands.
+    tl.fromTo("#hook-c-egypt", { fill: "${RED}", stroke: "${RED}" }, { fill: "${GOLD}", stroke: "${GOLD}", duration: 0.35, ease: "power2.out", immediateRender: false }, ${T.hookEgypt});
+    ${fadeIn("#hook-leader-egypt", T.hookEgypt + 0.05, 0.2)}
+    ${blurIn("#hook-tag-egypt", T.hookEgypt + 0.08)}`,
   });
 }
 
@@ -233,8 +264,8 @@ const files = {};
   files.map = scene({
     id: "map",
     style: `    #map-cam { position: absolute; inset: 0; }
-    .map-country { fill: #213354; stroke: none; }
-    #map-c-egypt { fill: var(--color-gold, #d9a955); }
+    .map-country { fill: ${RED}; stroke: ${RED}; stroke-width: 1.6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    #map-c-egypt { fill: ${GOLD}; stroke: ${GOLD}; }
     .map-tag { position: absolute; transform: translate(-50%, -50%); padding: 10px 18px 12px; background: rgba(19, 33, 58, 0.92); border-left: 4px solid #8a8f98; white-space: nowrap; }
     .map-tag-name { display: block; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.12em; text-transform: uppercase; color: #c9ccd2; }
     .map-tag-fig { display: block; font-family: "Anton", sans-serif; font-size: 64px; line-height: 1; color: var(--color-cream, #f4f1ea); }
@@ -242,12 +273,13 @@ const files = {};
     #map-leaders { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
     #map-leaders line { stroke: rgba(201, 204, 210, 0.75); stroke-width: 2; }
     #map-label { font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }`,
-    body: `    <!-- MAP · neutral base, no internal borders; only the five script countries are drawn. -->
+    body: `    <!-- MAP · neutral base, no internal border lines; picks up from the hook, then names four countries. -->
     <div id="map-cam">
-      <svg id="map-svg" class="map" viewBox="${F.str}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <svg id="map-svg" class="map" viewBox="${FH.str}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <path class="map-land" d="${landD}" />
-        ${tags.map((g) => `<path id="map-c-${g.id}" class="map-country" d="${country(g.ne)}" />`).join("\n        ")}
+        ${ME.filter((n) => n !== "Egypt").map((n) => `<path id="map-c-${TAG_ID[n] || slug(n)}" class="map-country map-me" d="${country(n)}" />`).join("\n        ")}
         <path id="map-c-egypt" class="map-country" d="${country("Egypt")}" />
+        <path class="map-coast" d="${landD}" />
       </svg>
       <svg id="map-leaders" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
         ${tags.map((g) => `<line id="map-leader-${g.id}" x1="${g.ax}" y1="${g.ay}" x2="${g.tx}" y2="${g.ty}" />`).join("\n        ")}
@@ -258,15 +290,18 @@ const files = {};
     <div class="map-fade"></div>
     ${credit("map", "Data: World Bank (OAG) · Map: Natural Earth")}
     <div class="cx-block"><p id="map-label">${esc(BRIEF.mapLabel)}</p></div>`,
-    js: `tl.fromTo("#map-cam", { scale: 1.0, transformOrigin: "50% 38%" }, { scale: 1.03, duration: ${S.map.dur}, ease: "none" }, 0);
+    js: `// From the hook's last frame: the camera moves in on the Gulf as the region's red fades back.
+    tl.fromTo("#map-svg", { attr: { viewBox: "${FH.str}" } }, { attr: { viewBox: "${F.str}" }, duration: 1.2, ease: "power2.inOut" }, 0.1);
+    tl.fromTo(".map-me", { fill: "${RED}", stroke: "${RED}" }, { fill: "${MUTED}", stroke: "${MUTED}", duration: 0.7, ease: "power2.inOut" }, 0.2);
+    tl.fromTo("#map-cam", { scale: 1.0, transformOrigin: "50% 38%" }, { scale: 1.03, duration: ${r2(S.map.dur - 1.3)}, ease: "none" }, 1.3);
     ${fadeIn("#map-label", 0.1)}
-    ${fadeIn("#map-egypt-label", 0.2)}
+    ${fadeIn("#map-egypt-label", 1.2)}
     ${tags.map((g) => `// ${g.label}: fades to grey, its figure arrives
-    tl.fromTo("#map-c-${g.id}", { fill: "#213354" }, { fill: "#8a8f98", duration: 0.45, ease: "power2.out" }, ${T[g.id]});
+    tl.fromTo("#map-c-${g.id}", { fill: "${MUTED}", stroke: "${MUTED}" }, { fill: "${GREY}", stroke: "${GREY}", duration: 0.45, ease: "power2.out", immediateRender: false }, ${T[g.id]});
     tl.fromTo("#map-leader-${g.id}", { opacity: 0 }, { opacity: 1, duration: 0.25 }, ${r2(T[g.id] + 0.1)});
     tl.fromTo("#map-tag-${g.id}", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, ${r2(T[g.id] + 0.15)});`).join("\n    ")}
     // Egypt pulses once at the end of the beat.
-    tl.fromTo("#map-c-egypt", { fill: "#D9A955" }, { fill: "#F0CF8C", duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1 }, ${T.pulse});`,
+    tl.fromTo("#map-c-egypt", { fill: "${GOLD}", stroke: "${GOLD}" }, { fill: "#F0CF8C", stroke: "#F0CF8C", duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, ${T.pulse});`,
   });
 }
 

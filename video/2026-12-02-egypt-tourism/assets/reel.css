@@ -29,6 +29,14 @@
   vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
 }
+/* The coastline alone, drawn above filled countries so it stays visible. */
+.map-coast {
+  fill: none;
+  stroke: rgba(244, 241, 234, 0.3);
+  stroke-width: 1.4px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
 .map-route {
   fill: none;
   stroke: var(--color-gold, #d9a955);

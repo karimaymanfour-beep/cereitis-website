@@ -8,7 +8,6 @@ arrives.
 
 | Beat | Time | What | Avoid |
 | --- | --- | --- | --- |
-| Hook | 0–4.3 s | Giza plateau at sunrise (or the Grand Egyptian Museum exterior), fast push-in | Identifiable people without a release |
 | Arrivals | 20.0–26.9 s | Red Sea coastline (Hurghada, Sharm El Sheikh), an aircraft landing, an arrivals hall | Airline liveries or logos |
 | Revenue | 26.9–33.0 s | Nile cruise boats at Luxor or Aswan, Karnak | Cash, notes, exchange boards |
 | Hotels | 33.0–37.2 s | Cranes over a hotel site on the coast | Named hotel brands |
@@ -22,13 +21,21 @@ its beat.
 
 | Beat | Time | What | Source on screen |
 | --- | --- | --- | --- |
-| Map | 4.3–13.7 s | Middle East base map, coastline only (no internal borders); UAE, Bahrain, Kuwait, Jordan fade to grey with their figures as the voice names them; Egypt stays gold and pulses once. Label "Air passenger arrivals, Q2 2026 vs Q2 2025" on screen for the whole beat | `Data: World Bank (OAG) · Map: Natural Earth` |
+| Hook | 0–4.3 s | Map of UN Tourism's Middle East region: neutral on frame 0, turns red east to west on "fewer tourists" with "MIDDLE EAST −22%", then Egypt turns gold with "EGYPT +3%" on "got more" | `Data: UN Tourism · Map: Natural Earth` |
+| Map | 4.3–13.7 s | Picks up from the hook's last frame: the camera moves in on the Gulf as the red fades back to neutral. UAE, Bahrain, Kuwait, Jordan fade to grey with their figures as the voice names them; Egypt stays gold and pulses once. Label "Air passenger arrivals, Q2 2026 vs Q2 2025" on screen for the whole beat | `Data: World Bank (OAG) · Map: Natural Earth` |
 | Chart | 13.7–20.0 s | Egypt's quarters: Q1 +16%, Q2 −7% (below the zero line), H1 +3% (outlined), each on the spoken word | `Source: UN Tourism` |
 | Counters | 20.0–37.2 s | 12.7m, $18.4bn and 185, each stopping on the spoken figure; the small line follows | — |
 | End card | 41.6–44.6 s | Seal, sign-off, "Sources: UN Tourism, World Bank, CBE, IDSC", "Data as of 2 December 2026" | — |
 
 Country shapes come from Natural Earth's de facto boundaries (Egypt's includes the Halaib
 triangle); no border lines are drawn between countries.
+
+The red in the hook is exactly the area the −22% covers: UN Tourism's Middle East region
+(Bahrain, Egypt, Iraq, Jordan, Kuwait, Lebanon, Libya, Oman, Palestine, Qatar, Saudi Arabia,
+Syria, UAE, Yemen). Morocco, Algeria, Tunisia and Sudan are in UN Tourism's Africa region,
+and Iran, Turkey and Israel in other regions, so they stay neutral. Palestine is in the group
+but Israel is not; both stay neutral so the map draws no line between them. The red is a
+muted brick (#B5483B): the brand palette has no red, so it is kept to this one map.
 
 ## Voiceover
 
