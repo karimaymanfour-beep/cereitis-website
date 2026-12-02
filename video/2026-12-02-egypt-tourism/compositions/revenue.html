@@ -8,6 +8,15 @@
     .ctr-unit { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 76px; line-height: 1; color: var(--color-cream, #f4f1ea); margin-top: 6px; }
     .ctr-line { font-family: "Tinos", "Times New Roman", serif; font-size: 50px; line-height: 1.18; color: var(--color-cream, #f4f1ea); margin-top: 18px; }
     .ctr-small { font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; line-height: 1.2; color: rgba(244, 241, 234, 0.85); margin-top: 18px; }
+    .odo { display: flex; align-items: flex-start; height: 182px; line-height: 182px; }
+    .odo-ch { display: inline-block; height: 182px; }
+    .odo-reel { position: relative; display: inline-block; height: 182px; clip-path: inset(0 -60px 0 -60px); }
+    .odo-size { visibility: hidden; }
+    .odo-strip { position: absolute; left: -30px; right: -30px; top: 0; text-align: center; }
+    .odo-strip > div { height: 182px; line-height: 182px; }
+    .rev-bar { position: relative; height: 18px; margin-top: 24px; margin-bottom: 4px; background: rgba(244, 241, 234, 0.14); }
+    .rev-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 90.76%; background: var(--color-gold, #d9a955); }
+    .rev-bar-growth { position: absolute; top: 0; bottom: 0; left: 90.76%; width: 9.24%; background: #f0cf8c; }
   </style>
   <div id="root" data-composition-id="revenue" data-width="1080" data-height="1920">
     <div class="cx-push" id="revenue-push">
@@ -16,9 +25,10 @@
     <div class="cx-fade-bottom is-tall"></div>
     <div id="revenue-credit" class="cx-credit">Footage: [credit]</div>
     <div class="cx-block">
-      <div id="revenue-num" class="ctr-num">$18.4bn</div>
+      <div id="revenue-num" class="ctr-num odo"><span class="odo-ch">$</span><span class="odo-reel"><span class="odo-size">1</span><span id="revenue-reel-0" class="odo-strip" data-index="11" data-layout-ignore><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>0</div><div>1</div></span></span><span class="odo-reel"><span class="odo-size">8</span><span id="revenue-reel-1" class="odo-strip" data-index="28" data-layout-ignore><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div></span></span><span class="odo-ch">.</span><span class="odo-reel"><span class="odo-size">4</span><span id="revenue-reel-2" class="odo-strip" data-index="34" data-layout-ignore><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>0</div><div>1</div><div>2</div><div>3</div><div>4</div></span></span><span class="odo-ch">b</span><span class="odo-ch">n</span></div>
+      <div id="revenue-bar" class="rev-bar"><div id="revenue-bar-fill" class="rev-bar-fill"></div><div id="revenue-bar-growth" class="rev-bar-growth"></div></div>
       
-      <div id="revenue-line" class="ctr-line">tourism revenue, Jul 2025–Jun 2026, +10.3%</div>
+      <div id="revenue-line" class="ctr-line"><span class="cx-w">tourism</span> <span class="cx-w">revenue,</span> <span class="cx-w">Jul</span> <span class="cx-w">2025–Jun</span> <span class="cx-w">2026,</span> <span class="cx-w cx-hl" id="revenue-line-hl1"><span>+10.3%</span><span class="cx-hl-fill" aria-hidden="true" data-layout-allow-occlusion>+10.3%</span></span></div>
       <div id="revenue-small" class="ctr-small">Jan–Aug 2026: $12bn, +1.7%</div>
     </div>
   </div>
@@ -26,11 +36,15 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#revenue-push", { scale: 1.0 }, { scale: 1.05, duration: 6.1, ease: "none" }, 0);
     tl.fromTo("#revenue-num", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.25);
-    { const el = document.querySelector("#revenue-num"); const c = { v: 0 }; const show = () => { el.textContent = ((v) => '$' + v.toFixed(1) + 'bn')(c.v); };
-      tl.fromTo(c, { v: 0 }, { v: 18.4, duration: 3.21, ease: "power2.out", onUpdate: show, onComplete: () => { el.textContent = ((v) => '$' + v.toFixed(1) + 'bn')(18.4); } }, 0.25);
-      tl.set(c, { v: 0, onComplete: show }, 0); }
+    tl.fromTo("#revenue-reel-0", { y: 0 }, { y: -(+document.querySelector("#revenue-reel-0").dataset.index) * 182, duration: 2.97, ease: "power3.inOut" }, 0.25);
+    tl.fromTo("#revenue-reel-1", { y: 0 }, { y: -(+document.querySelector("#revenue-reel-1").dataset.index) * 182, duration: 3.09, ease: "power3.inOut" }, 0.25);
+    tl.fromTo("#revenue-reel-2", { y: 0 }, { y: -(+document.querySelector("#revenue-reel-2").dataset.index) * 182, duration: 3.21, ease: "power3.inOut" }, 0.25);
+    tl.fromTo("#revenue-bar-fill", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 3.11, ease: "power1.inOut" }, 0.25);
+    tl.fromTo("#revenue-bar", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.2);
+    tl.fromTo("#revenue-bar-growth", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 3.51);
     
     tl.fromTo("#revenue-line", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.45);
+    tl.fromTo("#revenue-line-hl1 .cx-hl-fill", { clipPath: "inset(6% 100% 2% 0%)" }, { clipPath: "inset(6% 0% 2% 0%)", duration: 0.4, ease: "power2.inOut" }, 3.56);
     tl.fromTo("#revenue-small", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.86);
     window.__timelines["revenue"] = tl;
   </script>

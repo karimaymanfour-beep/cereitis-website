@@ -107,12 +107,12 @@ const W = 3000;
 const projection = d3geo.geoMercator().fitWidth(W, { type: "MultiPoint", coordinates: [[10, 5], [70, 45]] });
 const P = (lon, lat) => projection([lon, lat]).map((v) => +v.toFixed(1));
 const FRAME = { x0: 72, y0: 330, x1: 1008, y1: 1170 };
-function framing(lon0, lat0, lon1, lat1) {
+function framing(lon0, lat0, lon1, lat1, R = FRAME) {
   const [x0, y1] = projection([lon0, lat0]);
   const [x1, y0] = projection([lon1, lat1]);
-  const k = Math.min((FRAME.x1 - FRAME.x0) / (x1 - x0), (FRAME.y1 - FRAME.y0) / (y1 - y0));
+  const k = Math.min((R.x1 - R.x0) / (x1 - x0), (R.y1 - R.y0) / (y1 - y0));
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  const vb = [cx - (FRAME.x0 + FRAME.x1) / 2 / k, cy - (FRAME.y0 + FRAME.y1) / 2 / k, 1080 / k, 1920 / k];
+  const vb = [cx - (R.x0 + R.x1) / 2 / k, cy - (R.y0 + R.y1) / 2 / k, 1080 / k, 1920 / k];
   return { k, vb, str: vb.map((v) => +v.toFixed(2)).join(" ") };
 }
 const F = framing(23.5, 16, 58.5, 36.5); // the map beat: Egypt to the Gulf
@@ -348,7 +348,7 @@ const files = {};
 }
 
 // 4-6 · COUNTERS over footage: arrivals, revenue, hotels.
-const counterScene = ({ id, file, alt, creditText, num, numFrom, numTo, fmt, unit, line, small, tStart, tLand, tLine, tSmall, dur, visual, ease }) => scene({
+const counterScene = ({ id, file, alt, creditText, num, numFrom, numTo, fmt, unit, line, small, tStart, tLand, tLine, tSmall, dur, visual, ease, numHtml, numJs, extraHtml = "", extraJs = "", lineHl = [] }) => scene({
   id,
   style: `    .ctr-num { font-family: "Anton", sans-serif; font-size: 210px; line-height: 0.86; color: var(--color-gold, #d9a955); }
     .ctr-unit { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 76px; line-height: 1; color: var(--color-cream, #f4f1ea); margin-top: 6px; }
@@ -357,16 +357,19 @@ const counterScene = ({ id, file, alt, creditText, num, numFrom, numTo, fmt, uni
   body: `${visual ? visual.body : shot(id, file, alt, dur)}
     ${credit(id, creditText)}
     <div class="cx-block">
-      <div id="${id}-num" class="ctr-num">${esc(num)}</div>
+      ${numHtml || `<div id="${id}-num" class="ctr-num">${esc(num)}</div>`}
+      ${extraHtml}
       ${unit ? `<div id="${id}-unit" class="ctr-unit">${esc(unit)}</div>` : ""}
-      ${line ? `<div id="${id}-line" class="ctr-line">${esc(line)}</div>` : ""}
+      ${line ? `<div id="${id}-line" class="ctr-line">${words(line, `${id}-line`).html}</div>` : ""}
       <div id="${id}-small" class="ctr-small">${esc(small)}</div>
     </div>`,
   js: `${visual ? visual.js : push(id, dur)}
     ${fadeIn(`#${id}-num`, tStart, 0.2)}
-    ${counter(`#${id}-num`, numFrom, numTo, fmt, tStart, tLand, ease)}
+    ${numJs || counter(`#${id}-num`, numFrom, numTo, fmt, tStart, tLand, ease)}
+    ${extraJs}
     ${unit ? fadeIn(`#${id}-unit`, tStart + 0.1) : ""}
     ${line ? fadeIn(`#${id}-line`, tLine) : ""}
+    ${lineHl.map((t, i) => sweep(`#${id}-line-hl${i + 1}`, t)).join("\n    ")}
     ${fadeIn(`#${id}-small`, tSmall)}`,
 });
 // 4 · ARRIVALS — flights from around the world land in Egypt as the counter stops on 12.7m.
@@ -447,17 +450,100 @@ files.arrivals = counterScene({
   num: "12.7m", numFrom: 0, numTo: 12.7, fmt: "(v) => v.toFixed(1) + 'm'", unit: "tourists", line: "Jan–Aug 2026, +4.1%.", small: BRIEF.arrivalsSmall,
   tStart: 0.25, tLand: T.arrLand, tLine: Math.max(T.arrLine, T.arrLand + 0.2), tSmall: Math.max(T.arrSmall, T.arrLand + 0.4), dur: S.arrivals.dur,
 });
+// 5 · REVENUE — an odometer rolls to $18.4bn on "billion"; a bar fills as it counts, then its
+// last slice lights up: this year's growth (+10.3% on $16.7bn is $1.7bn, 1.7/18.4 of the bar).
+// No cash or banknotes, as the brief asks.
+const ODO_H = 182; // one digit's line box at 210 px Anton
+const GROWTH = 1.7 / 18.4;
+function odometer(id, text, t0, tLand) {
+  let reels = 0;
+  const parts = [...text].map((ch) => {
+    if (!/[0-9]/.test(ch)) return `<span class="odo-ch">${esc(ch)}</span>`;
+    const n = reels++;
+    return { n, d: +ch };
+  });
+  const nReels = reels;
+  const html = `<div id="${id}-num" class="ctr-num odo">${parts.map((p) => {
+    if (typeof p === "string") return p;
+    const loops = 1 + p.n; // the rightmost reel spins most
+    const strip = Array.from({ length: loops * 10 + p.d + 1 }, (_, i) => `<div>${i % 10}</div>`).join("");
+    return `<span class="odo-reel"><span class="odo-size">${p.d}</span><span id="${id}-reel-${p.n}" class="odo-strip" data-index="${loops * 10 + p.d}" data-layout-ignore>${strip}</span></span>`;
+  }).join("")}</div>`;
+  const js = Array.from({ length: nReels }, (_, n) => {
+    const end = tLand - 0.12 * (nReels - 1 - n);
+    return `tl.fromTo("#${id}-reel-${n}", { y: 0 }, { y: -(+document.querySelector("#${id}-reel-${n}").dataset.index) * ${ODO_H}, duration: ${r2(end - t0)}, ease: "power3.inOut" }, ${r2(t0)});`;
+  }).join("\n    ");
+  return { html, js };
+}
+const revOdo = odometer("revenue", "$18.4bn", 0.25, T.revLand);
 same("revenue", "$18.4bn", "tourism revenue, Jul 2025–Jun 2026, +10.3%");
 same("revenueSmall", BRIEF.revenueSmall);
 files.revenue = counterScene({
   id: "revenue", file: "placeholder-nile-cruise.jpg", alt: "Nile cruise boats at Luxor or Aswan", creditText: "Footage: [credit]",
-  num: "$18.4bn", numFrom: 0, numTo: 18.4, fmt: "(v) => '$' + v.toFixed(1) + 'bn'", unit: "", line: "tourism revenue, Jul 2025–Jun 2026, +10.3%", small: BRIEF.revenueSmall,
+  num: "$18.4bn", unit: "", line: "tourism revenue, Jul 2025–Jun 2026, [[+10.3%]]", small: BRIEF.revenueSmall,
   tStart: 0.25, tLand: T.revLand, tLine: 0.45, tSmall: T.revLand + 0.4, dur: S.revenue.dur,
+  numHtml: revOdo.html, numJs: revOdo.js,
+  extraHtml: `<div id="revenue-bar" class="rev-bar"><div id="revenue-bar-fill" class="rev-bar-fill"></div><div id="revenue-bar-growth" class="rev-bar-growth"></div></div>`,
+  extraJs: `tl.fromTo("#revenue-bar-fill", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: ${r2(T.revLand - 0.35)}, ease: "power1.inOut" }, 0.25);
+    ${fadeIn("#revenue-bar", 0.2, 0.2)}
+    tl.fromTo("#revenue-bar-growth", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, ${r2(T.revLand + 0.05)});`,
+  lineHl: [T.revLand + 0.1],
+  visual: {
+    style: `    .odo { display: flex; align-items: flex-start; height: ${ODO_H}px; line-height: ${ODO_H}px; }
+    .odo-ch { display: inline-block; height: ${ODO_H}px; }
+    .odo-reel { position: relative; display: inline-block; height: ${ODO_H}px; clip-path: inset(0 -60px 0 -60px); }
+    .odo-size { visibility: hidden; }
+    .odo-strip { position: absolute; left: -30px; right: -30px; top: 0; text-align: center; }
+    .odo-strip > div { height: ${ODO_H}px; line-height: ${ODO_H}px; }
+    .rev-bar { position: relative; height: 18px; margin-top: 24px; margin-bottom: 4px; background: rgba(244, 241, 234, 0.14); }
+    .rev-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; width: ${r2((1 - GROWTH) * 100)}%; background: var(--color-gold, #d9a955); }
+    .rev-bar-growth { position: absolute; top: 0; bottom: 0; left: ${r2((1 - GROWTH) * 100)}%; width: ${r2(GROWTH * 100)}%; background: #f0cf8c; }`,
+    body: shot("revenue", "placeholder-nile-cruise.jpg", "Nile cruise boats at Luxor or Aswan", S.revenue.dur),
+    js: push("revenue", S.revenue.dur),
+  },
 });
+// 6 · HOTELS — tower cranes go up across Egypt as the counter climbs to 185, coast first
+// ("On the coast, the cranes are still up"). The sites are illustrative tourism hubs: the
+// brief does not say where the 185 hotels are.
+const FE = framing(24.4, 21.7, 37.1, 31.9, { x0: 110, y0: 440, x1: 970, y1: 1150 }); // below the logo and credit
+const toScreenE = ([x, y]) => [r2((x - FE.vb[0]) * FE.k), r2((y - FE.vb[1]) * FE.k)];
+const CRANES = [
+  ["alamein", [28.95, 30.83]], ["hurghada", [33.81, 27.26]], ["sharm", [34.33, 27.91]], ["matruh", [27.24, 31.35]],
+  ["hekma", [27.9, 31.2]], ["dahab", [34.51, 28.5]],
+  ["marsaalam", [34.9, 25.07]], ["sokhna", [32.35, 29.6]], ["alexandria", [29.92, 31.2]], ["safaga", [33.93, 26.6]],
+  ["portsaid", [32.3, 31.26]], ["cairo", [31.24, 30.04]], ["newcapital", [31.75, 30.0]], ["luxor", [32.64, 25.69]],
+  ["aswan", [32.9, 24.09]], ["nuweiba", [34.66, 29.03]],
+];
+const crane = (id, [x, y]) => `<g transform="translate(${x} ${y})">
+          <rect id="hotels-mast-${id}" class="crane" x="-2.5" y="-56" width="5" height="56" />
+          <g id="hotels-jib-${id}" class="crane"><rect x="-14" y="-60" width="52" height="4" /><rect x="-14" y="-60" width="8" height="9" /><rect x="29" y="-56" width="1.5" height="13" /><rect x="27" y="-44" width="5.5" height="3" /></g>
+        </g>`;
+const craneMap = {
+  style: `    .egypt-site { fill: #2c4066; stroke: ${GOLD}; stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    .crane { fill: ${GOLD}; }`,
+  body: `    <!-- HOTELS · Egypt with cranes; the sites are illustrative, not the 185 projects' locations. -->
+    <div id="hotels-cam" style="position:absolute; inset:0">
+      <svg id="hotels-map" class="map" viewBox="${FE.str}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <path class="map-land" d="${landD}" />
+        <path class="egypt-site" d="${country("Egypt")}" />
+        <path class="map-coast" d="${landD}" />
+      </svg>
+      <svg id="hotels-cranes" class="map" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        ${CRANES.map(([id, ll]) => crane(id, toScreenE(P(...ll)))).join("\n        ")}
+      </svg>
+    </div>
+    <div class="map-fade"></div>`,
+  js: `tl.fromTo("#hotels-cam", { scale: 1.0, transformOrigin: "50% 40%" }, { scale: 1.04, duration: ${S.hotels.dur}, ease: "none" }, 0);
+    ${CRANES.map(([id], i) => {
+      const t0 = r2(0.3 + i * ((T.hotLand - 0.75) / (CRANES.length - 1)));
+      return `tl.fromTo("#hotels-mast-${id}", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.28, ease: "power3.out" }, ${t0});
+    tl.fromTo("#hotels-jib-${id}", { scaleX: 0, transformOrigin: "14px 50%" }, { scaleX: 1, duration: 0.25, ease: "power3.out" }, ${r2(t0 + 0.2)});`;
+    }).join("\n    ")}`,
+};
 same("hotels", "185", "hotels under construction.");
 same("hotelsSmall", BRIEF.hotelsSmall);
 files.hotels = counterScene({
-  id: "hotels", file: "placeholder-cranes.jpg", alt: "Cranes over a hotel site on the coast", creditText: "Footage: [credit]",
+  id: "hotels", visual: craneMap, ease: "power1.inOut", creditText: "Map: Natural Earth · Locations illustrative",
   num: "185", numFrom: 0, numTo: 185, fmt: "(v) => String(Math.round(v))", unit: "hotels under construction.", line: "", small: BRIEF.hotelsSmall,
   tStart: 0.3, tLand: T.hotLand, tLine: 0, tSmall: T.hotLand + 0.35, dur: S.hotels.dur,
 });
