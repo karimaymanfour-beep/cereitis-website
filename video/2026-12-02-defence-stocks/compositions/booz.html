@@ -9,23 +9,33 @@
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
     .confirm-chip { display: inline-block; margin-left: 14px; padding: 4px 10px 3px; border: 2px dashed #B5483B; color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 0.15em; }
     #booz-name { position: absolute; left: 72px; top: 372px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 34px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(244, 241, 234, 0.9); }
-    #booz-doc { position: absolute; left: 330px; top: 520px; width: 420px; height: 540px; background: var(--color-cream, #f4f1ea); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
-    .doc-bar { position: absolute; left: 44px; height: 14px; background: #c9c3b4; }
-    #booz-strike { position: absolute; left: 300px; top: 770px; width: 480px; height: 22px; background: #B5483B; transform-origin: 0% 50%; }
+    #booz-net { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .net-link { stroke: var(--color-gold, #d9a955); stroke-width: 8; stroke-linecap: round; }
+    #booz-node-t { fill: #13213a; stroke: var(--color-cream, #f4f1ea); stroke-width: 4; }
+    #booz-node-b { fill: var(--color-gold, #d9a955); }
+    #booz-arrow { fill: #B5483B; }
+    .net-label { position: absolute; transform: translate(-50%, -50%); text-align: center; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 34px; line-height: 1.15; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-cream, #f4f1ea); }
+    #booz-lab-b { color: #13213a; }
+    #booz-doc { position: absolute; left: 470px; top: 688px; width: 140px; height: 184px; background: var(--color-cream, #f4f1ea); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4); }
+    .doc-bar { position: absolute; left: 18px; height: 8px; background: #c9c3b4; }
+    #booz-strike { position: absolute; left: 430px; top: 772px; width: 220px; height: 16px; background: #B5483B; }
     #booz-one { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 120px; line-height: 0.95; color: var(--color-gold, #d9a955); }
     #booz-line { font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.2; color: var(--color-cream, #f4f1ea); margin-top: 16px; }
   </style>
   <div id="root" data-composition-id="booz" data-width="1080" data-height="1920">
-    <!-- Office towers behind; Booz Allen Hamilton's logo goes here if an official file is supplied. -->
-    <div class="cx-push" id="booz-push"><img id="booz-shot" class="clip" data-start="0" data-duration="6.69" src="assets/footage/placeholder-offices.jpg" alt="Office towers" /></div>
-    <div class="cx-fade-bottom is-tall"></div>
-    <div id="booz-topshade" style="position:absolute; left:0; right:0; top:0; height:560px; background:linear-gradient(to bottom, rgba(19,33,58,0.85) 0%, rgba(19,33,58,0.74) 32%, rgba(19,33,58,0.6) 52%, rgba(19,33,58,0.28) 74%, rgba(19,33,58,0) 100%)"></div>
-    <div id="booz-credit" class="cx-credit">Footage: [credit]</div>
+    <!-- Booz Allen Hamilton's logo goes here if an official file is supplied (its own beat only). -->
     <div id="booz-name">Booz Allen Hamilton</div>
-    <div id="booz-docwrap">
-      <div id="booz-doc"><div class="doc-bar" style="top:60px; width:200px; height:22px; background:#13213a"></div><div class="doc-bar" style="top:110px; width:292px"></div><div class="doc-bar" style="top:150px; width:252px"></div><div class="doc-bar" style="top:190px; width:332px"></div><div class="doc-bar" style="top:230px; width:292px"></div><div class="doc-bar" style="top:270px; width:252px"></div><div class="doc-bar" style="top:310px; width:332px"></div><div class="doc-bar" style="top:350px; width:292px"></div><div class="doc-bar" style="top:420px; width:140px"></div></div>
-      <div id="booz-strike" data-layout-allow-occlusion></div>
-    </div>
+    <svg id="booz-net" viewBox="0 0 1080 1920">
+      <line id="booz-link-l" class="net-link" x1="360" y1="780" x2="540" y2="780" />
+      <line id="booz-link-r" class="net-link" x1="540" y1="780" x2="720" y2="780" />
+      <circle id="booz-node-t" cx="230" cy="780" r="130" />
+      <circle id="booz-node-b" cx="850" cy="780" r="130" />
+      <path id="booz-arrow" d="M826 944 H874 V1014 H904 L850 1080 L796 1014 H826 Z" />
+    </svg>
+    <div id="booz-lab-t" class="net-label" style="left:230px; top:780px">US<br />Treasury</div>
+    <div id="booz-lab-b" class="net-label" style="left:850px; top:780px">Booz<br />Allen</div>
+    <div id="booz-doc"><div class="doc-bar" style="top:24px; width:70px; height:12px; background:#13213a"></div><div class="doc-bar" style="top:52px; width:88px"></div><div class="doc-bar" style="top:72px; width:72px"></div><div class="doc-bar" style="top:92px; width:104px"></div><div class="doc-bar" style="top:112px; width:88px"></div><div class="doc-bar" style="top:132px; width:72px"></div><div class="doc-bar" style="top:156px; width:50px"></div></div>
+    <div id="booz-strike" data-layout-allow-occlusion></div>
     <div class="cx-block">
       <div id="booz-one">One customer.</div>
       <p id="booz-line"><span id="booz-l1"><span class="cx-w">26</span> <span class="cx-w">Jan</span> <span class="cx-w">2026:</span> <span class="cx-w">US</span> <span class="cx-w">Treasury</span> <span class="cx-w">cancels</span> <span class="cx-w">all</span> <span class="cx-w">Booz</span> <span class="cx-w">Allen</span> <span class="cx-w">contracts</span></span> <span id="booz-l2"><span class="cx-w"><svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg></span> <span class="cx-w cx-gold">shares</span> <span class="cx-w cx-gold">fall</span> <span class="cx-w cx-gold">sharply</span></span></p>
@@ -33,12 +43,23 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#booz-push", { scale: 1.0 }, { scale: 1.05, duration: 6.69, ease: "none" }, 0);
     tl.fromTo("#booz-name", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.1);
+    tl.fromTo(["#booz-node-t", "#booz-node-b"], { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(1.4)", stagger: 0.12 }, 0.15);
+    tl.fromTo(["#booz-lab-t","#booz-lab-b"], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.45);
+    // "depend on one customer": the contract joins them.
+    tl.fromTo("#booz-link-l", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.51);
+    tl.fromTo("#booz-link-r", { scaleX: 0, transformOrigin: "100% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.51);
+    tl.fromTo("#booz-doc", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.81);
     tl.fromTo("#booz-one", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.91);
-    tl.fromTo("#booz-docwrap", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.61);
-    tl.fromTo("#booz-strike", { scaleX: 0, rotation: -24 }, { scaleX: 1, rotation: -24, duration: 0.3, ease: "power3.out" }, 3.65);
     tl.fromTo("#booz-l1 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 2.91);
+    // "cancelled": the contract is struck and the link snaps.
+    tl.fromTo("#booz-strike", { scaleX: 0, rotation: -28, transformOrigin: "0% 50%" }, { scaleX: 1, rotation: -28, duration: 0.25, ease: "power3.out" }, 3.65);
+    tl.to("#booz-link-l", { rotation: 14, stroke: "#B5483B", opacity: 0.7, duration: 0.4, ease: "power2.in" }, 3.8);
+    tl.to("#booz-link-r", { rotation: -14, stroke: "#B5483B", opacity: 0.7, duration: 0.4, ease: "power2.in" }, 3.8);
+    tl.to("#booz-doc", { opacity: 0.55, duration: 0.4 }, 3.85);
+    // "shares fall sharply"
+    tl.fromTo("#booz-arrow", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 5.39);
+    tl.to("#booz-node-b", { fill: "#8C6E3C", duration: 0.4 }, 5.39);
     tl.fromTo("#booz-l2 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 5.39);
     window.__timelines["booz"] = tl;
   </script>

@@ -174,7 +174,7 @@ function priceChart({ id, data, schematic, markers, cur, source, exchange }) {
   const months = ["Jan", "Mar", "May", "Jul", "Sep", "Nov"].map((m, i) => `<text class="chart-m" x="${xOf(Date.UTC(2026, i * 2, 1))}" y="${Y1 + 40}">${m}</text>`).join("");
   const mk = markers.map((m, i) => {
     const x = xOf(day(m.date)), y = yAt(day(m.date));
-    return `<g id="${id}-mk${i}" class="chart-mk"><line x1="${x}" y1="${Y0 - 30}" x2="${x}" y2="${Y1}" /><circle cx="${x}" cy="${y}" r="9" /><text x="${x}" y="${Y0 - 42}" text-anchor="middle">${esc(m.label)}</text></g>`;
+    return `<g id="${id}-mk${i}" class="chart-mk"><line x1="${x}" y1="${Y0 - 30}" x2="${x}" y2="${Y1}" /><circle cx="${x}" cy="${y}" r="9" /><text x="${x}" y="${Y0 - 74}" text-anchor="middle">${esc(m.label)}</text><text class="mk-note" x="${x}" y="${Y0 - 42}" text-anchor="middle">${esc(m.note || "")}</text></g>`;
   }).join("\n        ");
   const html = `<div id="${id}-chart" class="chart">
       <div id="${id}-linewrap" class="chart-linewrap"><svg viewBox="0 0 1080 1920" class="chart-svg"><path class="chart-line${data ? "" : " is-sketch"}" d="${line}" /></svg></div>
@@ -201,6 +201,7 @@ const CHART_CSS = `    .chart { position: absolute; inset: 0; }
     .chart-y { fill: rgba(244, 241, 234, 0.7); font-family: "Tinos", "Times New Roman", serif; font-size: 26px; }
     .chart-mk line { stroke: rgba(244, 241, 234, 0.55); stroke-width: 2; stroke-dasharray: 4 6; }
     .chart-mk circle { fill: ${GOLD}; stroke: #13213a; stroke-width: 3; }
+    .chart-mk text.mk-note { font-weight: 400; font-style: italic; letter-spacing: 0; fill: rgba(244, 241, 234, 0.85); }
     .chart-mk text { fill: var(--color-cream, #f4f1ea); font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.06em; }
     .chart-placeholder { position: absolute; left: 80px; right: 80px; top: ${(Y0 + Y1) / 2 - 34}px; padding: 14px 10px 12px; text-align: center; border: 3px dashed ${BRICK}; background: rgba(19, 33, 58, 0.8); color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }
     .chart-source { position: absolute; left: 72px; top: ${Y1 + 66}px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.75); }
@@ -213,15 +214,16 @@ const CHART_CSS = `    .chart { position: absolute; inset: 0; }
 // ───────────────────────────── 1 · HOOK ─────────────────────────────
 {
   same("hook", "Are defence stocks", "a cheat code", "for investors?");
-  const cuts = [["hook-ticker", "placeholder-ticker.jpg", "Exchange ticker board"], ["hook-floor", "placeholder-exchange.jpg", "Exchange floor"], ["hook-factory", "placeholder-factory.jpg", "A factory hall"]];
-  const seg = S.hook.dur / 3;
+  // Two cuts: footage is kept to two or three shots per reel.
+  const cuts = [["hook-ticker", "placeholder-ticker.jpg", "Exchange ticker board"], ["hook-factory", "placeholder-factory.jpg", "A factory hall"]];
+  const seg = S.hook.dur / 2;
   files.hook = scene({
     id: "hook",
     style: `    #hook-a, #hook-c { display: block; font-size: 66px; line-height: 1.02; }
     #hook-b { display: block; font-size: 150px; line-height: 0.95; color: var(--color-gold, #d9a955); }`,
     body: `    <!-- HOOK · fast cuts (ticker board, exchange floor, factory hall), then the question. -->
     <div class="cx-push" id="hook-push">
-      ${cuts.map(([id, f, alt], i) => shot(id, f, alt, r2(i * seg), r2(i === 2 ? S.hook.dur - 2 * r2(seg) : seg))).join("\n      ")}
+      ${cuts.map(([id, f, alt], i) => shot(id, f, alt, r2(i * seg), r2(i === 1 ? S.hook.dur - r2(seg) : seg))).join("\n      ")}
     </div>
     <div class="cx-fade-bottom is-tall"></div>
     ${credit("hook", "Footage: [credit]")}
@@ -291,7 +293,8 @@ const CHECKS = [];
   const chart = priceChart({
     id: "rhm", data, cur: "€", source: "Deutsche Börse (Xetra), daily closes", exchange: "Xetra",
     schematic: [["2026-01-02", 0.72], ["2026-01-20", 1.0], ["2026-03-10", 0.86], ["2026-03-11", 0.78], ["2026-08-05", 0.56], ["2026-08-06", 0.48], ["2026-11-04", 0.36], ["2026-11-05", 0.2], ["2026-12-01", 0.18]],
-    markers: [{ date: "2026-03-11", label: "11 Mar" }, { date: "2026-08-06", label: "6 Aug" }, { date: "2026-11-05", label: "5 Nov" }],
+    // Notes from the brief's editor notes and sources [4] [5] [7].
+    markers: [{ date: "2026-03-11", label: "11 Mar", note: "2026 guidance" }, { date: "2026-08-06", label: "6 Aug", note: "1st outlook cut" }, { date: "2026-11-05", label: "5 Nov", note: "2nd cut · −13%" }],
   });
   files.rheinmetall = scene({
     id: "rheinmetall",
@@ -333,7 +336,8 @@ const CHECKS = [];
   const chart = priceChart({
     id: "lmt", data, cur: "$", source: "NYSE, daily closes", exchange: "NYSE",
     schematic: [["2026-01-02", 0.55], ["2026-03-02", 1.0], ["2026-04-20", 0.84], ["2026-04-22", 0.66], ["2026-11-03", 0.58], ["2026-11-04", 0.44], ["2026-12-01", 0.42]],
-    markers: [{ date: "2026-03-02", label: "2 Mar" }, { date: "2026-11-04", label: "4 Nov" }],
+    // Notes from the brief's sources [9] [11].
+    markers: [{ date: "2026-03-02", label: "2 Mar", note: "2026 peak" }, { date: "2026-11-04", label: "4 Nov", note: "after the midterms" }],
   });
   files.lockheed = scene({
     id: "lockheed",
@@ -364,34 +368,57 @@ const CHECKS = [];
   same("booz1", BRIEF.booz1);
   const before = "26 Jan 2026: US Treasury cancels all Booz Allen contracts", after = "→ **shares fall sharply**";
   same("booz2", before, after);
+  // A graphic, no footage: one customer and one contractor, joined by a contract that snaps.
+  const NY = 780, TX = 230, BX = 850, R = 130;
   files.booz = scene({
     id: "booz",
     style: `    #booz-name { position: absolute; left: 72px; top: 372px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 34px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(244, 241, 234, 0.9); }
-    #booz-doc { position: absolute; left: 330px; top: 520px; width: 420px; height: 540px; background: var(--color-cream, #f4f1ea); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
-    .doc-bar { position: absolute; left: 44px; height: 14px; background: #c9c3b4; }
-    #booz-strike { position: absolute; left: 300px; top: 770px; width: 480px; height: 22px; background: ${BRICK}; transform-origin: 0% 50%; }
+    #booz-net { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .net-link { stroke: var(--color-gold, #d9a955); stroke-width: 8; stroke-linecap: round; }
+    #booz-node-t { fill: #13213a; stroke: var(--color-cream, #f4f1ea); stroke-width: 4; }
+    #booz-node-b { fill: var(--color-gold, #d9a955); }
+    #booz-arrow { fill: ${BRICK}; }
+    .net-label { position: absolute; transform: translate(-50%, -50%); text-align: center; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 34px; line-height: 1.15; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-cream, #f4f1ea); }
+    #booz-lab-b { color: #13213a; }
+    #booz-doc { position: absolute; left: ${540 - 70}px; top: ${NY - 92}px; width: 140px; height: 184px; background: var(--color-cream, #f4f1ea); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4); }
+    .doc-bar { position: absolute; left: 18px; height: 8px; background: #c9c3b4; }
+    #booz-strike { position: absolute; left: ${540 - 110}px; top: ${NY - 8}px; width: 220px; height: 16px; background: ${BRICK}; }
     #booz-one { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 120px; line-height: 0.95; color: var(--color-gold, #d9a955); }
     #booz-line { font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.2; color: var(--color-cream, #f4f1ea); margin-top: 16px; }`,
-    body: `    <!-- Office towers behind; Booz Allen Hamilton's logo goes here if an official file is supplied. -->
-    <div class="cx-push" id="booz-push">${shot("booz-shot", "placeholder-offices.jpg", "Office towers", 0, S.booz.dur)}</div>
-    <div class="cx-fade-bottom is-tall"></div>
-    ${topShade("booz")}
-    ${credit("booz", "Footage: [credit]")}
+    body: `    <!-- Booz Allen Hamilton's logo goes here if an official file is supplied (its own beat only). -->
     <div id="booz-name">Booz Allen Hamilton</div>
-    <div id="booz-docwrap">
-      <div id="booz-doc">${[60, 110, 150, 190, 230, 270, 310, 350, 420].map((y, i) => `<div class="doc-bar" style="top:${y}px; width:${i === 0 ? 200 : i === 8 ? 140 : 332 - (i % 3) * 40}px${i === 0 ? "; height:22px; background:#13213a" : ""}"></div>`).join("")}</div>
-      <div id="booz-strike" data-layout-allow-occlusion></div>
-    </div>
+    <svg id="booz-net" viewBox="0 0 1080 1920">
+      <line id="booz-link-l" class="net-link" x1="${TX + R}" y1="${NY}" x2="540" y2="${NY}" />
+      <line id="booz-link-r" class="net-link" x1="540" y1="${NY}" x2="${BX - R}" y2="${NY}" />
+      <circle id="booz-node-t" cx="${TX}" cy="${NY}" r="${R}" />
+      <circle id="booz-node-b" cx="${BX}" cy="${NY}" r="${R}" />
+      <path id="booz-arrow" d="M${BX - 24} ${NY + R + 34} H${BX + 24} V${NY + R + 104} H${BX + 54} L${BX} ${NY + R + 170} L${BX - 54} ${NY + R + 104} H${BX - 24} Z" />
+    </svg>
+    <div id="booz-lab-t" class="net-label" style="left:${TX}px; top:${NY}px">US<br />Treasury</div>
+    <div id="booz-lab-b" class="net-label" style="left:${BX}px; top:${NY}px">Booz<br />Allen</div>
+    <div id="booz-doc">${[24, 52, 72, 92, 112, 132, 156].map((y, i) => `<div class="doc-bar" style="top:${y}px; width:${i === 0 ? 70 : i === 6 ? 50 : 104 - (i % 3) * 16}px${i === 0 ? "; height:12px; background:#13213a" : ""}"></div>`).join("")}</div>
+    <div id="booz-strike" data-layout-allow-occlusion></div>
     <div class="cx-block">
       <div id="booz-one">${esc(BRIEF.booz1)}</div>
       <p id="booz-line"><span id="booz-l1">${words(before)}</span> <span id="booz-l2">${words(after)}</span></p>
     </div>`,
-    js: `tl.fromTo("#booz-push", { scale: 1.0 }, { scale: 1.05, duration: ${S.booz.dur}, ease: "none" }, 0);
-    ${fadeIn("#booz-name", 0.1)}
+    js: `${fadeIn("#booz-name", 0.1)}
+    tl.fromTo(["#booz-node-t", "#booz-node-b"], { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(1.4)", stagger: 0.12 }, 0.15);
+    ${fadeIn(["#booz-lab-t", "#booz-lab-b"], 0.45, 0.25)}
+    // "depend on one customer": the contract joins them.
+    tl.fromTo("#booz-link-l", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, ${r2(T.boozOne - 0.4)});
+    tl.fromTo("#booz-link-r", { scaleX: 0, transformOrigin: "100% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, ${r2(T.boozOne - 0.4)});
+    tl.fromTo("#booz-doc", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ${r2(T.boozOne - 0.1)});
     ${blurIn("#booz-one", T.boozOne)}
-    tl.fromTo("#booz-docwrap", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, ${r2(T.boozWhen - 0.3)});
-    tl.fromTo("#booz-strike", { scaleX: 0, rotation: -24 }, { scaleX: 1, rotation: -24, duration: 0.3, ease: "power3.out" }, ${T.boozStrike});
     ${wordsIn("#booz-l1", T.boozWhen)}
+    // "cancelled": the contract is struck and the link snaps.
+    tl.fromTo("#booz-strike", { scaleX: 0, rotation: -28, transformOrigin: "0% 50%" }, { scaleX: 1, rotation: -28, duration: 0.25, ease: "power3.out" }, ${T.boozStrike});
+    tl.to("#booz-link-l", { rotation: 14, stroke: "${BRICK}", opacity: 0.7, duration: 0.4, ease: "power2.in" }, ${r2(T.boozStrike + 0.15)});
+    tl.to("#booz-link-r", { rotation: -14, stroke: "${BRICK}", opacity: 0.7, duration: 0.4, ease: "power2.in" }, ${r2(T.boozStrike + 0.15)});
+    tl.to("#booz-doc", { opacity: 0.55, duration: 0.4 }, ${r2(T.boozStrike + 0.2)});
+    // "shares fall sharply"
+    tl.fromTo("#booz-arrow", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ${T.boozFall});
+    tl.to("#booz-node-b", { fill: "#8C6E3C", duration: 0.4 }, ${T.boozFall});
     ${wordsIn("#booz-l2", T.boozFall)}`,
   });
 }

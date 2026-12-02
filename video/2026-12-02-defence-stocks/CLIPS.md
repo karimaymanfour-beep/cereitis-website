@@ -1,8 +1,8 @@
 # Clip list: "Are defence stocks a cheat code for investors?"
 
-Test cut, 44.2 s, 1080 × 1920, 30 fps. The bars, both price charts, the contract graphic, the
-flow and the end card are drawn in the project. Placeholders remain for footage, logos and
-price data.
+Test cut, 44.2 s, 1080 × 1920, 30 fps. Three footage shots in all (two hook cuts and the
+ending); everything else is drawn: the bars, both price charts, the Booz Allen diagram, the
+flow and the end card. Placeholders remain for the three shots, the logos and the price data.
 
 ## Price data needed (before export)
 
@@ -10,7 +10,10 @@ The two price lines are **placeholder sketches** through the brief's event dates
 dashed, grey and labelled "Placeholder sketch · awaiting Xetra/NYSE data", with no price axis.
 They are not prices. "about −60%" and "$692" carry a TO CONFIRM chip, as the brief asks.
 
-Put the exchange's daily closes in `data/` and re-run `node tools/build-reel.mjs` (format in
+Stooq, the free source tried first, blocks automated downloads with a browser check, so the
+closes have to come from you: Rheinmetall from boerse-frankfurt.de (venue Xetra, Price history,
+CSV); Lockheed Martin from finance.yahoo.com (Historical data, Download), or NYSE data if
+you have it. Put the exchange's daily closes in `data/` and re-run `node tools/build-reel.mjs` (format in
 `data/README.md`):
 
 - `rheinmetall-xetra-2026.csv`: Deutsche Börse Xetra closes, EUR
@@ -24,8 +27,7 @@ matches.
 
 | Beat | Time | What | Avoid |
 | --- | --- | --- | --- |
-| Hook | 0–2.9 s | Three fast cuts, about 1 s each: an exchange ticker board, the Frankfurt or New York exchange floor, a factory hall | Weapons, explosions, soldiers |
-| Booz Allen | 25.5–32.2 s | Office towers (behind the contract graphic) | Government officials' portraits |
+| Hook | 0–2.9 s | Two fast cuts, about 1.5 s each: an exchange ticker board, then a factory hall | Weapons, explosions, soldiers |
 | Ending | 38.3–41.2 s | A trading screen, calm | Anything that reads as a forecast |
 
 Never: combat or war footage, weapons being fired, soldiers in action, political leaders, flags,
@@ -42,9 +44,9 @@ and the exchanges stay as text.
 | Beat | Time | What | Source on screen |
 | --- | --- | --- | --- |
 | The case | 2.9–11.3 s | "NATO allies: 5% of GDP by 2035"; two bars to scale, European defence stocks +450% vs MSCI Europe +40% | `Feb 2022 – Apr 2026, Reuters` |
-| Rheinmetall | 11.3–18.8 s | 2026 price line with markers on 11 Mar, 6 Aug and 5 Nov; backlog, outlook cuts and −60% lines on the spoken words | `Source: Deutsche Börse (Xetra), daily closes` |
-| Lockheed Martin | 18.8–25.5 s | 2026 price line with markers on 2 Mar and 4 Nov; peak, Q1 and midterms lines | `Source: NYSE, daily closes` |
-| Booz Allen | 25.5–32.2 s | "One customer."; a contract (abstract lines, no words) struck through in red on "cancelled" | — |
+| Rheinmetall | 11.3–18.8 s | 2026 price line with markers on 11 Mar (2026 guidance), 6 Aug (1st outlook cut) and 5 Nov (2nd cut · −13%); backlog, outlook cuts and −60% lines on the spoken words | `Source: Deutsche Börse (Xetra), daily closes` |
+| Lockheed Martin | 18.8–25.5 s | 2026 price line with markers on 2 Mar (2026 peak) and 4 Nov (after the midterms); peak, Q1 and midterms lines | `Source: NYSE, daily closes` |
+| Booz Allen | 25.5–32.2 s | "US Treasury" and "Booz Allen" as two nodes joined by a contract; on "cancelled" the contract is struck and the link snaps red; on "shares fall sharply" the Booz Allen node dims and a red arrow drops. No footage | — |
 | Flow | 32.2–38.3 s | Budget → Contract → Delivery → Revenue, each box lighting on the spoken word; the elections line after | — |
 | Ending | 38.3–41.2 s | "Strong demand ≠ a rising share price." | — |
 | End card | 41.2–44.2 s | Seal, sign-off, "Not investment advice", sources, "Data as of 2 December 2026" | — |

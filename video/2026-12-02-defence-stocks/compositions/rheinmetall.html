@@ -18,6 +18,7 @@
     .chart-y { fill: rgba(244, 241, 234, 0.7); font-family: "Tinos", "Times New Roman", serif; font-size: 26px; }
     .chart-mk line { stroke: rgba(244, 241, 234, 0.55); stroke-width: 2; stroke-dasharray: 4 6; }
     .chart-mk circle { fill: #D9A955; stroke: #13213a; stroke-width: 3; }
+    .chart-mk text.mk-note { font-weight: 400; font-style: italic; letter-spacing: 0; fill: rgba(244, 241, 234, 0.85); }
     .chart-mk text { fill: var(--color-cream, #f4f1ea); font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.06em; }
     .chart-placeholder { position: absolute; left: 80px; right: 80px; top: 816px; padding: 14px 10px 12px; text-align: center; border: 3px dashed #B5483B; background: rgba(19, 33, 58, 0.8); color: #e4826f; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; }
     .chart-source { position: absolute; left: 72px; top: 1126px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.75); }
@@ -37,9 +38,9 @@
         <line class="chart-axis" x1="96" y1="1060" x2="984" y2="1060" />
         <text class="chart-m" x="96" y="1100">Jan</text><text class="chart-m" x="252.39" y="1100">Mar</text><text class="chart-m" x="414.09" y="1100">May</text><text class="chart-m" x="575.79" y="1100">Jul</text><text class="chart-m" x="740.13" y="1100">Sep</text><text class="chart-m" x="901.83" y="1100">Nov</text>
         
-        <g id="rhm-mk0" class="chart-mk"><line x1="278.9" y1="610" x2="278.9" y2="1060" /><circle cx="278.9" cy="732.4" r="9" /><text x="278.9" y="598" text-anchor="middle">11 Mar</text></g>
-        <g id="rhm-mk1" class="chart-mk"><line x1="671.21" y1="610" x2="671.21" y2="1060" /><circle cx="671.21" cy="858.4" r="9" /><text x="671.21" y="598" text-anchor="middle">6 Aug</text></g>
-        <g id="rhm-mk2" class="chart-mk"><line x1="912.43" y1="610" x2="912.43" y2="1060" /><circle cx="912.43" cy="976" r="9" /><text x="912.43" y="598" text-anchor="middle">5 Nov</text></g>
+        <g id="rhm-mk0" class="chart-mk"><line x1="278.9" y1="610" x2="278.9" y2="1060" /><circle cx="278.9" cy="732.4" r="9" /><text x="278.9" y="566" text-anchor="middle">11 Mar</text><text class="mk-note" x="278.9" y="598" text-anchor="middle">2026 guidance</text></g>
+        <g id="rhm-mk1" class="chart-mk"><line x1="671.21" y1="610" x2="671.21" y2="1060" /><circle cx="671.21" cy="858.4" r="9" /><text x="671.21" y="566" text-anchor="middle">6 Aug</text><text class="mk-note" x="671.21" y="598" text-anchor="middle">1st outlook cut</text></g>
+        <g id="rhm-mk2" class="chart-mk"><line x1="912.43" y1="610" x2="912.43" y2="1060" /><circle cx="912.43" cy="976" r="9" /><text x="912.43" y="566" text-anchor="middle">5 Nov</text><text class="mk-note" x="912.43" y="598" text-anchor="middle">2nd cut · −13%</text></g>
       </svg>
       <div id="rhm-placeholder" class="chart-placeholder">Placeholder sketch · awaiting Xetra data</div>
       <div id="rhm-source" class="chart-source">Source: Deutsche Börse (Xetra), daily closes</div>
