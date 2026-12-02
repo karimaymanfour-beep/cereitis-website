@@ -1,19 +1,17 @@
 # Clip list: "The region's tourists fell away. Egypt's still grew."
 
-Test cut, 44.6 s, 1080 × 1920, 30 fps. The maps, the chart, the counters and the end card are
-drawn in the project; the two footage beats use labelled placeholders until the licensed stock
-arrives.
+Cut with voice and photos, 44.6 s, 1080 × 1920, 30 fps. The maps, the chart, the counters and
+the end card are drawn in the project; music is still to come.
 
-## Footage needed (licensed stock only)
+## Photos
 
-| Beat | Time | What | Avoid |
-| --- | --- | --- | --- |
-| Revenue | 26.9–33.0 s | Nile cruise boats at Luxor or Aswan, Karnak | Cash, notes, exchange boards |
-| What to watch | 37.2–41.6 s | The Nile at golden hour, calm and wide | Anything that reads as a forecast |
+| Beat | Time | Photo | Source | On-screen credit | Licence to confirm |
+| --- | --- | --- | --- | --- | --- |
+| Revenue | 26.9–33.0 s | The Central Bank of Egypt, framed on the left wing and the "CENTRAL BANK OF EGYPT" lettering, short of the national emblem (the brief: sources as text, not emblems) | Reuters | `Photo: Reuters` | Reuters licence |
+| What to watch | 37.2–41.6 s | Ramses II in the Grand Egyptian Museum | Al Ahram | `Photo: Al Ahram` | Al Ahram licence |
 
-Never: war or conflict footage, empty or closed Gulf airports, military or police, flags,
-political leaders, protests. A still works for any beat; a clip should be at least as long as
-its beat.
+Both are git-ignored (licensed, public repository). To rebuild them in a new session, re-upload
+and run `tools/prepare-photos.sh <central-bank.jpg> <gem-ramses.webp>`.
 
 ## Made in the project
 
@@ -62,7 +60,7 @@ python3 -I tools/process-vo.py elevenlabs.mp3 assets/audio/words.json assets/aud
 
 - Music: licensed, instrumental, sober. Send a track and it goes under the voice with the
   gas reel's ducking (`../2026-11-30-us-gas-egypt-europe/tools/make-music-bed.py`).
-- Footage for the five beats above, with source and licence.
+- Licences for the Reuters and Al Ahram photos.
 
 ## The brief's checks before posting
 

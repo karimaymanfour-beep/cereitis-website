@@ -195,6 +195,7 @@ const shot = (id, file, alt, dur) => `    <div class="cx-push" id="${id}-push">
       <img id="${id}-shot" class="clip" data-start="0" data-duration="${dur}" src="assets/footage/${file}" alt="${esc(alt)}" />
     </div>
     <div class="cx-fade-bottom is-tall"></div>`;
+const topShade = (id) => `<div id="${id}-topshade" style="position:absolute; left:0; right:0; top:0; height:560px; background:linear-gradient(to bottom, rgba(19,33,58,0.85) 0%, rgba(19,33,58,0.74) 32%, rgba(19,33,58,0.6) 52%, rgba(19,33,58,0.28) 74%, rgba(19,33,58,0) 100%)"></div>`;
 const push = (id, dur, to = 1.05) => `tl.fromTo("#${id}-push", { scale: 1.0 }, { scale: ${to}, duration: ${dur}, ease: "none" }, 0);`;
 // A counter that ticks up and stops on the exact figure. The final text is in the HTML.
 const counter = (sel, from, to, fmt, t0, t1, ease = "power2.out") =>
@@ -479,7 +480,7 @@ const revOdo = odometer("revenue", "$18.4bn", 0.25, T.revLand);
 same("revenue", "$18.4bn", "tourism revenue, Jul 2025–Jun 2026, +10.3%");
 same("revenueSmall", BRIEF.revenueSmall);
 files.revenue = counterScene({
-  id: "revenue", file: "placeholder-nile-cruise.jpg", alt: "Nile cruise boats at Luxor or Aswan", creditText: "Footage: [credit]",
+  id: "revenue", creditText: "Photo: Reuters",
   num: "$18.4bn", unit: "", line: "tourism revenue, Jul 2025–Jun 2026, [[+10.3%]]", small: BRIEF.revenueSmall,
   tStart: 0.25, tLand: T.revLand, tLine: 0.45, tSmall: T.revLand + 0.4, dur: S.revenue.dur,
   numHtml: revOdo.html, numJs: revOdo.js,
@@ -495,10 +496,17 @@ files.revenue = counterScene({
     .odo-size { visibility: hidden; }
     .odo-strip { position: absolute; left: -30px; right: -30px; top: 0; text-align: center; }
     .odo-strip > div { height: ${ODO_H}px; line-height: ${ODO_H}px; }
+    #revenue-shot { height: 1368px; object-fit: cover; }
+    #revenue-fade { position: absolute; left: 0; right: 0; top: 860px; height: 660px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0%, rgba(19, 33, 58, 0.35) 25%, rgba(19, 33, 58, 0.75) 48%, #13213a 72%, #13213a 100%); }
     .rev-bar { position: relative; height: 18px; margin-top: 24px; margin-bottom: 4px; background: rgba(244, 241, 234, 0.14); }
     .rev-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; width: ${r2((1 - GROWTH) * 100)}%; background: var(--color-gold, #d9a955); }
     .rev-bar-growth { position: absolute; top: 0; bottom: 0; left: ${r2((1 - GROWTH) * 100)}%; width: ${r2(GROWTH * 100)}%; background: #f0cf8c; }`,
-    body: shot("revenue", "placeholder-nile-cruise.jpg", "Nile cruise boats at Luxor or Aswan", S.revenue.dur),
+    // The Central Bank of Egypt, framed short of the national emblem (sources as text only).
+    body: `    <div class="cx-push" id="revenue-push">
+      <img id="revenue-shot" class="clip" data-start="0" data-duration="${S.revenue.dur}" src="assets/footage/revenue-central-bank.jpg" alt="The Central Bank of Egypt" />
+    </div>
+    <div id="revenue-fade"></div>
+    ${topShade("revenue")}`,
     js: push("revenue", S.revenue.dur),
   },
 });
@@ -561,8 +569,9 @@ files.hotels = counterScene({
     style: `    #watch-kicker { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 34px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-gold, #d9a955); }
     #watch-head { font-size: 74px; line-height: 1; margin-top: 12px; color: var(--color-cream, #f4f1ea); }
     #watch-wttc { font-size: 46px; line-height: 1.2; margin-top: 22px; color: var(--color-cream, #f4f1ea); }`,
-    body: `${shot("watch", "placeholder-nile-golden.jpg", "The Nile at golden hour", S.watch.dur)}
-    ${credit("watch", "Footage: [credit]")}
+    body: `${shot("watch", "watch-gem-ramses.jpg", "Ramses II in the Grand Egyptian Museum", S.watch.dur)}
+    ${topShade("watch")}
+    ${credit("watch", "Photo: Al Ahram")}
     <div class="cx-block">
       <div id="watch-kicker">${esc(kicker)}</div>
       <div id="watch-head" class="cx-anton">${esc(head)}</div>
@@ -600,7 +609,7 @@ files.hotels = counterScene({
     <div id="end-small" class="cx-serif">
       <p id="end-sources">${esc(BRIEF.sources)}</p>
       <p id="end-date">${esc(BRIEF.dateLine)}</p>
-      <p id="end-credits">Footage: [credits] · Map: Natural Earth</p>
+      <p id="end-credits">Photos: Reuters, Al Ahram · Map: Natural Earth</p>
     </div>`,
     js: `tl.fromTo("#end-ground", { backgroundColor: "#13213A" }, { backgroundColor: "#F4F1EA", duration: 0.4, ease: "power2.inOut" }, 0);
     ${blurIn("#end-logo", 0.25)}
