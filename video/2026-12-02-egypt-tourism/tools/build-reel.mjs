@@ -197,9 +197,9 @@ const shot = (id, file, alt, dur) => `    <div class="cx-push" id="${id}-push">
     <div class="cx-fade-bottom is-tall"></div>`;
 const push = (id, dur, to = 1.05) => `tl.fromTo("#${id}-push", { scale: 1.0 }, { scale: ${to}, duration: ${dur}, ease: "none" }, 0);`;
 // A counter that ticks up and stops on the exact figure. The final text is in the HTML.
-const counter = (sel, from, to, fmt, t0, t1) =>
+const counter = (sel, from, to, fmt, t0, t1, ease = "power2.out") =>
   `{ const el = document.querySelector("${sel}"); const c = { v: ${from} }; const show = () => { el.textContent = (${fmt})(c.v); };
-      tl.fromTo(c, { v: ${from} }, { v: ${to}, duration: ${r2(t1 - t0)}, ease: "power2.out", onUpdate: show, onComplete: () => { el.textContent = (${fmt})(${to}); } }, ${r2(t0)});
+      tl.fromTo(c, { v: ${from} }, { v: ${to}, duration: ${r2(t1 - t0)}, ease: "${ease}", onUpdate: show, onComplete: () => { el.textContent = (${fmt})(${to}); } }, ${r2(t0)});
       tl.set(c, { v: ${from}, onComplete: show }, 0); }`;
 
 const files = {};
@@ -348,7 +348,7 @@ const files = {};
 }
 
 // 4-6 · COUNTERS over footage: arrivals, revenue, hotels.
-const counterScene = ({ id, file, alt, creditText, num, numFrom, numTo, fmt, unit, line, small, tStart, tLand, tLine, tSmall, dur, visual }) => scene({
+const counterScene = ({ id, file, alt, creditText, num, numFrom, numTo, fmt, unit, line, small, tStart, tLand, tLine, tSmall, dur, visual, ease }) => scene({
   id,
   style: `    .ctr-num { font-family: "Anton", sans-serif; font-size: 210px; line-height: 0.86; color: var(--color-gold, #d9a955); }
     .ctr-unit { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 76px; line-height: 1; color: var(--color-cream, #f4f1ea); margin-top: 6px; }
@@ -364,7 +364,7 @@ const counterScene = ({ id, file, alt, creditText, num, numFrom, numTo, fmt, uni
     </div>`,
   js: `${visual ? visual.js : push(id, dur)}
     ${fadeIn(`#${id}-num`, tStart, 0.2)}
-    ${counter(`#${id}-num`, numFrom, numTo, fmt, tStart, tLand)}
+    ${counter(`#${id}-num`, numFrom, numTo, fmt, tStart, tLand, ease)}
     ${unit ? fadeIn(`#${id}-unit`, tStart + 0.1) : ""}
     ${line ? fadeIn(`#${id}-line`, tLine) : ""}
     ${fadeIn(`#${id}-small`, tSmall)}`,
@@ -433,9 +433,9 @@ const globe = {
       paths.forEach((p, i) => {
         const L = p.getTotalLength();
         p.style.strokeDasharray = L + " " + L;
-        const d = 0.55 + L / 1400;
+        const d = Math.min(LAND - 0.2, 0.9 + L / 800);
         const end = LAND - 0.04 * (paths.length - 1 - i);
-        tl.fromTo(p, { strokeDashoffset: L, opacity: 0.95 }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, Math.max(0.12, end - d));
+        tl.fromTo(p, { strokeDashoffset: L, opacity: 0.95 }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, Math.max(0.2, end - d));
         tl.to(p, { opacity: 0.32, duration: 0.6, ease: "power2.out" }, end + 0.15);
       }); }
     tl.fromTo(${JSON.stringify(Object.keys(DEST).map((k) => `#arrivals-d-${k}`))}, { opacity: 0 }, { opacity: 1, duration: 0.25 }, ${r2(T.arrLand - 0.3)});`,
@@ -443,7 +443,7 @@ const globe = {
 same("arrivals", "12.7m", "tourists", "Jan–Aug 2026, +4.1%.");
 same("arrivalsSmall", BRIEF.arrivalsSmall);
 files.arrivals = counterScene({
-  id: "arrivals", visual: globe, creditText: "Map: Natural Earth · Routes illustrative",
+  id: "arrivals", visual: globe, ease: "power1.inOut", creditText: "Map: Natural Earth · Routes illustrative",
   num: "12.7m", numFrom: 0, numTo: 12.7, fmt: "(v) => v.toFixed(1) + 'm'", unit: "tourists", line: "Jan–Aug 2026, +4.1%.", small: BRIEF.arrivalsSmall,
   tStart: 0.25, tLand: T.arrLand, tLine: Math.max(T.arrLine, T.arrLand + 0.2), tSmall: Math.max(T.arrSmall, T.arrLand + 0.4), dur: S.arrivals.dur,
 });

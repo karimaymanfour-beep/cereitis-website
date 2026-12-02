@@ -76,15 +76,15 @@
       paths.forEach((p, i) => {
         const L = p.getTotalLength();
         p.style.strokeDasharray = L + " " + L;
-        const d = 0.55 + L / 1400;
+        const d = Math.min(LAND - 0.2, 0.9 + L / 800);
         const end = LAND - 0.04 * (paths.length - 1 - i);
-        tl.fromTo(p, { strokeDashoffset: L, opacity: 0.95 }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, Math.max(0.12, end - d));
+        tl.fromTo(p, { strokeDashoffset: L, opacity: 0.95 }, { strokeDashoffset: 0, duration: d, ease: "power1.inOut" }, Math.max(0.2, end - d));
         tl.to(p, { opacity: 0.32, duration: 0.6, ease: "power2.out" }, end + 0.15);
       }); }
     tl.fromTo(["#arrivals-d-cairo","#arrivals-d-hurghada","#arrivals-d-sharm"], { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.96);
     tl.fromTo("#arrivals-num", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 0.25);
     { const el = document.querySelector("#arrivals-num"); const c = { v: 0 }; const show = () => { el.textContent = ((v) => v.toFixed(1) + 'm')(c.v); };
-      tl.fromTo(c, { v: 0 }, { v: 12.7, duration: 2.01, ease: "power2.out", onUpdate: show, onComplete: () => { el.textContent = ((v) => v.toFixed(1) + 'm')(12.7); } }, 0.25);
+      tl.fromTo(c, { v: 0 }, { v: 12.7, duration: 2.01, ease: "power1.inOut", onUpdate: show, onComplete: () => { el.textContent = ((v) => v.toFixed(1) + 'm')(12.7); } }, 0.25);
       tl.set(c, { v: 0, onComplete: show }, 0); }
     tl.fromTo("#arrivals-unit", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.35);
     tl.fromTo("#arrivals-line", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 3.45);
