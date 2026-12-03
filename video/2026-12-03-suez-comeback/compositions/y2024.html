@@ -4,6 +4,7 @@
   <link rel="stylesheet" href="assets/reel.css" />
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
+    #y2024-xf { position: absolute; inset: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
     .hlx { position: relative; display: inline-block; white-space: nowrap; }
@@ -33,6 +34,7 @@
     .y-ship { fill: #D9A955; stroke: #D9A955; stroke-width: 2; stroke-linejoin: round; }
   </style>
   <div id="root" data-composition-id="y2024" data-width="1080" data-height="1920">
+    <div id="y2024-xf">
     <div id="y2024-title">Canal revenue</div>
     <div id="y2024-b0" class="bar"></div>
     <div id="y2024-b1" class="bar"></div>
@@ -47,25 +49,29 @@
       <p id="y2024-l0" class="tb-line"><span class="cx-w">Ships:</span> <span class="cx-w hlx" id="y20240-hl1"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>−50%</span></span></p>
     </div>
     <p id="y2024-src" class="tb-src">Source: Suez Canal Authority, via AP</p>
+    </div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo(["#y2024-title","#y2024-base","#y2024-y0","#y2024-y1"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.91);
-    tl.fromTo("#y2024-b0", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, ease: "power3.out" }, 1.01);
-    tl.fromTo("#y2024-v0", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.16);
-    tl.fromTo("#y2024-b1", { scaleY: 2.57, transformOrigin: "50% 100%", opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.9, ease: "power2.inOut" }, 2.56);
-    tl.fromTo("#y2024-v1", { y: -342 }, { y: 0, duration: 0.9, ease: "power2.inOut" }, 2.56);
-    tl.fromTo("#y2024-v1", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 2.56);
+    const tl = gsap.timeline();
+    tl.fromTo(["#y2024-title","#y2024-base","#y2024-y0","#y2024-y1"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 1.13);
+    tl.fromTo("#y2024-b0", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.0, ease: "power2.out" }, 1.28);
+    tl.fromTo("#y2024-v0", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 2.46);
+    tl.fromTo("#y2024-b1", { scaleY: 2.57, transformOrigin: "50% 100%", opacity: 0 }, { scaleY: 1, opacity: 1, duration: 1.5, ease: "sine.inOut" }, 2.81);
+    tl.fromTo("#y2024-v1", { y: -342 }, { y: 0, duration: 1.5, ease: "sine.inOut" }, 2.81);
+    tl.fromTo("#y2024-v1", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 2.81);
     { const el = document.querySelector("#y2024-v1"); const c = { v: 10.25 }; const show = () => { el.textContent = ((v) => '$' + v.toFixed(2) + 'bn')(c.v); };
       tl.set(c, { v: 10.25, onComplete: show }, 0);
-      tl.to(c, { v: 3.99, duration: 0.9, ease: "power2.out", onUpdate: show, onComplete: () => { el.textContent = ((v) => '$' + v.toFixed(2) + 'bn')(3.99); } }, 2.56); }
-    tl.fromTo("#y2024-arrow", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.56);
-    tl.fromTo(".y-ship", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", stagger: 0.04 }, 1.26);
-    tl.to(["#y2024-sh9", "#y2024-sh8", "#y2024-sh7", "#y2024-sh6", "#y2024-sh5"], { fill: "#13213A", stroke: "#8A8F98", duration: 0.3, ease: "power2.inOut", stagger: 0.09 }, 2.61);
-    tl.fromTo("#y2024-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.1);
-    tl.fromTo("#y2024-l0 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 1.16);
-    tl.fromTo("#y20240-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 2.56);
-    tl.fromTo("#y20240-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.4, ease: "power2.inOut" }, 2.56);
-    window.__timelines["y2024"] = tl;
+      tl.to(c, { v: 3.99, duration: 1.5, ease: "sine.inOut", onUpdate: show, onComplete: () => { el.textContent = ((v) => '$' + v.toFixed(2) + 'bn')(3.99); } }, 2.81); }
+    tl.fromTo("#y2024-arrow", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 2.81);
+    tl.fromTo(".y-ship", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.5, ease: "sine.out", stagger: 0.06 }, 1.53);
+    tl.to(["#y2024-sh9", "#y2024-sh8", "#y2024-sh7", "#y2024-sh6", "#y2024-sh5"], { fill: "#13213A", stroke: "#8A8F98", duration: 0.6, ease: "sine.inOut", stagger: 0.16 }, 2.86);
+    tl.fromTo("#y2024-src", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.1);
+    tl.fromTo("#y2024-l0 .cx-w", { opacity: 0, y: 10, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power2.out", stagger: 0.035 }, 1.48);
+    tl.fromTo("#y20240-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "sine.inOut" }, 2.96);
+    tl.fromTo("#y20240-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.6, ease: "sine.inOut" }, 2.96);
+    tl.to(["#y2024-l0","#y2024-src","#y2024-title",".bar","#y2024-base",".bar-val",".bar-year","#y2024-arrow","#y2024-ships"], { opacity: 0, duration: 0.45, ease: "sine.in" }, 4.21);
+    const root = gsap.timeline({ paused: true });
+    root.add(tl, 0);
+    window.__timelines["y2024"] = root;
   </script>
 </template>

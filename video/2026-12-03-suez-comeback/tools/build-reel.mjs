@@ -77,9 +77,11 @@ for (const v of Object.values(BRIEF).concat(Object.values(SRC))) if (/Intelligen
 // ───────────────────────────── timing: the voice is the clock ─────────────────────────────
 const VO = JSON.parse(readFileSync(join(ROOT, "assets/audio/vo.json"), "utf8"));
 const vo = (n) => VO.lines[n - 1];
+// Words match without punctuation, "$", "%" or the hyphens Whisper leaves on split compounds.
+const norm = (s) => s.replace(/[.,?!:;$%]/g, "").replace(/^-+|-+$/g, "").toLowerCase();
 const at = (n, word, k = 1) => {
   let c = 0;
-  for (const w of vo(n).words) if (w.text.replace(/[.,?!:;]/g, "").toLowerCase() === word.toLowerCase() && ++c === k) return w.start;
+  for (const w of vo(n).words) if (norm(w.text) === norm(word) && ++c === k) return w.start;
   throw new Error(`word "${word}" not found in voice line ${n}`);
 };
 const r2 = (v) => +v.toFixed(2);
@@ -91,7 +93,7 @@ const w = (beat, word, k = 1) => r2(V[beat] + at(LINE[beat], word, k));
 const T = { egyptLast: w("egypt", "comeback") - 0.25 };
 const SCENES = [
   ...Object.keys(LINE).map((id) => ({ id, dur: r2(V[id] + vo(LINE[id]).dur + TAIL) })),
-  { id: "endcard", dur: 3.0 },
+  { id: "endcard", dur: 3.2 },
 ];
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 S.egypt.dur = r2(Math.max(S.egypt.dur, T.egyptLast + 2.6)); // the closing line holds for reading
@@ -130,17 +132,19 @@ function words(markup, pfx = "w") {
   }
   return out.join(" ");
 }
-const sweep = (id, t0) => `tl.fromTo("#${id} .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, ${r2(t0)});
-    tl.fromTo("#${id} .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.4, ease: "power2.inOut" }, ${r2(t0)});`;
-const wordsIn = (sel, t0) => `tl.fromTo("${sel} .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, ${r2(t0)});`;
-const fadeIn = (sel, t0, d = 0.3) => `tl.fromTo(${JSON.stringify(sel)}, { opacity: 0 }, { opacity: 1, duration: ${d}, ease: "power2.out" }, ${r2(t0)});`;
-const fadeOut = (sel, t0, d = 0.2) => `tl.to(${JSON.stringify(sel)}, { opacity: 0, duration: ${d}, ease: "power2.in" }, ${r2(t0)});`;
-const blurIn = (sel, t0) => `tl.fromTo(${JSON.stringify(sel)}, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, ${r2(t0)});`;
+// Motion is calm and even: every reveal takes at least 0.45 s on a gentle ease (sine or power2),
+// fades cross rather than cut, and nothing snaps (no power4, no sub-0.3 s pops).
+const sweep = (id, t0) => `tl.fromTo("#${id} .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "sine.inOut" }, ${r2(t0)});
+    tl.fromTo("#${id} .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.6, ease: "sine.inOut" }, ${r2(t0)});`;
+const wordsIn = (sel, t0) => `tl.fromTo("${sel} .cx-w", { opacity: 0, y: 10, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power2.out", stagger: 0.035 }, ${r2(t0)});`;
+const fadeIn = (sel, t0, d = 0.5) => `tl.fromTo(${JSON.stringify(sel)}, { opacity: 0 }, { opacity: 1, duration: ${Math.max(d, 0.45)}, ease: "sine.out" }, ${r2(t0)});`;
+const fadeOut = (sel, t0, d = 0.4) => `tl.to(${JSON.stringify(sel)}, { opacity: 0, duration: ${Math.max(d, 0.35)}, ease: "sine.in" }, ${r2(t0)});`;
+const blurIn = (sel, t0) => `tl.fromTo(${JSON.stringify(sel)}, { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, ${r2(t0)});`;
 // A counter that ticks up and stops on the exact figure. The final text is in the HTML.
-const counter = (sel, from, to, fmt, t0, t1) =>
+const counter = (sel, from, to, fmt, t0, t1, ease = "power3.out") =>
   `{ const el = document.querySelector("${sel}"); const c = { v: ${from} }; const show = () => { el.textContent = (${fmt})(c.v); };
       tl.set(c, { v: ${from}, onComplete: show }, 0);
-      tl.to(c, { v: ${to}, duration: ${r2(t1 - t0)}, ease: "power2.out", onUpdate: show, onComplete: () => { el.textContent = (${fmt})(${to}); } }, ${r2(t0)}); }`;
+      tl.to(c, { v: ${to}, duration: ${r2(Math.max(t1 - t0, 1.2))}, ease: "${ease}", onUpdate: show, onComplete: () => { el.textContent = (${fmt})(${to}); } }, ${r2(t0)}); }`;
 const BASE_CSS = `    .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
     .hlx { position: relative; display: inline-block; white-space: nowrap; }
@@ -154,23 +158,32 @@ const BASE_CSS = `    .glyph { display: inline-block; fill: currentColor; vertic
     .tb-line { position: absolute; left: 0; right: 0; bottom: 0; font-family: "Tinos", "Times New Roman", serif; font-size: 50px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
     .tb-line .cx-gold { font-weight: 700; }
     .tb-src { position: absolute; left: 72px; right: 72px; top: 1452px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.72); }`;
+// A scene with xf > 0 starts xf seconds early and dissolves in over the scene before it; its own
+// timeline (tl, timed to the voice) then runs from xf, so every cue stays on its word.
+const XF = { map: 0.6, nov: 0.6, what: 0.6, egypt: 0.6, endcard: 0.7 };
 function scene({ id, style = "", body, js, bg = true }) {
+  const xf = XF[id] || 0;
   return `<template>
   <!-- Generated by tools/build-reel.mjs from the brief. Edit the generator, then re-run it. -->
   <link rel="stylesheet" href="assets/ceteris.css" />
   <link rel="stylesheet" href="assets/reel.css" />
   <style>
-    #root { position: absolute; inset: 0; overflow: hidden;${bg ? " background: var(--color-navy, #13213a);" : ""} }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #${id}-xf { position: absolute; inset: 0;${bg ? " background: var(--color-navy, #13213a);" : ""} }
 ${BASE_CSS}
 ${style}
   </style>
   <div id="root" data-composition-id="${id}" data-width="1080" data-height="1920">
+    <div id="${id}-xf">
 ${body}
+    </div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
+    const tl = gsap.timeline();
     ${js}
-    window.__timelines["${id}"] = tl;
+    const root = gsap.timeline({ paused: true });
+    ${xf ? `root.fromTo("#${id}-xf", { opacity: 0 }, { opacity: 1, duration: ${xf}, ease: "sine.inOut" }, 0);\n    ` : ""}root.add(tl, ${xf});
+    window.__timelines["${id}"] = root;
   </script>
 </template>
 `;
@@ -211,7 +224,17 @@ const VIEW = {
 const EXT = [[VIEW.B.vb[0] - 50, VIEW.B.vb[1] - 50], [VIEW.B.vb[0] + VIEW.B.vb[2] + 50, VIEW.B.vb[1] + VIEW.B.vb[3] + 50]];
 const clipProj = d3geo.geoMercator().scale(projection.scale()).translate(projection.translate()).clipExtent(EXT);
 const geoPath = d3geo.geoPath(clipProj).digits(1);
-const landD = geoPath(topojson.feature(landTopo, landTopo.objects.land));
+// Land without specks: islands under 1,200 km² are left out, so the coast reads clean at every
+// scale (Socotra, Cyprus, Crete and Qeshm stay; the reef islets and atolls go).
+function dropSpecks(f, minKm2 = 1200) {
+  const SR = 4 * Math.PI / 510.1e6; // steradians per km²
+  const big = (poly) => { let a = d3geo.geoArea({ type: "Polygon", coordinates: poly }); if (a > 2 * Math.PI) a = 4 * Math.PI - a; return a >= minKm2 * SR; };
+  const geoms = f.type === "FeatureCollection" ? f.features.map((x) => x.geometry) : [f.type === "Feature" ? f.geometry : f];
+  const polys = geoms.flatMap((g) => (g.type === "MultiPolygon" ? g.coordinates : [g.coordinates]));
+  return { type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: polys.filter(big) } };
+}
+const LAND = dropSpecks(topojson.feature(landTopo, landTopo.objects.land));
+const landD = geoPath(LAND);
 const countries = topojson.feature(countriesTopo, countriesTopo.objects.countries).features;
 const country = (name) => { const f = countries.find((c) => c.properties.name === name); if (!f) throw new Error(`no ${name} in Natural Earth`); return f; };
 const saudi = country("Saudi Arabia");
@@ -231,17 +254,17 @@ function clipTo(vbs, margin = 60) {
   const x1 = Math.max(...vbs.map((v) => v[0] + v[2])) + margin, y1 = Math.max(...vbs.map((v) => v[1] + v[3])) + margin;
   return d3geo.geoPath(d3geo.geoMercator().scale(projection.scale()).translate(projection.translate()).clipExtent([[x0, y0], [x1, y1]])).digits(1);
 }
-const landTopoFeature = topojson.feature(landTopo, landTopo.objects.land);
+const landTopoFeature = LAND;
 // A country that lights up when the voice names it: the palette's dark gold, with a gold outline,
 // faded in on the word (a see-through gold over the navy land would read grey). Its name turns
 // cream and bold on it.
 const DARK_GOLD = "#9A6E2E";
 const CTRY_CSS = `    .ctry { fill: ${DARK_GOLD}; fill-opacity: 0; stroke: ${GOLD}; stroke-opacity: 0; stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }`;
-const lightUp = (sel, t0, fill = 0.8, d = 0.45) => `tl.to("${sel}", { fillOpacity: ${fill}, strokeOpacity: 1, duration: ${d}, ease: "power2.out" }, ${r2(t0)});`;
-const lightOff = (sel, t0, d = 0.35) => `tl.to("${sel}", { fillOpacity: 0, strokeOpacity: 0, duration: ${d}, ease: "power2.in" }, ${r2(t0)});`;
+const lightUp = (sel, t0, fill = 0.85, d = 0.7) => `tl.to("${sel}", { fillOpacity: ${fill}, strokeOpacity: 1, duration: ${d}, ease: "sine.inOut" }, ${r2(t0)});`;
+const lightOff = (sel, t0, d = 0.6) => `tl.to("${sel}", { fillOpacity: 0, strokeOpacity: 0, duration: ${d}, ease: "sine.inOut" }, ${r2(t0)});`;
 // a place name on open map: to gold; a country's name on its own lit shape: to cream, bold
-const goldLabel = (sel, t0) => `tl.fromTo("${sel} text", { fill: "rgba(244, 241, 234, 0.5)" }, { fill: "${GOLD}", duration: 0.4, ease: "power2.out", immediateRender: false }, ${r2(t0)});`;
-const litLabel = (sel, t0) => `tl.fromTo("${sel} text", { fill: "rgba(244, 241, 234, 0.5)" }, { fill: "${CREAM}", duration: 0.4, ease: "power2.out", immediateRender: false }, ${r2(t0)});
+const goldLabel = (sel, t0) => `tl.fromTo("${sel} text", { fill: "rgba(244, 241, 234, 0.5)" }, { fill: "${GOLD}", duration: 0.6, ease: "sine.inOut", immediateRender: false }, ${r2(t0)});`;
+const litLabel = (sel, t0) => `tl.fromTo("${sel} text", { fill: "rgba(244, 241, 234, 0.5)" }, { fill: "${CREAM}", duration: 0.6, ease: "sine.inOut", immediateRender: false }, ${r2(t0)});
     tl.set("${sel} text", { fontWeight: 700 }, ${r2(t0)});`;
 
 // Sea routes as lon/lat waypoints (kept in open water at these scales).
@@ -305,6 +328,46 @@ const HULL = {
   box: `<svg viewBox="0 0 44 16" width="44" height="16"><path d="M1 3 H31 L43 8 L31 13 H1 Z" /></svg>`,
   tanker: `<svg viewBox="0 0 44 16" width="44" height="16"><path d="M1 4 H29 Q43 4 43 8 Q43 12 29 12 H1 Z" /></svg>`,
 };
+// The camera: one driver sets the map's viewBox from the scene's time. Each move zooms about its
+// fixed point (the zoom is geometric, so it feels even) on a sine ease. Every overlay (routes,
+// ships, labels drawn in one view's screen space) is carried with the land by the same driver, so
+// it can fade out and in during a move without sliding or popping.
+function camJs(svgSel, views, moves, ovs, dur) {
+  const VB = Object.fromEntries(Object.entries(views).map(([k, v]) => [k, v.vb.map((x) => +x.toFixed(3))]));
+  return `{
+    const VB = ${JSON.stringify(VB)};
+    const MOVES = ${JSON.stringify(moves.map(([a, b, t0, d]) => [a, b, r2(t0), r2(d)]))};
+    const OVS = ${JSON.stringify(ovs)}.map(([s, v]) => [document.querySelector(s), VB[v]]);
+    const svg = document.querySelector("${svgSel}");
+    const ease = (p) => -(Math.cos(Math.PI * p) - 1) / 2;
+    const lerp = (a, b, p) => {
+      const w = a[2] * Math.pow(b[2] / a[2], p), h = (w * a[3]) / a[2];
+      const u = Math.abs(b[2] - a[2]) / a[2] < 0.08 ? p : (a[2] - w) / (a[2] - b[2]);
+      const cx = a[0] + a[2] / 2 + (b[0] + b[2] / 2 - a[0] - a[2] / 2) * u, cy = a[1] + a[3] / 2 + (b[1] + b[3] / 2 - a[1] - a[3] / 2) * u;
+      return [cx - w / 2, cy - h / 2, w, h];
+    };
+    const camAt = (t) => {
+      let vb = VB[MOVES[0][0]];
+      for (const [f, to, t0, d] of MOVES) {
+        if (t >= t0 + d) { vb = VB[to]; continue; }
+        if (t > t0) vb = lerp(VB[f], VB[to], ease((t - t0) / d));
+        break;
+      }
+      return vb;
+    };
+    const apply = (t) => {
+      const vb = camAt(t), k = 1080 / vb[2];
+      svg.setAttribute("viewBox", vb.map((x) => x.toFixed(2)).join(" "));
+      for (const [el, v] of OVS) {
+        const tx = (v[0] - vb[0]) * k, ty = (v[1] - vb[1]) * k, sc = (k * v[2]) / 1080;
+        el.style.transform = "translate(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px) scale(" + sc.toFixed(5) + ")";
+      }
+    };
+    const cam = { t: 0 };
+    apply(0);
+    tl.fromTo(cam, { t: 0 }, { t: ${r2(dur)}, duration: ${r2(dur)}, ease: "none", immediateRender: false, onUpdate: () => apply(cam.t) }, 0);
+  }`;
+}
 const ship = (id, kind = "box") => `<div id="${id}" class="ship is-${kind}">${HULL[kind]}</div>`;
 // Map labels: places and chokepoints only.
 const label = (v, [lon, lat], text, { dx = 0, dy = 0, anchor = "start", cls = "", rot = 0, size = 28 } = {}) => {
@@ -314,7 +377,7 @@ const label = (v, [lon, lat], text, { dx = 0, dy = 0, anchor = "start", cls = ""
 const dot = (v, ll, cls = "") => { const [x, y] = v.xy(...ll); return `<circle class="map-dot ${cls}" cx="${x}" cy="${y}" r="9" />`; };
 const angleOf = (v, a, b) => { const [ax, ay] = v.xy(...a), [bx, by] = v.xy(...b); return (Math.atan2(by - ay, bx - ax) * 180) / Math.PI; };
 const MAP_CSS = `    .map-land { fill: #213354; }
-    .ov { position: absolute; inset: 0; }
+    .ov { position: absolute; inset: 0; transform-origin: 0 0; }
     .ov > svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
     .rt { fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .rt-gold { stroke: ${GOLD}; stroke-width: 5; }
@@ -333,27 +396,60 @@ const MAP_CSS = `    .map-land { fill: #213354; }
     .map-label.is-country { font-weight: 400; letter-spacing: 0.24em; fill: rgba(244, 241, 234, 0.5); stroke-width: 0; }
     .map-label.is-sea { font-weight: 400; font-style: italic; letter-spacing: 0.06em; fill: rgba(201, 204, 210, 0.85); stroke-width: 0; }
     .map-label.is-grey { fill: #b9bcc2; }
-    .map-label { stroke-width: 6px; }`;
+    .map-label { stroke: none; }`;
+
+// A faint drawn chart for screens that would otherwise be plain navy: Natural Earth land a shade
+// off the navy, a hairline coast, the Suez lane in faint gold with a few ships on it, and a slow
+// push-in. It sits well under the text (its contrast is low by design).
+const FULL = { x0: 0, y0: 0, x1: 1080, y1: 1920 };
+const SUEZ_LANE = [[34.2, 27.5], ...RED_SEA_N.slice(9), [32.0, 32.4], [31.6, 33.2]];
+function chartBg(id, v, { lane = null, ships = 0, dur, speed = 22, mask = "", cls = "" }) {
+  const p = clipTo([v.vb], 240);
+  const rt = lane ? route(v, lane) : null;
+  const ids = rt ? Array.from({ length: ships }, (_, i) => `${id}-cs${i}`) : [];
+  const room = rt ? Math.max(0, rt.len - speed * dur) : 0;
+  const body = `    <div id="${id}-chart" class="chart ${cls}"${mask ? ` style="-webkit-mask-image: ${mask}; mask-image: ${mask}"` : ""} data-layout-allow-overflow>
+      <svg viewBox="${v.str}" preserveAspectRatio="xMidYMid slice" data-layout-allow-overflow><path class="chart-land" d="${p(LAND)}" /></svg>
+      ${rt ? `<svg viewBox="0 0 1080 1920" data-layout-allow-overflow><path class="chart-lane" d="${rt.d}" /></svg>` : ""}
+      ${ids.map((s) => ship(s)).join("\n      ")}
+    </div>`;
+  const js = [`tl.fromTo("#${id}-chart", { scale: 1 }, { scale: 1.05, duration: ${r2(dur)}, ease: "none" }, 0);`,
+    ...ids.map((s, i) => { const s0 = room * ((i + 0.5) / ids.length); return sail(`#${s}`, rt, s0, s0 + speed * dur, 0, dur); })];
+  return { body, js };
+}
+const CHART_CSS = `    .chart { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .chart > svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .chart-land { fill: #1b2c4a; stroke: rgba(244, 241, 234, 0.17); stroke-width: 1.2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+    .chart-lane { fill: none; stroke: rgba(217, 169, 85, 0.32); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; }
+    .chart .ship { position: absolute; left: 0; top: 0; width: 44px; height: 16px; margin: -8px 0 0 -22px; opacity: 0.42; }
+    .chart .ship svg { display: block; overflow: visible; }
+    .chart .ship path { fill: ${GOLD}; stroke: #13213a; stroke-width: 2; }
+    .chart.is-cream .chart-land { fill: rgba(19, 33, 58, 0.045); stroke: rgba(19, 33, 58, 0.16); }`;
 
 // ───────────────────────────── 1 · HOOK ─────────────────────────────
 {
   same("hook", "The ships are", "coming back", "to Suez.", "Here's why.");
   same("hookSmall", BRIEF.hookSmall);
+  // Below the photo, the canal on a faint chart instead of plain navy.
+  const hookChart = chartBg("hook", view(29.4, 25.0, 35.6, 31.9, { x0: 0, y0: 860, x1: 1080, y1: 1920 }), { lane: SUEZ_LANE, ships: 2, dur: S.hook.dur, speed: 26, mask: "linear-gradient(to bottom, transparent 0px, transparent 820px, #000 1120px)" });
   files.hook = scene({
     id: "hook",
     style: `${PLATE_CSS}
-    #hook-small { display: inline-block; margin-bottom: 26px; padding: 10px 18px 8px; border: 2px solid var(--color-gold, #d9a955); font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 34px; letter-spacing: 0.08em; color: var(--color-gold, #d9a955); }
+${CHART_CSS}
+    #hook-small { display: block; margin-bottom: 20px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 38px; letter-spacing: 0.1em; color: var(--color-gold, #d9a955); }
     #hook-a { display: block; font-size: 72px; line-height: 1.0; }
     #hook-b { display: block; font-size: 158px; line-height: 0.95; color: var(--color-gold, #d9a955); }
     #hook-c { display: block; font-size: 158px; line-height: 0.95; }
     #hook-d { margin-top: 22px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 52px; color: var(--color-cream, #f4f1ea); }`,
-    body: `${plate("hook", "hook-canal.jpg", "A container ship sailing through the Suez Canal, from the air", S.hook.dur, 900)}
+    body: `${hookChart.body}
+${plate("hook", "hook-canal.jpg", "A container ship sailing through the Suez Canal, from the air", S.hook.dur, 900)}
     <div class="cx-block">
       <div id="hook-small">${esc(BRIEF.hookSmall)}</div>
       <h1 class="cx-anton"><span id="hook-a">The ships are</span><span id="hook-b">coming back</span><span id="hook-c">to Suez.</span></h1>
       <p id="hook-d">Here's why.</p>
     </div>`,
     js: `${plateJs("hook", S.hook.dur, 1.07)}
+    ${hookChart.js.join("\n    ")}
     // Frame 0 already reads: the cover is the headline over the shot.
     ${blurIn("#hook-d", w("hook", "why") - 0.1)}`,
   });
@@ -361,31 +457,39 @@ const MAP_CSS = `    .map-land { fill: #213354; }
 
 // ───────────────────────────── 2–6 · THE MAP (one scene under five dated beats) ─────────────────────────────
 const CAM = [
-  // [from, to, start, duration] in map time
-  ["A", "B", mt("late", "shipping") + 0.1, 1.05],
-  ["B", "A", mb("oct") + 0.02, 1.0],
-  ["A", "C", mb("y2026") + 0.02, 1.1],
-  ["C", "D", mb("jul") + 0.02, 1.0],
+  // [from, to, start, duration] in map time: long, even moves
+  ["A", "B", r2(mt("late", "shipping") - 0.2), 1.9],
+  ["B", "A", r2(mb("oct") - 0.3), 1.8],
+  ["A", "C", r2(mb("y2026") - 0.15), 1.8],
+  ["C", "D", r2(mb("jul") - 0.15), 1.7],
 ];
 const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
+// Overlays cross-fade during a move, carried by the camera: the old one over its first half, the
+// new one over its second half.
+// Labels leave as a move starts and arrive as it settles, so no text is read while it scales.
+const labOut = (sel, t0) => `tl.to("${sel} text", { opacity: 0, duration: 0.35, ease: "sine.in" }, ${r2(t0)});`;
+const labIn = (sel, t1) => `tl.fromTo("${sel} text", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, ${r2(t1 - 0.3)});`;
+const ovOut = (sel, i) => fadeOut(sel, CAM[i][2], r2(CAM[i][3] * 0.5)) + "\n    " + labOut(sel, CAM[i][2] - 0.05);
+const ovIn = (sel, i) => fadeIn(sel, r2(CAM[i][2] + CAM[i][3] * 0.42), r2(CAM[i][3] * 0.58)) + "\n    " + labIn(sel, settle(i));
+const outEnd = (i) => r2(CAM[i][2] + CAM[i][3] * 0.5), inStart = (i) => r2(CAM[i][2] + CAM[i][3] * 0.42);
 {
   const A = VIEW.A, B = VIEW.B, C = VIEW.C, D = VIEW.D;
   const SPEED = 62; // px a second
   // A1 · Late 2023: ships head north to Suez; Yemen lights up on "Yemen's"; Bab el-Mandeb turns
   // red on "attacking".
   const a1 = route(A, [...GULF_OF_ADEN.slice(2), ...RED_SEA_N]);
-  const tAtt = mt("late", "attacking"), tA1out = CAM[0][2] - 0.05, tYemen = mt("late", "Yemen's");
+  const tAtt = mt("late", "attacking"), tA1out = outEnd(0), tYemen = mt("late", "Yemen's");
   const a1Ships = [0.12, 0.42, 0.7].map((f, i) => ({ id: `a1-s${i}`, s0: f * a1.len }));
   // B · the long way round: the Suez route goes grey, ships take the Cape.
   const bAfrica = route(B, AFRICA, 2), bSuez = route(B, SUEZ_ROUTE, 2);
-  const tB = settle(0), tBout = CAM[1][2] - 0.05;
+  const tB = inStart(0), tBout = outEnd(1);
   const bShips = [0.04, 0.24, 0.44, 0.64, 0.84].map((f, i) => ({ id: `b-s${i}`, s0: f * bAfrica.len }));
   // A2 · Oct 2025: a few ships come back through the Red Sea.
   const a2 = route(A, [...GULF_OF_ADEN.slice(2), ...RED_SEA_N]);
-  const tA2 = settle(1), tA2out = CAM[2][2] - 0.05;
+  const tA2 = settle(1), tA2out = outEnd(2);
   // C · 2026: the Gulf lane greys out at Hormuz; oil moves to Yanbu; tankers go north through Suez.
   const cLane = route(C, GULF_LANE), cNorth = route(C, YANBU_N);
-  const tC = settle(2), tCout = CAM[3][2] - 0.05;
+  const tC = settle(2), tCout = outEnd(3);
   const tHormuz = mt("y2026", "Hormuz"), tSaudi = mt("y2026", "Saudi"), tTankers = mt("y2026", "tankers");
   const [px0, py0] = C.xy(...PLACES.abqaiq), [px1, py1] = C.xy(...PLACES.yanbu);
   const qx = r2((px0 + px1) / 2), qy = r2(Math.min(py0, py1) - 70), ex = px1 + 30, ey = py1 - 6;
@@ -400,66 +504,65 @@ const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
   const tEnd = MAP.dur;
 
   const js = [];
-  // camera
-  for (const [from, to, t0, d] of CAM) js.push(`tl.fromTo("#map-svg", { attr: { viewBox: "${VIEW[from].str}" } }, { attr: { viewBox: "${VIEW[to].str}" }, duration: ${d}, ease: "power2.inOut", immediateRender: false }, ${r2(t0)});`);
-  js.push(`tl.set("#map-svg", { attr: { viewBox: "${VIEW.A.str}" } }, 0);`);
+  // camera: the map and every overlay move together
+  js.push(camJs("#map-svg", VIEW, CAM, [["#ov-a1", "A"], ["#ov-b", "B"], ["#ov-a2", "A"], ["#ov-c", "C"], ["#ov-d", "D"]], tEnd));
   // A1
-  js.push(fadeIn("#ov-a1", 0.0, 0.25), fadeOut("#ov-a1", tA1out - 0.2, 0.2));
+  js.push(fadeIn("#ov-a1", 0.0, 0.5), ovOut("#ov-a1", 0));
   for (const sh of a1Ships) js.push(sail(`#${sh.id}`, a1, sh.s0, sh.s0 + SPEED * tA1out, 0, tA1out));
-  js.push(`tl.fromTo(["#a1-ring0", "#a1-ring1", "#a1-ring2"], { attr: { r: 10 }, opacity: 1 }, { attr: { r: 90 }, opacity: 0, duration: 1.2, ease: "power2.out", stagger: 0.3, immediateRender: false }, ${r2(tAtt - 0.1)});`);
-  js.push(fadeIn("#a1-bablab", tYemen - 0.3, 0.3), fadeIn("#a1-bab", tAtt - 0.1, 0.25), fadeIn("#a1-glow", tAtt - 0.05, 0.5));
+  js.push(`tl.fromTo(["#a1-ring0", "#a1-ring1", "#a1-ring2"], { attr: { r: 10 }, opacity: 0.9 }, { attr: { r: 90 }, opacity: 0, duration: 1.8, ease: "sine.out", stagger: 0.5, immediateRender: false }, ${r2(tAtt - 0.1)});`);
+  js.push(fadeIn("#a1-bablab", tYemen - 0.4, 0.5), fadeIn("#a1-bab", tAtt - 0.15, 0.5), fadeIn("#a1-glow", tAtt - 0.1, 0.9));
   // the map's colour code: countries the voice names light up in gold
   js.push(`tl.set(".ctry", { fillOpacity: 0, strokeOpacity: 0 }, 0);`);
-  js.push(lightUp("#ct-yemen", tYemen - 0.05), litLabel("#a1-yemenlab", tYemen - 0.05), lightOff("#ct-yemen", tA1out));
-  js.push(`tl.to("#a1-route", { stroke: "${GREY}", duration: 0.3 }, ${r2(tAtt + 0.3)});`);
+  js.push(lightUp("#ct-yemen", tYemen - 0.05), litLabel("#a1-yemenlab", tYemen - 0.05), lightOff("#ct-yemen", CAM[0][2]));
+  js.push(`tl.to("#a1-route", { stroke: "${GREY}", duration: 0.7, ease: "sine.inOut" }, ${r2(tAtt + 0.3)});`);
   // B
-  js.push(fadeIn("#ov-b", tB - 0.05, 0.25), fadeOut("#ov-b", tBout - 0.2, 0.2));
-  js.push(`tl.fromTo("#b-africa", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.3, ease: "power1.inOut" }, ${r2(tB)});`);
+  js.push(ovIn("#ov-b", 0), ovOut("#ov-b", 1));
+  js.push(`tl.fromTo("#b-africa", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.0, ease: "sine.inOut" }, ${r2(tB + 0.2)});`);
   for (const sh of bShips) js.push(sail(`#${sh.id}`, bAfrica, sh.s0, sh.s0 + SPEED * 1.25 * (tBout - tB), tB, tBout));
-  js.push(`tl.fromTo(".b-ship", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.12 }, ${r2(tB + 0.2)});`);
-  js.push(lightUp("#ct-africa", mt("late", "Africa") - 0.1, 0.68), litLabel("#b-africalab", mt("late", "Africa") - 0.1), lightOff("#ct-africa", mb("y2024") + BARS_IN - 0.15));
+  js.push(`tl.fromTo(".b-ship", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out", stagger: 0.25 }, ${r2(tB + 0.5)});`);
+  js.push(lightUp("#ct-africa", mt("late", "Africa") - 0.15), litLabel("#b-africalab", mt("late", "Africa") - 0.1), lightOff("#ct-africa", mb("y2024") + BARS_IN - 0.15));
   // the 2024 bars sit over the map: it dims under them
-  js.push(`tl.fromTo("#map-dim", { opacity: 0 }, { opacity: 0.8, duration: 0.35, ease: "power2.out" }, ${r2(mb("y2024") + BARS_IN - 0.1)});`);
-  js.push(fadeOut("#b-labels", mb("y2024") + BARS_IN - 0.15, 0.25));
-  js.push(`tl.to("#map-dim", { opacity: 0, duration: 0.35, ease: "power2.in" }, ${r2(mb("oct") - 0.15)});`);
+  js.push(`tl.fromTo("#map-dim", { opacity: 0 }, { opacity: 0.62, duration: 0.7, ease: "sine.inOut" }, ${r2(mb("y2024") + BARS_IN - 0.25)});`);
+  js.push(fadeOut("#b-labels", mb("y2024") + BARS_IN - 0.6, 0.5));
+  js.push(`tl.to("#map-dim", { opacity: 0, duration: 0.8, ease: "sine.inOut" }, ${r2(CAM[1][2] - 0.2)});`);
   // A2
-  js.push(fadeIn("#ov-a2", tA2 - 0.05, 0.25), fadeOut("#ov-a2", tA2out - 0.2, 0.2));
+  js.push(ovIn("#ov-a2", 1), ovOut("#ov-a2", 2));
   js.push(sail("#a2-s0", a2, 0.02 * a2.len, 0.02 * a2.len + SPEED * (tA2out - tA2 + 0.3), tA2 - 0.3, tA2out));
   js.push(sail("#a2-s1", a2, 0.0, SPEED * (tA2out - tA2 - 0.6), tA2 + 0.3, tA2out));
-  js.push(fadeIn("#a2-s1", tA2 + 0.3, 0.3));
+  js.push(fadeIn("#a2-s1", tA2 + 0.3, 0.6));
   // the pause: Bab el-Mandeb's red cools to grey on "paused"
   { const tP = mt("oct", "paused");
-    js.push(`tl.to("#a2-ring", { stroke: "${GREY}", duration: 0.6, ease: "power2.inOut" }, ${r2(tP)});`, fadeOut("#a2-glow", tP, 0.6)); }
+    js.push(`tl.to("#a2-ring", { stroke: "${GREY}", duration: 1.0, ease: "sine.inOut" }, ${r2(tP)});`, fadeOut("#a2-glow", tP, 1.0)); }
   // C
-  js.push(fadeIn("#ov-c", tC - 0.05, 0.25), fadeOut("#ov-c", tCout - 0.2, 0.2));
+  js.push(ovIn("#ov-c", 2), ovOut("#ov-c", 3));
   js.push(sail("#c-t0", cLane, 0.1 * cLane.len, 0.1 * cLane.len + SPEED * (tHormuz - tC + 0.2), tC - 0.2, tHormuz));
   js.push(sail("#c-t1", cLane, 0.45 * cLane.len, 0.45 * cLane.len + SPEED * (tHormuz - tC + 0.2), tC - 0.2, tHormuz));
-  js.push(`tl.to("#c-lane", { stroke: "${GREY}", duration: 0.35 }, ${r2(tHormuz)});`);
-  js.push(`tl.to(["#c-t0", "#c-t1"], { opacity: 0.35, duration: 0.35 }, ${r2(tHormuz)});`);
+  js.push(`tl.to("#c-lane", { stroke: "${GREY}", duration: 0.8, ease: "sine.inOut" }, ${r2(tHormuz - 0.1)});`);
+  js.push(`tl.to(["#c-t0", "#c-t1"], { opacity: 0.35, duration: 0.8, ease: "sine.inOut" }, ${r2(tHormuz - 0.1)});`);
   // Iran lights up on "Iran"; Hormuz turns red on "disrupted"; Saudi Arabia lights up on "Saudi"
   { const tIran = mt("y2026", "Iran"), tDis = mt("y2026", "disrupted");
-    js.push(lightUp("#ct-iran", tIran - 0.05), litLabel("#c-iranlab", tIran - 0.05), `tl.to("#ct-iran", { fillOpacity: 0, strokeOpacity: 0.7, duration: 0.5 }, ${r2(tSaudi)});`, lightOff("#ct-iran", tCout));
-    js.push(`tl.fromTo(["#c-hpulse0", "#c-hpulse1", "#c-hpulse2"], { attr: { r: 12 }, opacity: 1 }, { attr: { r: 100 }, opacity: 0, duration: 1.2, ease: "power2.out", stagger: 0.3, immediateRender: false }, ${r2(tDis - 0.05)});`);
-    js.push(fadeIn(["#c-hormuz", "#c-hormuzlab"], tDis, 0.3));
+    js.push(lightUp("#ct-iran", tIran - 0.05), litLabel("#c-iranlab", tIran - 0.05), `tl.to("#ct-iran", { fillOpacity: 0, strokeOpacity: 0.7, duration: 0.9, ease: "sine.inOut" }, ${r2(tSaudi)});`, lightOff("#ct-iran", CAM[3][2]));
+    js.push(`tl.fromTo(["#c-hpulse0", "#c-hpulse1", "#c-hpulse2"], { attr: { r: 12 }, opacity: 0.9 }, { attr: { r: 100 }, opacity: 0, duration: 1.8, ease: "sine.out", stagger: 0.5, immediateRender: false }, ${r2(tDis - 0.1)});`);
+    js.push(fadeIn(["#c-hormuz", "#c-hormuzlab"], tDis - 0.1, 0.6));
     js.push(lightUp("#ct-saudi", tSaudi - 0.1), litLabel("#c-saudilab", tSaudi - 0.1)); }
-  js.push(`tl.fromTo("#c-pipe", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, ${r2(tSaudi)});`);
-  js.push(fadeIn("#c-head", tSaudi + 0.8, 0.15), fadeIn(["#c-yanbu", "#c-yanbulab"], tSaudi + 0.7, 0.25));
-  js.push(fadeIn("#c-oil", tSaudi, 0.2), wordsIn("#c-oil", tSaudi + 0.05), sweep("coil-hl1", mt("y2026", "Red") - 0.05));
+  js.push(`tl.fromTo("#c-pipe", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: "sine.inOut" }, ${r2(tSaudi - 0.05)});`);
+  js.push(fadeIn("#c-head", tSaudi + 1.15, 0.45), fadeIn(["#c-yanbu", "#c-yanbulab"], tSaudi + 0.9, 0.5));
+  js.push(fadeIn("#c-oil", tSaudi - 0.05, 0.5), wordsIn("#c-oil", tSaudi), sweep("coil-hl1", mt("y2026", "Red") - 0.05));
   for (let i = 0; i < 3; i++) {
     const t0 = tTankers + i * 0.9;
-    js.push(fadeIn(`#c-n${i}`, t0, 0.25), sail(`#c-n${i}`, cNorth, 0, SPEED * 1.1 * (tCout - t0), t0, tCout));
+    js.push(fadeIn(`#c-n${i}`, t0, 0.6), sail(`#c-n${i}`, cNorth, 0, SPEED * 1.1 * (tCout - t0), t0, tCout));
   }
-  js.push(fadeIn("#c-suezlab", tTankers, 0.3));
+  js.push(fadeIn("#c-suezlab", tTankers, 0.6));
   // D: the blockade's ports in red; Saudi Arabia, lit since 2026, pulses on "Saudi"
-  js.push(fadeIn("#ov-d", tD - 0.05, 0.25));
-  ports.forEach(([k], i) => js.push(`tl.fromTo("#d-ring-${k}", { opacity: 0, attr: { r: 40 } }, { opacity: 1, attr: { r: 20 }, duration: 0.35, ease: "power2.out" }, ${r2(tD + 0.1 + i * 0.15)});`, fadeIn(`#d-lab-${k}`, tD + 0.2 + i * 0.15, 0.25)));
+  js.push(ovIn("#ov-d", 3));
+  ports.forEach(([k], i) => js.push(`tl.fromTo("#d-ring-${k}", { opacity: 0, attr: { r: 34 } }, { opacity: 1, attr: { r: 20 }, duration: 0.7, ease: "sine.out" }, ${r2(tD - 0.2 + i * 0.25)});`, fadeIn(`#d-lab-${k}`, tD - 0.1 + i * 0.25, 0.6)));
   { const tBlk = mt("jul", "blockade"), tSa = mt("jul", "Saudi");
-    ports.forEach(([k], i) => js.push(`tl.fromTo(["#d-pulse-${k}-0", "#d-pulse-${k}-1"], { attr: { r: 18 }, opacity: 1 }, { attr: { r: 80 }, opacity: 0, duration: 1.1, ease: "power2.out", stagger: 0.35, immediateRender: false }, ${r2(tBlk - 0.05 + i * 0.12)});`));
-    js.push(litLabel("#d-saudilab", tD), `tl.to("#ct-saudi", { fillOpacity: 1, duration: 0.3, ease: "power2.out" }, ${r2(tSa - 0.05)});`, `tl.to("#ct-saudi", { fillOpacity: 0.8, duration: 0.6, ease: "power2.inOut" }, ${r2(tSa + 0.4)});`); }
-  js.push(fadeIn("#d-tag", mt("jul", "blockade") - 0.1, 0.3), fadeIn("#d-tag2", mt("jul", "blockade") + 0.5, 0.3));
+    ports.forEach(([k], i) => js.push(`tl.fromTo(["#d-pulse-${k}-0", "#d-pulse-${k}-1"], { attr: { r: 18 }, opacity: 0.9 }, { attr: { r: 80 }, opacity: 0, duration: 1.7, ease: "sine.out", stagger: 0.55, immediateRender: false }, ${r2(tBlk - 0.1 + i * 0.15)});`));
+    js.push(litLabel("#d-saudilab", tD - 0.3), `tl.to("#ct-saudi", { fillOpacity: 1, duration: 0.5, ease: "sine.inOut" }, ${r2(tSa - 0.1)});`, `tl.to("#ct-saudi", { fillOpacity: 0.85, duration: 0.8, ease: "sine.inOut" }, ${r2(tSa + 0.5)});`); }
+  js.push(fadeIn("#d-tag", mt("jul", "blockade") - 0.15, 0.6), fadeIn("#d-tag2", mt("jul", "blockade") + 0.6, 0.6));
   for (let i = 0; i < 3; i++) {
     const t0 = tYet - 0.3 + i * 0.4, s0 = (0.04 + 0.2 * i) * dNorth.len;
-    js.push(fadeIn(`#d-s${i}`, t0, 0.25), sail(`#d-s${i}`, dNorth, s0, s0 + SPEED * (tEnd - t0), t0, tEnd));
+    js.push(fadeIn(`#d-s${i}`, t0, 0.6), sail(`#d-s${i}`, dNorth, s0, s0 + SPEED * (tEnd - t0), t0, tEnd));
   }
 
   const [hx, hy] = C.xy(...PLACES.hormuz);
@@ -474,7 +577,7 @@ ${CTRY_CSS}
     #map-dim { position: absolute; inset: 0; background: #13213a; opacity: 0; }
     #map-fade { position: absolute; left: 0; right: 0; top: 1190px; height: 730px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0px, rgba(19, 33, 58, 0.55) 60px, rgba(19, 33, 58, 0.9) 110px, #13213a 140px); }
     #d-tag { position: absolute; left: ${r2(tagX)}px; top: ${r2(tagY)}px; width: 300px; padding: 12px 16px 14px 18px; border-left: 6px solid ${RED}; background: rgba(19, 33, 58, 0.9); font-family: "Tinos", "Times New Roman", serif; font-size: 30px; line-height: 1.18; color: ${CREAM}; }
-    #d-tag2 { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(244, 241, 234, 0.4); font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.85); }
+    #d-tag2 { display: block; margin-top: 12px; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.85); }
     #c-oil { position: absolute; left: ${r2(oilX)}px; top: ${r2(oilY)}px; width: 290px; padding: 10px 14px 12px; border-left: 5px solid ${GOLD}; background: rgba(19, 33, 58, 0.86); font-family: "Tinos", "Times New Roman", serif; font-size: 32px; line-height: 1.15; color: ${CREAM}; }`,
     body: `    <svg id="map-svg" viewBox="${VIEW.A.str}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <path class="map-land" d="${landD}" data-layout-allow-overflow />
@@ -576,15 +679,17 @@ ${CTRY_CSS}
 }
 
 // ───────────────────────────── the five dated beats' text (over the map) ─────────────────────────────
-const textBeat = (id, lines, extraStyle = "", extraBody = "", extraJs = []) => {
+const textBeat = (id, lines, extraStyle = "", extraBody = "", extraJs = [], extraOut = []) => {
   // lines: [{ key, markup, at, hlAt? }] shown one at a time
   const body = lines.map((L, i) => `      <p id="${id}-l${i}" class="tb-line">${words(L.markup, `${id}${i}`)}</p>`).join("\n");
   const js = [];
   lines.forEach((L, i) => {
     js.push(wordsIn(`#${id}-l${i}`, L.at));
     (L.hl || []).forEach((h, k) => js.push(sweep(`${id}${i}-hl${k + 1}`, h)));
-    if (i + 1 < lines.length) js.push(fadeOut(`#${id}-l${i}`, lines[i + 1].at - 0.22, 0.2));
+    if (i + 1 < lines.length) js.push(fadeOut(`#${id}-l${i}`, lines[i + 1].at - 0.38, 0.4));
   });
+  // the beat hands over to the next one with a fade, never a cut
+  js.push(fadeOut([`#${id}-l${lines.length - 1}`, `#${id}-src`, ...extraOut], r2(S[id].dur - 0.45), 0.45));
   return scene({
     id,
     bg: false,
@@ -594,7 +699,7 @@ const textBeat = (id, lines, extraStyle = "", extraBody = "", extraJs = []) => {
 ${body}
     </div>
     <p id="${id}-src" class="tb-src">Source: ${esc(SRC[id])}</p>`,
-    js: [...extraJs, fadeIn(`#${id}-src`, 0.1, 0.3), ...js].join("\n    "),
+    js: [...extraJs, fadeIn(`#${id}-src`, 0.1, 0.5), ...js].join("\n    "),
   });
 };
 {
@@ -602,7 +707,7 @@ ${body}
   same("late1", L1); same("late2", L2);
   files.late = textBeat("late", [
     { markup: L1, at: 0.1, hl: [w("late", "attacking")] },
-    { markup: L2, at: w("late", "Lines") - 0.05, hl: [w("late", "Africa") - 0.2] },
+    { markup: L2, at: w("late", "shipping") - 0.1, hl: [w("late", "Africa") - 0.2] },
   ]);
 }
 {
@@ -615,7 +720,8 @@ ${body}
   // "Ships: −50%" as ten ships, five of which go dark: the brief's own proportion, no new figure.
   const SROW = { n: 10, dx: 92, y: 1262 }, sx0 = (1080 - ((SROW.n - 1) * SROW.dx + 58)) / 2;
   const shipRow = Array.from({ length: SROW.n }, (_, i) => `<path id="y2024-sh${i}" class="y-ship" d="M${r2(sx0 + i * SROW.dx)} ${SROW.y} h44 l14 9 l-14 9 h-44 z" />`).join("");
-  const t10 = w("y2024", "$10"), t4 = w("y2024", "$4");
+  const t10 = w("y2024", "10"), t4 = w("y2024", "four");
+  const FALL = r2(Math.max(t4 - t10, 1.5)); // the 2024 bar falls over the whole "10 billion dollars to four"
   // The ships line and row come in with the bars, and half the row goes dark as revenue falls.
   files.y2024 = textBeat("y2024", [{ markup: SHIPS, at: BARS_IN + 0.25, hl: [t10 + 0.3] }],
     `    #y2024-title { position: absolute; left: 72px; top: 330px; font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 72px; line-height: 1; color: var(--color-cream, #f4f1ea); }
@@ -642,17 +748,18 @@ ${body}
     <div id="y2024-y1" class="bar-year">2024</div>
     <div id="y2024-arrow">${ARROW}</div>
     <svg id="y2024-ships" viewBox="0 0 1080 1920">${shipRow}</svg>`,
-    [fadeIn(["#y2024-title", "#y2024-base", "#y2024-y0", "#y2024-y1"], BARS_IN, 0.3),
-      `tl.fromTo("#y2024-b0", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, ease: "power3.out" }, ${r2(BARS_IN + 0.1)});`,
-      blurIn("#y2024-v0", t10 - 0.1),
+    [fadeIn(["#y2024-title", "#y2024-base", "#y2024-y0", "#y2024-y1"], BARS_IN - 0.1, 0.6),
+      `tl.fromTo("#y2024-b0", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.0, ease: "power2.out" }, ${r2(BARS_IN + 0.05)});`,
+      blurIn("#y2024-v0", t10 - 0.2),
       // 2024 starts at 2023's height and falls; its figure rides the bar down, counting to $3.99bn
-      `tl.fromTo("#y2024-b1", { scaleY: ${r2(h23 / h24)}, transformOrigin: "50% 100%", opacity: 0 }, { scaleY: 1, opacity: 1, duration: ${r2(t4 - t10 - 0.3)}, ease: "power2.inOut" }, ${r2(t10 + 0.3)});`,
-      `tl.fromTo("#y2024-v1", { y: ${-(h23 - h24)} }, { y: 0, duration: ${r2(t4 - t10 - 0.3)}, ease: "power2.inOut" }, ${r2(t10 + 0.3)});`,
-      fadeIn("#y2024-v1", t10 + 0.3, 0.2),
-      counter("#y2024-v1", 10.25, 3.99, "(v) => '$' + v.toFixed(2) + 'bn'", t10 + 0.3, t4),
-      fadeIn("#y2024-arrow", t10 + 0.3, 0.3),
-      `tl.fromTo(".y-ship", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", stagger: 0.04 }, ${r2(BARS_IN + 0.35)});`,
-      `tl.to([${Array.from({ length: SROW.n / 2 }, (_, i) => `"#y2024-sh${SROW.n - 1 - i}"`).join(", ")}], { fill: "#13213A", stroke: "${GREY}", duration: 0.3, ease: "power2.inOut", stagger: 0.09 }, ${r2(t10 + 0.35)});`]);
+      `tl.fromTo("#y2024-b1", { scaleY: ${r2(h23 / h24)}, transformOrigin: "50% 100%", opacity: 0 }, { scaleY: 1, opacity: 1, duration: ${FALL}, ease: "sine.inOut" }, ${r2(t10 + 0.15)});`,
+      `tl.fromTo("#y2024-v1", { y: ${-(h23 - h24)} }, { y: 0, duration: ${FALL}, ease: "sine.inOut" }, ${r2(t10 + 0.15)});`,
+      fadeIn("#y2024-v1", t10 + 0.15, 0.5),
+      counter("#y2024-v1", 10.25, 3.99, "(v) => '$' + v.toFixed(2) + 'bn'", t10 + 0.15, t10 + 0.15 + FALL, "sine.inOut"),
+      fadeIn("#y2024-arrow", t10 + 0.15, 0.6),
+      `tl.fromTo(".y-ship", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.5, ease: "sine.out", stagger: 0.06 }, ${r2(BARS_IN + 0.3)});`,
+      `tl.to([${Array.from({ length: SROW.n / 2 }, (_, i) => `"#y2024-sh${SROW.n - 1 - i}"`).join(", ")}], { fill: "#13213A", stroke: "${GREY}", duration: 0.6, ease: "sine.inOut", stagger: 0.16 }, ${r2(t10 + 0.2)});`],
+    ["#y2024-title", ".bar", "#y2024-base", ".bar-val", ".bar-year", "#y2024-arrow", "#y2024-ships"]);
 }
 {
   const L = "**Oct 2025:** the Houthis ==pause attacks== on merchant ships";
@@ -691,18 +798,23 @@ const logoOrName = (slug, name) => existsSync(join(ROOT, `assets/logos/${slug}-m
   same("nov5", N5);
   same("gauge", "~28% below pre-crisis tonnage", "(Lloyd's List, week of 16–22 Nov)");
   const tEver = w("nov", "Evergreen"), tOne = w("nov", "One");
-  const tRow2 = [w("nov", "Maersk"), w("nov", "MSC"), w("nov", "CMACGM")];
-  const tOver = w("nov", "Over"), tNov = w("nov", "November", 2), t780 = w("nov", "$780"), tTon = w("nov", "tonnage");
+  const tRow2 = [w("nov", "Maersk"), w("nov", "MSC"), w("nov", "CMAC")]; // Whisper writes CMA CGM as "CMAC-GM"
+  const tOver = w("nov", "Over"), tNov = w("nov", "November", 2), t780 = w("nov", "780"), tTon = w("nov", "tonnage");
   const GRID = { cols: 20, rows: 5, x0: 72, y0: 730, cw: 46.8, ch: 40 };
   const grid = [];
   for (let r = 0; r < GRID.rows; r++) for (let c = 0; c < GRID.cols; c++) grid.push(`<path class="g-ship" d="M${r2(GRID.x0 + c * GRID.cw + 6)} ${GRID.y0 + r * GRID.ch + 10} h24 l9 6 l-9 6 h-24 z" />`);
   const G = { x0: 72, x1: 1008, y: 960, h: 64 };
   const gx = r2(G.x0 + 0.72 * (G.x1 - G.x0));
+  // Once the photo goes, the figures sit on a faint chart of the canal with ships moving through it.
+  const novChart = chartBg("nov", view(29.0, 26.4, 36.4, 32.6, FULL), { lane: SUEZ_LANE, ships: 4, dur: r2(S.nov.dur + XF.nov), speed: 20 });
   files.nov = scene({
     id: "nov",
     style: `${PLATE_CSS}
-    .lg { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid rgba(244, 241, 234, 0.35); background: rgba(19, 33, 58, 0.72); }
-    .lg.is-back { border: 3px solid var(--color-gold, #d9a955); background: rgba(19, 33, 58, 0.82); }
+${CHART_CSS}
+    #nov-chart { opacity: 0; }
+    #nov-s2 { opacity: 0; }
+    .lg { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(19, 33, 58, 0.66); }
+    .lg.is-back { background: rgba(19, 33, 58, 0.84); }
     .lg-name { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; letter-spacing: 0.02em; color: var(--color-cream, #f4f1ea); white-space: nowrap; }
     .is-back .lg-name { font-size: 56px; }
     .is-row2 .lg-name { font-size: 28px; }
@@ -735,7 +847,8 @@ const logoOrName = (slug, name) => existsSync(join(ROOT, `assets/logos/${slug}-m
     .g-txt.is-bold { font-weight: 700; }
     #nov-glab { position: absolute; left: 72px; right: 72px; top: ${G.y + G.h + 34}px; font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
     #nov-glab i { display: block; font-size: 30px; color: rgba(244, 241, 234, 0.78); margin-top: 6px; }`,
-    body: `${plate("nov", "nov-containers.jpg", "Maersk containers stacked at a port", S.nov.dur, 760)}
+    body: `${novChart.body}
+${plate("nov", "nov-containers.jpg", "Maersk containers stacked at a port", r2(S.nov.dur + XF.nov), 760)}
     <div id="nov-s1">
       <div id="nov-logos">
       ${LINES_BACK.map(([slug, name, date], i) => `<div id="lg-${slug}" class="lg is-back" style="left:${72 + i * 482}px; top:600px; width:454px; height:210px">${logoOrName(slug, name)}<span class="lg-date">${esc(date)}</span></div>`).join("\n      ")}
@@ -771,33 +884,36 @@ const logoOrName = (slug, name) => existsSync(join(ROOT, `assets/logos/${slug}-m
     </div>`,
     js: [
       // screen 1: the lines that came back, then the hundred big ships
-      `tl.fromTo("#lg-evergreen", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, ${r2(tEver - 0.05)});`,
-      `tl.fromTo("#lg-one", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, ${r2(tOne - 0.05)});`,
-      wordsIn("#nov-l0", tEver),
-      ...LINES_ROW2.map(([slug], i) => `tl.fromTo("#lg-${slug}", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, ${r2(i < 3 ? tRow2[i] - 0.05 : tRow2[2] + 0.25 * (i - 2))});`),
-      plateJs("nov", S.nov.dur, 1.05),
-      fadeOut("#nov-l0", tOver - 0.25, 0.2),
-      fadeOut(["#nov-logos", "#nov-plate", "#nov-bleed"], tOver - 0.3, 0.3),
-      blurIn("#nov-100", tOver - 0.05),
-      fadeIn("#nov-100lab", tOver + 0.15, 0.3),
-      `tl.fromTo(".g-ship", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.012 }, ${r2(tOver + 0.1)});`,
-      fadeIn("#nov-gridsrc", tOver + 0.15, 0.3),
-      fadeOut("#nov-s1", tNov - 0.25, 0.22),
+      `tl.fromTo("#lg-evergreen", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, ${r2(tEver - 0.15)});`,
+      `tl.fromTo("#lg-one", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, ${r2(tOne - 0.15)});`,
+      wordsIn("#nov-l0", tEver - 0.05),
+      ...LINES_ROW2.map(([slug], i) => `tl.fromTo("#lg-${slug}", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, ${r2(i < 3 ? tRow2[i] - 0.15 : tRow2[2] + 0.4 * (i - 2))});`),
+      plateJs("nov", r2(S.nov.dur + XF.nov), 1.06),
+      ...novChart.js,
+      fadeOut("#nov-l0", tOver - 0.55, 0.45),
+      fadeOut(["#nov-logos", "#nov-plate", "#nov-bleed"], tOver - 0.7, 0.8),
+      fadeIn("#nov-chart", tOver - 0.6, 1.2),
+      blurIn("#nov-100", tOver - 0.15),
+      fadeIn("#nov-100lab", tOver + 0.1, 0.6),
+      `tl.fromTo(".g-ship", { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.4, ease: "sine.out", stagger: 0.016 }, ${r2(tOver + 0.1)});`,
+      fadeIn("#nov-gridsrc", tOver + 0.4, 0.6),
+      fadeOut("#nov-s1", tNov - 0.5, 0.45),
       // screen 2: November's figures, then the gap still left
-      fadeIn(["#nov-revlab", "#nov-shipslab", "#nov-cmp"], tNov - 0.1, 0.3),
-      blurIn("#nov-rev", tNov - 0.05),
-      counter("#nov-rev", 0, 780, "(v) => '$' + Math.round(v) + 'm'", tNov - 0.05, t780 + 0.35),
-      blurIn("#nov-revpct", w("nov", "double") - 0.1),
-      blurIn("#nov-ships", t780 + 0.2),
-      counter("#nov-ships", 0, 1550, "(v) => Math.round(v).toLocaleString('en-GB') + ' ships'", t780 + 0.2, t780 + 1.0),
-      blurIn("#nov-shipspct", t780 + 1.05),
-      fadeIn(["#g-frame", "#g-gap"], tTon - 0.3, 0.25),
-      `tl.fromTo("#g-fill", { attr: { width: 0 } }, { attr: { width: ${r2(gx - G.x0)} }, duration: 0.9, ease: "power2.out" }, ${r2(tTon - 0.2)});`,
-      fadeIn("#g-marks", tTon + 0.6, 0.3),
-      fadeIn("#nov-glab", tTon - 0.1, 0.3),
-      wordsIn("#nov-l1", tTon - 0.15),
-      sweep("nov1-hl1", w("nov", "30") - 0.05),
-      `tl.set("#nov-s2", { opacity: 0 }, 0); tl.set("#nov-s2", { opacity: 1 }, ${r2(tNov - 0.12)});`,
+      fadeIn(["#nov-revlab", "#nov-shipslab", "#nov-cmp"], tNov - 0.15, 0.6),
+      blurIn("#nov-rev", tNov - 0.1),
+      counter("#nov-rev", 0, 780, "(v) => '$' + Math.round(v) + 'm'", tNov - 0.1, t780 + 0.5),
+      blurIn("#nov-revpct", w("nov", "double") - 0.15),
+      blurIn("#nov-ships", t780 + 0.5),
+      counter("#nov-ships", 0, 1550, "(v) => Math.round(v).toLocaleString('en-GB') + ' ships'", t780 + 0.5, t780 + 2.0),
+      blurIn("#nov-shipspct", t780 + 1.9),
+      fadeIn(["#g-frame", "#g-gap"], tTon - 0.4, 0.6),
+      `tl.fromTo("#g-fill", { attr: { width: 0 } }, { attr: { width: ${r2(gx - G.x0)} }, duration: 1.6, ease: "sine.inOut" }, ${r2(tTon - 0.3)});`,
+      fadeIn("#g-marks", tTon + 1.0, 0.6),
+      fadeIn("#nov-glab", tTon - 0.2, 0.6),
+      wordsIn("#nov-l1", tTon - 0.2),
+      sweep("nov1-hl1", w("nov", "30") - 0.1),
+      `tl.set("#nov-s2", { opacity: 1 }, ${r2(tNov - 0.2)});`,
+      fadeOut(["#nov-l1", "#nov-s2"], r2(S.nov.dur - 0.55), 0.5),
     ].join("\n    "),
   });
 }
@@ -820,47 +936,47 @@ const logoOrName = (slug, name) => existsSync(join(ROOT, `assets/logos/${slug}-m
   // the conflict's stretch of the lane: Bab el-Mandeb to the latitude of Jeddah
   const hot = route(W.B, [[43.6, 12.4], [43.35, 12.6], ...RED_SEA_N.slice(0, 5)]);
   const tShort = w("what", "short"), tCosts = w("what", "costs"), tAn = w("what", "Analysts"), tRisk = w("what", "risk");
-  const tAsia = w("what", "Asia"), tEur = w("what", "-Europe"), tSaudi = w("what", "-Saudi"), tConf = w("what", "conflict"), tSame = w("what", "same");
-  const cam = { t0: r2(tRisk - 0.1), d: 0.9 };
+  const tAsia = w("what", "Asia"), tEur = w("what", "Europe"), tSaudi = w("what", "Saudi"), tConf = w("what", "conflict"), tSame = w("what", "same");
+  const cam = { t0: r2(tRisk - 0.6), d: 1.7 };
   const tW2 = r2(cam.t0 + cam.d);
-  // The race: one ship each way, leaving Asia together at the same speed. The Suez ship reaches
-  // Europe on "costs"; the other is still off Africa. Geometry only: no times or distances shown.
-  const tGo = r2(tShort + 0.15), tArrive = r2(tCosts + 0.2);
+  // The race: one ship each way, leaving Asia together at the same speed, from "Why come back?".
+  // The Suez ship reaches Europe on "costs"; the other is still off Africa. Geometry only: no
+  // times or distances shown.
+  const tDraw = 0.25, tGo = r2(w("what", "Why") + 0.75), tArrive = r2(tCosts + 0.3);
   const v = viaSuez.len / (tArrive - tGo);
-  const tCapeEnd = r2(tAn + 0.4);
-  // Returning capacity: a stream of ships on the Suez route.
-  const stream = [0, 1, 2, 3, 4, 5].map((i) => ({ id: `wa-r${i}`, t0: r2(tAn - 0.1 + i * 0.32) }));
-  const v2 = viaSuez.len / 4.2;
+  const tCapeEnd = r2(tAn + 0.6);
+  // Returning capacity: a calm stream of ships on the Suez route.
+  const stream = [0, 1, 2, 3, 4].map((i) => ({ id: `wa-r${i}`, t0: r2(tAn - 0.2 + i * 0.6) }));
+  const v2 = viaSuez.len / 7.5;
   const [sx, sy] = W.A.xy(...PLACES.suez), [ex, ey] = W.A.xy(4.0, 51.95), [ax, ay] = W.A.xy(103.8, 1.25);
   const [bx2, by2] = W.B.xy(...PLACES.bab);
   const js = [
-    `tl.set("#what-svg", { attr: { viewBox: "${W.A.str}" } }, 0);`,
-    `tl.fromTo("#what-svg", { attr: { viewBox: "${W.A.str}" } }, { attr: { viewBox: "${W.B.str}" }, duration: ${cam.d}, ease: "power2.inOut", immediateRender: false }, ${cam.t0});`,
+    camJs("#what-svg", W, [["A", "B", cam.t0, cam.d]], [["#wa", "A"], ["#wb", "B"]], S.what.dur),
     `tl.set(".ctry", { fillOpacity: 0, strokeOpacity: 0 }, 0);`,
-    fadeIn("#wa", 0.05, 0.3), fadeOut("#wa", cam.t0 - 0.2, 0.2),
-    `tl.fromTo("#wa-cape", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, ${r2(tShort - 0.2)});`,
-    `tl.fromTo("#wa-suez", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, ${r2(tShort - 0.1)});`,
-    goldLabel("#wa-asialab", tAsia - 0.05), goldLabel("#wa-europelab", tEur - 0.05),
-    fadeIn(["#wa-s", "#wa-c"], tGo - 0.1, 0.2),
+    fadeIn("#wa", 0.0, 0.5), fadeOut("#wa", cam.t0, r2(cam.d * 0.5)), labOut("#wa", cam.t0 - 0.05),
+    `tl.fromTo("#wa-cape", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: "sine.inOut" }, ${tDraw});`,
+    `tl.fromTo("#wa-suez", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.3, ease: "sine.inOut" }, ${r2(tDraw + 0.1)});`,
+    goldLabel("#wa-asialab", tAsia - 0.1), goldLabel("#wa-europelab", tEur - 0.1),
+    fadeIn(["#wa-s", "#wa-c"], tGo - 0.3, 0.5),
     sail("#wa-s", viaSuez, 0, viaSuez.len, tGo, tArrive),
     sail("#wa-c", viaCape, 0, v * (tCapeEnd - tGo), tGo, tCapeEnd),
-    `tl.fromTo(["#wa-pulse0", "#wa-pulse1"], { attr: { r: 10 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: 1.0, ease: "power2.out", stagger: 0.3, immediateRender: false }, ${tArrive});`,
-    fadeOut("#wa-s", tArrive + 0.3, 0.3), fadeOut("#wa-c", tCapeEnd, 0.3), fadeOut("#wa-cape", tAn, 0.5),
-    ...stream.map((r) => fadeIn(`#${r.id}`, r.t0, 0.2) + "\n    " + sail(`#${r.id}`, viaSuez, 0, v2 * (cam.t0 - r.t0), r.t0, cam.t0)),
-    fadeIn("#wb", tW2 - 0.05, 0.3),
+    `tl.fromTo("#wa-pulse0", { attr: { r: 10 }, opacity: 0.9 }, { attr: { r: 56 }, opacity: 0, duration: 1.6, ease: "sine.out", immediateRender: false }, ${tArrive});`,
+    fadeOut("#wa-s", tArrive + 0.5, 0.6), fadeOut("#wa-c", tCapeEnd, 0.6), fadeOut("#wa-cape", tAn, 0.9),
+    ...stream.map((r) => fadeIn(`#${r.id}`, r.t0, 0.5) + "\n    " + sail(`#${r.id}`, viaSuez, 0, v2 * (tW2 - r.t0), r.t0, tW2)),
+    fadeIn("#wb", r2(cam.t0 + cam.d * 0.42), r2(cam.d * 0.58)), labIn("#wb", tW2),
     ...[0, 1, 2].map((i) => sail(`#wb-s${i}`, lane, (0.06 + 0.3 * i) * lane.len, (0.06 + 0.3 * i) * lane.len + 40 * (S.what.dur - tW2 + 0.3), tW2 - 0.3, S.what.dur)),
-    lightUp("#wct-saudi", tSaudi - 0.05), litLabel("#wb-saudilab", tSaudi - 0.05),
-    `tl.fromTo("#wb-hot", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, ${r2(tConf - 0.05)});`,
-    fadeIn("#wb-glow", tConf, 0.5),
-    `tl.fromTo(["#wb-pulse0", "#wb-pulse1"], { attr: { r: 10 }, opacity: 1 }, { attr: { r: 80 }, opacity: 0, duration: 1.1, ease: "power2.out", stagger: 0.35, immediateRender: false }, ${r2(tConf)});`,
-    `tl.to("#wb-lane", { stroke: "${RED}", opacity: 1, duration: 0.4, ease: "power2.out" }, ${r2(tSame - 0.05)});`,
-    wordsIn("#what-l0", tShort - 0.85),
-    sweep("what0-hl1", tAsia - 0.05),
-    fadeOut("#what-l0", tAn - 0.25),
-    wordsIn("#what-l1", tAn - 0.05),
-    sweep("what1-hl1", w("what", "freight") - 0.05),
-    fadeOut("#what-l1", tRisk - 0.45),
-    wordsIn("#what-l2", tRisk - 0.25),
+    lightUp("#wct-saudi", tSaudi - 0.1), litLabel("#wb-saudilab", tSaudi - 0.1),
+    `tl.fromTo("#wb-hot", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: "sine.inOut" }, ${r2(tConf - 0.15)});`,
+    fadeIn("#wb-glow", tConf - 0.1, 0.9),
+    `tl.fromTo(["#wb-pulse0", "#wb-pulse1"], { attr: { r: 10 }, opacity: 0.9 }, { attr: { r: 80 }, opacity: 0, duration: 1.7, ease: "sine.out", stagger: 0.55, immediateRender: false }, ${r2(tConf - 0.1)});`,
+    `tl.to("#wb-lane", { stroke: "${RED}", opacity: 1, duration: 0.8, ease: "sine.inOut" }, ${r2(tSame - 0.15)});`,
+    wordsIn("#what-l0", 0.15),
+    sweep("what0-hl1", tAsia - 0.1),
+    fadeOut("#what-l0", tAn - 0.45),
+    wordsIn("#what-l1", tAn - 0.1),
+    sweep("what1-hl1", w("what", "freight") - 0.1),
+    fadeOut("#what-l1", tRisk - 0.55),
+    wordsIn("#what-l2", tRisk - 0.2),
     sweep("what2-hl1", w("what", "Houthi") - 0.05),
   ];
   files.what = scene({
@@ -882,14 +998,13 @@ ${CTRY_CSS}
         <path id="wa-cape" class="rt" d="${viaCape.d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="stroke:${GREY}; stroke-width:4; stroke-linecap:butt" />
         <path id="wa-suez" class="rt rt-gold" d="${viaSuez.d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="stroke-linecap:butt" />
         <circle id="wa-pulse0" class="ring" cx="${ex}" cy="${ey}" r="10" style="opacity:0" />
-        <circle id="wa-pulse1" class="ring" cx="${ex}" cy="${ey}" r="10" style="opacity:0" />
         ${dot(W.A, PLACES.suez, "is-cream")}
         ${label(W.A, PLACES.suez, "Suez Canal", { dx: 18, dy: -16 })}
         <circle class="map-dot is-cream" cx="${ex}" cy="${ey}" r="8" />
         <circle class="map-dot is-cream" cx="${ax}" cy="${ay}" r="8" />
         ${dot(W.A, PLACES.cape, "is-cream")}
         ${label(W.A, PLACES.cape, "Cape of Good Hope", { dx: -22, dy: 10, anchor: "end" })}
-        <g id="wa-europelab">${label(W.A, [14, 50.5], "Europe", { cls: "is-country", anchor: "middle", size: 30 })}</g>
+        <g id="wa-europelab">${label(W.A, [31, 51.5], "Europe", { cls: "is-country", anchor: "middle", size: 30 })}</g>
         <g id="wa-asialab">${label(W.A, [92, 24], "Asia", { cls: "is-country", anchor: "middle", size: 30 })}</g>
       </svg>
       ${ship("wa-c")}
@@ -932,25 +1047,25 @@ ${CTRY_CSS}
   const tEvery = w("egypt", "every"), tNov = w("egypt", "November"), tEgypt = w("egypt", "Egypt");
   // A small map under the photo: Egypt lights up as the voice names it; ships keep moving north
   // through the Gulf of Suez and the canal.
-  const EB = { x0: 240, y0: 800, x1: 840, y1: 1140 };
+  const EB = { x0: 200, y0: 720, x1: 880, y1: 1110 };
   const E = view(24.5, 21.5, 37.5, 32.2, EB);
   const ePath = clipTo([E.vb], 120);
   const eLand = ePath(landTopoFeature);
   const canal = route(E, [[34.2, 27.5], ...RED_SEA_N.slice(9)]);
   const eShips = [0, 1, 2, 3].map((i) => ({ id: `eg-s${i}`, s0: (0.02 + 0.24 * i) * canal.len }));
-  const EG = { top: 730, h: 450 };
+  const EG = { top: 600, h: 760 };
   files.egypt = scene({
     id: "egypt",
     style: `${PLATE_CSS}
 ${MAP_CSS}
 ${CTRY_CSS}
-    #eg-map { position: absolute; left: 0; top: ${EG.top}px; width: 1080px; height: ${EG.h}px; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 44% 50% at 50% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 44% 50% at 50% 52%, #000 62%, transparent 100%); }
+    #eg-map { position: absolute; left: 0; top: ${EG.top}px; width: 1080px; height: ${EG.h}px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 150px, #000 ${EG.h - 230}px, transparent ${EG.h}px); mask-image: linear-gradient(to bottom, transparent 0px, #000 150px, #000 ${EG.h - 230}px, transparent ${EG.h}px); }
     #eg-map > svg { position: absolute; left: 0; top: ${-EG.top}px; width: 1080px; height: 1920px; overflow: visible; }
     #eg-map .ship { margin-top: ${-EG.top - 8}px; }
     #egypt-close { position: absolute; left: 72px; right: 72px; bottom: 480px; font-size: 128px; line-height: 0.96; color: var(--color-cream, #f4f1ea); }
     #egypt-close .cx-gold { color: var(--color-gold, #d9a955); }
     `,
-    body: `${plate("egypt", "egypt-convoy.jpg", "A convoy of ships in the Suez Canal, from the air", S.egypt.dur, 720)}
+    body: `${plate("egypt", "egypt-convoy.jpg", "A convoy of ships in the Suez Canal, from the air", r2(S.egypt.dur + XF.egypt), 720)}
     <div id="eg-map">
       <svg viewBox="${E.str}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow>
         <path class="map-land" d="${eLand}" data-layout-allow-overflow />
@@ -972,18 +1087,18 @@ ${CTRY_CSS}
     </div>
     <h2 id="egypt-close" class="cx-anton">${words("The comeback **has started.**", "egypt2")}</h2>`,
     js: [
-      plateJs("egypt", S.egypt.dur, 1.06),
+      plateJs("egypt", r2(S.egypt.dur + XF.egypt), 1.06),
       `tl.set(".ctry", { fillOpacity: 0, strokeOpacity: 0 }, 0);`,
-      fadeIn("#eg-map", 0.0, 0.4),
+      `tl.fromTo("#eg-map", { scale: 1 }, { scale: 1.04, transformOrigin: "50% 50%", duration: ${S.egypt.dur}, ease: "none" }, 0);`,
       lightUp("#ect-egypt", tEgypt - 0.05), litLabel("#eg-egyptlab", tEgypt - 0.05),
       ...eShips.map((sh) => sail(`#${sh.id}`, canal, sh.s0, sh.s0 + 26 * S.egypt.dur, 0, S.egypt.dur)),
-      wordsIn("#egypt-l0", 0.05),
-      sweep("egypt0-hl1", w("egypt", "profit") - 0.05), // the take says "profit" where the script says "dollars": see CLIPS.md
-      fadeOut("#egypt-l0", tNov - 0.25),
-      wordsIn("#egypt-l1", tNov - 0.05),
-      sweep("egypt1-hl1", w("egypt", "most") - 0.05),
-      fadeOut("#egypt-l1", T.egyptLast - 0.22),
-      wordsIn("#egypt-close", T.egyptLast),
+      wordsIn("#egypt-l0", 0.1),
+      sweep("egypt0-hl1", w("egypt", "revenue") - 0.05), // the take says "revenue" where the script says "means dollars": see CLIPS.md
+      fadeOut("#egypt-l0", tNov - 0.05, 0.35),
+      wordsIn("#egypt-l1", tNov + 0.22),
+      sweep("egypt1-hl1", w("egypt", "most") - 0.1),
+      fadeOut("#egypt-l1", T.egyptLast - 0.25, 0.35),
+      wordsIn("#egypt-close", T.egyptLast + 0.05),
     ].join("\n    "),
   });
 }
@@ -992,9 +1107,12 @@ ${CTRY_CSS}
 {
   same("sources", BRIEF.sources);
   same("dateLine", BRIEF.dateLine);
+  const ecChart = chartBg("ec", view(26.5, 12, 50, 33.5, FULL), { dur: r2(S.endcard.dur + XF.endcard), cls: "is-cream", mask: "linear-gradient(to bottom, #000 0px, #000 1300px, transparent 1560px)" });
   files.endcard = scene({
     id: "endcard",
-    style: `    #ec-ground { position: absolute; inset: 0; background: var(--color-cream, #f4f1ea); }
+    bg: false,
+    style: `${CHART_CSS}
+    #ec-ground { position: absolute; inset: 0; background: var(--color-cream, #f4f1ea); }
     #ec-stack { position: absolute; left: 72px; right: 72px; top: 600px; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--color-navy, #13213a); }
     #ec-logo { width: 520px; height: auto; }
     #ec-slogan { margin-top: 40px; font-style: italic; font-size: 46px; line-height: 1.2; }
@@ -1004,6 +1122,7 @@ ${CTRY_CSS}
     #ec-small { position: absolute; left: 96px; right: 96px; bottom: 340px; text-align: center; color: var(--color-grey, #6f6f6f); font-size: 30px; line-height: 1.4; }
     #ec-date { color: var(--color-navy, #13213a); font-weight: 700; }`,
     body: `    <div id="ec-ground"></div>
+${ecChart.body}
     <div id="ec-stack" class="cx-serif">
       <img id="ec-logo" src="assets/brand/ceteris-logo-compact.svg" alt="Ceteris" />
       <p id="ec-slogan">Ceteris · All else is never equal</p>
@@ -1015,11 +1134,11 @@ ${CTRY_CSS}
       <p id="ec-date">${esc(BRIEF.dateLine)}</p>
       <p id="ec-credits">Photos: [credits] · Map: Natural Earth</p>
     </div>`,
-    js: `tl.fromTo("#ec-ground", { backgroundColor: "#13213A" }, { backgroundColor: "#F4F1EA", duration: 0.4, ease: "power2.inOut" }, 0);
-    ${blurIn("#ec-logo", 0.2)}
-    ${fadeIn("#ec-slogan", 0.3)}
-    tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0.4);
-    ${fadeIn(["#ec-cta", "#ec-small"], 0.3)}`,
+    js: `${ecChart.js.join("\n    ")}
+    ${blurIn("#ec-logo", 0.0)}
+    ${fadeIn("#ec-slogan", 0.05, 0.6)}
+    tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "sine.inOut" }, 0.15);
+    ${fadeIn(["#ec-cta", "#ec-small"], 0.1, 0.6)}`,
   });
 }
 
@@ -1030,17 +1149,18 @@ const STRIP = { start: S.late.start, dur: r2(S.endcard.start - S.late.start) };
   same("timeline", nodes.map(([l]) => l).join(" → "));
   const Y = 1528, X0 = 140, DX = 160;
   const on = nodes.map(([, beat]) => r2(S[beat].start - STRIP.start));
-  const js = [fadeIn("#st-svg", 0.0, 0.3)];
+  const js = [fadeIn("#st-svg", 0.0, 0.7)];
   nodes.forEach((_, i) => {
     const t0 = on[i];
-    js.push(`tl.fromTo("#st-dot${i}", { attr: { r: 7 }, fill: "#13213A", stroke: "${GREY}" }, { attr: { r: 11 }, fill: "${GOLD}", stroke: "${GOLD}", duration: 0.3, ease: "power2.out", immediateRender: false }, ${t0});`);
-    js.push(`tl.fromTo("#st-lab${i}", { fill: "${GREY}" }, { fill: "${GOLD}", duration: 0.3, immediateRender: false }, ${t0});`);
-    if (i > 0) js.push(`tl.fromTo("#st-prog", { attr: { x2: ${X0 + (i - 1) * DX} } }, { attr: { x2: ${X0 + i * DX} }, duration: 0.4, ease: "power2.inOut", immediateRender: false }, ${r2(t0 - 0.1)});`);
+    js.push(`tl.fromTo("#st-dot${i}", { attr: { r: 7 }, fill: "#13213A", stroke: "${GREY}" }, { attr: { r: 11 }, fill: "${GOLD}", stroke: "${GOLD}", duration: 0.6, ease: "sine.inOut", immediateRender: false }, ${r2(t0 + 0.2)});`);
+    js.push(`tl.fromTo("#st-lab${i}", { fill: "${GREY}" }, { fill: "${GOLD}", duration: 0.6, ease: "sine.inOut", immediateRender: false }, ${r2(t0 + 0.2)});`);
+    if (i > 0) js.push(`tl.fromTo("#st-prog", { attr: { x2: ${X0 + (i - 1) * DX} } }, { attr: { x2: ${X0 + i * DX} }, duration: 0.9, ease: "sine.inOut", immediateRender: false }, ${r2(t0 - 0.3)});`);
     if (i + 1 < nodes.length) {
-      js.push(`tl.to("#st-dot${i}", { attr: { r: 7 }, fill: "${CREAM}", stroke: "${CREAM}", duration: 0.3 }, ${on[i + 1]});`);
-      js.push(`tl.to("#st-lab${i}", { fill: "rgba(244,241,234,0.8)", duration: 0.3 }, ${on[i + 1]});`);
+      js.push(`tl.to("#st-dot${i}", { attr: { r: 7 }, fill: "${CREAM}", stroke: "${CREAM}", duration: 0.6, ease: "sine.inOut" }, ${r2(on[i + 1] + 0.2)});`);
+      js.push(`tl.to("#st-lab${i}", { fill: "rgba(244,241,234,0.8)", duration: 0.6, ease: "sine.inOut" }, ${r2(on[i + 1] + 0.2)});`);
     }
   });
+  js.push(`tl.to("#st-svg", { opacity: 0, duration: 0.6, ease: "sine.in" }, ${r2(STRIP.dur - XF.endcard)});`);
   files.strip = `<template>
   <!-- Generated by tools/build-reel.mjs. The running timeline: the current date lights up. -->
   <link rel="stylesheet" href="assets/ceteris.css" />
@@ -1084,7 +1204,7 @@ files.chrome = `<template>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.to(["#chrome-tag", "#chrome-logo", "#chrome-top"], { opacity: 0, duration: 0.2, ease: "power2.in" }, ${r2(CHROME_END - 0.25)});
+    tl.to(["#chrome-tag", "#chrome-logo", "#chrome-top"], { opacity: 0, duration: 0.6, ease: "sine.in" }, ${r2(CHROME_END - XF.endcard)});
     window.__timelines["chrome"] = tl;
   </script>
 </template>
@@ -1093,7 +1213,7 @@ files.chrome = `<template>
 // ───────────────────────────── root ─────────────────────────────
 const VOICE = Object.keys(LINE).map((id) => [LINE[id], r2(S[id].start + V[id])]);
 const MUSIC = existsSync(join(ROOT, "assets/audio/music-bed.wav"));
-const host = (id, start, dur, track, kind = "graphics") => `      <div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${start}" data-duration="${dur}" data-track-index="${track}" data-track-kind="${kind}" data-width="1080" data-height="1920"></div>`;
+const host = (id, start, dur, track, kind = "graphics") => `      <div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${r2(start - (XF[id] || 0))}" data-duration="${r2(dur + (XF[id] || 0))}" data-track-index="${track}" data-track-kind="${kind}" data-width="1080" data-height="1920"></div>`;
 const MAIN = ["hook", "nov", "what", "egypt", "endcard"];
 const OVER = ["late", "y2024", "oct", "y2026", "jul"];
 const index = `<!doctype html>

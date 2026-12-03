@@ -4,6 +4,7 @@
   <link rel="stylesheet" href="assets/reel.css" />
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
+    #oct-xf { position: absolute; inset: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
     .hlx { position: relative; display: inline-block; white-space: nowrap; }
@@ -20,18 +21,23 @@
 
   </style>
   <div id="root" data-composition-id="oct" data-width="1080" data-height="1920">
+    <div id="oct-xf">
 
     <div class="tb">
       <p id="oct-l0" class="tb-line"><span class="cx-w cx-gold">Oct</span> <span class="cx-w cx-gold">2025:</span> <span class="cx-w">the</span> <span class="cx-w">Houthis</span> <span class="cx-w hlx" id="oct0-hl1"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>pause attacks</span></span> <span class="cx-w">on</span> <span class="cx-w">merchant</span> <span class="cx-w">ships</span></p>
     </div>
     <p id="oct-src" class="tb-src">Source: FreightWaves</p>
+    </div>
   </div>
   <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#oct-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.1);
-    tl.fromTo("#oct-l0 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 0.1);
-    tl.fromTo("#oct0-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 2.09);
-    tl.fromTo("#oct0-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.4, ease: "power2.inOut" }, 2.09);
-    window.__timelines["oct"] = tl;
+    const tl = gsap.timeline();
+    tl.fromTo("#oct-src", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.1);
+    tl.fromTo("#oct-l0 .cx-w", { opacity: 0, y: 10, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power2.out", stagger: 0.035 }, 0.1);
+    tl.fromTo("#oct0-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "sine.inOut" }, 2.41);
+    tl.fromTo("#oct0-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.6, ease: "sine.inOut" }, 2.41);
+    tl.to(["#oct-l0","#oct-src"], { opacity: 0, duration: 0.45, ease: "sine.in" }, 3.98);
+    const root = gsap.timeline({ paused: true });
+    root.add(tl, 0);
+    window.__timelines["oct"] = root;
   </script>
 </template>

@@ -7,7 +7,8 @@
 What it does, in order:
   1. A high-pass at 60 Hz and light compression: the take is synthetic, so no denoising.
   2. Splits the take into the script's paragraphs at the anchor words below.
-  3. Cuts the phrase the brief marks as the first to go when the take runs long.
+  3. Cuts the phrase the brief marks as the first to go when the take runs long, and any
+     phrase inside a line that the fixed script doesn't have (SNIP).
   4. Shortens pauses: 0.30 s after a sentence, 0.20 s after a comma, and a little more after
      the lines where the script asks for a [pause].
   5. Optional time-stretch (tempo > 1 = faster, pitch unchanged) to land the brief's length.
@@ -33,8 +34,14 @@ out_dir.mkdir(parents=True, exist_ok=True)
 ANCHORS = ["The ships", "In late", "In 2024,", "In October", "Then,", "In July,", "Evergreen", "Why", "For Egypt,"]
 # The brief's fallback if the take runs long is to drop the October 2025 line; not needed so far.
 CUT = []
+# Phrases inside a line that aren't in the brief's fixed script, as (word before, first word,
+# last word, word after). The Andrew take adds "and the US implication in the region up north"
+# to line 5 ("the Iran war disrupted Hormuz" in the script). The cut falls in the quietest
+# 10 ms near each end, so the line reads as written.
+SNIP = [("war", "and", "north", "disrupted")]
 # Pauses the script asks for ([pause] and the "..." beats), in seconds.
-PAUSE_AFTER = {"Suez.": 0.42, "why,": 0.3, "billion": 0.3, "ports,": 0.38, "down.": 0.38, "began.": 0.42, "comeback": 0.28}
+PAUSE_AFTER = {"Suez.": 0.42, "why,": 0.3, "billion": 0.3, "dollars": 0.3, "ports,": 0.38, "ports.": 0.38,
+               "down.": 0.38, "began.": 0.42, "comeback": 0.28}
 SENTENCE_PAUSE, COMMA_PAUSE, MIN_RUN = 0.28, 0.18, 0.2
 TARGET = -17.0
 SIL_DB = -40.0
@@ -121,12 +128,26 @@ for n, s in enumerate(starts):
         if a is not None and b is not None and b == len(ws) - 1:
             print(f"  cut from line {n + 1}: {' '.join(w['text'] for w in ws[a:])}")
             ws = ws[:a]
+    snips = []
+    for before, first, last, after in SNIP:
+        for k in range(len(ws) - 1):
+            if norm(ws[k]["text"]) == before and norm(ws[k + 1]["text"]) == first:
+                m = next((j for j in range(k + 1, len(ws) - 1) if norm(ws[j]["text"]) == last and norm(ws[j + 1]["text"]) == after), None)
+                if m is None:
+                    continue
+                quiet = lambda a, b: (int(a * 100) + int(np.argmin(env[int(a * 100):int(b * 100)]))) / 100
+                c0 = quiet(ws[k]["end"] - 0.05, ws[k + 1]["start"] + 0.15)
+                c1 = quiet(ws[m]["end"] - 0.02, ws[m + 1]["start"] + 0.12)
+                print(f"  snip from line {n + 1} ({c0:.2f}-{c1:.2f} s): {' '.join(w['text'] for w in ws[k + 1:m + 1])}")
+                snips.append((c0, c1))
+                ws = ws[:k + 1] + ws[m + 1:]
+                break
     t0, t1 = ws[0]["start"], ws[-1]["end"]
     while t0 > 0.01 and voiced(t0 - 0.01):
         t0 -= 0.01
     while voiced(t1 + 0.01) and t1 < ws[-1]["end"] + 0.4:
         t1 += 0.01
-    lines.append({"n": n + 1, "w": ws, "t0": max(0.0, t0 - 0.05), "t1": min(len(clean) / SR, t1 + 0.12)})
+    lines.append({"n": n + 1, "w": ws, "t0": max(0.0, t0 - 0.05), "t1": min(len(clean) / SR, t1 + 0.12), "snips": snips})
 
 # 3 · shorten pauses
 XF = int(0.008 * SR)
@@ -153,6 +174,8 @@ for L in lines:
         keep.append((cur, r0 + pause / 2))
         cur = r1 - pause / 2
     keep.append((cur, L["t1"]))
+    for c0, c1 in L["snips"]:
+        keep = [iv for s0, s1 in keep for iv in ([(s0, s1)] if s1 <= c0 or s0 >= c1 else [(s0, c0), (c1, s1)]) if iv[1] - iv[0] > 0.005]
     pieces = []
     for s0, s1 in keep:
         seg = clean[int(s0 * SR):int(s1 * SR)].copy()
