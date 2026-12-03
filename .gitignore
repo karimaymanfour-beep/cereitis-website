@@ -11,6 +11,7 @@ dist
 .hyperframes/
 video/**/renders/
 video/**/assets/audio/*.wav
+video/**/assets/audio/*.mp3
 video/**/assets/footage/*
 !video/**/assets/footage/placeholder-*
 video/**/assets/logos/

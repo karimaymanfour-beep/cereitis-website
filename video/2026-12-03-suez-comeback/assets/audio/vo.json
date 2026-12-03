@@ -1,0 +1,1054 @@
+{
+ "tempo": 1.26,
+ "lufs_before": -22.9,
+ "gain_db": 5.9,
+ "lines": [
+  {
+   "n": 1,
+   "file": "assets/audio/vo-01.wav",
+   "dur": 4.59,
+   "source": [
+    0.0,
+    5.9
+   ],
+   "removed_silence_s": 0.13,
+   "text": "The ships are coming back to Suez. To understand why, follow the reasons around it.",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.0,
+     "end": 0.143
+    },
+    {
+     "text": "ships",
+     "start": 0.143,
+     "end": 0.46
+    },
+    {
+     "text": "are",
+     "start": 0.46,
+     "end": 0.603
+    },
+    {
+     "text": "coming",
+     "start": 0.603,
+     "end": 0.794
+    },
+    {
+     "text": "back",
+     "start": 0.794,
+     "end": 1.079
+    },
+    {
+     "text": "to",
+     "start": 1.079,
+     "end": 1.286
+    },
+    {
+     "text": "Suez.",
+     "start": 1.286,
+     "end": 1.571
+    },
+    {
+     "text": "To",
+     "start": 2.063,
+     "end": 2.159
+    },
+    {
+     "text": "understand",
+     "start": 2.159,
+     "end": 2.508
+    },
+    {
+     "text": "why,",
+     "start": 2.508,
+     "end": 2.889
+    },
+    {
+     "text": "follow",
+     "start": 3.198,
+     "end": 3.421
+    },
+    {
+     "text": "the",
+     "start": 3.421,
+     "end": 3.627
+    },
+    {
+     "text": "reasons",
+     "start": 3.627,
+     "end": 3.929
+    },
+    {
+     "text": "around",
+     "start": 3.929,
+     "end": 4.23
+    },
+    {
+     "text": "it.",
+     "start": 4.23,
+     "end": 4.484
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "file": "assets/audio/vo-02.wav",
+   "dur": 5.15,
+   "source": [
+    6.27,
+    13.08
+   ],
+   "removed_silence_s": 0.33,
+   "text": "In late 2023, Yemen's Houthis began attacking Red Sea shipping. Lines fled around Africa.",
+   "words": [
+    {
+     "text": "In",
+     "start": 0.04,
+     "end": 0.151
+    },
+    {
+     "text": "late",
+     "start": 0.151,
+     "end": 0.341
+    },
+    {
+     "text": "2023,",
+     "start": 0.341,
+     "end": 1.087
+    },
+    {
+     "text": "Yemen's",
+     "start": 1.381,
+     "end": 1.73
+    },
+    {
+     "text": "Houthis",
+     "start": 1.73,
+     "end": 2.0
+    },
+    {
+     "text": "began",
+     "start": 2.0,
+     "end": 2.27
+    },
+    {
+     "text": "attacking",
+     "start": 2.27,
+     "end": 2.714
+    },
+    {
+     "text": "Red",
+     "start": 2.714,
+     "end": 2.968
+    },
+    {
+     "text": "Sea",
+     "start": 2.968,
+     "end": 3.143
+    },
+    {
+     "text": "shipping.",
+     "start": 3.143,
+     "end": 3.476
+    },
+    {
+     "text": "Lines",
+     "start": 3.698,
+     "end": 4.016
+    },
+    {
+     "text": "fled",
+     "start": 4.016,
+     "end": 4.397
+    },
+    {
+     "text": "around",
+     "start": 4.397,
+     "end": 4.683
+    },
+    {
+     "text": "Africa.",
+     "start": 4.683,
+     "end": 5.048
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "file": "assets/audio/vo-03.wav",
+   "dur": 3.867,
+   "source": [
+    13.55,
+    18.5
+   ],
+   "removed_silence_s": 0.08,
+   "text": "In 2024, the canal's revenue fell from $10 billion to $4.",
+   "words": [
+    {
+     "text": "In",
+     "start": 0.04,
+     "end": 0.135
+    },
+    {
+     "text": "2024,",
+     "start": 0.135,
+     "end": 0.722
+    },
+    {
+     "text": "the",
+     "start": 1.103,
+     "end": 1.151
+    },
+    {
+     "text": "canal's",
+     "start": 1.151,
+     "end": 1.548
+    },
+    {
+     "text": "revenue",
+     "start": 1.548,
+     "end": 1.738
+    },
+    {
+     "text": "fell",
+     "start": 1.738,
+     "end": 1.992
+    },
+    {
+     "text": "from",
+     "start": 1.992,
+     "end": 2.198
+    },
+    {
+     "text": "$10",
+     "start": 2.198,
+     "end": 2.5
+    },
+    {
+     "text": "billion",
+     "start": 2.5,
+     "end": 2.738
+    },
+    {
+     "text": "to",
+     "start": 2.738,
+     "end": 3.405
+    },
+    {
+     "text": "$4.",
+     "start": 3.405,
+     "end": 3.77
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "file": "assets/audio/vo-04.wav",
+   "dur": 3.688,
+   "source": [
+    18.77,
+    23.56
+   ],
+   "removed_silence_s": 0.15,
+   "text": "In October 2025, the Houthis paused attacks on merchant ships.",
+   "words": [
+    {
+     "text": "In",
+     "start": 0.04,
+     "end": 0.357
+    },
+    {
+     "text": "October",
+     "start": 0.357,
+     "end": 0.675
+    },
+    {
+     "text": "2025,",
+     "start": 0.675,
+     "end": 1.325
+    },
+    {
+     "text": "the",
+     "start": 1.651,
+     "end": 1.746
+    },
+    {
+     "text": "Houthis",
+     "start": 1.746,
+     "end": 2.032
+    },
+    {
+     "text": "paused",
+     "start": 2.032,
+     "end": 2.397
+    },
+    {
+     "text": "attacks",
+     "start": 2.397,
+     "end": 2.762
+    },
+    {
+     "text": "on",
+     "start": 2.762,
+     "end": 2.968
+    },
+    {
+     "text": "merchant",
+     "start": 2.968,
+     "end": 3.159
+    },
+    {
+     "text": "ships.",
+     "start": 3.159,
+     "end": 3.571
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "file": "assets/audio/vo-05.wav",
+   "dur": 7.118,
+   "source": [
+    23.27,
+    32.98
+   ],
+   "removed_silence_s": 0.76,
+   "text": "Then, in 2026, the Iran war disrupted Hormuz, Saudi oil moved to the Red Sea, and tankers headed north, through Suez.",
+   "words": [
+    {
+     "text": "Then,",
+     "start": 0.119,
+     "end": 0.548
+    },
+    {
+     "text": "in",
+     "start": 0.706,
+     "end": 0.817
+    },
+    {
+     "text": "2026,",
+     "start": 0.817,
+     "end": 1.5
+    },
+    {
+     "text": "the",
+     "start": 1.73,
+     "end": 1.81
+    },
+    {
+     "text": "Iran",
+     "start": 1.81,
+     "end": 2.095
+    },
+    {
+     "text": "war",
+     "start": 2.095,
+     "end": 2.317
+    },
+    {
+     "text": "disrupted",
+     "start": 2.317,
+     "end": 2.825
+    },
+    {
+     "text": "Hormuz,",
+     "start": 2.825,
+     "end": 3.333
+    },
+    {
+     "text": "Saudi",
+     "start": 3.508,
+     "end": 3.81
+    },
+    {
+     "text": "oil",
+     "start": 3.81,
+     "end": 4.079
+    },
+    {
+     "text": "moved",
+     "start": 4.079,
+     "end": 4.349
+    },
+    {
+     "text": "to",
+     "start": 4.349,
+     "end": 4.476
+    },
+    {
+     "text": "the",
+     "start": 4.476,
+     "end": 4.603
+    },
+    {
+     "text": "Red",
+     "start": 4.603,
+     "end": 4.73
+    },
+    {
+     "text": "Sea,",
+     "start": 4.73,
+     "end": 5.032
+    },
+    {
+     "text": "and",
+     "start": 5.095,
+     "end": 5.31
+    },
+    {
+     "text": "tankers",
+     "start": 5.31,
+     "end": 5.659
+    },
+    {
+     "text": "headed",
+     "start": 5.659,
+     "end": 5.849
+    },
+    {
+     "text": "north,",
+     "start": 5.849,
+     "end": 6.183
+    },
+    {
+     "text": "through",
+     "start": 6.357,
+     "end": 6.595
+    },
+    {
+     "text": "Suez.",
+     "start": 6.595,
+     "end": 6.976
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "file": "assets/audio/vo-06.wav",
+   "dur": 5.233,
+   "source": [
+    33.39,
+    40.18
+   ],
+   "removed_silence_s": 0.2,
+   "text": "In July, the Houthis declared a blockade on Saudi ports, yet the big container lines kept coming back.",
+   "words": [
+    {
+     "text": "In",
+     "start": 0.04,
+     "end": 0.183
+    },
+    {
+     "text": "July,",
+     "start": 0.183,
+     "end": 0.468
+    },
+    {
+     "text": "the",
+     "start": 0.746,
+     "end": 0.825
+    },
+    {
+     "text": "Houthis",
+     "start": 0.825,
+     "end": 1.079
+    },
+    {
+     "text": "declared",
+     "start": 1.079,
+     "end": 1.365
+    },
+    {
+     "text": "a",
+     "start": 1.365,
+     "end": 1.524
+    },
+    {
+     "text": "blockade",
+     "start": 1.524,
+     "end": 1.825
+    },
+    {
+     "text": "on",
+     "start": 1.825,
+     "end": 2.143
+    },
+    {
+     "text": "Saudi",
+     "start": 2.143,
+     "end": 2.413
+    },
+    {
+     "text": "ports,",
+     "start": 2.413,
+     "end": 2.778
+    },
+    {
+     "text": "yet",
+     "start": 2.778,
+     "end": 3.246
+    },
+    {
+     "text": "the",
+     "start": 3.246,
+     "end": 3.421
+    },
+    {
+     "text": "big",
+     "start": 3.421,
+     "end": 3.563
+    },
+    {
+     "text": "container",
+     "start": 3.563,
+     "end": 3.929
+    },
+    {
+     "text": "lines",
+     "start": 3.929,
+     "end": 4.23
+    },
+    {
+     "text": "kept",
+     "start": 4.23,
+     "end": 4.484
+    },
+    {
+     "text": "coming",
+     "start": 4.484,
+     "end": 4.77
+    },
+    {
+     "text": "back.",
+     "start": 4.77,
+     "end": 5.135
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "file": "assets/audio/vo-07.wav",
+   "dur": 14.031,
+   "source": [
+    40.53,
+    59.45
+   ],
+   "removed_silence_s": 1.25,
+   "text": "Evergreen and One returned in November, joining Maersk, MSC, and CMACGM. Over a hundred mega container ships have crossed since September. November, $780 million, more than double last year, but tonnage is still nearly 30 % below pre -crisis levels.",
+   "words": [
+    {
+     "text": "Evergreen",
+     "start": 0.103,
+     "end": 0.437
+    },
+    {
+     "text": "and",
+     "start": 0.437,
+     "end": 0.643
+    },
+    {
+     "text": "One",
+     "start": 0.643,
+     "end": 0.817
+    },
+    {
+     "text": "returned",
+     "start": 0.817,
+     "end": 1.135
+    },
+    {
+     "text": "in",
+     "start": 1.135,
+     "end": 1.31
+    },
+    {
+     "text": "November,",
+     "start": 1.31,
+     "end": 1.659
+    },
+    {
+     "text": "joining",
+     "start": 1.817,
+     "end": 2.04
+    },
+    {
+     "text": "Maersk,",
+     "start": 2.04,
+     "end": 2.437
+    },
+    {
+     "text": "MSC,",
+     "start": 2.627,
+     "end": 2.96
+    },
+    {
+     "text": "and",
+     "start": 3.198,
+     "end": 3.262
+    },
+    {
+     "text": "CMACGM.",
+     "start": 3.262,
+     "end": 4.23
+    },
+    {
+     "text": "Over",
+     "start": 4.484,
+     "end": 4.675
+    },
+    {
+     "text": "a",
+     "start": 4.675,
+     "end": 4.865
+    },
+    {
+     "text": "hundred",
+     "start": 4.865,
+     "end": 5.119
+    },
+    {
+     "text": "mega",
+     "start": 5.119,
+     "end": 5.405
+    },
+    {
+     "text": "container",
+     "start": 5.405,
+     "end": 5.706
+    },
+    {
+     "text": "ships",
+     "start": 5.706,
+     "end": 5.992
+    },
+    {
+     "text": "have",
+     "start": 5.992,
+     "end": 6.135
+    },
+    {
+     "text": "crossed",
+     "start": 6.135,
+     "end": 6.421
+    },
+    {
+     "text": "since",
+     "start": 6.421,
+     "end": 6.643
+    },
+    {
+     "text": "September.",
+     "start": 6.643,
+     "end": 7.024
+    },
+    {
+     "text": "November,",
+     "start": 7.024,
+     "end": 7.643
+    },
+    {
+     "text": "$780",
+     "start": 8.54,
+     "end": 8.619
+    },
+    {
+     "text": "million,",
+     "start": 8.619,
+     "end": 9.175
+    },
+    {
+     "text": "more",
+     "start": 9.659,
+     "end": 9.817
+    },
+    {
+     "text": "than",
+     "start": 9.817,
+     "end": 9.992
+    },
+    {
+     "text": "double",
+     "start": 9.992,
+     "end": 10.278
+    },
+    {
+     "text": "last",
+     "start": 10.278,
+     "end": 10.563
+    },
+    {
+     "text": "year,",
+     "start": 10.563,
+     "end": 10.873
+    },
+    {
+     "text": "but",
+     "start": 10.873,
+     "end": 11.032
+    },
+    {
+     "text": "tonnage",
+     "start": 11.032,
+     "end": 11.381
+    },
+    {
+     "text": "is",
+     "start": 11.381,
+     "end": 11.556
+    },
+    {
+     "text": "still",
+     "start": 11.556,
+     "end": 11.683
+    },
+    {
+     "text": "nearly",
+     "start": 11.683,
+     "end": 11.937
+    },
+    {
+     "text": "30",
+     "start": 11.937,
+     "end": 12.317
+    },
+    {
+     "text": "%",
+     "start": 12.317,
+     "end": 12.587
+    },
+    {
+     "text": "below",
+     "start": 12.587,
+     "end": 12.937
+    },
+    {
+     "text": "pre",
+     "start": 12.937,
+     "end": 13.286
+    },
+    {
+     "text": "-crisis",
+     "start": 13.286,
+     "end": 13.46
+    },
+    {
+     "text": "levels.",
+     "start": 13.46,
+     "end": 13.889
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "file": "assets/audio/vo-08.wav",
+   "dur": 10.012,
+   "source": [
+    59.71,
+    73.08
+   ],
+   "removed_silence_s": 0.76,
+   "text": "Why come back? The short route cuts Asia -Europe voyage times and fuel costs. Analysts say all that returning capacity could push freight rates down. The risk? The Houthi -Saudi conflict sits on the same sea lane.",
+   "words": [
+    {
+     "text": "Why",
+     "start": 0.071,
+     "end": 0.198
+    },
+    {
+     "text": "come",
+     "start": 0.198,
+     "end": 0.373
+    },
+    {
+     "text": "back?",
+     "start": 0.373,
+     "end": 0.627
+    },
+    {
+     "text": "The",
+     "start": 0.714,
+     "end": 0.889
+    },
+    {
+     "text": "short",
+     "start": 0.889,
+     "end": 1.111
+    },
+    {
+     "text": "route",
+     "start": 1.111,
+     "end": 1.317
+    },
+    {
+     "text": "cuts",
+     "start": 1.317,
+     "end": 1.556
+    },
+    {
+     "text": "Asia",
+     "start": 1.556,
+     "end": 1.905
+    },
+    {
+     "text": "-Europe",
+     "start": 1.905,
+     "end": 2.127
+    },
+    {
+     "text": "voyage",
+     "start": 2.127,
+     "end": 2.444
+    },
+    {
+     "text": "times",
+     "start": 2.444,
+     "end": 2.794
+    },
+    {
+     "text": "and",
+     "start": 2.794,
+     "end": 2.984
+    },
+    {
+     "text": "fuel",
+     "start": 2.984,
+     "end": 3.159
+    },
+    {
+     "text": "costs.",
+     "start": 3.159,
+     "end": 3.587
+    },
+    {
+     "text": "Analysts",
+     "start": 3.857,
+     "end": 4.175
+    },
+    {
+     "text": "say",
+     "start": 4.175,
+     "end": 4.317
+    },
+    {
+     "text": "all",
+     "start": 4.317,
+     "end": 4.556
+    },
+    {
+     "text": "that",
+     "start": 4.556,
+     "end": 4.714
+    },
+    {
+     "text": "returning",
+     "start": 4.714,
+     "end": 5.0
+    },
+    {
+     "text": "capacity",
+     "start": 5.0,
+     "end": 5.492
+    },
+    {
+     "text": "could",
+     "start": 5.492,
+     "end": 5.698
+    },
+    {
+     "text": "push",
+     "start": 5.698,
+     "end": 5.937
+    },
+    {
+     "text": "freight",
+     "start": 5.937,
+     "end": 6.19
+    },
+    {
+     "text": "rates",
+     "start": 6.19,
+     "end": 6.444
+    },
+    {
+     "text": "down.",
+     "start": 6.444,
+     "end": 6.746
+    },
+    {
+     "text": "The",
+     "start": 6.984,
+     "end": 7.095
+    },
+    {
+     "text": "risk?",
+     "start": 7.095,
+     "end": 7.381
+    },
+    {
+     "text": "The",
+     "start": 7.5,
+     "end": 7.722
+    },
+    {
+     "text": "Houthi",
+     "start": 7.722,
+     "end": 8.056
+    },
+    {
+     "text": "-Saudi",
+     "start": 8.056,
+     "end": 8.198
+    },
+    {
+     "text": "conflict",
+     "start": 8.198,
+     "end": 8.627
+    },
+    {
+     "text": "sits",
+     "start": 8.627,
+     "end": 8.897
+    },
+    {
+     "text": "on",
+     "start": 8.897,
+     "end": 9.04
+    },
+    {
+     "text": "the",
+     "start": 9.04,
+     "end": 9.167
+    },
+    {
+     "text": "same",
+     "start": 9.167,
+     "end": 9.421
+    },
+    {
+     "text": "sea",
+     "start": 9.421,
+     "end": 9.722
+    },
+    {
+     "text": "lane.",
+     "start": 9.722,
+     "end": 9.913
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "file": "assets/audio/vo-09.wav",
+   "dur": 5.835,
+   "source": [
+    73.25,
+    81.17
+   ],
+   "removed_silence_s": 0.58,
+   "text": "For Egypt, every ship means profit, and November brought the most ships since the crisis began. The comeback has started.",
+   "words": [
+    {
+     "text": "For",
+     "start": 0.04,
+     "end": 0.262
+    },
+    {
+     "text": "Egypt,",
+     "start": 0.262,
+     "end": 0.563
+    },
+    {
+     "text": "every",
+     "start": 0.77,
+     "end": 0.992
+    },
+    {
+     "text": "ship",
+     "start": 0.992,
+     "end": 1.246
+    },
+    {
+     "text": "means",
+     "start": 1.246,
+     "end": 1.5
+    },
+    {
+     "text": "profit,",
+     "start": 1.5,
+     "end": 1.881
+    },
+    {
+     "text": "and",
+     "start": 1.913,
+     "end": 2.071
+    },
+    {
+     "text": "November",
+     "start": 2.071,
+     "end": 2.437
+    },
+    {
+     "text": "brought",
+     "start": 2.437,
+     "end": 2.627
+    },
+    {
+     "text": "the",
+     "start": 2.627,
+     "end": 2.817
+    },
+    {
+     "text": "most",
+     "start": 2.817,
+     "end": 3.024
+    },
+    {
+     "text": "ships",
+     "start": 3.024,
+     "end": 3.278
+    },
+    {
+     "text": "since",
+     "start": 3.278,
+     "end": 3.5
+    },
+    {
+     "text": "the",
+     "start": 3.5,
+     "end": 3.675
+    },
+    {
+     "text": "crisis",
+     "start": 3.675,
+     "end": 3.865
+    },
+    {
+     "text": "began.",
+     "start": 3.865,
+     "end": 4.294
+    },
+    {
+     "text": "The",
+     "start": 4.294,
+     "end": 4.667
+    },
+    {
+     "text": "comeback",
+     "start": 4.667,
+     "end": 5.016
+    },
+    {
+     "text": "has",
+     "start": 5.016,
+     "end": 5.389
+    },
+    {
+     "text": "started.",
+     "start": 5.389,
+     "end": 5.706
+    }
+   ]
+  }
+ ]
+}

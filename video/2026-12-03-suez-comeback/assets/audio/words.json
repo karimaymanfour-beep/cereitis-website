@@ -1,0 +1,1121 @@
+{
+ "model": "medium.en",
+ "words": [
+  {
+   "text": " The",
+   "start": 0.0,
+   "end": 0.18,
+   "p": 0.643
+  },
+  {
+   "text": " ships",
+   "start": 0.18,
+   "end": 0.58,
+   "p": 0.985
+  },
+  {
+   "text": " are",
+   "start": 0.58,
+   "end": 0.76,
+   "p": 0.994
+  },
+  {
+   "text": " coming",
+   "start": 0.76,
+   "end": 1.0,
+   "p": 0.995
+  },
+  {
+   "text": " back",
+   "start": 1.0,
+   "end": 1.36,
+   "p": 0.997
+  },
+  {
+   "text": " to",
+   "start": 1.36,
+   "end": 1.62,
+   "p": 0.996
+  },
+  {
+   "text": " Suez.",
+   "start": 1.62,
+   "end": 1.98,
+   "p": 0.997
+  },
+  {
+   "text": " To",
+   "start": 2.72,
+   "end": 2.84,
+   "p": 0.964
+  },
+  {
+   "text": " understand",
+   "start": 2.84,
+   "end": 3.28,
+   "p": 0.998
+  },
+  {
+   "text": " why,",
+   "start": 3.28,
+   "end": 3.76,
+   "p": 0.993
+  },
+  {
+   "text": " follow",
+   "start": 4.16,
+   "end": 4.44,
+   "p": 0.997
+  },
+  {
+   "text": " the",
+   "start": 4.44,
+   "end": 4.7,
+   "p": 0.999
+  },
+  {
+   "text": " reasons",
+   "start": 4.7,
+   "end": 5.08,
+   "p": 0.995
+  },
+  {
+   "text": " around",
+   "start": 5.08,
+   "end": 5.46,
+   "p": 0.998
+  },
+  {
+   "text": " it.",
+   "start": 5.46,
+   "end": 5.78,
+   "p": 0.999
+  },
+  {
+   "text": " In",
+   "start": 6.32,
+   "end": 6.46,
+   "p": 0.951
+  },
+  {
+   "text": " late",
+   "start": 6.46,
+   "end": 6.7,
+   "p": 0.988
+  },
+  {
+   "text": " 2023,",
+   "start": 6.7,
+   "end": 7.64,
+   "p": 0.985
+  },
+  {
+   "text": " Yemen's",
+   "start": 8.1,
+   "end": 8.54,
+   "p": 0.989
+  },
+  {
+   "text": " Houthis",
+   "start": 8.54,
+   "end": 8.88,
+   "p": 0.993
+  },
+  {
+   "text": " began",
+   "start": 8.88,
+   "end": 9.22,
+   "p": 0.994
+  },
+  {
+   "text": " attacking",
+   "start": 9.22,
+   "end": 9.78,
+   "p": 0.995
+  },
+  {
+   "text": " Red",
+   "start": 9.78,
+   "end": 10.1,
+   "p": 0.966
+  },
+  {
+   "text": " Sea",
+   "start": 10.1,
+   "end": 10.32,
+   "p": 0.996
+  },
+  {
+   "text": " shipping.",
+   "start": 10.32,
+   "end": 10.74,
+   "p": 0.969
+  },
+  {
+   "text": " Lines",
+   "start": 11.26,
+   "end": 11.66,
+   "p": 0.993
+  },
+  {
+   "text": " fled",
+   "start": 11.66,
+   "end": 12.14,
+   "p": 0.993
+  },
+  {
+   "text": " around",
+   "start": 12.14,
+   "end": 12.5,
+   "p": 0.995
+  },
+  {
+   "text": " Africa.",
+   "start": 12.5,
+   "end": 12.96,
+   "p": 0.995
+  },
+  {
+   "text": " In",
+   "start": 13.6,
+   "end": 13.72,
+   "p": 0.994
+  },
+  {
+   "text": " 2024,",
+   "start": 13.72,
+   "end": 14.46,
+   "p": 0.994
+  },
+  {
+   "text": " the",
+   "start": 15.02,
+   "end": 15.08,
+   "p": 0.991
+  },
+  {
+   "text": " canal's",
+   "start": 15.08,
+   "end": 15.58,
+   "p": 0.942
+  },
+  {
+   "text": " revenue",
+   "start": 15.58,
+   "end": 15.82,
+   "p": 0.994
+  },
+  {
+   "text": " fell",
+   "start": 15.82,
+   "end": 16.14,
+   "p": 0.998
+  },
+  {
+   "text": " from",
+   "start": 16.14,
+   "end": 16.4,
+   "p": 0.997
+  },
+  {
+   "text": " $10",
+   "start": 16.4,
+   "end": 16.78,
+   "p": 0.893
+  },
+  {
+   "text": " billion",
+   "start": 16.78,
+   "end": 17.08,
+   "p": 0.941
+  },
+  {
+   "text": " to",
+   "start": 17.08,
+   "end": 17.92,
+   "p": 0.896
+  },
+  {
+   "text": " $4.",
+   "start": 17.92,
+   "end": 18.38,
+   "p": 0.872
+  },
+  {
+   "text": " In",
+   "start": 18.82,
+   "end": 19.22,
+   "p": 0.98
+  },
+  {
+   "text": " October",
+   "start": 19.22,
+   "end": 19.62,
+   "p": 0.996
+  },
+  {
+   "text": " 2025,",
+   "start": 19.62,
+   "end": 20.44,
+   "p": 0.951
+  },
+  {
+   "text": " the",
+   "start": 21.0,
+   "end": 21.12,
+   "p": 0.987
+  },
+  {
+   "text": " Houthis",
+   "start": 21.12,
+   "end": 21.48,
+   "p": 0.995
+  },
+  {
+   "text": " paused",
+   "start": 21.48,
+   "end": 21.94,
+   "p": 0.991
+  },
+  {
+   "text": " attacks",
+   "start": 21.94,
+   "end": 22.4,
+   "p": 0.987
+  },
+  {
+   "text": " on",
+   "start": 22.4,
+   "end": 22.66,
+   "p": 0.999
+  },
+  {
+   "text": " merchant",
+   "start": 22.66,
+   "end": 22.9,
+   "p": 0.987
+  },
+  {
+   "text": " ships.",
+   "start": 22.9,
+   "end": 23.42,
+   "p": 0.998
+  },
+  {
+   "text": " Then,",
+   "start": 23.42,
+   "end": 24.2,
+   "p": 0.897
+  },
+  {
+   "text": " in",
+   "start": 24.4,
+   "end": 24.54,
+   "p": 0.99
+  },
+  {
+   "text": " 2026,",
+   "start": 24.54,
+   "end": 25.4,
+   "p": 0.991
+  },
+  {
+   "text": " the",
+   "start": 25.82,
+   "end": 25.92,
+   "p": 0.988
+  },
+  {
+   "text": " Iran",
+   "start": 25.92,
+   "end": 26.28,
+   "p": 0.994
+  },
+  {
+   "text": " war",
+   "start": 26.28,
+   "end": 26.56,
+   "p": 0.692
+  },
+  {
+   "text": " disrupted",
+   "start": 26.56,
+   "end": 27.2,
+   "p": 0.996
+  },
+  {
+   "text": " Hormuz,",
+   "start": 27.2,
+   "end": 27.84,
+   "p": 0.988
+  },
+  {
+   "text": " Saudi",
+   "start": 28.28,
+   "end": 28.66,
+   "p": 0.977
+  },
+  {
+   "text": " oil",
+   "start": 28.66,
+   "end": 29.0,
+   "p": 0.966
+  },
+  {
+   "text": " moved",
+   "start": 29.0,
+   "end": 29.34,
+   "p": 0.996
+  },
+  {
+   "text": " to",
+   "start": 29.34,
+   "end": 29.5,
+   "p": 0.996
+  },
+  {
+   "text": " the",
+   "start": 29.5,
+   "end": 29.66,
+   "p": 0.996
+  },
+  {
+   "text": " Red",
+   "start": 29.66,
+   "end": 29.82,
+   "p": 0.985
+  },
+  {
+   "text": " Sea,",
+   "start": 29.82,
+   "end": 30.2,
+   "p": 0.984
+  },
+  {
+   "text": " and",
+   "start": 30.44,
+   "end": 30.72,
+   "p": 0.996
+  },
+  {
+   "text": " tankers",
+   "start": 30.72,
+   "end": 31.16,
+   "p": 0.991
+  },
+  {
+   "text": " headed",
+   "start": 31.16,
+   "end": 31.4,
+   "p": 0.998
+  },
+  {
+   "text": " north,",
+   "start": 31.4,
+   "end": 31.82,
+   "p": 0.903
+  },
+  {
+   "text": " through",
+   "start": 32.04,
+   "end": 32.34,
+   "p": 0.993
+  },
+  {
+   "text": " Suez.",
+   "start": 32.34,
+   "end": 32.82,
+   "p": 0.998
+  },
+  {
+   "text": " In",
+   "start": 33.44,
+   "end": 33.62,
+   "p": 0.993
+  },
+  {
+   "text": " July,",
+   "start": 33.62,
+   "end": 33.98,
+   "p": 0.996
+  },
+  {
+   "text": " the",
+   "start": 34.42,
+   "end": 34.52,
+   "p": 0.988
+  },
+  {
+   "text": " Houthis",
+   "start": 34.52,
+   "end": 34.84,
+   "p": 0.992
+  },
+  {
+   "text": " declared",
+   "start": 34.84,
+   "end": 35.2,
+   "p": 0.997
+  },
+  {
+   "text": " a",
+   "start": 35.2,
+   "end": 35.4,
+   "p": 0.997
+  },
+  {
+   "text": " blockade",
+   "start": 35.4,
+   "end": 35.78,
+   "p": 0.993
+  },
+  {
+   "text": " on",
+   "start": 35.78,
+   "end": 36.18,
+   "p": 0.995
+  },
+  {
+   "text": " Saudi",
+   "start": 36.18,
+   "end": 36.52,
+   "p": 0.987
+  },
+  {
+   "text": " ports,",
+   "start": 36.52,
+   "end": 36.98,
+   "p": 0.96
+  },
+  {
+   "text": " yet",
+   "start": 36.98,
+   "end": 37.68,
+   "p": 0.987
+  },
+  {
+   "text": " the",
+   "start": 37.68,
+   "end": 37.9,
+   "p": 0.989
+  },
+  {
+   "text": " big",
+   "start": 37.9,
+   "end": 38.08,
+   "p": 0.973
+  },
+  {
+   "text": " container",
+   "start": 38.08,
+   "end": 38.54,
+   "p": 0.978
+  },
+  {
+   "text": " lines",
+   "start": 38.54,
+   "end": 38.92,
+   "p": 0.995
+  },
+  {
+   "text": " kept",
+   "start": 38.92,
+   "end": 39.24,
+   "p": 0.997
+  },
+  {
+   "text": " coming",
+   "start": 39.24,
+   "end": 39.6,
+   "p": 0.997
+  },
+  {
+   "text": " back.",
+   "start": 39.6,
+   "end": 40.06,
+   "p": 1.0
+  },
+  {
+   "text": " Evergreen",
+   "start": 40.66,
+   "end": 41.08,
+   "p": 0.994
+  },
+  {
+   "text": " and",
+   "start": 41.08,
+   "end": 41.34,
+   "p": 0.897
+  },
+  {
+   "text": " One",
+   "start": 41.34,
+   "end": 41.56,
+   "p": 0.844
+  },
+  {
+   "text": " returned",
+   "start": 41.56,
+   "end": 41.96,
+   "p": 0.982
+  },
+  {
+   "text": " in",
+   "start": 41.96,
+   "end": 42.18,
+   "p": 0.999
+  },
+  {
+   "text": " November,",
+   "start": 42.18,
+   "end": 42.62,
+   "p": 0.998
+  },
+  {
+   "text": " joining",
+   "start": 42.98,
+   "end": 43.26,
+   "p": 0.996
+  },
+  {
+   "text": " Maersk,",
+   "start": 43.26,
+   "end": 43.76,
+   "p": 0.98
+  },
+  {
+   "text": " MSC,",
+   "start": 44.08,
+   "end": 44.5,
+   "p": 0.99
+  },
+  {
+   "text": " and",
+   "start": 44.8,
+   "end": 44.88,
+   "p": 0.995
+  },
+  {
+   "text": " CMACGM.",
+   "start": 44.88,
+   "end": 46.1,
+   "p": 0.866
+  },
+  {
+   "text": " Over",
+   "start": 46.68,
+   "end": 46.92,
+   "p": 0.994
+  },
+  {
+   "text": " a",
+   "start": 46.92,
+   "end": 47.16,
+   "p": 0.581
+  },
+  {
+   "text": " hundred",
+   "start": 47.16,
+   "end": 47.48,
+   "p": 0.907
+  },
+  {
+   "text": " mega",
+   "start": 47.48,
+   "end": 47.84,
+   "p": 0.946
+  },
+  {
+   "text": " container",
+   "start": 47.84,
+   "end": 48.22,
+   "p": 0.571
+  },
+  {
+   "text": " ships",
+   "start": 48.22,
+   "end": 48.58,
+   "p": 0.994
+  },
+  {
+   "text": " have",
+   "start": 48.58,
+   "end": 48.76,
+   "p": 0.995
+  },
+  {
+   "text": " crossed",
+   "start": 48.76,
+   "end": 49.12,
+   "p": 0.993
+  },
+  {
+   "text": " since",
+   "start": 49.12,
+   "end": 49.4,
+   "p": 0.995
+  },
+  {
+   "text": " September.",
+   "start": 49.4,
+   "end": 49.88,
+   "p": 0.997
+  },
+  {
+   "text": " November,",
+   "start": 49.88,
+   "end": 50.92,
+   "p": 0.493
+  },
+  {
+   "text": " $780",
+   "start": 52.16,
+   "end": 52.26,
+   "p": 0.758
+  },
+  {
+   "text": " million,",
+   "start": 52.26,
+   "end": 52.96,
+   "p": 0.924
+  },
+  {
+   "text": " more",
+   "start": 53.64,
+   "end": 53.84,
+   "p": 0.992
+  },
+  {
+   "text": " than",
+   "start": 53.84,
+   "end": 54.06,
+   "p": 0.998
+  },
+  {
+   "text": " double",
+   "start": 54.06,
+   "end": 54.42,
+   "p": 0.997
+  },
+  {
+   "text": " last",
+   "start": 54.42,
+   "end": 54.78,
+   "p": 0.994
+  },
+  {
+   "text": " year,",
+   "start": 54.78,
+   "end": 55.22,
+   "p": 0.999
+  },
+  {
+   "text": " but",
+   "start": 55.36,
+   "end": 55.68,
+   "p": 0.987
+  },
+  {
+   "text": " tonnage",
+   "start": 55.68,
+   "end": 56.12,
+   "p": 0.996
+  },
+  {
+   "text": " is",
+   "start": 56.12,
+   "end": 56.34,
+   "p": 0.995
+  },
+  {
+   "text": " still",
+   "start": 56.34,
+   "end": 56.5,
+   "p": 0.992
+  },
+  {
+   "text": " nearly",
+   "start": 56.5,
+   "end": 56.82,
+   "p": 0.989
+  },
+  {
+   "text": " 30",
+   "start": 56.82,
+   "end": 57.3,
+   "p": 0.98
+  },
+  {
+   "text": "%",
+   "start": 57.3,
+   "end": 57.64,
+   "p": 0.793
+  },
+  {
+   "text": " below",
+   "start": 57.64,
+   "end": 58.08,
+   "p": 0.996
+  },
+  {
+   "text": " pre",
+   "start": 58.08,
+   "end": 58.52,
+   "p": 0.928
+  },
+  {
+   "text": "-crisis",
+   "start": 58.52,
+   "end": 58.74,
+   "p": 0.988
+  },
+  {
+   "text": " levels.",
+   "start": 58.74,
+   "end": 59.28,
+   "p": 0.997
+  },
+  {
+   "text": " Why",
+   "start": 59.8,
+   "end": 59.96,
+   "p": 0.991
+  },
+  {
+   "text": " come",
+   "start": 59.96,
+   "end": 60.18,
+   "p": 0.964
+  },
+  {
+   "text": " back?",
+   "start": 60.18,
+   "end": 60.5,
+   "p": 0.999
+  },
+  {
+   "text": " The",
+   "start": 60.9,
+   "end": 61.12,
+   "p": 0.992
+  },
+  {
+   "text": " short",
+   "start": 61.12,
+   "end": 61.4,
+   "p": 0.973
+  },
+  {
+   "text": " route",
+   "start": 61.4,
+   "end": 61.66,
+   "p": 0.94
+  },
+  {
+   "text": " cuts",
+   "start": 61.66,
+   "end": 61.96,
+   "p": 0.998
+  },
+  {
+   "text": " Asia",
+   "start": 61.96,
+   "end": 62.4,
+   "p": 0.976
+  },
+  {
+   "text": "-Europe",
+   "start": 62.4,
+   "end": 62.68,
+   "p": 0.889
+  },
+  {
+   "text": " voyage",
+   "start": 62.68,
+   "end": 63.08,
+   "p": 0.998
+  },
+  {
+   "text": " times",
+   "start": 63.08,
+   "end": 63.52,
+   "p": 0.994
+  },
+  {
+   "text": " and",
+   "start": 63.52,
+   "end": 63.76,
+   "p": 0.988
+  },
+  {
+   "text": " fuel",
+   "start": 63.76,
+   "end": 63.98,
+   "p": 0.999
+  },
+  {
+   "text": " costs.",
+   "start": 63.98,
+   "end": 64.52,
+   "p": 0.997
+  },
+  {
+   "text": " Analysts",
+   "start": 64.96,
+   "end": 65.36,
+   "p": 0.988
+  },
+  {
+   "text": " say",
+   "start": 65.36,
+   "end": 65.54,
+   "p": 0.998
+  },
+  {
+   "text": " all",
+   "start": 65.54,
+   "end": 65.84,
+   "p": 0.983
+  },
+  {
+   "text": " that",
+   "start": 65.84,
+   "end": 66.04,
+   "p": 0.983
+  },
+  {
+   "text": " returning",
+   "start": 66.04,
+   "end": 66.4,
+   "p": 0.995
+  },
+  {
+   "text": " capacity",
+   "start": 66.4,
+   "end": 67.02,
+   "p": 0.999
+  },
+  {
+   "text": " could",
+   "start": 67.02,
+   "end": 67.28,
+   "p": 0.997
+  },
+  {
+   "text": " push",
+   "start": 67.28,
+   "end": 67.58,
+   "p": 0.999
+  },
+  {
+   "text": " freight",
+   "start": 67.58,
+   "end": 67.9,
+   "p": 0.999
+  },
+  {
+   "text": " rates",
+   "start": 67.9,
+   "end": 68.22,
+   "p": 0.996
+  },
+  {
+   "text": " down.",
+   "start": 68.22,
+   "end": 68.6,
+   "p": 0.999
+  },
+  {
+   "text": " The",
+   "start": 69.04,
+   "end": 69.18,
+   "p": 0.995
+  },
+  {
+   "text": " risk?",
+   "start": 69.18,
+   "end": 69.54,
+   "p": 0.956
+  },
+  {
+   "text": " The",
+   "start": 69.92,
+   "end": 70.2,
+   "p": 0.996
+  },
+  {
+   "text": " Houthi",
+   "start": 70.2,
+   "end": 70.62,
+   "p": 0.997
+  },
+  {
+   "text": "-Saudi",
+   "start": 70.62,
+   "end": 70.8,
+   "p": 0.971
+  },
+  {
+   "text": " conflict",
+   "start": 70.8,
+   "end": 71.34,
+   "p": 0.987
+  },
+  {
+   "text": " sits",
+   "start": 71.34,
+   "end": 71.68,
+   "p": 0.998
+  },
+  {
+   "text": " on",
+   "start": 71.68,
+   "end": 71.86,
+   "p": 0.997
+  },
+  {
+   "text": " the",
+   "start": 71.86,
+   "end": 72.02,
+   "p": 0.996
+  },
+  {
+   "text": " same",
+   "start": 72.02,
+   "end": 72.34,
+   "p": 0.999
+  },
+  {
+   "text": " sea",
+   "start": 72.34,
+   "end": 72.72,
+   "p": 0.981
+  },
+  {
+   "text": " lane.",
+   "start": 72.72,
+   "end": 72.96,
+   "p": 0.929
+  },
+  {
+   "text": " For",
+   "start": 73.3,
+   "end": 73.58,
+   "p": 0.997
+  },
+  {
+   "text": " Egypt,",
+   "start": 73.58,
+   "end": 73.96,
+   "p": 0.999
+  },
+  {
+   "text": " every",
+   "start": 74.28,
+   "end": 74.56,
+   "p": 0.96
+  },
+  {
+   "text": " ship",
+   "start": 74.56,
+   "end": 74.88,
+   "p": 0.968
+  },
+  {
+   "text": " means",
+   "start": 74.88,
+   "end": 75.2,
+   "p": 0.999
+  },
+  {
+   "text": " profit,",
+   "start": 75.2,
+   "end": 75.68,
+   "p": 0.993
+  },
+  {
+   "text": " and",
+   "start": 75.72,
+   "end": 76.26,
+   "p": 0.998
+  },
+  {
+   "text": " November",
+   "start": 76.26,
+   "end": 76.72,
+   "p": 0.998
+  },
+  {
+   "text": " brought",
+   "start": 76.72,
+   "end": 76.96,
+   "p": 0.987
+  },
+  {
+   "text": " the",
+   "start": 76.96,
+   "end": 77.2,
+   "p": 0.998
+  },
+  {
+   "text": " most",
+   "start": 77.2,
+   "end": 77.46,
+   "p": 0.999
+  },
+  {
+   "text": " ships",
+   "start": 77.46,
+   "end": 77.78,
+   "p": 0.995
+  },
+  {
+   "text": " since",
+   "start": 77.78,
+   "end": 78.06,
+   "p": 0.999
+  },
+  {
+   "text": " the",
+   "start": 78.06,
+   "end": 78.28,
+   "p": 0.994
+  },
+  {
+   "text": " crisis",
+   "start": 78.28,
+   "end": 78.52,
+   "p": 0.996
+  },
+  {
+   "text": " began.",
+   "start": 78.52,
+   "end": 79.06,
+   "p": 0.997
+  },
+  {
+   "text": " The",
+   "start": 79.06,
+   "end": 79.62,
+   "p": 0.805
+  },
+  {
+   "text": " comeback",
+   "start": 79.62,
+   "end": 80.06,
+   "p": 0.957
+  },
+  {
+   "text": " has",
+   "start": 80.06,
+   "end": 80.62,
+   "p": 0.993
+  },
+  {
+   "text": " started.",
+   "start": 80.62,
+   "end": 81.02,
+   "p": 0.999
+  }
+ ]
+}
