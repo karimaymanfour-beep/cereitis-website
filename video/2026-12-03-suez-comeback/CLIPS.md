@@ -1,6 +1,6 @@
 # Clip list: "The ships are coming back to Suez"
 
-Test cut 3, 71.2 s, 1080 × 1920, 30 fps, on the Andrew voice take. One animated map carries
+Test cut 3, 71.6 s, 1080 × 1920, 30 fps, on the Andrew voice take. One animated map carries
 the story from late 2023 to July 2026. The 2024 bars sit over it. The shipping lines' logos,
 counters, a gauge and a ship grid tell November. A drawn route map shows what could happen,
 and an Egypt map under the canal photo closes the story before the end card. The timeline
@@ -43,16 +43,16 @@ from the brief's own figures and places.
 
 | Beat | Time | What's on screen | Source on screen |
 | --- | --- | --- | --- |
-| Hook (and cover) | 0–3.1 s | **Photo 1** (a container ship in the canal, from the air) above the hook in Anton, with the canal on a faint chart below: "The ships are coming back to Suez." with "$780m in November" in gold above it; "Here's why." comes in on "why" | — |
-| Late 2023 | 3.1–9.2 s | The map on the Red Sea: ships sail north to Suez. Yemen lights up on "Yemen's"; on "attacking", Bab el-Mandeb turns red (dot, rings, a red glow). On "shipping" the camera pulls out: Africa lights up, the Suez route goes grey and dashed, and a gold line draws the long way round the Cape with ships on it. Bab el-Mandeb stays marked in red | AFP |
-| 2024 | 9.2–13.9 s | The map dims (still visible). Bars to scale: 2023 $10.25bn (cream) and 2024 $3.99bn (gold, shrinking from the 2023 height while its figure counts down). A row of ten ships: on "Ships: −50%" the right five go dark | Suez Canal Authority, via AP |
-| Oct 2025 | 13.9–18.3 s | Back on the Red Sea; Bab el-Mandeb's red cools to grey on "paused" and a few ships return to the Suez lane | FreightWaves |
-| 2026 | 18.3–26.2 s | The camera moves out to the Gulf. Iran lights up on "Iran"; Hormuz pulses red on "disrupted" and its lane goes from gold to grey. Saudi Arabia lights up; an arrow carries its oil from the Gulf coast to Yanbu, tagged "Saudi oil shifts to the Red Sea". On "tankers", three tankers sail north to Suez | TT News, Lloyd's List |
-| July 2026 | 26.2–32.5 s | Close on the Saudi coast: Yanbu, Jeddah and Jazan ringed and pulsing in red on "blockade", with a red-edged tag reading "Houthi blockade declared on Saudi ports" and, under it, "The threat targets ships calling at Saudi ports". On "Yet", container ships keep sailing | Reuters |
-| November | 32.5–48.5 s | **Photo 2** (Maersk containers) as the band. The lines' logos in cream: Evergreen (8 Nov) and ONE (15 Nov) large and dated; Maersk, MSC, CMA CGM, Hapag-Lloyd and COSCO below. Then, on a faint chart of the canal, "100+" with a grid of 100 ships, then counters $780m (+105%) and 1,550 ships (+33.6%). A gauge fills to 72% with a "Pre-crisis" tick and "~28% below" | Suez Canal Authority; Lloyd's List (grid and gauge) |
-| What could happen | 48.5–60.5 s | A drawn map from Asia to Europe: the route via Suez in gold, the Cape route in grey. On "Why come back?", two ships leave Asia together at the same speed; the Suez ship reaches Europe first. On "Analysts", a stream of ships takes the short route. The camera moves into the Red Sea: Saudi Arabia lights up, and on "conflict" a red zone covers the southern Red Sea; on "same" the sea lane turns red with ships still on it | — (attributed to analysts in the line itself) |
-| For Egypt | 60.5–68.0 s | **Photo 3** (a convoy in the canal, from the air) as the band; below it, Egypt lights up on a map and ships sail north through the canal; "The comeback has started." in Anton | — |
-| End card | 68.0–71.2 s | Seal, sign-off on a faint chart of the Red Sea, "Sources: Suez Canal Authority, Lloyd's List, Reuters, AP, FreightWaves", "Data as of 3 December 2026", "Photos: [credits] · Map: Natural Earth" | — |
+| Hook (and cover) | 0–3.6 s | **Photo 1** (a container ship in the canal, from the air) above the hook in Anton, with the canal on a faint chart below: "The ships are coming back to Suez." with "$780m in November" in gold above it; "Here's why." comes in on "Here's" and holds a beat before the map dissolves in | — |
+| Late 2023 | 3.6–9.6 s | The map on the Red Sea: ships sail north to Suez. Yemen lights up on "Yemen's"; on "attacking", Bab el-Mandeb turns red (dot, rings, a red glow). On "shipping" the camera pulls out: Africa lights up, the Suez route goes grey and dashed, and a gold line draws the long way round the Cape with ships on it. Bab el-Mandeb stays marked in red | AFP |
+| 2024 | 9.6–14.3 s | The map dims (still visible). Bars to scale: 2023 $10.25bn (cream) and 2024 $3.99bn (gold, shrinking from the 2023 height while its figure counts down). A row of ten ships: on "Ships: −50%" the right five go dark | Suez Canal Authority, via AP |
+| Oct 2025 | 14.3–18.7 s | Back on the Red Sea; Bab el-Mandeb's red cools to grey on "paused" and a few ships return to the Suez lane | FreightWaves |
+| 2026 | 18.7–26.6 s | The camera moves out to the Gulf. Iran lights up on "Iran"; Hormuz pulses red on "disrupted" and its lane goes from gold to grey. Saudi Arabia lights up; an arrow carries its oil from the Gulf coast to Yanbu, tagged "Saudi oil shifts to the Red Sea". On "tankers", three tankers sail north to Suez | TT News, Lloyd's List |
+| July 2026 | 26.6–32.9 s | Close on the Saudi coast: Yanbu, Jeddah and Jazan ringed and pulsing in red on "blockade", with a red-edged tag reading "Houthi blockade declared on Saudi ports" and, under it, "The threat targets ships calling at Saudi ports". On "Yet", container ships keep sailing | Reuters |
+| November | 32.9–48.9 s | **Photo 2** (Maersk containers) as the band. The lines' logos in cream: Evergreen (8 Nov) and ONE (15 Nov) large and dated; Maersk, MSC, CMA CGM, Hapag-Lloyd and COSCO below. Then, on a faint chart of the canal, "100+" with a grid of 100 ships, then counters $780m (+105%) and 1,550 ships (+33.6%). A gauge fills to 72% with a "Pre-crisis" tick and "~28% below" | Suez Canal Authority; Lloyd's List (grid and gauge) |
+| What could happen | 48.9–60.9 s | A drawn map from Asia to Europe: the route via Suez in gold, the Cape route in grey. On "Why come back?", two ships leave Asia together at the same speed; the Suez ship reaches Europe first. On "Analysts", a stream of ships takes the short route. The camera moves into the Red Sea: Saudi Arabia lights up, and on "conflict" a red zone covers the southern Red Sea; on "same" the sea lane turns red with ships still on it | — (attributed to analysts in the line itself) |
+| For Egypt | 60.9–68.4 s | **Photo 3** (a convoy in the canal, from the air) as the band; below it, Egypt lights up on a map and ships sail north through the canal; "The comeback has started." in Anton | — |
+| End card | 68.4–71.6 s | Seal, sign-off on a faint chart of the Red Sea, "Sources: Suez Canal Authority, Lloyd's List, Reuters, AP, FreightWaves", "Data as of 3 December 2026", "Photos: [credits] · Map: Natural Earth" | — |
 
 The on-screen lines are the brief's on-screen text, word for word, and serve as the burned-in
 captions, one line at a time, highlighted on the spoken word. Two of them sit on the map as
@@ -109,7 +109,7 @@ Canal Authority, Lloyd's List and the news agencies stay as text.
 ElevenLabs take (Andrew, "Professional, Clear and Steady", v4), edited by
 `tools/process-vo.py`. Pauses are shortened, with the script's [pause] beats kept at
 0.3–0.42 s, and the take is sped up **1.12×** with the pitch unchanged: about 175 words a
-minute, a steady read that gives the motion room. That puts the reel at 71.2 s, past the
+minute, a steady read that gives the motion room. That puts the reel at 71.6 s, past the
 brief's "roughly 62–65 seconds". If it has to be 65 s, the brief's fallback is to cut the
 October 2025 line (4.3 s; the timeline strip still shows it). Levelled to -14 LUFS in the
 stereo mix.

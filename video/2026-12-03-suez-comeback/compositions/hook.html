@@ -43,7 +43,7 @@
       <div id="hook-cs0" class="ship is-box"><svg viewBox="0 0 44 16" width="44" height="16"><path d="M1 3 H31 L43 8 L31 13 H1 Z" /></svg></div>
       <div id="hook-cs1" class="ship is-box"><svg viewBox="0 0 44 16" width="44" height="16"><path d="M1 3 H31 L43 8 L31 13 H1 Z" /></svg></div>
     </div>
-    <div id="hook-plate" class="plate" style="height:900px" data-layout-allow-overflow><img id="hook-photo" class="clip" data-start="0" data-duration="3.13" src="assets/footage/hook-canal.jpg" alt="A container ship sailing through the Suez Canal, from the air" data-color-grading='{"adjust":{"exposure":-0.06,"contrast":0.03,"temperature":-0.06,"saturation":-0.2}}' style="height:900px" data-layout-allow-overflow /></div>
+    <div id="hook-plate" class="plate" style="height:900px" data-layout-allow-overflow><img id="hook-photo" class="clip" data-start="0" data-duration="3.58" src="assets/footage/hook-canal.jpg" alt="A container ship sailing through the Suez Canal, from the air" data-color-grading='{"adjust":{"exposure":-0.06,"contrast":0.03,"temperature":-0.06,"saturation":-0.2}}' style="height:900px" data-layout-allow-overflow /></div>
     <div id="hook-bleed" class="plate-bleed" style="height:902px; background:linear-gradient(to bottom, rgba(19, 33, 58, 0.55) 0px, rgba(19, 33, 58, 0.2) 200px, rgba(19, 33, 58, 0.08) 396px, rgba(19, 33, 58, 0.35) 576px, rgba(19, 33, 58, 0.78) 747px, #13213a 900px)"></div>
     <div class="cx-block">
       <div id="hook-small">$780m in November</div>
@@ -54,14 +54,14 @@
   </div>
   <script>
     const tl = gsap.timeline();
-    tl.fromTo("#hook-photo", { scale: 1.0 }, { scale: 1.07, duration: 3.13, ease: "none" }, 0);
-    tl.fromTo("#hook-chart", { scale: 1 }, { scale: 1.05, duration: 3.13, ease: "none" }, 0);
-    tl.set("#hook-cs0", {"x":623.08,"y":1373.85,"rotation":-121.35}, 0);
-    tl.to("#hook-cs0", { keyframes: [{"x":616.02,"y":1362.27,"rotation":-121.37,"duration":0.52,"ease":"none"},{"x":608.96,"y":1350.69,"rotation":-121.4,"duration":0.52,"ease":"none"},{"x":602.04,"y":1339.03,"rotation":-119.4,"duration":0.52,"ease":"none"},{"x":595.49,"y":1327.15,"rotation":-118.32,"duration":0.52,"ease":"none"},{"x":589.36,"y":1315.05,"rotation":-115.96,"duration":0.52,"ease":"none"},{"x":583.73,"y":1302.72,"rotation":-113.33,"duration":0.52,"ease":"none"}] }, 0);
-    tl.set("#hook-cs1", {"x":510.8,"y":943.97,"rotation":-104.53}, 0);
-    tl.to("#hook-cs1", { keyframes: [{"x":507.17,"y":930.91,"rotation":-106.57,"duration":0.52,"ease":"none"},{"x":503.3,"y":917.91,"rotation":-106.58,"duration":0.52,"ease":"none"},{"x":499.43,"y":904.91,"rotation":-106.6,"duration":0.52,"ease":"none"},{"x":495.55,"y":891.91,"rotation":-106.62,"duration":0.52,"ease":"none"},{"x":491.7,"y":878.91,"rotation":-105.9,"duration":0.52,"ease":"none"},{"x":488.15,"y":865.82,"rotation":-104.33,"duration":0.52,"ease":"none"}] }, 0);
+    tl.fromTo("#hook-photo", { scale: 1.0 }, { scale: 1.07, duration: 3.58, ease: "none" }, 0);
+    tl.fromTo("#hook-chart", { scale: 1 }, { scale: 1.05, duration: 3.58, ease: "none" }, 0);
+    tl.set("#hook-cs0", {"x":624.6,"y":1376.35,"rotation":-121.34}, 0);
+    tl.to("#hook-cs0", { keyframes: [{"x":616.53,"y":1363.1,"rotation":-121.37,"duration":0.6,"ease":"none"},{"x":608.45,"y":1349.86,"rotation":-121.4,"duration":0.6,"ease":"none"},{"x":600.6,"y":1336.48,"rotation":-119.4,"duration":0.6,"ease":"none"},{"x":593.24,"y":1322.83,"rotation":-117.17,"duration":0.6,"ease":"none"},{"x":586.46,"y":1308.88,"rotation":-114.68,"duration":0.6,"ease":"none"},{"x":580.38,"y":1294.61,"rotation":-111.9,"duration":0.6,"ease":"none"}] }, 0);
+    tl.set("#hook-cs1", {"x":512.77,"y":952.53,"rotation":-101.75}, 0);
+    tl.to("#hook-cs1", { keyframes: [{"x":509.07,"y":937.46,"rotation":-105.62,"duration":0.6,"ease":"none"},{"x":504.7,"y":922.58,"rotation":-106.58,"duration":0.6,"ease":"none"},{"x":500.27,"y":907.71,"rotation":-106.6,"duration":0.6,"ease":"none"},{"x":495.83,"y":892.85,"rotation":-106.62,"duration":0.6,"ease":"none"},{"x":491.43,"y":877.97,"rotation":-105.9,"duration":0.6,"ease":"none"},{"x":487.44,"y":862.98,"rotation":-103.47,"duration":0.6,"ease":"none"}] }, 0);
     // Frame 0 already reads: the cover is the headline over the shot.
-    tl.fromTo("#hook-d", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 2.49);
+    tl.fromTo("#hook-d", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 2.18);
     const root = gsap.timeline({ paused: true });
     root.add(tl, 0);
     window.__timelines["hook"] = root;

@@ -92,7 +92,8 @@ const V = Object.fromEntries(Object.keys(LINE).map((k) => [k, k === "hook" ? 0.0
 const w = (beat, word, k = 1) => r2(V[beat] + at(LINE[beat], word, k));
 const T = { egyptLast: w("egypt", "comeback") - 0.25 };
 const SCENES = [
-  ...Object.keys(LINE).map((id) => ({ id, dur: r2(V[id] + vo(LINE[id]).dur + TAIL) })),
+  // the hook holds a beat after "Here's why." so it reads clean before the map dissolves in
+  ...Object.keys(LINE).map((id) => ({ id, dur: r2(V[id] + vo(LINE[id]).dur + TAIL + (id === "hook" ? 0.45 : 0)) })),
   { id: "endcard", dur: 3.2 },
 ];
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s]));
@@ -451,7 +452,7 @@ ${plate("hook", "hook-canal.jpg", "A container ship sailing through the Suez Can
     js: `${plateJs("hook", S.hook.dur, 1.07)}
     ${hookChart.js.join("\n    ")}
     // Frame 0 already reads: the cover is the headline over the shot.
-    ${blurIn("#hook-d", w("hook", "why") - 0.1)}`,
+    ${blurIn("#hook-d", w("hook", "Here's") - 0.1)}`,
   });
 }
 
