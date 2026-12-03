@@ -1,7 +1,12 @@
 // build-reel.mjs: writes every composition of "The ships are coming back to Suez".
 //
 // Every on-screen line is checked against the brief (BRIEF below) and every beat is timed to
-// the ElevenLabs voiceover (assets/audio/vo.json, from tools/process-vo.py).
+// the ElevenLabs voiceover (assets/audio/vo.json, from tools/process-vo.py). The three photos and
+// seven logos come from tools/prepare-photos.sh (git-ignored).
+//
+// Colour code: gold for what the story follows (routes, ships, key figures, places named in the
+// voice, which light up on the map as they are spoken); red only for conflict (attacks, the
+// Hormuz disruption, the blockade, the Houthi-Saudi conflict), on the map and in the text.
 //
 // Run from this reel's folder. The map needs d3-geo, topojson-client and world-atlas (Natural
 // Earth) in a scratch folder, never in the website:
@@ -61,7 +66,7 @@ const SRC = {
   jul: "Reuters",
   nov: "Suez Canal Authority",
 };
-const plain = (m) => m.replace(/\*\*|==/g, "");
+const plain = (m) => m.replace(/\*\*|==|!!|\^\^/g, "");
 function same(key, ...parts) {
   const got = parts.map(plain).join(" ").replace(/\s+/g, " ").trim();
   if (got !== BRIEF[key]) throw new Error(`Text drift in ${key}:\n  brief: ${BRIEF[key]}\n  reel:  ${got}`);
@@ -102,21 +107,26 @@ const mb = (beat) => r2(S[beat].start - MAP.start); // a beat's start, in map ti
 
 // ───────────────────────────── shared helpers ─────────────────────────────
 const GOLD = "#D9A955", CREAM = "#F4F1EA", NAVY = "#13213A", GREY = "#8A8F98";
+const RED = "#C04A3C"; // conflict only: a muted brick red that sits with the navy, gold and cream
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // Tinos and Anton have no →: draw it, in the text's own colour.
 const ARROW = `<svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg>`;
 const glyph = (s) => s.replace(/→/g, ARROW);
 // One copy of the words: a gold band sweeps in under them while their colour wipes from cream to
-// navy in step (background-clip: text). ==phrase== is highlighted, **words** are gold.
-const hl = (id, text) => `<span class="cx-w hlx" id="${id}"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>${esc(text)}</span></span>`;
+// navy in step (background-clip: text). ==phrase== is highlighted in gold, !!phrase!! in red (a
+// conflict; the words stay cream), **words** are gold and bold, ^^place^^ is gold (a country or
+// region named in the voice, lit on the map at the same moment).
+const hl = (id, text, red = false) => `<span class="cx-w hlx${red ? " is-red" : ""}" id="${id}"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>${esc(text)}</span></span>`;
 function words(markup, pfx = "w") {
   const out = [];
-  const re = /==(.+?)==|\*\*(.+?)\*\*|(\S+)/g;
+  const re = /==(.+?)==|!!(.+?)!!|\*\*(.+?)\*\*|\^\^(.+?)\^\^|(\S+)/g;
   let m, k = 0;
   while ((m = re.exec(markup))) {
     if (m[1]) out.push(hl(`${pfx}-hl${++k}`, m[1]));
-    else if (m[2]) out.push(...m[2].split(" ").map((x) => `<span class="cx-w cx-gold">${glyph(esc(x))}</span>`));
-    else out.push(`<span class="cx-w">${glyph(esc(m[3]))}</span>`);
+    else if (m[2]) out.push(hl(`${pfx}-hl${++k}`, m[2], true));
+    else if (m[3]) out.push(...m[3].split(" ").map((x) => `<span class="cx-w cx-gold">${glyph(esc(x))}</span>`));
+    else if (m[4]) out.push(...m[4].split(" ").map((x) => `<span class="cx-w cx-place">${glyph(esc(x))}</span>`));
+    else out.push(`<span class="cx-w">${glyph(esc(m[5]))}</span>`);
   }
   return out.join(" ");
 }
@@ -136,6 +146,9 @@ const BASE_CSS = `    .glyph { display: inline-block; fill: currentColor; vertic
     .hlx { position: relative; display: inline-block; white-space: nowrap; }
     .hlx-band { position: absolute; left: -0.12em; right: -0.12em; top: 6%; bottom: 2%; background: var(--color-gold, #d9a955); }
     .hlx-txt { position: relative; display: inline-block; padding: 0 0.12em; margin: 0 -0.12em; color: transparent; background-image: linear-gradient(to right, #13213a 50%, #f4f1ea 50%); background-size: 200% 100%; background-position: 100% 0%; -webkit-background-clip: text; background-clip: text; }
+    .hlx.is-red .hlx-band { background: ${RED}; }
+    .hlx.is-red .hlx-txt { background-image: linear-gradient(to right, #f4f1ea 50%, #f4f1ea 50%); }
+    .cx-place { color: var(--color-gold, #d9a955); }
     /* The text block: one line at a time, bottom-anchored above the timeline strip. */
     .tb { position: absolute; left: 72px; right: 72px; bottom: 480px; height: 300px; }
     .tb-line { position: absolute; left: 0; right: 0; bottom: 0; font-family: "Tinos", "Times New Roman", serif; font-size: 50px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
@@ -162,11 +175,17 @@ ${body}
 </template>
 `;
 }
-// A full-bleed shot with a slow push-in (placeholder until the licensed stock arrives).
-const shot = (id, file, alt, dur) => `    <div class="cx-push" id="${id}-push" data-layout-allow-overflow>
-      <img id="${id}-shot" class="clip" data-start="0" data-duration="${dur}" src="assets/footage/${file}" alt="${esc(alt)}" />
-    </div>`;
-const push = (id, dur, to = 1.05) => `tl.fromTo("#${id}-push", { scale: 1.0 }, { scale: ${to}, duration: ${dur}, ease: "none" }, 0);`;
+// Photos sit in a band at the top of their beat and bleed into the navy below. The grade is a
+// light HyperFrames media treatment (a touch cooler and calmer, so the canal's turquoise sits
+// with the palette); the fade is the brand's navy fade. Credits are on the end card.
+const GRADING = JSON.stringify({ adjust: { exposure: -0.06, contrast: 0.03, temperature: -0.06, saturation: -0.2 } });
+const bleed = (h) => `linear-gradient(to bottom, rgba(19, 33, 58, 0.55) 0px, rgba(19, 33, 58, 0.2) 200px, rgba(19, 33, 58, 0.08) ${Math.round(h * 0.44)}px, rgba(19, 33, 58, 0.35) ${Math.round(h * 0.64)}px, rgba(19, 33, 58, 0.78) ${Math.round(h * 0.83)}px, #13213a ${h}px)`;
+const plate = (id, file, alt, dur, h) => `    <div id="${id}-plate" class="plate" style="height:${h}px" data-layout-allow-overflow><img id="${id}-photo" class="clip" data-start="0" data-duration="${dur}" src="assets/footage/${file}" alt="${esc(alt)}" data-color-grading='${GRADING}' style="height:${h}px" data-layout-allow-overflow /></div>
+    <div id="${id}-bleed" class="plate-bleed" style="height:${h + 2}px; background:${bleed(h)}"></div>`;
+const plateJs = (id, dur, to = 1.06) => `tl.fromTo("#${id}-photo", { scale: 1.0 }, { scale: ${to}, duration: ${dur}, ease: "none" }, 0);`;
+const PLATE_CSS = `    .plate { position: absolute; left: 0; top: 0; width: 1080px; overflow: hidden; }
+    .plate img { position: absolute; left: 0; top: 0; width: 1080px; object-fit: cover; }
+    .plate-bleed { position: absolute; left: 0; top: 0; width: 1080px; }`;
 const files = {};
 
 // ───────────────────────────── the map: Natural Earth coastline, places and chokepoints only ─────────────────────────────
@@ -194,8 +213,36 @@ const clipProj = d3geo.geoMercator().scale(projection.scale()).translate(project
 const geoPath = d3geo.geoPath(clipProj).digits(1);
 const landD = geoPath(topojson.feature(landTopo, landTopo.objects.land));
 const countries = topojson.feature(countriesTopo, countriesTopo.objects.countries).features;
-const saudi = countries.find((c) => c.properties.name === "Saudi Arabia");
-if (!saudi) throw new Error("no Saudi Arabia in Natural Earth");
+const country = (name) => { const f = countries.find((c) => c.properties.name === name); if (!f) throw new Error(`no ${name} in Natural Earth`); return f; };
+const saudi = country("Saudi Arabia");
+// Africa as one shape (no inner borders): every country whose centre is in Africa's box, less the
+// Middle East and Europe's islands that fall inside it.
+const NOT_AFRICA = new Set(["Yemen", "Saudi Arabia", "Oman", "United Arab Emirates", "Qatar", "Bahrain", "Kuwait", "Iraq", "Iran", "Syria", "Lebanon", "Jordan", "Israel", "Palestine", "Cyprus", "N. Cyprus", "Malta", "Saint Helena"]);
+const africaGeoms = countriesTopo.objects.countries.geometries.filter((g) => {
+  const f = countries.find((c) => c.properties.name === g.properties.name);
+  const [lo, la] = d3geo.geoCentroid(f);
+  return lo > -26 && lo < 60 && la > -40 && la < 38 && !NOT_AFRICA.has(g.properties.name);
+});
+if (africaGeoms.length < 50) throw new Error(`Africa: only ${africaGeoms.length} countries`);
+const africa = topojson.merge(countriesTopo, africaGeoms);
+// Land, or a country, in the big projection's units, clipped to the views a scene uses (+ margin).
+function clipTo(vbs, margin = 60) {
+  const x0 = Math.min(...vbs.map((v) => v[0])) - margin, y0 = Math.min(...vbs.map((v) => v[1])) - margin;
+  const x1 = Math.max(...vbs.map((v) => v[0] + v[2])) + margin, y1 = Math.max(...vbs.map((v) => v[1] + v[3])) + margin;
+  return d3geo.geoPath(d3geo.geoMercator().scale(projection.scale()).translate(projection.translate()).clipExtent([[x0, y0], [x1, y1]])).digits(1);
+}
+const landTopoFeature = topojson.feature(landTopo, landTopo.objects.land);
+// A country that lights up when the voice names it: the palette's dark gold, with a gold outline,
+// faded in on the word (a see-through gold over the navy land would read grey). Its name turns
+// cream and bold on it.
+const DARK_GOLD = "#9A6E2E";
+const CTRY_CSS = `    .ctry { fill: ${DARK_GOLD}; fill-opacity: 0; stroke: ${GOLD}; stroke-opacity: 0; stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }`;
+const lightUp = (sel, t0, fill = 0.8, d = 0.45) => `tl.to("${sel}", { fillOpacity: ${fill}, strokeOpacity: 1, duration: ${d}, ease: "power2.out" }, ${r2(t0)});`;
+const lightOff = (sel, t0, d = 0.35) => `tl.to("${sel}", { fillOpacity: 0, strokeOpacity: 0, duration: ${d}, ease: "power2.in" }, ${r2(t0)});`;
+// a place name on open map: to gold; a country's name on its own lit shape: to cream, bold
+const goldLabel = (sel, t0) => `tl.fromTo("${sel} text", { fill: "rgba(244, 241, 234, 0.5)" }, { fill: "${GOLD}", duration: 0.4, ease: "power2.out", immediateRender: false }, ${r2(t0)});`;
+const litLabel = (sel, t0) => `tl.fromTo("${sel} text", { fill: "rgba(244, 241, 234, 0.5)" }, { fill: "${CREAM}", duration: 0.4, ease: "power2.out", immediateRender: false }, ${r2(t0)});
+    tl.set("${sel} text", { fontWeight: 700 }, ${r2(t0)});`;
 
 // Sea routes as lon/lat waypoints (kept in open water at these scales).
 const GULF_OF_ADEN = [[60, 14], [54, 13.6], [51, 13.2], [48, 12.6], [45.5, 12.0], [44.0, 12.25], [43.35, 12.6]];
@@ -278,7 +325,10 @@ const MAP_CSS = `    .map-land { fill: #213354; }
     .ship.is-box path { fill: ${GOLD}; stroke: #13213a; stroke-width: 2; }
     .ship.is-tanker path { fill: ${CREAM}; stroke: #13213a; stroke-width: 2; }
     .ring { fill: none; stroke: ${GOLD}; stroke-width: 3; }
-    .ring-port { fill: none; stroke: ${CREAM}; stroke-width: 3; }
+    .ring-red { fill: none; stroke: ${RED}; stroke-width: 4; }
+    .dot-red { fill: ${RED}; stroke: #13213a; stroke-width: 3; }
+    .ring-redfill { fill: rgba(192, 74, 60, 0.3); stroke: ${RED}; stroke-width: 4; }
+    .ring-port { fill: rgba(192, 74, 60, 0.22); stroke: ${RED}; stroke-width: 4; }
     .ring-grey { fill: rgba(138, 143, 152, 0.28); stroke: ${GREY}; stroke-width: 3; }
     .map-label.is-country { font-weight: 400; letter-spacing: 0.24em; fill: rgba(244, 241, 234, 0.5); stroke-width: 0; }
     .map-label.is-sea { font-weight: 400; font-style: italic; letter-spacing: 0.06em; fill: rgba(201, 204, 210, 0.85); stroke-width: 0; }
@@ -291,19 +341,19 @@ const MAP_CSS = `    .map-land { fill: #213354; }
   same("hookSmall", BRIEF.hookSmall);
   files.hook = scene({
     id: "hook",
-    style: `    #hook-small { display: inline-block; margin-bottom: 26px; padding: 10px 18px 8px; border: 2px solid var(--color-gold, #d9a955); font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 34px; letter-spacing: 0.08em; color: var(--color-gold, #d9a955); }
+    style: `${PLATE_CSS}
+    #hook-small { display: inline-block; margin-bottom: 26px; padding: 10px 18px 8px; border: 2px solid var(--color-gold, #d9a955); font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 34px; letter-spacing: 0.08em; color: var(--color-gold, #d9a955); }
     #hook-a { display: block; font-size: 72px; line-height: 1.0; }
     #hook-b { display: block; font-size: 158px; line-height: 0.95; color: var(--color-gold, #d9a955); }
     #hook-c { display: block; font-size: 158px; line-height: 0.95; }
     #hook-d { margin-top: 22px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 52px; color: var(--color-cream, #f4f1ea); }`,
-    body: `${shot("hook", "hook-canal-aerial.jpg", "A container ship entering the Suez Canal, from the air (placeholder)", S.hook.dur)}
-    <div class="cx-fade-bottom is-tall"></div>
+    body: `${plate("hook", "hook-canal.jpg", "A container ship sailing through the Suez Canal, from the air", S.hook.dur, 900)}
     <div class="cx-block">
       <div id="hook-small">${esc(BRIEF.hookSmall)}</div>
       <h1 class="cx-anton"><span id="hook-a">The ships are</span><span id="hook-b">coming back</span><span id="hook-c">to Suez.</span></h1>
       <p id="hook-d">Here's why.</p>
     </div>`,
-    js: `${push("hook", S.hook.dur, 1.06)}
+    js: `${plateJs("hook", S.hook.dur, 1.07)}
     // Frame 0 already reads: the cover is the headline over the shot.
     ${blurIn("#hook-d", w("hook", "why") - 0.1)}`,
   });
@@ -321,9 +371,10 @@ const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
 {
   const A = VIEW.A, B = VIEW.B, C = VIEW.C, D = VIEW.D;
   const SPEED = 62; // px a second
-  // A1 · Late 2023: ships head north to Suez; Bab el-Mandeb rings on "attacking".
+  // A1 · Late 2023: ships head north to Suez; Yemen lights up on "Yemen's"; Bab el-Mandeb turns
+  // red on "attacking".
   const a1 = route(A, [...GULF_OF_ADEN.slice(2), ...RED_SEA_N]);
-  const tAtt = mt("late", "Houthis"), tA1out = CAM[0][2] - 0.05;
+  const tAtt = mt("late", "attacking"), tA1out = CAM[0][2] - 0.05, tYemen = mt("late", "Yemen's");
   const a1Ships = [0.12, 0.42, 0.7].map((f, i) => ({ id: `a1-s${i}`, s0: f * a1.len }));
   // B · the long way round: the Suez route goes grey, ships take the Cape.
   const bAfrica = route(B, AFRICA, 2), bSuez = route(B, SUEZ_ROUTE, 2);
@@ -355,14 +406,18 @@ const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
   // A1
   js.push(fadeIn("#ov-a1", 0.0, 0.25), fadeOut("#ov-a1", tA1out - 0.2, 0.2));
   for (const sh of a1Ships) js.push(sail(`#${sh.id}`, a1, sh.s0, sh.s0 + SPEED * tA1out, 0, tA1out));
-  js.push(`tl.fromTo(["#a1-ring0", "#a1-ring1"], { attr: { r: 10 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: 1.1, ease: "power2.out", stagger: 0.35, immediateRender: false }, ${r2(tAtt - 0.1)});`);
-  js.push(fadeIn(["#a1-bab", "#a1-bablab"], tAtt - 0.1, 0.25));
+  js.push(`tl.fromTo(["#a1-ring0", "#a1-ring1", "#a1-ring2"], { attr: { r: 10 }, opacity: 1 }, { attr: { r: 90 }, opacity: 0, duration: 1.2, ease: "power2.out", stagger: 0.3, immediateRender: false }, ${r2(tAtt - 0.1)});`);
+  js.push(fadeIn("#a1-bablab", tYemen - 0.3, 0.3), fadeIn("#a1-bab", tAtt - 0.1, 0.25), fadeIn("#a1-glow", tAtt - 0.05, 0.5));
+  // the map's colour code: countries the voice names light up in gold
+  js.push(`tl.set(".ctry", { fillOpacity: 0, strokeOpacity: 0 }, 0);`);
+  js.push(lightUp("#ct-yemen", tYemen - 0.05), litLabel("#a1-yemenlab", tYemen - 0.05), lightOff("#ct-yemen", tA1out));
   js.push(`tl.to("#a1-route", { stroke: "${GREY}", duration: 0.3 }, ${r2(tAtt + 0.3)});`);
   // B
   js.push(fadeIn("#ov-b", tB - 0.05, 0.25), fadeOut("#ov-b", tBout - 0.2, 0.2));
   js.push(`tl.fromTo("#b-africa", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.3, ease: "power1.inOut" }, ${r2(tB)});`);
   for (const sh of bShips) js.push(sail(`#${sh.id}`, bAfrica, sh.s0, sh.s0 + SPEED * 1.25 * (tBout - tB), tB, tBout));
   js.push(`tl.fromTo(".b-ship", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.12 }, ${r2(tB + 0.2)});`);
+  js.push(lightUp("#ct-africa", mt("late", "Africa") - 0.1, 0.68), litLabel("#b-africalab", mt("late", "Africa") - 0.1), lightOff("#ct-africa", mb("y2024") + BARS_IN - 0.15));
   // the 2024 bars sit over the map: it dims under them
   js.push(`tl.fromTo("#map-dim", { opacity: 0 }, { opacity: 0.8, duration: 0.35, ease: "power2.out" }, ${r2(mb("y2024") + BARS_IN - 0.1)});`);
   js.push(fadeOut("#b-labels", mb("y2024") + BARS_IN - 0.15, 0.25));
@@ -372,13 +427,21 @@ const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
   js.push(sail("#a2-s0", a2, 0.02 * a2.len, 0.02 * a2.len + SPEED * (tA2out - tA2 + 0.3), tA2 - 0.3, tA2out));
   js.push(sail("#a2-s1", a2, 0.0, SPEED * (tA2out - tA2 - 0.6), tA2 + 0.3, tA2out));
   js.push(fadeIn("#a2-s1", tA2 + 0.3, 0.3));
+  // the pause: Bab el-Mandeb's red cools to grey on "paused"
+  { const tP = mt("oct", "paused");
+    js.push(`tl.to("#a2-ring", { stroke: "${GREY}", duration: 0.6, ease: "power2.inOut" }, ${r2(tP)});`, fadeOut("#a2-glow", tP, 0.6)); }
   // C
   js.push(fadeIn("#ov-c", tC - 0.05, 0.25), fadeOut("#ov-c", tCout - 0.2, 0.2));
   js.push(sail("#c-t0", cLane, 0.1 * cLane.len, 0.1 * cLane.len + SPEED * (tHormuz - tC + 0.2), tC - 0.2, tHormuz));
   js.push(sail("#c-t1", cLane, 0.45 * cLane.len, 0.45 * cLane.len + SPEED * (tHormuz - tC + 0.2), tC - 0.2, tHormuz));
   js.push(`tl.to("#c-lane", { stroke: "${GREY}", duration: 0.35 }, ${r2(tHormuz)});`);
   js.push(`tl.to(["#c-t0", "#c-t1"], { opacity: 0.35, duration: 0.35 }, ${r2(tHormuz)});`);
-  js.push(fadeIn(["#c-hormuz", "#c-hormuzlab"], tHormuz, 0.3));
+  // Iran lights up on "Iran"; Hormuz turns red on "disrupted"; Saudi Arabia lights up on "Saudi"
+  { const tIran = mt("y2026", "Iran"), tDis = mt("y2026", "disrupted");
+    js.push(lightUp("#ct-iran", tIran - 0.05), litLabel("#c-iranlab", tIran - 0.05), `tl.to("#ct-iran", { fillOpacity: 0, strokeOpacity: 0.7, duration: 0.5 }, ${r2(tSaudi)});`, lightOff("#ct-iran", tCout));
+    js.push(`tl.fromTo(["#c-hpulse0", "#c-hpulse1", "#c-hpulse2"], { attr: { r: 12 }, opacity: 1 }, { attr: { r: 100 }, opacity: 0, duration: 1.2, ease: "power2.out", stagger: 0.3, immediateRender: false }, ${r2(tDis - 0.05)});`);
+    js.push(fadeIn(["#c-hormuz", "#c-hormuzlab"], tDis, 0.3));
+    js.push(lightUp("#ct-saudi", tSaudi - 0.1), litLabel("#c-saudilab", tSaudi - 0.1)); }
   js.push(`tl.fromTo("#c-pipe", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, ${r2(tSaudi)});`);
   js.push(fadeIn("#c-head", tSaudi + 0.8, 0.15), fadeIn(["#c-yanbu", "#c-yanbulab"], tSaudi + 0.7, 0.25));
   js.push(fadeIn("#c-oil", tSaudi, 0.2), wordsIn("#c-oil", tSaudi + 0.05), sweep("coil-hl1", mt("y2026", "Red") - 0.05));
@@ -387,9 +450,12 @@ const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
     js.push(fadeIn(`#c-n${i}`, t0, 0.25), sail(`#c-n${i}`, cNorth, 0, SPEED * 1.1 * (tCout - t0), t0, tCout));
   }
   js.push(fadeIn("#c-suezlab", tTankers, 0.3));
-  // D
+  // D: the blockade's ports in red; Saudi Arabia, lit since 2026, pulses on "Saudi"
   js.push(fadeIn("#ov-d", tD - 0.05, 0.25));
   ports.forEach(([k], i) => js.push(`tl.fromTo("#d-ring-${k}", { opacity: 0, attr: { r: 40 } }, { opacity: 1, attr: { r: 20 }, duration: 0.35, ease: "power2.out" }, ${r2(tD + 0.1 + i * 0.15)});`, fadeIn(`#d-lab-${k}`, tD + 0.2 + i * 0.15, 0.25)));
+  { const tBlk = mt("jul", "blockade"), tSa = mt("jul", "Saudi");
+    ports.forEach(([k], i) => js.push(`tl.fromTo(["#d-pulse-${k}-0", "#d-pulse-${k}-1"], { attr: { r: 18 }, opacity: 1 }, { attr: { r: 80 }, opacity: 0, duration: 1.1, ease: "power2.out", stagger: 0.35, immediateRender: false }, ${r2(tBlk - 0.05 + i * 0.12)});`));
+    js.push(litLabel("#d-saudilab", tD), `tl.to("#ct-saudi", { fillOpacity: 1, duration: 0.3, ease: "power2.out" }, ${r2(tSa - 0.05)});`, `tl.to("#ct-saudi", { fillOpacity: 0.8, duration: 0.6, ease: "power2.inOut" }, ${r2(tSa + 0.4)});`); }
   js.push(fadeIn("#d-tag", mt("jul", "blockade") - 0.1, 0.3), fadeIn("#d-tag2", mt("jul", "blockade") + 0.5, 0.3));
   for (let i = 0; i < 3; i++) {
     const t0 = tYet - 0.3 + i * 0.4, s0 = (0.04 + 0.2 * i) * dNorth.len;
@@ -403,29 +469,37 @@ const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
   files.map = scene({
     id: "map",
     style: `${MAP_CSS}
+${CTRY_CSS}
     #map-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
     #map-dim { position: absolute; inset: 0; background: #13213a; opacity: 0; }
     #map-fade { position: absolute; left: 0; right: 0; top: 1190px; height: 730px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0px, rgba(19, 33, 58, 0.55) 60px, rgba(19, 33, 58, 0.9) 110px, #13213a 140px); }
-    #d-tag { position: absolute; left: ${r2(tagX)}px; top: ${r2(tagY)}px; width: 300px; padding: 12px 16px 14px; border: 2px solid ${CREAM}; background: rgba(19, 33, 58, 0.88); font-family: "Tinos", "Times New Roman", serif; font-size: 30px; line-height: 1.18; color: ${CREAM}; }
+    #d-tag { position: absolute; left: ${r2(tagX)}px; top: ${r2(tagY)}px; width: 300px; padding: 12px 16px 14px 18px; border-left: 6px solid ${RED}; background: rgba(19, 33, 58, 0.9); font-family: "Tinos", "Times New Roman", serif; font-size: 30px; line-height: 1.18; color: ${CREAM}; }
     #d-tag2 { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(244, 241, 234, 0.4); font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.85); }
     #c-oil { position: absolute; left: ${r2(oilX)}px; top: ${r2(oilY)}px; width: 290px; padding: 10px 14px 12px; border-left: 5px solid ${GOLD}; background: rgba(19, 33, 58, 0.86); font-family: "Tinos", "Times New Roman", serif; font-size: 32px; line-height: 1.15; color: ${CREAM}; }`,
     body: `    <svg id="map-svg" viewBox="${VIEW.A.str}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <path class="map-land" d="${landD}" data-layout-allow-overflow />
+      <path id="ct-africa" class="ctry" d="${geoPath(africa)}" data-layout-allow-overflow />
+      <path id="ct-yemen" class="ctry" d="${geoPath(country("Yemen"))}" data-layout-allow-overflow />
+      <path id="ct-saudi" class="ctry" d="${geoPath(saudi)}" data-layout-allow-overflow />
+      <path id="ct-iran" class="ctry" d="${geoPath(country("Iran"))}" data-layout-allow-overflow />
       <path class="map-coast" d="${landD}" data-layout-allow-overflow />
     </svg>
     <!-- A1 · Late 2023 -->
     <div id="ov-a1" class="ov">
       <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="redglow"><stop offset="0" stop-color="${RED}" stop-opacity="0.5" /><stop offset="0.55" stop-color="${RED}" stop-opacity="0.2" /><stop offset="1" stop-color="${RED}" stop-opacity="0" /></radialGradient></defs>
+        <circle id="a1-glow" cx="${bx}" cy="${by}" r="150" fill="url(#redglow)" style="opacity:0" />
         <path id="a1-route" class="rt rt-faint" d="${a1.d}" />
-        <circle id="a1-ring0" class="ring" cx="${bx}" cy="${by}" r="10" style="opacity:0" />
-        <circle id="a1-ring1" class="ring" cx="${bx}" cy="${by}" r="10" style="opacity:0" />
-        <g id="a1-bab">${dot(A, PLACES.bab)}</g>
+        <circle id="a1-ring0" class="ring-red" cx="${bx}" cy="${by}" r="10" style="opacity:0" />
+        <circle id="a1-ring1" class="ring-red" cx="${bx}" cy="${by}" r="10" style="opacity:0" />
+        <circle id="a1-ring2" class="ring-red" cx="${bx}" cy="${by}" r="10" style="opacity:0" />
+        <g id="a1-bab"><circle class="dot-red" cx="${bx}" cy="${by}" r="10" /></g>
         <g id="a1-bablab">${label(A, PLACES.bab, "Bab el-Mandeb", { dx: -24, dy: 2, anchor: "end" })}</g>
         ${label(A, PLACES.suez, "Suez Canal", { dx: 18, dy: 8 })}
         ${label(A, [38.3, 21.0], "Red Sea", { cls: "is-sea", anchor: "middle", rot: redSeaRot(A), size: 30 })}
         ${label(A, [29.6, 26.2], "Egypt", { cls: "is-country", anchor: "middle", size: 28 })}
         ${label(A, [44.2, 24.4], "Saudi Arabia", { cls: "is-country", anchor: "middle", size: 28 })}
-        ${label(A, [46.8, 15.6], "Yemen", { cls: "is-country", anchor: "middle", size: 28 })}
+        <g id="a1-yemenlab">${label(A, [46.8, 15.6], "Yemen", { cls: "is-country", anchor: "middle", size: 28 })}</g>
       </svg>
       ${a1Ships.map((s) => ship(s.id)).join("\n      ")}
     </div>
@@ -441,8 +515,9 @@ const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
           ${label(B, PLACES.cape, "Cape of Good Hope", { dx: 0, dy: 64, anchor: "middle" })}
           ${label(B, [64, 31], "Asia", { cls: "is-country", anchor: "middle", size: 28 })}
           ${label(B, [3, 46], "Europe", { cls: "is-country", anchor: "middle", size: 28 })}
-          ${label(B, [21, 6], "Africa", { cls: "is-country", anchor: "middle", size: 28 })}
+          <g id="b-africalab">${label(B, [21, 6], "Africa", { cls: "is-country", anchor: "middle", size: 28 })}</g>
         </g>
+        ${(() => { const [x, y] = B.xy(...PLACES.bab); return `<circle class="ring-red" cx="${x}" cy="${y}" r="17" /><circle class="dot-red" cx="${x}" cy="${y}" r="7" />`; })()}
       </svg>
       ${bShips.map((s) => ship(s.id).replace('class="ship', 'class="b-ship ship')).join("\n      ")}
     </div>
@@ -451,6 +526,8 @@ const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
     <div id="ov-a2" class="ov">
       <svg viewBox="0 0 1080 1920">
         <path class="rt rt-faint" d="${a2.d}" />
+        <circle id="a2-glow" cx="${bx}" cy="${by}" r="150" fill="url(#redglow)" style="opacity:0.7" />
+        <circle id="a2-ring" class="ring-red" cx="${bx}" cy="${by}" r="20" />
         ${label(A, PLACES.bab, "Bab el-Mandeb", { dx: -24, dy: 2, anchor: "end" })}
         ${label(A, PLACES.suez, "Suez Canal", { dx: 18, dy: 8 })}
         ${label(A, [38.3, 21.0], "Red Sea", { cls: "is-sea", anchor: "middle", rot: redSeaRot(A), size: 30 })}
@@ -463,16 +540,18 @@ const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
       <svg viewBox="0 0 1080 1920">
         <path id="c-lane" class="rt rt-gold" d="${cLane.d}" style="stroke-width:4" />
         <path class="rt rt-faint" d="${cNorth.d}" />
-        <circle id="c-hormuz" class="ring-grey" cx="${hx}" cy="${hy}" r="30" />
+        ${[0, 1, 2].map((i) => `<circle id="c-hpulse${i}" class="ring-red" cx="${hx}" cy="${hy}" r="12" style="opacity:0" />`).join("")}
+        <circle id="c-hormuz" class="ring-redfill" cx="${hx}" cy="${hy}" r="30" />
+        <g id="c-iranlab">${label(C, [54.2, 29.6], "Iran", { cls: "is-country", anchor: "middle", size: 28 })}</g>
         <g id="c-hormuzlab">${label(C, PLACES.hormuz, "Strait of Hormuz", { dx: 0, dy: -46, anchor: "middle", cls: "is-grey" })}</g>
         <path id="c-pipe" class="rt rt-gold" d="${pipe}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="stroke-width:7; stroke-linecap:butt" />
         <polygon id="c-head" points="${head}" fill="${GOLD}" />
         <g id="c-yanbu">${dot(C, PLACES.yanbu)}</g>
         <g id="c-yanbulab">${label(C, PLACES.yanbu, "Yanbu", { dx: -22, dy: 10, anchor: "end" })}</g>
         <g id="c-suezlab">${label(C, PLACES.suez, "Suez Canal", { dx: 18, dy: -10 })}</g>
-        ${label(C, [45.6, 21.0], "Saudi Arabia", { cls: "is-country", anchor: "middle", size: 28 })}
+        <g id="c-saudilab">${label(C, [45.6, 21.0], "Saudi Arabia", { cls: "is-country", anchor: "middle", size: 28 })}</g>
       </svg>
-      <div id="c-oil">${words("Saudi oil shifts to the ==Red Sea==", "coil")}</div>
+      <div id="c-oil">${words("^^Saudi^^ oil shifts to the ==Red Sea==", "coil")}</div>
       ${ship("c-t0", "tanker")}
       ${ship("c-t1", "tanker")}
       ${[0, 1, 2].map((i) => ship(`c-n${i}`, "tanker")).join("\n      ")}
@@ -481,7 +560,9 @@ const settle = (i) => r2(CAM[i][2] + CAM[i][3]);
     <div id="ov-d" class="ov">
       <svg viewBox="0 0 1080 1920">
         <path class="rt rt-faint" d="${dNorth.d}" />
-        ${ports.map(([k, name]) => { const [x, y] = D.xy(...PLACES[k]); return `<circle id="d-ring-${k}" class="ring-port" cx="${x}" cy="${y}" r="20" />\n        <g id="d-lab-${k}">${label(D, PLACES[k], name, { dx: 32, dy: 10 })}</g>`; }).join("\n        ")}
+        ${ports.map(([k, name]) => { const [x, y] = D.xy(...PLACES[k]); return `<circle id="d-pulse-${k}-0" class="ring-red" cx="${x}" cy="${y}" r="18" style="opacity:0" /><circle id="d-pulse-${k}-1" class="ring-red" cx="${x}" cy="${y}" r="18" style="opacity:0" />
+        <circle id="d-ring-${k}" class="ring-port" cx="${x}" cy="${y}" r="20" />\n        <g id="d-lab-${k}">${label(D, PLACES[k], name, { dx: 32, dy: 10 })}</g>`; }).join("\n        ")}
+        <g id="d-saudilab">${label(D, [43.6, 19.8], "Saudi Arabia", { cls: "is-country", anchor: "middle", size: 28 })}</g>
         ${label(D, PLACES.suez, "Suez Canal", { dx: 18, dy: 8 })}
         ${label(D, [36.2, 21.6], "Red Sea", { cls: "is-sea", anchor: "middle", rot: redSeaRot(D), size: 30 })}
       </svg>
@@ -517,7 +598,7 @@ ${body}
   });
 };
 {
-  const L1 = "**Late 2023:** Yemen's Houthis start ==attacking ships== in the Red Sea", L2 = "Shipping lines ==reroute around Africa==";
+  const L1 = "**Late 2023:** ^^Yemen's^^ Houthis start !!attacking ships!! in the Red Sea", L2 = "Shipping lines ==reroute around Africa==";
   same("late1", L1); same("late2", L2);
   files.late = textBeat("late", [
     { markup: L1, at: 0.1, hl: [w("late", "attacking")] },
@@ -531,7 +612,12 @@ ${body}
   same("ships", SHIPS);
   const BASE = 1150, MAXH = 560, BW = 250;
   const h23 = MAXH, h24 = Math.round((3.99 / 10.25) * MAXH);
-  files.y2024 = textBeat("y2024", [{ markup: SHIPS, at: w("y2024", "$4") - 0.05, hl: [w("y2024", "$4") + 0.25] }],
+  // "Ships: −50%" as ten ships, five of which go dark: the brief's own proportion, no new figure.
+  const SROW = { n: 10, dx: 92, y: 1262 }, sx0 = (1080 - ((SROW.n - 1) * SROW.dx + 58)) / 2;
+  const shipRow = Array.from({ length: SROW.n }, (_, i) => `<path id="y2024-sh${i}" class="y-ship" d="M${r2(sx0 + i * SROW.dx)} ${SROW.y} h44 l14 9 l-14 9 h-44 z" />`).join("");
+  const t10 = w("y2024", "$10"), t4 = w("y2024", "$4");
+  // The ships line and row come in with the bars, and half the row goes dark as revenue falls.
+  files.y2024 = textBeat("y2024", [{ markup: SHIPS, at: BARS_IN + 0.25, hl: [t10 + 0.3] }],
     `    #y2024-title { position: absolute; left: 72px; top: 330px; font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 72px; line-height: 1; color: var(--color-cream, #f4f1ea); }
     .bar { position: absolute; bottom: ${1920 - BASE}px; width: ${BW}px; }
     #y2024-b0 { left: 170px; height: ${h23}px; background: var(--color-cream, #f4f1ea); }
@@ -543,7 +629,9 @@ ${body}
     #y2024-y0 { left: 170px; }
     #y2024-y1 { left: 660px; }
     #y2024-base { position: absolute; left: 72px; right: 72px; top: ${BASE}px; height: 3px; background: rgba(244, 241, 234, 0.5); }
-    #y2024-arrow { position: absolute; left: 474px; top: ${BASE - h24 - 120}px; font-size: 120px; line-height: 1; color: var(--color-gold, #d9a955); }`,
+    #y2024-arrow { position: absolute; left: 474px; top: ${BASE - h24 - 120}px; font-size: 120px; line-height: 1; color: var(--color-gold, #d9a955); }
+    #y2024-ships { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .y-ship { fill: ${GOLD}; stroke: ${GOLD}; stroke-width: 2; stroke-linejoin: round; }`,
     `    <div id="y2024-title">Canal revenue</div>
     <div id="y2024-b0" class="bar"></div>
     <div id="y2024-b1" class="bar"></div>
@@ -552,13 +640,19 @@ ${body}
     <div id="y2024-v1" class="bar-val">$3.99bn</div>
     <div id="y2024-y0" class="bar-year">2023</div>
     <div id="y2024-y1" class="bar-year">2024</div>
-    <div id="y2024-arrow">${ARROW}</div>`,
+    <div id="y2024-arrow">${ARROW}</div>
+    <svg id="y2024-ships" viewBox="0 0 1080 1920">${shipRow}</svg>`,
     [fadeIn(["#y2024-title", "#y2024-base", "#y2024-y0", "#y2024-y1"], BARS_IN, 0.3),
       `tl.fromTo("#y2024-b0", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, ease: "power3.out" }, ${r2(BARS_IN + 0.1)});`,
-      blurIn("#y2024-v0", w("y2024", "$10") - 0.1),
-      `tl.fromTo("#y2024-b1", { scaleY: ${r2(h23 / h24)}, transformOrigin: "50% 100%", opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.7, ease: "power2.inOut" }, ${r2(w("y2024", "$10") + 0.3)});`,
-      fadeIn("#y2024-arrow", w("y2024", "$10") + 0.3, 0.3),
-      blurIn("#y2024-v1", w("y2024", "$4") - 0.05)]);
+      blurIn("#y2024-v0", t10 - 0.1),
+      // 2024 starts at 2023's height and falls; its figure rides the bar down, counting to $3.99bn
+      `tl.fromTo("#y2024-b1", { scaleY: ${r2(h23 / h24)}, transformOrigin: "50% 100%", opacity: 0 }, { scaleY: 1, opacity: 1, duration: ${r2(t4 - t10 - 0.3)}, ease: "power2.inOut" }, ${r2(t10 + 0.3)});`,
+      `tl.fromTo("#y2024-v1", { y: ${-(h23 - h24)} }, { y: 0, duration: ${r2(t4 - t10 - 0.3)}, ease: "power2.inOut" }, ${r2(t10 + 0.3)});`,
+      fadeIn("#y2024-v1", t10 + 0.3, 0.2),
+      counter("#y2024-v1", 10.25, 3.99, "(v) => '$' + v.toFixed(2) + 'bn'", t10 + 0.3, t4),
+      fadeIn("#y2024-arrow", t10 + 0.3, 0.3),
+      `tl.fromTo(".y-ship", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", stagger: 0.04 }, ${r2(BARS_IN + 0.35)});`,
+      `tl.to([${Array.from({ length: SROW.n / 2 }, (_, i) => `"#y2024-sh${SROW.n - 1 - i}"`).join(", ")}], { fill: "#13213A", stroke: "${GREY}", duration: 0.3, ease: "power2.inOut", stagger: 0.09 }, ${r2(t10 + 0.35)});`]);
 }
 {
   const L = "**Oct 2025:** the Houthis ==pause attacks== on merchant ships";
@@ -566,16 +660,16 @@ ${body}
   files.oct = textBeat("oct", [{ markup: L, at: 0.1, hl: [w("oct", "paused")] }]);
 }
 {
-  const L1 = "**2026:** the Iran war disrupts the ==Strait of Hormuz==", L2 = "Saudi oil shifts to the ==Red Sea==", L3 = "Suez crude tanker traffic ==above pre-crisis levels==";
+  const L1 = "**2026:** the !!Iran war!! disrupts the Strait of Hormuz", L2 = "^^Saudi^^ oil shifts to the ==Red Sea==", L3 = "Suez crude tanker traffic ==above pre-crisis levels==";
   same("y26a", L1); same("y26b", L2); same("y26c", L3);
   // "Saudi oil shifts to the Red Sea" labels the arrow on the map (see the map scene).
   files.y2026 = textBeat("y2026", [
-    { markup: L1, at: 0.1, hl: [w("y2026", "Hormuz")] },
+    { markup: L1, at: 0.1, hl: [w("y2026", "Iran") - 0.05] },
     { markup: L3, at: w("y2026", "Saudi") + 0.75, hl: [w("y2026", "tankers") + 0.1] },
   ]);
 }
 {
-  const L1 = "**July 2026:** the Houthis declare a ==blockade== on Saudi Red Sea ports", L2 = "The threat targets ==ships calling at Saudi ports==";
+  const L1 = "**July 2026:** the Houthis declare a !!blockade!! on ^^Saudi^^ Red Sea ports", L2 = "The threat targets ==ships calling at Saudi ports==";
   same("jul1", L1); same("jul2", L2);
   // "The threat targets ships calling at Saudi ports" goes under the blockade label on the map.
   files.jul = textBeat("jul", [{ markup: L1, at: 0.1, hl: [w("jul", "blockade")] }]);
@@ -599,25 +693,27 @@ const logoOrName = (slug, name) => existsSync(join(ROOT, `assets/logos/${slug}-m
   const tEver = w("nov", "Evergreen"), tOne = w("nov", "One");
   const tRow2 = [w("nov", "Maersk"), w("nov", "MSC"), w("nov", "CMACGM")];
   const tOver = w("nov", "Over"), tNov = w("nov", "November", 2), t780 = w("nov", "$780"), tTon = w("nov", "tonnage");
-  const GRID = { cols: 20, rows: 5, x0: 72, y0: 1000, cw: 46.8, ch: 40 };
+  const GRID = { cols: 20, rows: 5, x0: 72, y0: 730, cw: 46.8, ch: 40 };
   const grid = [];
   for (let r = 0; r < GRID.rows; r++) for (let c = 0; c < GRID.cols; c++) grid.push(`<path class="g-ship" d="M${r2(GRID.x0 + c * GRID.cw + 6)} ${GRID.y0 + r * GRID.ch + 10} h24 l9 6 l-9 6 h-24 z" />`);
   const G = { x0: 72, x1: 1008, y: 960, h: 64 };
   const gx = r2(G.x0 + 0.72 * (G.x1 - G.x0));
   files.nov = scene({
     id: "nov",
-    style: `    .lg { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px solid rgba(244, 241, 234, 0.55); }
-    .lg.is-back { border-color: var(--color-gold, #d9a955); }
+    style: `${PLATE_CSS}
+    .lg { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid rgba(244, 241, 234, 0.35); background: rgba(19, 33, 58, 0.72); }
+    .lg.is-back { border: 3px solid var(--color-gold, #d9a955); background: rgba(19, 33, 58, 0.82); }
     .lg-name { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; letter-spacing: 0.02em; color: var(--color-cream, #f4f1ea); white-space: nowrap; }
     .is-back .lg-name { font-size: 56px; }
     .is-row2 .lg-name { font-size: 28px; }
-    .lg-img { max-width: 82%; max-height: 54%; }
+    .lg-img { display: block; max-width: 78%; max-height: 56%; }
+    .is-back .lg-img { max-width: 80%; max-height: 46%; }
     .lg-date { margin-top: 10px; padding: 6px 14px 4px; background: var(--color-gold, #d9a955); color: #13213a; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; letter-spacing: 0.06em; }
-    #nov-100 { position: absolute; left: 72px; top: 770px; font-family: "Anton", sans-serif; font-size: 190px; line-height: 1; color: var(--color-gold, #d9a955); }
-    #nov-100lab { position: absolute; left: 450px; right: 72px; top: 812px; font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.15; color: var(--color-cream, #f4f1ea); }
+    #nov-100 { position: absolute; left: 72px; top: 480px; font-family: "Anton", sans-serif; font-size: 190px; line-height: 1; color: var(--color-gold, #d9a955); }
+    #nov-100lab { position: absolute; left: 450px; right: 72px; top: 522px; font-family: "Tinos", "Times New Roman", serif; font-size: 46px; line-height: 1.15; color: var(--color-cream, #f4f1ea); }
     #nov-grid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
     .g-ship { fill: var(--color-gold, #d9a955); }
-    #nov-gridsrc { position: absolute; left: 72px; top: 1212px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.72); }
+    #nov-gridsrc { position: absolute; left: 72px; top: 942px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; color: rgba(244, 241, 234, 0.72); }
     .big-row { position: absolute; left: 72px; right: 72px; display: flex; align-items: baseline; gap: 28px; }
     #nov-r1 { top: 330px; }
     #nov-r2 { top: 600px; }
@@ -639,9 +735,12 @@ const logoOrName = (slug, name) => existsSync(join(ROOT, `assets/logos/${slug}-m
     .g-txt.is-bold { font-weight: 700; }
     #nov-glab { position: absolute; left: 72px; right: 72px; top: ${G.y + G.h + 34}px; font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
     #nov-glab i { display: block; font-size: 30px; color: rgba(244, 241, 234, 0.78); margin-top: 6px; }`,
-    body: `    <div id="nov-s1">
-      ${LINES_BACK.map(([slug, name, date], i) => `<div id="lg-${slug}" class="lg is-back" style="left:${72 + i * 482}px; top:330px; width:454px; height:220px">${logoOrName(slug, name)}<span class="lg-date">${esc(date)}</span></div>`).join("\n      ")}
-      ${LINES_ROW2.map(([slug, name], i) => `<div id="lg-${slug}" class="lg is-row2" style="left:${r2(72 + i * 190.5)}px; top:580px; width:174px; height:110px">${logoOrName(slug, name)}</div>`).join("\n      ")}
+    body: `${plate("nov", "nov-containers.jpg", "Maersk containers stacked at a port", S.nov.dur, 760)}
+    <div id="nov-s1">
+      <div id="nov-logos">
+      ${LINES_BACK.map(([slug, name, date], i) => `<div id="lg-${slug}" class="lg is-back" style="left:${72 + i * 482}px; top:600px; width:454px; height:210px">${logoOrName(slug, name)}<span class="lg-date">${esc(date)}</span></div>`).join("\n      ")}
+      ${LINES_ROW2.map(([slug, name], i) => `<div id="lg-${slug}" class="lg is-row2" style="left:${i < 3 ? 72 + i * 320 : 232 + (i - 3) * 320}px; top:${i < 3 ? 836 : 978}px; width:296px; height:118px">${logoOrName(slug, name)}</div>`).join("\n      ")}
+      </div>
       <div id="nov-100">100+</div>
       <div id="nov-100lab">mega container ships since September</div>
       <svg id="nov-grid" viewBox="0 0 1080 1920">${grid.join("")}</svg>
@@ -676,7 +775,9 @@ const logoOrName = (slug, name) => existsSync(join(ROOT, `assets/logos/${slug}-m
       `tl.fromTo("#lg-one", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, ${r2(tOne - 0.05)});`,
       wordsIn("#nov-l0", tEver),
       ...LINES_ROW2.map(([slug], i) => `tl.fromTo("#lg-${slug}", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, ${r2(i < 3 ? tRow2[i] - 0.05 : tRow2[2] + 0.25 * (i - 2))});`),
+      plateJs("nov", S.nov.dur, 1.05),
       fadeOut("#nov-l0", tOver - 0.25, 0.2),
+      fadeOut(["#nov-logos", "#nov-plate", "#nov-bleed"], tOver - 0.3, 0.3),
       blurIn("#nov-100", tOver - 0.05),
       fadeIn("#nov-100lab", tOver + 0.15, 0.3),
       `tl.fromTo(".g-ship", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.012 }, ${r2(tOver + 0.1)});`,
@@ -701,71 +802,124 @@ const logoOrName = (slug, name) => existsSync(join(ROOT, `assets/logos/${slug}-m
   });
 }
 
-// ───────────────────────────── 8 · WHAT COULD HAPPEN: the terminal | the Red Sea ─────────────────────────────
+// ───────────────────────────── 8 · WHAT COULD HAPPEN: drawn, Asia to Europe, then the Red Sea ─────────────────────────────
 {
-  const W1 = "**What could happen:** the short route cuts ==Asia–Europe voyage times== and fuel costs";
-  const W2 = "analysts say returning capacity could push ==freight rates down==";
-  const W3 = "**The risk:** the ==Houthi–Saudi conflict== sits on the same sea lane";
-  same("what1", W1); same("what2", W2); same("what3", W3);
-  const P = { x0: 556, y0: 330, x1: 1040, y1: 1210 };
-  const M = view(32.4, 12.2, 44.4, 30.2, P);
-  const lane = route(M, [...GULF_OF_ADEN.slice(4), ...RED_SEA_N]);
-  // The Saudi Red Sea coast: Saudi Arabia's outline, clipped to a band along that coast
-  // (from the Gulf of Aqaba to the Yemeni border) so no land border is drawn.
-  const COAST = [[35.0, 29.3], [34.83, 28.7], [34.62, 28.1], [35.2, 28.05], [35.7, 27.35], [36.45, 26.23], [37.27, 25.05], [38.06, 24.09], [39.03, 22.8], [39.17, 21.5], [40.27, 20.15], [41.08, 19.13], [41.53, 18.21], [42.55, 16.89], [42.78, 16.42]];
-  const band = [...COAST.map(([lo, la]) => [lo + 0.6, la]), ...COAST.slice().reverse().map(([lo, la]) => [lo - 1.4, la])];
-  const toPx = ([lo, la]) => M.xy(lo, la).join(",");
-  const projM = d3geo.geoMercator().scale(projection.scale() * M.k).translate([projection.translate()[0] * M.k - M.vb[0] * M.k, projection.translate()[1] * M.k - M.vb[1] * M.k]);
-  const saudiD = d3geo.geoPath(projM).digits(1)(saudi);
-  const tShort = w("what", "short"), tAn = w("what", "Analysts"), tRisk = w("what", "risk");
+  const W1t = "**What could happen:** the short route cuts ==Asia–Europe voyage times== and fuel costs";
+  const W2t = "analysts say returning capacity could push ==freight rates down==";
+  const W3t = "**The risk:** the !!Houthi–Saudi conflict!! sits on the same sea lane";
+  same("what1", W1t); same("what2", W2t); same("what3", W3t);
+  // Two views on the same projection: Asia to Europe both ways round, then the Red Sea.
+  const W = { A: view(-14, -37, 108, 56), B: view(31.5, 11.5, 46, 30.5) };
+  const wPath = clipTo([W.A.vb, W.B.vb]);
+  const wLand = wPath(landTopoFeature);
+  const ASIA_START = [[103.8, 1.25], [100.5, 3.2], [97.5, 5.6], [94, 6.2], [88, 6], [80, 5.4]];
+  const EUROPE_END = [[-10, 47.5], [-5.5, 48.8], [-1.5, 50.2], [2.0, 51.2], [4.0, 51.95]];
+  const viaSuez = route(W.A, [...ASIA_START.slice(0, -1), ...SUEZ_ROUTE, ...EUROPE_END.slice(1)], 2);
+  const viaCape = route(W.A, [...ASIA_START.slice(0, -1), ...AFRICA, ...EUROPE_END.slice(1)], 2);
+  const lane = route(W.B, [...GULF_OF_ADEN.slice(4), ...RED_SEA_N]);
+  // the conflict's stretch of the lane: Bab el-Mandeb to the latitude of Jeddah
+  const hot = route(W.B, [[43.6, 12.4], [43.35, 12.6], ...RED_SEA_N.slice(0, 5)]);
+  const tShort = w("what", "short"), tCosts = w("what", "costs"), tAn = w("what", "Analysts"), tRisk = w("what", "risk");
+  const tAsia = w("what", "Asia"), tEur = w("what", "-Europe"), tSaudi = w("what", "-Saudi"), tConf = w("what", "conflict"), tSame = w("what", "same");
+  const cam = { t0: r2(tRisk - 0.1), d: 0.9 };
+  const tW2 = r2(cam.t0 + cam.d);
+  // The race: one ship each way, leaving Asia together at the same speed. The Suez ship reaches
+  // Europe on "costs"; the other is still off Africa. Geometry only: no times or distances shown.
+  const tGo = r2(tShort + 0.15), tArrive = r2(tCosts + 0.2);
+  const v = viaSuez.len / (tArrive - tGo);
+  const tCapeEnd = r2(tAn + 0.4);
+  // Returning capacity: a stream of ships on the Suez route.
+  const stream = [0, 1, 2, 3, 4, 5].map((i) => ({ id: `wa-r${i}`, t0: r2(tAn - 0.1 + i * 0.32) }));
+  const v2 = viaSuez.len / 4.2;
+  const [sx, sy] = W.A.xy(...PLACES.suez), [ex, ey] = W.A.xy(4.0, 51.95), [ax, ay] = W.A.xy(103.8, 1.25);
+  const [bx2, by2] = W.B.xy(...PLACES.bab);
+  const js = [
+    `tl.set("#what-svg", { attr: { viewBox: "${W.A.str}" } }, 0);`,
+    `tl.fromTo("#what-svg", { attr: { viewBox: "${W.A.str}" } }, { attr: { viewBox: "${W.B.str}" }, duration: ${cam.d}, ease: "power2.inOut", immediateRender: false }, ${cam.t0});`,
+    `tl.set(".ctry", { fillOpacity: 0, strokeOpacity: 0 }, 0);`,
+    fadeIn("#wa", 0.05, 0.3), fadeOut("#wa", cam.t0 - 0.2, 0.2),
+    `tl.fromTo("#wa-cape", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, ${r2(tShort - 0.2)});`,
+    `tl.fromTo("#wa-suez", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, ${r2(tShort - 0.1)});`,
+    goldLabel("#wa-asialab", tAsia - 0.05), goldLabel("#wa-europelab", tEur - 0.05),
+    fadeIn(["#wa-s", "#wa-c"], tGo - 0.1, 0.2),
+    sail("#wa-s", viaSuez, 0, viaSuez.len, tGo, tArrive),
+    sail("#wa-c", viaCape, 0, v * (tCapeEnd - tGo), tGo, tCapeEnd),
+    `tl.fromTo(["#wa-pulse0", "#wa-pulse1"], { attr: { r: 10 }, opacity: 1 }, { attr: { r: 70 }, opacity: 0, duration: 1.0, ease: "power2.out", stagger: 0.3, immediateRender: false }, ${tArrive});`,
+    fadeOut("#wa-s", tArrive + 0.3, 0.3), fadeOut("#wa-c", tCapeEnd, 0.3), fadeOut("#wa-cape", tAn, 0.5),
+    ...stream.map((r) => fadeIn(`#${r.id}`, r.t0, 0.2) + "\n    " + sail(`#${r.id}`, viaSuez, 0, v2 * (cam.t0 - r.t0), r.t0, cam.t0)),
+    fadeIn("#wb", tW2 - 0.05, 0.3),
+    ...[0, 1, 2].map((i) => sail(`#wb-s${i}`, lane, (0.06 + 0.3 * i) * lane.len, (0.06 + 0.3 * i) * lane.len + 40 * (S.what.dur - tW2 + 0.3), tW2 - 0.3, S.what.dur)),
+    lightUp("#wct-saudi", tSaudi - 0.05), litLabel("#wb-saudilab", tSaudi - 0.05),
+    `tl.fromTo("#wb-hot", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, ${r2(tConf - 0.05)});`,
+    fadeIn("#wb-glow", tConf, 0.5),
+    `tl.fromTo(["#wb-pulse0", "#wb-pulse1"], { attr: { r: 10 }, opacity: 1 }, { attr: { r: 80 }, opacity: 0, duration: 1.1, ease: "power2.out", stagger: 0.35, immediateRender: false }, ${r2(tConf)});`,
+    `tl.to("#wb-lane", { stroke: "${RED}", opacity: 1, duration: 0.4, ease: "power2.out" }, ${r2(tSame - 0.05)});`,
+    wordsIn("#what-l0", tShort - 0.85),
+    sweep("what0-hl1", tAsia - 0.05),
+    fadeOut("#what-l0", tAn - 0.25),
+    wordsIn("#what-l1", tAn - 0.05),
+    sweep("what1-hl1", w("what", "freight") - 0.05),
+    fadeOut("#what-l1", tRisk - 0.45),
+    wordsIn("#what-l2", tRisk - 0.25),
+    sweep("what2-hl1", w("what", "Houthi") - 0.05),
+  ];
   files.what = scene({
     id: "what",
     style: `${MAP_CSS}
-    #what-left { position: absolute; left: 0; top: 0; width: 536px; height: 1240px; overflow: hidden; }
-    #what-left .cx-push > img { width: 536px; height: 1240px; object-position: 50% 50%; }
-    #what-right { position: absolute; left: 544px; top: 0; width: 536px; height: 1240px; overflow: hidden; }
-    #what-right > svg { position: absolute; left: -544px; top: 0; width: 1080px; height: 1920px; }
-    #what-coast { fill: none; stroke: ${GOLD}; stroke-width: 7; stroke-linejoin: round; }
-    #what-fade { position: absolute; left: 0; right: 0; top: 1000px; height: 920px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0px, rgba(19, 33, 58, 0.6) 110px, rgba(19, 33, 58, 0.92) 190px, #13213a 250px); }`,
-    body: `    <div id="what-left">
-${shot("what", "what-terminal.jpg", "A European container terminal (placeholder)", S.what.dur).replace(/^ {4}/gm, "      ")}
+${CTRY_CSS}
+    #what-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #wb-hot { fill: none; stroke: rgba(192, 74, 60, 0.42); stroke-width: 44; stroke-linecap: round; stroke-linejoin: round; }
+    #wb-lane { opacity: 0.7; }
+    #what-fade { position: absolute; left: 0; right: 0; top: 1190px; height: 730px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0px, rgba(19, 33, 58, 0.55) 60px, rgba(19, 33, 58, 0.9) 110px, #13213a 140px); }`,
+    body: `    <svg id="what-svg" viewBox="${W.A.str}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <path class="map-land" d="${wLand}" data-layout-allow-overflow />
+      <path id="wct-saudi" class="ctry" d="${wPath(saudi)}" data-layout-allow-overflow />
+      <path class="map-coast" d="${wLand}" data-layout-allow-overflow />
+    </svg>
+    <!-- Asia to Europe -->
+    <div id="wa" class="ov">
+      <svg viewBox="0 0 1080 1920">
+        <path id="wa-cape" class="rt" d="${viaCape.d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="stroke:${GREY}; stroke-width:4; stroke-linecap:butt" />
+        <path id="wa-suez" class="rt rt-gold" d="${viaSuez.d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" style="stroke-linecap:butt" />
+        <circle id="wa-pulse0" class="ring" cx="${ex}" cy="${ey}" r="10" style="opacity:0" />
+        <circle id="wa-pulse1" class="ring" cx="${ex}" cy="${ey}" r="10" style="opacity:0" />
+        ${dot(W.A, PLACES.suez, "is-cream")}
+        ${label(W.A, PLACES.suez, "Suez Canal", { dx: 18, dy: -16 })}
+        <circle class="map-dot is-cream" cx="${ex}" cy="${ey}" r="8" />
+        <circle class="map-dot is-cream" cx="${ax}" cy="${ay}" r="8" />
+        ${dot(W.A, PLACES.cape, "is-cream")}
+        ${label(W.A, PLACES.cape, "Cape of Good Hope", { dx: -22, dy: 10, anchor: "end" })}
+        <g id="wa-europelab">${label(W.A, [14, 50.5], "Europe", { cls: "is-country", anchor: "middle", size: 30 })}</g>
+        <g id="wa-asialab">${label(W.A, [92, 24], "Asia", { cls: "is-country", anchor: "middle", size: 30 })}</g>
+      </svg>
+      ${ship("wa-c")}
+      ${ship("wa-s")}
+      ${stream.map((r) => ship(r.id)).join("\n      ")}
     </div>
-    <div id="what-right">
-      <svg viewBox="${M.str}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow>
-        <path class="map-land" d="${landD}" data-layout-allow-overflow />
-        <path class="map-coast" d="${landD}" data-layout-allow-overflow />
+    <!-- the Red Sea -->
+    <div id="wb" class="ov" style="opacity:0">
+      <svg viewBox="0 0 1080 1920">
+        <defs><radialGradient id="wredglow"><stop offset="0" stop-color="${RED}" stop-opacity="0.5" /><stop offset="0.55" stop-color="${RED}" stop-opacity="0.2" /><stop offset="1" stop-color="${RED}" stop-opacity="0" /></radialGradient></defs>
+        <circle id="wb-glow" cx="${bx2}" cy="${by2}" r="160" fill="url(#wredglow)" style="opacity:0" />
+        <path id="wb-hot" d="${hot.d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
+        <path id="wb-lane" class="rt rt-faint" d="${lane.d}" />
+        <circle id="wb-pulse0" class="ring-red" cx="${bx2}" cy="${by2}" r="10" style="opacity:0" />
+        <circle id="wb-pulse1" class="ring-red" cx="${bx2}" cy="${by2}" r="10" style="opacity:0" />
+        ${label(W.B, PLACES.bab, "Bab el-Mandeb", { dx: -24, dy: 2, anchor: "end" })}
+        ${label(W.B, PLACES.suez, "Suez Canal", { dx: 18, dy: 8 })}
+        ${label(W.B, [36.6, 21.4], "Red Sea", { cls: "is-sea", anchor: "middle", rot: angleOf(W.B, [43.0, 13.2], [34.2, 27.5]) + 180, size: 30 })}
+        <g id="wb-saudilab">${label(W.B, [42.6, 24.6], "Saudi Arabia", { cls: "is-country", anchor: "middle", size: 28 })}</g>
+        ${label(W.B, [46.3, 15.3], "Yemen", { cls: "is-country", anchor: "middle", size: 28 })}
       </svg>
-      <svg viewBox="0 0 1080 1920" data-layout-allow-overflow>
-        <defs><clipPath id="what-band"><polygon points="${band.map(toPx).join(" ")}" /></clipPath></defs>
-        <path class="rt rt-faint" d="${lane.d}" data-layout-allow-overflow />
-        <g id="what-coastwrap" data-layout-allow-overflow><path id="what-coast" d="${saudiD}" clip-path="url(#what-band)" /></g>
-        ${label(M, [38.0, 20.6], "Red Sea", { cls: "is-sea", anchor: "middle", rot: angleOf(M, [43.0, 13.2], [34.2, 27.5]) + 180, size: 30 })}
-        ${label(M, [41.4, 25.6], "Saudi Arabia", { cls: "is-country", anchor: "middle", size: 28 })}
-      </svg>
-      <div id="what-ships" style="position:absolute; left:-544px; top:0; width:1080px; height:1920px" data-layout-allow-overflow>
-        ${[0, 1].map((i) => ship(`what-s${i}`)).join("\n        ")}
-      </div>
+      ${[0, 1, 2].map((i) => ship(`wb-s${i}`)).join("\n      ")}
     </div>
     <div id="what-fade"></div>
     <div class="tb">
-      <p id="what-l0" class="tb-line">${words(W1, "what0")}</p>
-      <p id="what-l1" class="tb-line">${words(W2, "what1")}</p>
-      <p id="what-l2" class="tb-line">${words(W3, "what2")}</p>
+      <p id="what-l0" class="tb-line">${words(W1t, "what0")}</p>
+      <p id="what-l1" class="tb-line">${words(W2t, "what1")}</p>
+      <p id="what-l2" class="tb-line">${words(W3t, "what2")}</p>
     </div>`,
-    js: [
-      push("what", S.what.dur, 1.05),
-      `tl.fromTo("#what-right", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0.05);`,
-      ...[0, 1].map((i) => sail(`#what-s${i}`, lane, (0.15 + 0.4 * i) * lane.len, (0.15 + 0.4 * i) * lane.len + 30 * S.what.dur, 0, S.what.dur)),
-      wordsIn("#what-l0", tShort - 0.85),
-      sweep("what0-hl1", w("what", "Asia") - 0.05),
-      fadeOut("#what-l0", tAn - 0.25),
-      wordsIn("#what-l1", tAn - 0.05),
-      sweep("what1-hl1", w("what", "freight") - 0.05),
-      fadeOut("#what-l1", tRisk - 0.45),
-      wordsIn("#what-l2", tRisk - 0.25),
-      `tl.fromTo("#what-coastwrap", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, ${r2(tRisk)});`,
-      sweep("what2-hl1", w("what", "conflict") - 0.25),
-    ].join("\n    "),
+    js: js.join("\n    "),
   });
 }
 
@@ -775,23 +929,56 @@ ${shot("what", "what-terminal.jpg", "A European container terminal (placeholder)
   const E2 = "**November:** the ==most ships== since the crisis began.";
   same("egypt1", E1); same("egypt2", E2);
   same("egypt3", "The comeback", "has started.");
-  const tEvery = w("egypt", "every"), tNov = w("egypt", "November");
+  const tEvery = w("egypt", "every"), tNov = w("egypt", "November"), tEgypt = w("egypt", "Egypt");
+  // A small map under the photo: Egypt lights up as the voice names it; ships keep moving north
+  // through the Gulf of Suez and the canal.
+  const EB = { x0: 240, y0: 800, x1: 840, y1: 1140 };
+  const E = view(24.5, 21.5, 37.5, 32.2, EB);
+  const ePath = clipTo([E.vb], 120);
+  const eLand = ePath(landTopoFeature);
+  const canal = route(E, [[34.2, 27.5], ...RED_SEA_N.slice(9)]);
+  const eShips = [0, 1, 2, 3].map((i) => ({ id: `eg-s${i}`, s0: (0.02 + 0.24 * i) * canal.len }));
+  const EG = { top: 730, h: 450 };
   files.egypt = scene({
     id: "egypt",
-    style: `    #egypt-close { position: absolute; left: 72px; right: 72px; bottom: 480px; font-size: 128px; line-height: 0.96; color: var(--color-cream, #f4f1ea); }
+    style: `${PLATE_CSS}
+${MAP_CSS}
+${CTRY_CSS}
+    #eg-map { position: absolute; left: 0; top: ${EG.top}px; width: 1080px; height: ${EG.h}px; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 44% 50% at 50% 52%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 44% 50% at 50% 52%, #000 62%, transparent 100%); }
+    #eg-map > svg { position: absolute; left: 0; top: ${-EG.top}px; width: 1080px; height: 1920px; overflow: visible; }
+    #eg-map .ship { margin-top: ${-EG.top - 8}px; }
+    #egypt-close { position: absolute; left: 72px; right: 72px; bottom: 480px; font-size: 128px; line-height: 0.96; color: var(--color-cream, #f4f1ea); }
     #egypt-close .cx-gold { color: var(--color-gold, #d9a955); }
-    #egypt-fade { position: absolute; left: 0; right: 0; top: 700px; height: 1220px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0px, rgba(19, 33, 58, 0.2) 120px, rgba(19, 33, 58, 0.5) 240px, rgba(19, 33, 58, 0.8) 360px, rgba(19, 33, 58, 0.95) 440px, #13213a 500px); }`,
-    body: `${shot("egypt", "egypt-canal-sunset.jpg", "The Suez Canal at sunset (placeholder)", S.egypt.dur)}
-    <div id="egypt-fade"></div>
+    `,
+    body: `${plate("egypt", "egypt-convoy.jpg", "A convoy of ships in the Suez Canal, from the air", S.egypt.dur, 720)}
+    <div id="eg-map">
+      <svg viewBox="${E.str}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow>
+        <path class="map-land" d="${eLand}" data-layout-allow-overflow />
+        <path id="ect-egypt" class="ctry" d="${ePath(country("Egypt"))}" data-layout-allow-overflow />
+        <path class="map-coast" d="${eLand}" data-layout-allow-overflow />
+      </svg>
+      <svg viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <path class="rt rt-faint" d="${canal.d}" />
+        ${dot(E, PLACES.suez)}
+        ${label(E, PLACES.suez, "Suez Canal", { dx: 20, dy: -12 })}
+        <g id="eg-egyptlab">${label(E, [29.2, 26.0], "Egypt", { cls: "is-country", anchor: "middle", size: 32 })}</g>
+      </svg>
+      ${eShips.map((sh) => ship(sh.id)).join("\n      ")}
+    </div>
+
     <div class="tb">
       <p id="egypt-l0" class="tb-line">${words(E1, "egypt0")}</p>
       <p id="egypt-l1" class="tb-line">${words(E2, "egypt1")}</p>
     </div>
     <h2 id="egypt-close" class="cx-anton">${words("The comeback **has started.**", "egypt2")}</h2>`,
     js: [
-      push("egypt", S.egypt.dur, 1.06),
+      plateJs("egypt", S.egypt.dur, 1.06),
+      `tl.set(".ctry", { fillOpacity: 0, strokeOpacity: 0 }, 0);`,
+      fadeIn("#eg-map", 0.0, 0.4),
+      lightUp("#ect-egypt", tEgypt - 0.05), litLabel("#eg-egyptlab", tEgypt - 0.05),
+      ...eShips.map((sh) => sail(`#${sh.id}`, canal, sh.s0, sh.s0 + 26 * S.egypt.dur, 0, S.egypt.dur)),
       wordsIn("#egypt-l0", 0.05),
-      sweep("egypt0-hl1", w("egypt", "profit") - 0.05),
+      sweep("egypt0-hl1", w("egypt", "profit") - 0.05), // the take says "profit" where the script says "dollars": see CLIPS.md
       fadeOut("#egypt-l0", tNov - 0.25),
       wordsIn("#egypt-l1", tNov - 0.05),
       sweep("egypt1-hl1", w("egypt", "most") - 0.05),
@@ -826,7 +1013,7 @@ ${shot("what", "what-terminal.jpg", "A European container terminal (placeholder)
     <div id="ec-small" class="cx-serif">
       <p id="ec-sources">${esc(BRIEF.sources)}</p>
       <p id="ec-date">${esc(BRIEF.dateLine)}</p>
-      <p id="ec-credits">Footage: [credits] · Map: Natural Earth</p>
+      <p id="ec-credits">Photos: [credits] · Map: Natural Earth</p>
     </div>`,
     js: `tl.fromTo("#ec-ground", { backgroundColor: "#13213A" }, { backgroundColor: "#F4F1EA", duration: 0.4, ease: "power2.inOut" }, 0);
     ${blurIn("#ec-logo", 0.2)}

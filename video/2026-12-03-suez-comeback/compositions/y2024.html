@@ -9,6 +9,9 @@
     .hlx { position: relative; display: inline-block; white-space: nowrap; }
     .hlx-band { position: absolute; left: -0.12em; right: -0.12em; top: 6%; bottom: 2%; background: var(--color-gold, #d9a955); }
     .hlx-txt { position: relative; display: inline-block; padding: 0 0.12em; margin: 0 -0.12em; color: transparent; background-image: linear-gradient(to right, #13213a 50%, #f4f1ea 50%); background-size: 200% 100%; background-position: 100% 0%; -webkit-background-clip: text; background-clip: text; }
+    .hlx.is-red .hlx-band { background: #C04A3C; }
+    .hlx.is-red .hlx-txt { background-image: linear-gradient(to right, #f4f1ea 50%, #f4f1ea 50%); }
+    .cx-place { color: var(--color-gold, #d9a955); }
     /* The text block: one line at a time, bottom-anchored above the timeline strip. */
     .tb { position: absolute; left: 72px; right: 72px; bottom: 480px; height: 300px; }
     .tb-line { position: absolute; left: 0; right: 0; bottom: 0; font-family: "Tinos", "Times New Roman", serif; font-size: 50px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
@@ -26,6 +29,8 @@
     #y2024-y1 { left: 660px; }
     #y2024-base { position: absolute; left: 72px; right: 72px; top: 1150px; height: 3px; background: rgba(244, 241, 234, 0.5); }
     #y2024-arrow { position: absolute; left: 474px; top: 812px; font-size: 120px; line-height: 1; color: var(--color-gold, #d9a955); }
+    #y2024-ships { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .y-ship { fill: #D9A955; stroke: #D9A955; stroke-width: 2; stroke-linejoin: round; }
   </style>
   <div id="root" data-composition-id="y2024" data-width="1080" data-height="1920">
     <div id="y2024-title">Canal revenue</div>
@@ -37,6 +42,7 @@
     <div id="y2024-y0" class="bar-year">2023</div>
     <div id="y2024-y1" class="bar-year">2024</div>
     <div id="y2024-arrow"><svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg></div>
+    <svg id="y2024-ships" viewBox="0 0 1080 1920"><path id="y2024-sh0" class="y-ship" d="M97 1262 h44 l14 9 l-14 9 h-44 z" /><path id="y2024-sh1" class="y-ship" d="M189 1262 h44 l14 9 l-14 9 h-44 z" /><path id="y2024-sh2" class="y-ship" d="M281 1262 h44 l14 9 l-14 9 h-44 z" /><path id="y2024-sh3" class="y-ship" d="M373 1262 h44 l14 9 l-14 9 h-44 z" /><path id="y2024-sh4" class="y-ship" d="M465 1262 h44 l14 9 l-14 9 h-44 z" /><path id="y2024-sh5" class="y-ship" d="M557 1262 h44 l14 9 l-14 9 h-44 z" /><path id="y2024-sh6" class="y-ship" d="M649 1262 h44 l14 9 l-14 9 h-44 z" /><path id="y2024-sh7" class="y-ship" d="M741 1262 h44 l14 9 l-14 9 h-44 z" /><path id="y2024-sh8" class="y-ship" d="M833 1262 h44 l14 9 l-14 9 h-44 z" /><path id="y2024-sh9" class="y-ship" d="M925 1262 h44 l14 9 l-14 9 h-44 z" /></svg>
     <div class="tb">
       <p id="y2024-l0" class="tb-line"><span class="cx-w">Ships:</span> <span class="cx-w hlx" id="y20240-hl1"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>−50%</span></span></p>
     </div>
@@ -47,13 +53,19 @@
     tl.fromTo(["#y2024-title","#y2024-base","#y2024-y0","#y2024-y1"], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.91);
     tl.fromTo("#y2024-b0", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, ease: "power3.out" }, 1.01);
     tl.fromTo("#y2024-v0", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.16);
-    tl.fromTo("#y2024-b1", { scaleY: 2.57, transformOrigin: "50% 100%", opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.7, ease: "power2.inOut" }, 2.56);
+    tl.fromTo("#y2024-b1", { scaleY: 2.57, transformOrigin: "50% 100%", opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.9, ease: "power2.inOut" }, 2.56);
+    tl.fromTo("#y2024-v1", { y: -342 }, { y: 0, duration: 0.9, ease: "power2.inOut" }, 2.56);
+    tl.fromTo("#y2024-v1", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 2.56);
+    { const el = document.querySelector("#y2024-v1"); const c = { v: 10.25 }; const show = () => { el.textContent = ((v) => '$' + v.toFixed(2) + 'bn')(c.v); };
+      tl.set(c, { v: 10.25, onComplete: show }, 0);
+      tl.to(c, { v: 3.99, duration: 0.9, ease: "power2.out", onUpdate: show, onComplete: () => { el.textContent = ((v) => '$' + v.toFixed(2) + 'bn')(3.99); } }, 2.56); }
     tl.fromTo("#y2024-arrow", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 2.56);
-    tl.fromTo("#y2024-v1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.41);
+    tl.fromTo(".y-ship", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", stagger: 0.04 }, 1.26);
+    tl.to(["#y2024-sh9", "#y2024-sh8", "#y2024-sh7", "#y2024-sh6", "#y2024-sh5"], { fill: "#13213A", stroke: "#8A8F98", duration: 0.3, ease: "power2.inOut", stagger: 0.09 }, 2.61);
     tl.fromTo("#y2024-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.1);
-    tl.fromTo("#y2024-l0 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 3.41);
-    tl.fromTo("#y20240-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 3.71);
-    tl.fromTo("#y20240-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.4, ease: "power2.inOut" }, 3.71);
+    tl.fromTo("#y2024-l0 .cx-w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power3.out", stagger: 0.05 }, 1.16);
+    tl.fromTo("#y20240-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 2.56);
+    tl.fromTo("#y20240-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.4, ease: "power2.inOut" }, 2.56);
     window.__timelines["y2024"] = tl;
   </script>
 </template>

@@ -9,6 +9,9 @@
     .hlx { position: relative; display: inline-block; white-space: nowrap; }
     .hlx-band { position: absolute; left: -0.12em; right: -0.12em; top: 6%; bottom: 2%; background: var(--color-gold, #d9a955); }
     .hlx-txt { position: relative; display: inline-block; padding: 0 0.12em; margin: 0 -0.12em; color: transparent; background-image: linear-gradient(to right, #13213a 50%, #f4f1ea 50%); background-size: 200% 100%; background-position: 100% 0%; -webkit-background-clip: text; background-clip: text; }
+    .hlx.is-red .hlx-band { background: #C04A3C; }
+    .hlx.is-red .hlx-txt { background-image: linear-gradient(to right, #f4f1ea 50%, #f4f1ea 50%); }
+    .cx-place { color: var(--color-gold, #d9a955); }
     /* The text block: one line at a time, bottom-anchored above the timeline strip. */
     .tb { position: absolute; left: 72px; right: 72px; bottom: 480px; height: 300px; }
     .tb-line { position: absolute; left: 0; right: 0; bottom: 0; font-family: "Tinos", "Times New Roman", serif; font-size: 50px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
@@ -19,7 +22,7 @@
   <div id="root" data-composition-id="late" data-width="1080" data-height="1920">
 
     <div class="tb">
-      <p id="late-l0" class="tb-line"><span class="cx-w cx-gold">Late</span> <span class="cx-w cx-gold">2023:</span> <span class="cx-w">Yemen's</span> <span class="cx-w">Houthis</span> <span class="cx-w">start</span> <span class="cx-w hlx" id="late0-hl1"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>attacking ships</span></span> <span class="cx-w">in</span> <span class="cx-w">the</span> <span class="cx-w">Red</span> <span class="cx-w">Sea</span></p>
+      <p id="late-l0" class="tb-line"><span class="cx-w cx-gold">Late</span> <span class="cx-w cx-gold">2023:</span> <span class="cx-w cx-place">Yemen's</span> <span class="cx-w">Houthis</span> <span class="cx-w">start</span> <span class="cx-w hlx is-red" id="late0-hl1"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>attacking ships</span></span> <span class="cx-w">in</span> <span class="cx-w">the</span> <span class="cx-w">Red</span> <span class="cx-w">Sea</span></p>
       <p id="late-l1" class="tb-line"><span class="cx-w">Shipping</span> <span class="cx-w">lines</span> <span class="cx-w hlx" id="late1-hl1"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>reroute around Africa</span></span></p>
     </div>
     <p id="late-src" class="tb-src">Source: AFP</p>
