@@ -259,7 +259,7 @@ and note "cut out and regraded", because CC BY asks for changes to be indicated.
 - Pauses are shortened, keeping the script's [pause] and [long pause] beats.
 - Silence is added where a reading hold needs it (after "Russia." and "So far: 15%").
 - It is sped up 1.1×, pitch unchanged.
-- It is levelled to -17 LUFS.
+- It is levelled to -17 LUFS. The rendered stereo mix measures -14 LUFS.
 
 **Where the take departs from the timed script** (the brief calls the script "the exact text
 read"):
