@@ -40,8 +40,6 @@
     .cd-band .t-foot { position: absolute; left: 0; top: 88px; }
     .pn { position: absolute; left: 72px; right: 72px; top: 846px; height: 470px; }
     .pn > .t-label { margin-bottom: 26px; }
-    .pn-strip { display: inline-block; padding: 9px 16px 7px; margin-bottom: 20px; background: #8a8f98; color: var(--color-navy, #13213a); font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; }
-    .pn-strip.is-reply { background: rgba(244, 241, 234, 0.14); color: var(--color-cream, #f4f1ea); }
     .pg { display: flex; flex-direction: column; gap: 20px; }
     .pg-row { position: relative; padding-left: 34px; font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.18; color: var(--color-cream, #f4f1ea); }
     .pg-row::before { content: ""; position: absolute; left: 0; top: 17px; width: 14px; height: 14px; background: var(--color-brass, #b8873b); }
@@ -49,11 +47,6 @@
     .pg-hero { display: flex; align-items: center; gap: 26px; margin-bottom: 6px; }
     .pg-big { flex: none; font-family: "Anton", sans-serif; font-size: 112px; line-height: 1; color: #D9A955; }
     .pg-lab { font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.15; color: var(--color-cream, #f4f1ea); }
-    .cr { display: flex; flex-direction: column; gap: 16px; }
-    .cr-q { font-family: "Tinos", "Times New Roman", serif; font-size: 33px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
-    .cr-by { font-style: italic; color: rgba(244, 241, 234, 0.7); }
-    .cr-note { margin-top: 4px; font-family: "Tinos", "Times New Roman", serif; font-size: 29px; line-height: 1.2; color: rgba(244, 241, 234, 0.78); }
-    .pn-c { position: absolute; left: 0; right: 0; }
     .tl-svg { position: absolute; left: -72px; top: -846px; width: 1080px; height: 1920px; overflow: visible; }
     .tl-line { stroke: rgba(244, 241, 234, 0.35); stroke-width: 3; }
     .tl-dot { fill: #8a8f98; stroke: #13213a; stroke-width: 4; }
@@ -94,46 +87,36 @@
       <div id="jm-p0-n1" class="tln" style="left:328px; top:120px"><div class="tln-yr">2017</div><div style="height:42px"></div><div class="tln-res">4th</div></div>
       <div id="jm-p0-n2" class="tln" style="left:578px; top:120px"><div class="tln-yr">2022</div><div style="height:42px"></div><div class="tln-res">3rd<br /><b>21.95%</b></div></div>
       <div id="jm-p0-n3" class="tln is-now" style="left:828px; top:120px"><div class="tln-yr">2027</div><div style="height:42px"></div><div class="tln-res">4th run</div></div>
-      <p id="jm-p0-note" class="tl-note">421,420 votes short of the runoff</p>
+
     </div>
     <div id="jm-p1" class="pn">
       <div class="t-label">Programme (1,069 measures)</div>
       <div class="pg"><div id="jm-p1-r0" class="pg-hero"><span class="pg-big">€1,700</span><span class="pg-lab">net minimum wage</span></div><div id="jm-p1-r1" class="pg-row">Retirement at <b class="g">60</b> after 40 years (via 62 first)</div><div id="jm-p1-r2" class="pg-row">Compulsory ecological service</div></div>
     </div>
-    <div id="jm-p2" class="pn">
-      <div class="pn-strip">Critics say</div>
-      <div class="cr"><div id="jm-p2-0"><p class="cr-q">LFI uses the Palestinian cause to win votes<span class="cr-by"> (from Bruno Retailleau on the right to Olivier Faure, PS)</span></p></div></div>
-    </div>
-    <div id="jm-p2-rep" class="pn" style="top: 1040px"><div class="pn-strip is-reply">LFI says</div><div class="cr"><div id="jm-p2-rq"><p class="cr-q">It is calling for international law and UN resolutions to be applied</p></div></div></div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline(), init = gsap.timeline();
-    tl.fromTo("#melenchon-bg", { scale: 1 }, { scale: 1.05, duration: 24.91, ease: "none" }, 0);
+    tl.fromTo("#melenchon-bg", { scale: 1 }, { scale: 1.05, duration: 11.77, ease: "none" }, 0);
     init.set("#jm-p0", { opacity: 0 }, 0);
-    tl.fromTo("#jm-p0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.27);
-    tl.to("#jm-p0", { opacity: 0, duration: 0.4, ease: "sine.in" }, 9.27);
+    tl.fromTo("#jm-p0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.46);
+    tl.to("#jm-p0", { opacity: 0, duration: 0.4, ease: "sine.in" }, 4.83);
+    tl.fromTo("#jm-p0-n0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.56);
+    tl.fromTo("#jm-p0-n1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.81);
+    tl.fromTo("#jm-p0-n2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.06);
     tl.fromTo("#jm-p0-n3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.42);
-    tl.fromTo(["#jm-p0-n0","#jm-p0-n1"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.06);
-    tl.fromTo("#jm-p0-n2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.48);
-    tl.fromTo("#jm-p0-note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.88);
     init.set("#jm-p1", { opacity: 0 }, 0);
-    tl.fromTo("#jm-p1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.72);
-    tl.to("#jm-p1", { opacity: 0, duration: 0.4, ease: "sine.in" }, 14.72);
-    tl.fromTo("#jm-p1-r0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 10.49);
-    tl.fromTo("#jm-p1-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 12.43);
-    tl.fromTo("#jm-p1-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 13.79);
-    init.set("#jm-p2", { opacity: 0 }, 0);
-    tl.fromTo("#jm-p2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 15.17);
-    tl.fromTo("#jm-p2-0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 15.42);
-    tl.fromTo("#jm-p2-rep", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 20.06);
+    tl.fromTo("#jm-p1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.28);
+    tl.fromTo("#jm-p1-r0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.05);
+    tl.fromTo("#jm-p1-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 7.98);
+    tl.fromTo("#jm-p1-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.35);
     init.set("#melenchon-band", { opacity: 0 }, 0);
-    tl.fromTo("#melenchon-band", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 8.37);
-    tl.fromTo("#melenchon-fill", { scaleX: 0 }, { scaleX: 0.4375, duration: 1.2, ease: "sine.inOut" }, 8.57);
+    tl.fromTo("#melenchon-band", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.92);
+    tl.fromTo("#melenchon-fill", { scaleX: 0 }, { scaleX: 0.4375, duration: 1.2, ease: "sine.inOut" }, 4.12);
     tl.fromTo("#jm-pic", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0);
     tl.fromTo("#melenchon-name", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 0.05);
     tl.fromTo("#melenchon-party", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 1.16);
-    init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-n3", "#jm-p0-note", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2", "#jm-p2-0", "#jm-p2-rep"], { opacity: 0 }, 0);
+    init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-n3", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2"], { opacity: 0 }, 0);
     const root = gsap.timeline({ paused: true });
     root.add(init, 0);
     root.fromTo("#melenchon-xf", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);

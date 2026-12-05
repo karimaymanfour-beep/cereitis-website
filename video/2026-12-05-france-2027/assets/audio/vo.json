@@ -1,7 +1,7 @@
 {
  "tempo": 1.1,
- "lufs_before": -22.0,
- "gain_db": 5.0,
+ "lufs_before": -21.9,
+ "gain_db": 4.9,
  "lines": [
   {
    "n": 1,
@@ -79,13 +79,13 @@
   {
    "n": 2,
    "file": "assets/audio/vo-02.wav",
-   "dur": 10.254,
+   "dur": 7.006,
    "source": [
     4.08,
-    16.36
+    12.31
    ],
-   "removed_silence_s": 1.0,
-   "text": "What's at stake? Macron can't run again. The winner commands the army and holds the nuclear decision, and will need a government able to pass a budget. Two years in a row, France had none by the first of January.",
+   "removed_silence_s": 0.53,
+   "text": "What's at stake? Macron can't run again. The winner commands the army and holds the nuclear decision, and will need a government able to pass a budget.",
    "words": [
     {
      "text": "What's",
@@ -221,71 +221,6 @@
      "text": "budget.",
      "start": 6.664,
      "end": 6.882
-    },
-    {
-     "text": "Two",
-     "start": 7.291,
-     "end": 7.455
-    },
-    {
-     "text": "years",
-     "start": 7.455,
-     "end": 7.655
-    },
-    {
-     "text": "in",
-     "start": 7.655,
-     "end": 7.8
-    },
-    {
-     "text": "a",
-     "start": 7.8,
-     "end": 7.945
-    },
-    {
-     "text": "row,",
-     "start": 7.945,
-     "end": 8.091
-    },
-    {
-     "text": "France",
-     "start": 8.436,
-     "end": 8.582
-    },
-    {
-     "text": "had",
-     "start": 8.582,
-     "end": 8.764
-    },
-    {
-     "text": "none",
-     "start": 8.764,
-     "end": 9.055
-    },
-    {
-     "text": "by",
-     "start": 9.055,
-     "end": 9.255
-    },
-    {
-     "text": "the",
-     "start": 9.255,
-     "end": 9.382
-    },
-    {
-     "text": "first",
-     "start": 9.382,
-     "end": 9.527
-    },
-    {
-     "text": "of",
-     "start": 9.527,
-     "end": 9.727
-    },
-    {
-     "text": "January.",
-     "start": 9.727,
-     "end": 10.073
     }
    ]
   },
@@ -330,13 +265,13 @@
   {
    "n": 4,
    "file": "assets/audio/vo-04.wav",
-   "dur": 32.616,
+   "dur": 17.76,
    "source": [
     19.05,
-    57.68
+    43.89
    ],
-   "removed_silence_s": 3.02,
-   "text": "Marine Le Pen, far -right candidate of the Ressemblement Nationale. Her fourth run. Third in 2012, then runoffs in 2017 and 2022. So far, she leads every IFAB scenario. She proposes 140 billion euros in savings, an end to birthright citizenship, and a referendum to rewrite the constitution on immigration. Convicted on appeal, she's still eligible. The top court may rule by early April. Her critics, from the socialists to the center, say that referendum would bypass parliament and accuse her of a double discourse on Russia. The Rassemblement national says voters should decide, and that Moscow can't dictate French policy.",
+   "removed_silence_s": 5.31,
+   "text": "Marine Le Pen, far -right candidate of the Ressemblement Nationale. Her fourth run. So far, she leads every IFAB scenario. She proposes 140 billion euros in savings, an end to birthright citizenship, and a referendum to rewrite the constitution on immigration. Convicted on appeal, she's still eligible. The top court may rule by early April.",
    "words": [
     {
      "text": "Marine",
@@ -404,457 +339,227 @@
      "end": 3.845
     },
     {
-     "text": "Third",
-     "start": 4.1,
-     "end": 4.264
-    },
-    {
-     "text": "in",
-     "start": 4.264,
-     "end": 4.427
-    },
-    {
-     "text": "2012,",
-     "start": 4.427,
-     "end": 4.882
-    },
-    {
-     "text": "then",
-     "start": 5.145,
-     "end": 5.273
-    },
-    {
-     "text": "runoffs",
-     "start": 5.273,
-     "end": 5.618
-    },
-    {
-     "text": "in",
-     "start": 5.618,
-     "end": 5.818
-    },
-    {
-     "text": "2017",
-     "start": 5.818,
-     "end": 6.345
-    },
-    {
-     "text": "and",
-     "start": 6.345,
-     "end": 6.673
-    },
-    {
-     "text": "2022.",
-     "start": 6.673,
-     "end": 7.2
-    },
-    {
      "text": "So",
-     "start": 7.573,
-     "end": 7.791
+     "start": 4.091,
+     "end": 4.309
     },
     {
      "text": "far,",
-     "start": 7.791,
-     "end": 8.027
+     "start": 4.309,
+     "end": 4.545
     },
     {
      "text": "she",
-     "start": 8.227,
-     "end": 8.318
+     "start": 4.745,
+     "end": 4.836
     },
     {
      "text": "leads",
-     "start": 8.318,
-     "end": 8.5
+     "start": 4.836,
+     "end": 5.018
     },
     {
      "text": "every",
-     "start": 8.5,
-     "end": 8.918
+     "start": 5.018,
+     "end": 5.436
     },
     {
      "text": "IFAB",
-     "start": 8.918,
-     "end": 9.136
+     "start": 5.436,
+     "end": 5.655
     },
     {
      "text": "scenario.",
-     "start": 9.136,
-     "end": 9.591
+     "start": 5.655,
+     "end": 6.109
     },
     {
      "text": "She",
-     "start": 9.873,
-     "end": 10.055
+     "start": 6.391,
+     "end": 6.573
     },
     {
      "text": "proposes",
-     "start": 10.055,
-     "end": 10.4
+     "start": 6.573,
+     "end": 6.918
     },
     {
      "text": "140",
-     "start": 10.4,
-     "end": 11.036
+     "start": 6.918,
+     "end": 7.555
     },
     {
      "text": "billion",
-     "start": 11.036,
-     "end": 11.527
+     "start": 7.555,
+     "end": 8.045
     },
     {
      "text": "euros",
-     "start": 11.527,
-     "end": 11.8
+     "start": 8.045,
+     "end": 8.318
     },
     {
      "text": "in",
-     "start": 11.8,
-     "end": 12.018
+     "start": 8.318,
+     "end": 8.536
     },
     {
      "text": "savings,",
-     "start": 12.018,
-     "end": 12.364
+     "start": 8.536,
+     "end": 8.882
     },
     {
      "text": "an",
-     "start": 12.591,
-     "end": 12.791
+     "start": 9.109,
+     "end": 9.309
     },
     {
      "text": "end",
-     "start": 12.791,
-     "end": 12.936
+     "start": 9.309,
+     "end": 9.455
     },
     {
      "text": "to",
-     "start": 12.936,
-     "end": 13.118
+     "start": 9.455,
+     "end": 9.636
     },
     {
      "text": "birthright",
-     "start": 13.118,
-     "end": 13.427
+     "start": 9.636,
+     "end": 9.945
     },
     {
      "text": "citizenship,",
-     "start": 13.427,
-     "end": 13.9
+     "start": 9.945,
+     "end": 10.418
     },
     {
      "text": "and",
-     "start": 14.036,
-     "end": 14.218
+     "start": 10.555,
+     "end": 10.736
     },
     {
      "text": "a",
-     "start": 14.218,
-     "end": 14.382
+     "start": 10.736,
+     "end": 10.9
     },
     {
      "text": "referendum",
-     "start": 14.382,
-     "end": 14.636
+     "start": 10.9,
+     "end": 11.155
     },
     {
      "text": "to",
-     "start": 14.636,
-     "end": 15.0
+     "start": 11.155,
+     "end": 11.518
     },
     {
      "text": "rewrite",
-     "start": 15.0,
-     "end": 15.273
+     "start": 11.518,
+     "end": 11.791
     },
     {
      "text": "the",
-     "start": 15.273,
-     "end": 15.473
+     "start": 11.791,
+     "end": 11.991
     },
     {
      "text": "constitution",
-     "start": 15.473,
-     "end": 15.927
+     "start": 11.991,
+     "end": 12.445
     },
     {
      "text": "on",
-     "start": 15.927,
-     "end": 16.218
+     "start": 12.445,
+     "end": 12.736
     },
     {
      "text": "immigration.",
-     "start": 16.218,
-     "end": 16.636
+     "start": 12.736,
+     "end": 13.155
     },
     {
      "text": "Convicted",
-     "start": 17.118,
-     "end": 17.445
+     "start": 13.636,
+     "end": 13.964
     },
     {
      "text": "on",
-     "start": 17.445,
-     "end": 17.609
+     "start": 13.964,
+     "end": 14.127
     },
     {
      "text": "appeal,",
-     "start": 17.609,
-     "end": 17.918
+     "start": 14.127,
+     "end": 14.436
     },
     {
      "text": "she's",
-     "start": 18.173,
-     "end": 18.391
+     "start": 14.691,
+     "end": 14.909
     },
     {
      "text": "still",
-     "start": 18.391,
-     "end": 18.609
+     "start": 14.909,
+     "end": 15.127
     },
     {
      "text": "eligible.",
-     "start": 18.609,
-     "end": 19.009
+     "start": 15.127,
+     "end": 15.527
     },
     {
      "text": "The",
-     "start": 19.3,
-     "end": 19.5
+     "start": 15.818,
+     "end": 16.018
     },
     {
      "text": "top",
-     "start": 19.5,
-     "end": 19.664
+     "start": 16.018,
+     "end": 16.182
     },
     {
      "text": "court",
-     "start": 19.664,
-     "end": 19.864
+     "start": 16.182,
+     "end": 16.382
     },
     {
      "text": "may",
-     "start": 19.864,
-     "end": 20.118
+     "start": 16.382,
+     "end": 16.636
     },
     {
      "text": "rule",
-     "start": 20.118,
-     "end": 20.318
+     "start": 16.636,
+     "end": 16.836
     },
     {
      "text": "by",
-     "start": 20.318,
-     "end": 20.518
+     "start": 16.836,
+     "end": 17.036
     },
     {
      "text": "early",
-     "start": 20.518,
-     "end": 20.755
+     "start": 17.036,
+     "end": 17.273
     },
     {
      "text": "April.",
-     "start": 20.755,
-     "end": 21.045
-    },
-    {
-     "text": "Her",
-     "start": 21.473,
-     "end": 21.618
-    },
-    {
-     "text": "critics,",
-     "start": 21.618,
-     "end": 21.945
-    },
-    {
-     "text": "from",
-     "start": 22.2,
-     "end": 22.291
-    },
-    {
-     "text": "the",
-     "start": 22.291,
-     "end": 22.545
-    },
-    {
-     "text": "socialists",
-     "start": 22.545,
-     "end": 22.764
-    },
-    {
-     "text": "to",
-     "start": 22.764,
-     "end": 22.982
-    },
-    {
-     "text": "the",
-     "start": 22.982,
-     "end": 23.145
-    },
-    {
-     "text": "center,",
-     "start": 23.145,
-     "end": 23.382
-    },
-    {
-     "text": "say",
-     "start": 23.664,
-     "end": 23.773
-    },
-    {
-     "text": "that",
-     "start": 23.773,
-     "end": 23.918
-    },
-    {
-     "text": "referendum",
-     "start": 23.918,
-     "end": 24.318
-    },
-    {
-     "text": "would",
-     "start": 24.318,
-     "end": 24.591
-    },
-    {
-     "text": "bypass",
-     "start": 24.591,
-     "end": 24.918
-    },
-    {
-     "text": "parliament",
-     "start": 24.918,
-     "end": 25.355
-    },
-    {
-     "text": "and",
-     "start": 25.564,
-     "end": 25.655
-    },
-    {
-     "text": "accuse",
-     "start": 25.655,
-     "end": 25.927
-    },
-    {
-     "text": "her",
-     "start": 25.927,
-     "end": 26.091
-    },
-    {
-     "text": "of",
-     "start": 26.091,
-     "end": 26.236
-    },
-    {
-     "text": "a",
-     "start": 26.236,
-     "end": 26.436
-    },
-    {
-     "text": "double",
-     "start": 26.436,
-     "end": 26.6
-    },
-    {
-     "text": "discourse",
-     "start": 26.6,
-     "end": 26.964
-    },
-    {
-     "text": "on",
-     "start": 26.964,
-     "end": 27.2
-    },
-    {
-     "text": "Russia.",
-     "start": 27.2,
-     "end": 27.491
-    },
-    {
-     "text": "The",
-     "start": 28.191,
-     "end": 28.336
-    },
-    {
-     "text": "Rassemblement",
-     "start": 28.336,
-     "end": 28.809
-    },
-    {
-     "text": "national",
-     "start": 28.809,
-     "end": 29.318
-    },
-    {
-     "text": "says",
-     "start": 29.318,
-     "end": 29.5
-    },
-    {
-     "text": "voters",
-     "start": 29.5,
-     "end": 29.845
-    },
-    {
-     "text": "should",
-     "start": 29.845,
-     "end": 30.064
-    },
-    {
-     "text": "decide,",
-     "start": 30.064,
-     "end": 30.427
-    },
-    {
-     "text": "and",
-     "start": 30.527,
-     "end": 30.691
-    },
-    {
-     "text": "that",
-     "start": 30.691,
-     "end": 30.782
-    },
-    {
-     "text": "Moscow",
-     "start": 30.782,
-     "end": 31.145
-    },
-    {
-     "text": "can't",
-     "start": 31.145,
-     "end": 31.564
-    },
-    {
-     "text": "dictate",
-     "start": 31.564,
-     "end": 31.873
-    },
-    {
-     "text": "French",
-     "start": 31.873,
-     "end": 32.109
-    },
-    {
-     "text": "policy.",
-     "start": 32.109,
-     "end": 32.509
+     "start": 17.273,
+     "end": 17.564
     }
    ]
   },
   {
    "n": 5,
    "file": "assets/audio/vo-05.wav",
-   "dur": 24.151,
+   "dur": 11.011,
    "source": [
     57.93,
-    87.9
+    76.54
    ],
-   "removed_silence_s": 3.42,
-   "text": "Jean -Luc Menachem, far -left candidate of La France -en -Soumise, also a fourth run. Fourth twice, then third in 2022, 421,000 votes short. So far, he's second. He proposes a 1,700 -euro net minimum wage, retirement at 60, and a compulsory ecological service. His critics, from the right to the Socialists, accuse his party of using the Palestinian cause to win votes. La France en Sumise says it is simply calling for international law to be applied.",
+   "removed_silence_s": 6.51,
+   "text": "Jean -Luc Menachem, far -left candidate of La France -en -Soumise, also a fourth run. So far, he's second. He proposes a 1,700 -euro net minimum wage, retirement at 60, and a compulsory ecological service.",
    "words": [
     {
      "text": "Jean",
@@ -932,332 +637,117 @@
      "end": 3.927
     },
     {
-     "text": "Fourth",
-     "start": 4.155,
-     "end": 4.318
-    },
-    {
-     "text": "twice,",
-     "start": 4.318,
-     "end": 4.7
-    },
-    {
-     "text": "then",
-     "start": 5.009,
-     "end": 5.118
-    },
-    {
-     "text": "third",
-     "start": 5.118,
-     "end": 5.409
-    },
-    {
-     "text": "in",
-     "start": 5.409,
-     "end": 5.573
-    },
-    {
-     "text": "2022,",
-     "start": 5.573,
-     "end": 6.118
-    },
-    {
-     "text": "421,000",
-     "start": 6.455,
-     "end": 7.764
-    },
-    {
-     "text": "votes",
-     "start": 7.764,
-     "end": 7.982
-    },
-    {
-     "text": "short.",
-     "start": 7.982,
-     "end": 8.273
-    },
-    {
      "text": "So",
-     "start": 8.509,
-     "end": 8.691
+     "start": 4.064,
+     "end": 4.245
     },
     {
      "text": "far,",
-     "start": 8.691,
-     "end": 8.927
+     "start": 4.245,
+     "end": 4.482
     },
     {
      "text": "he's",
-     "start": 9.145,
-     "end": 9.345
+     "start": 4.7,
+     "end": 4.9
     },
     {
      "text": "second.",
-     "start": 9.345,
-     "end": 9.582
+     "start": 4.9,
+     "end": 5.136
     },
     {
      "text": "He",
-     "start": 9.8,
-     "end": 9.964
+     "start": 5.355,
+     "end": 5.518
     },
     {
      "text": "proposes",
-     "start": 9.964,
-     "end": 10.309
+     "start": 5.518,
+     "end": 5.864
     },
     {
      "text": "a",
-     "start": 10.309,
-     "end": 10.582
+     "start": 5.864,
+     "end": 6.136
     },
     {
      "text": "1,700",
-     "start": 10.582,
-     "end": 11.109
+     "start": 6.136,
+     "end": 6.664
     },
     {
      "text": "-euro",
-     "start": 11.109,
-     "end": 11.4
+     "start": 6.664,
+     "end": 6.955
     },
     {
      "text": "net",
-     "start": 11.4,
-     "end": 11.655
+     "start": 6.955,
+     "end": 7.209
     },
     {
      "text": "minimum",
-     "start": 11.655,
-     "end": 11.945
+     "start": 7.209,
+     "end": 7.5
     },
     {
      "text": "wage,",
-     "start": 11.945,
-     "end": 12.291
+     "start": 7.5,
+     "end": 7.845
     },
     {
      "text": "retirement",
-     "start": 12.518,
-     "end": 12.864
+     "start": 8.073,
+     "end": 8.418
     },
     {
      "text": "at",
-     "start": 12.864,
-     "end": 13.064
+     "start": 8.418,
+     "end": 8.618
     },
     {
      "text": "60,",
-     "start": 13.064,
-     "end": 13.373
+     "start": 8.618,
+     "end": 8.927
     },
     {
      "text": "and",
-     "start": 13.5,
-     "end": 13.718
+     "start": 9.055,
+     "end": 9.273
     },
     {
      "text": "a",
-     "start": 13.718,
-     "end": 13.882
+     "start": 9.273,
+     "end": 9.436
     },
     {
      "text": "compulsory",
-     "start": 13.882,
-     "end": 14.264
+     "start": 9.436,
+     "end": 9.818
     },
     {
      "text": "ecological",
-     "start": 14.264,
-     "end": 14.755
+     "start": 9.818,
+     "end": 10.309
     },
     {
      "text": "service.",
-     "start": 14.755,
-     "end": 15.245
-    },
-    {
-     "text": "His",
-     "start": 15.327,
-     "end": 15.455
-    },
-    {
-     "text": "critics,",
-     "start": 15.455,
-     "end": 15.818
-    },
-    {
-     "text": "from",
-     "start": 16.036,
-     "end": 16.2
-    },
-    {
-     "text": "the",
-     "start": 16.2,
-     "end": 16.382
-    },
-    {
-     "text": "right",
-     "start": 16.382,
-     "end": 16.491
-    },
-    {
-     "text": "to",
-     "start": 16.491,
-     "end": 16.655
-    },
-    {
-     "text": "the",
-     "start": 16.655,
-     "end": 16.873
-    },
-    {
-     "text": "Socialists,",
-     "start": 16.873,
-     "end": 17.327
-    },
-    {
-     "text": "accuse",
-     "start": 17.518,
-     "end": 17.755
-    },
-    {
-     "text": "his",
-     "start": 17.755,
-     "end": 18.027
-    },
-    {
-     "text": "party",
-     "start": 18.027,
-     "end": 18.191
-    },
-    {
-     "text": "of",
-     "start": 18.191,
-     "end": 18.355
-    },
-    {
-     "text": "using",
-     "start": 18.355,
-     "end": 18.609
-    },
-    {
-     "text": "the",
-     "start": 18.609,
-     "end": 18.773
-    },
-    {
-     "text": "Palestinian",
-     "start": 18.773,
-     "end": 19.227
-    },
-    {
-     "text": "cause",
-     "start": 19.227,
-     "end": 19.536
-    },
-    {
-     "text": "to",
-     "start": 19.664,
-     "end": 19.809
-    },
-    {
-     "text": "win",
-     "start": 19.809,
-     "end": 19.918
-    },
-    {
-     "text": "votes.",
-     "start": 19.918,
-     "end": 20.3
-    },
-    {
-     "text": "La",
-     "start": 20.3,
-     "end": 20.664
-    },
-    {
-     "text": "France",
-     "start": 20.664,
-     "end": 20.864
-    },
-    {
-     "text": "en",
-     "start": 20.864,
-     "end": 21.009
-    },
-    {
-     "text": "Sumise",
-     "start": 21.009,
-     "end": 21.318
-    },
-    {
-     "text": "says",
-     "start": 21.318,
-     "end": 21.555
-    },
-    {
-     "text": "it",
-     "start": 21.555,
-     "end": 21.7
-    },
-    {
-     "text": "is",
-     "start": 21.7,
-     "end": 21.9
-    },
-    {
-     "text": "simply",
-     "start": 21.9,
-     "end": 22.1
-    },
-    {
-     "text": "calling",
-     "start": 22.1,
-     "end": 22.409
-    },
-    {
-     "text": "for",
-     "start": 22.409,
-     "end": 22.609
-    },
-    {
-     "text": "international",
-     "start": 22.609,
-     "end": 23.136
-    },
-    {
-     "text": "law",
-     "start": 23.136,
-     "end": 23.373
-    },
-    {
-     "text": "to",
-     "start": 23.373,
-     "end": 23.518
-    },
-    {
-     "text": "be",
-     "start": 23.518,
-     "end": 23.645
-    },
-    {
-     "text": "applied.",
-     "start": 23.645,
-     "end": 24.027
+     "start": 10.309,
+     "end": 10.891
     }
    ]
   },
   {
    "n": 6,
    "file": "assets/audio/vo-06.wav",
-   "dur": 23.314,
+   "dur": 17.289,
    "source": [
     88.28,
-    116.31
+    110.38
    ],
-   "removed_silence_s": 2.89,
-   "text": "And the man who came out of nowhere? David Lissnart, mayor of Cannes, head of France's mayors, and a former member of L '\u00c9retube Bliquin, which he left in March. Liberal right, first run. In June, he polled 2%. So far, 15. He wants 80 billion in savings in year one, put back into net wages, and fewer civil servants. Critics question the label. his liberalism has been called very illiberal, politically and socially.",
+   "removed_silence_s": 3.1,
+   "text": "And the man who came out of nowhere? David Lissnart, mayor of Cannes, head of France's mayors, and a former member of L '\u00c9retube Bliquin, which he left in March. Liberal right, first run. In June, he polled 2%. So far, 15. He wants 80 billion in savings in year one, put back into net wages, and fewer civil servants.",
    "words": [
     {
      "text": "And",
@@ -1301,333 +791,263 @@
     },
     {
      "text": "David",
-     "start": 2.4,
-     "end": 2.745
+     "start": 2.127,
+     "end": 2.473
     },
     {
      "text": "Lissnart,",
-     "start": 2.745,
-     "end": 3.291
+     "start": 2.473,
+     "end": 3.018
     },
     {
      "text": "mayor",
-     "start": 3.473,
-     "end": 3.6
+     "start": 3.2,
+     "end": 3.327
     },
     {
      "text": "of",
-     "start": 3.6,
-     "end": 3.836
+     "start": 3.327,
+     "end": 3.564
     },
     {
      "text": "Cannes,",
-     "start": 3.836,
-     "end": 4.036
+     "start": 3.564,
+     "end": 3.764
     },
     {
      "text": "head",
-     "start": 4.327,
-     "end": 4.4
+     "start": 4.055,
+     "end": 4.127
     },
     {
      "text": "of",
-     "start": 4.4,
-     "end": 4.6
+     "start": 4.127,
+     "end": 4.327
     },
     {
      "text": "France's",
-     "start": 4.6,
-     "end": 4.945
+     "start": 4.327,
+     "end": 4.673
     },
     {
      "text": "mayors,",
-     "start": 4.945,
-     "end": 5.145
+     "start": 4.673,
+     "end": 4.873
     },
     {
      "text": "and",
-     "start": 5.4,
-     "end": 5.455
+     "start": 5.127,
+     "end": 5.182
     },
     {
      "text": "a",
-     "start": 5.455,
-     "end": 5.618
+     "start": 5.182,
+     "end": 5.345
     },
     {
      "text": "former",
-     "start": 5.618,
-     "end": 5.818
+     "start": 5.345,
+     "end": 5.545
     },
     {
      "text": "member",
-     "start": 5.818,
-     "end": 6.145
+     "start": 5.545,
+     "end": 5.873
     },
     {
      "text": "of",
-     "start": 6.145,
-     "end": 6.309
+     "start": 5.873,
+     "end": 6.036
     },
     {
      "text": "L",
-     "start": 6.309,
-     "end": 6.4
+     "start": 6.036,
+     "end": 6.127
     },
     {
      "text": "'\u00c9retube",
-     "start": 6.4,
-     "end": 6.6
+     "start": 6.127,
+     "end": 6.327
     },
     {
      "text": "Bliquin,",
-     "start": 6.6,
-     "end": 6.964
+     "start": 6.327,
+     "end": 6.691
     },
     {
      "text": "which",
-     "start": 7.145,
-     "end": 7.218
+     "start": 6.873,
+     "end": 6.945
     },
     {
      "text": "he",
-     "start": 7.218,
-     "end": 7.345
+     "start": 6.945,
+     "end": 7.073
     },
     {
      "text": "left",
-     "start": 7.345,
-     "end": 7.527
+     "start": 7.073,
+     "end": 7.255
     },
     {
      "text": "in",
-     "start": 7.527,
-     "end": 7.691
+     "start": 7.255,
+     "end": 7.418
     },
     {
      "text": "March.",
-     "start": 7.691,
-     "end": 7.982
+     "start": 7.418,
+     "end": 7.709
     },
     {
      "text": "Liberal",
-     "start": 8.364,
-     "end": 8.545
+     "start": 8.091,
+     "end": 8.273
     },
     {
      "text": "right,",
-     "start": 8.545,
-     "end": 8.818
+     "start": 8.273,
+     "end": 8.545
     },
     {
      "text": "first",
-     "start": 9.009,
-     "end": 9.173
+     "start": 8.736,
+     "end": 8.9
     },
     {
      "text": "run.",
-     "start": 9.173,
-     "end": 9.409
+     "start": 8.9,
+     "end": 9.136
     },
     {
      "text": "In",
-     "start": 9.655,
-     "end": 9.818
+     "start": 9.382,
+     "end": 9.545
     },
     {
      "text": "June,",
-     "start": 9.818,
-     "end": 10.073
+     "start": 9.545,
+     "end": 9.8
     },
     {
      "text": "he",
-     "start": 10.273,
-     "end": 10.345
+     "start": 10.0,
+     "end": 10.073
     },
     {
      "text": "polled",
-     "start": 10.345,
-     "end": 10.527
+     "start": 10.073,
+     "end": 10.255
     },
     {
      "text": "2%.",
-     "start": 10.527,
-     "end": 11.155
+     "start": 10.255,
+     "end": 10.882
     },
     {
      "text": "So",
-     "start": 11.155,
-     "end": 11.418
+     "start": 10.882,
+     "end": 11.145
     },
     {
      "text": "far,",
-     "start": 11.418,
-     "end": 11.709
+     "start": 11.145,
+     "end": 11.436
     },
     {
      "text": "15.",
-     "start": 11.945,
-     "end": 12.236
+     "start": 11.673,
+     "end": 11.964
     },
     {
      "text": "He",
-     "start": 13.2,
-     "end": 13.382
+     "start": 12.273,
+     "end": 12.455
     },
     {
      "text": "wants",
-     "start": 13.382,
-     "end": 13.527
+     "start": 12.455,
+     "end": 12.6
     },
     {
      "text": "80",
-     "start": 13.527,
-     "end": 13.836
+     "start": 12.6,
+     "end": 12.909
     },
     {
      "text": "billion",
-     "start": 13.836,
-     "end": 14.091
+     "start": 12.909,
+     "end": 13.164
     },
     {
      "text": "in",
-     "start": 14.091,
-     "end": 14.309
+     "start": 13.164,
+     "end": 13.382
     },
     {
      "text": "savings",
-     "start": 14.309,
-     "end": 14.564
+     "start": 13.382,
+     "end": 13.636
     },
     {
      "text": "in",
-     "start": 14.564,
-     "end": 14.8
+     "start": 13.636,
+     "end": 13.873
     },
     {
      "text": "year",
-     "start": 14.8,
-     "end": 14.909
+     "start": 13.873,
+     "end": 13.982
     },
     {
      "text": "one,",
-     "start": 14.909,
-     "end": 15.2
+     "start": 13.982,
+     "end": 14.273
     },
     {
      "text": "put",
-     "start": 15.4,
-     "end": 15.545
+     "start": 14.473,
+     "end": 14.618
     },
     {
      "text": "back",
-     "start": 15.545,
-     "end": 15.709
+     "start": 14.618,
+     "end": 14.782
     },
     {
      "text": "into",
-     "start": 15.709,
-     "end": 15.945
+     "start": 14.782,
+     "end": 15.018
     },
     {
      "text": "net",
-     "start": 15.945,
-     "end": 16.091
+     "start": 15.018,
+     "end": 15.164
     },
     {
      "text": "wages,",
-     "start": 16.091,
-     "end": 16.473
+     "start": 15.164,
+     "end": 15.545
     },
     {
      "text": "and",
-     "start": 16.691,
-     "end": 17.091
+     "start": 15.764,
+     "end": 16.164
     },
     {
      "text": "fewer",
-     "start": 17.091,
-     "end": 17.418
+     "start": 16.164,
+     "end": 16.491
     },
     {
      "text": "civil",
-     "start": 17.418,
-     "end": 17.691
+     "start": 16.491,
+     "end": 16.764
     },
     {
      "text": "servants.",
-     "start": 17.691,
-     "end": 18.091
-    },
-    {
-     "text": "Critics",
-     "start": 18.409,
-     "end": 18.591
-    },
-    {
-     "text": "question",
-     "start": 18.591,
-     "end": 18.973
-    },
-    {
-     "text": "the",
-     "start": 18.973,
-     "end": 19.173
-    },
-    {
-     "text": "label.",
-     "start": 19.173,
-     "end": 19.409
-    },
-    {
-     "text": "his",
-     "start": 19.409,
-     "end": 19.845
-    },
-    {
-     "text": "liberalism",
-     "start": 19.845,
-     "end": 20.227
-    },
-    {
-     "text": "has",
-     "start": 20.227,
-     "end": 20.5
-    },
-    {
-     "text": "been",
-     "start": 20.5,
-     "end": 20.645
-    },
-    {
-     "text": "called",
-     "start": 20.645,
-     "end": 20.9
-    },
-    {
-     "text": "very",
-     "start": 20.9,
-     "end": 21.245
-    },
-    {
-     "text": "illiberal,",
-     "start": 21.245,
-     "end": 21.773
-    },
-    {
-     "text": "politically",
-     "start": 21.955,
-     "end": 22.355
-    },
-    {
-     "text": "and",
-     "start": 22.355,
-     "end": 22.718
-    },
-    {
-     "text": "socially.",
-     "start": 22.718,
-     "end": 23.155
+     "start": 16.764,
+     "end": 17.164
     }
    ]
   },
@@ -1915,12 +1335,12 @@
   {
    "n": 9,
    "file": "assets/audio/vo-09.wav",
-   "dur": 7.194,
+   "dur": 6.734,
    "source": [
     136.45,
     144.5
    ],
-   "removed_silence_s": 0.51,
+   "removed_silence_s": 0.64,
    "text": "So far, these are polls, not votes. The gap for second, two and a half points. And the right still hasn't picked its candidate.",
    "words": [
     {
@@ -2005,43 +1425,43 @@
     },
     {
      "text": "And",
-     "start": 5.264,
-     "end": 5.391
+     "start": 4.809,
+     "end": 4.936
     },
     {
      "text": "the",
-     "start": 5.391,
-     "end": 5.536
+     "start": 4.936,
+     "end": 5.082
     },
     {
      "text": "right",
-     "start": 5.536,
-     "end": 5.7
+     "start": 5.082,
+     "end": 5.245
     },
     {
      "text": "still",
-     "start": 5.7,
-     "end": 6.045
+     "start": 5.245,
+     "end": 5.591
     },
     {
      "text": "hasn't",
-     "start": 6.045,
-     "end": 6.391
+     "start": 5.591,
+     "end": 5.936
     },
     {
      "text": "picked",
-     "start": 6.391,
-     "end": 6.518
+     "start": 5.936,
+     "end": 6.064
     },
     {
      "text": "its",
-     "start": 6.518,
-     "end": 6.7
+     "start": 6.064,
+     "end": 6.245
     },
     {
      "text": "candidate.",
-     "start": 6.7,
-     "end": 7.027
+     "start": 6.245,
+     "end": 6.573
     }
    ]
   }

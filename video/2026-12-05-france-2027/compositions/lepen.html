@@ -40,8 +40,6 @@
     .cd-band .t-foot { position: absolute; left: 0; top: 88px; }
     .pn { position: absolute; left: 72px; right: 72px; top: 846px; height: 470px; }
     .pn > .t-label { margin-bottom: 26px; }
-    .pn-strip { display: inline-block; padding: 9px 16px 7px; margin-bottom: 20px; background: #8a8f98; color: var(--color-navy, #13213a); font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; }
-    .pn-strip.is-reply { background: rgba(244, 241, 234, 0.14); color: var(--color-cream, #f4f1ea); }
     .pg { display: flex; flex-direction: column; gap: 20px; }
     .pg-row { position: relative; padding-left: 34px; font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.18; color: var(--color-cream, #f4f1ea); }
     .pg-row::before { content: ""; position: absolute; left: 0; top: 17px; width: 14px; height: 14px; background: var(--color-brass, #b8873b); }
@@ -49,11 +47,6 @@
     .pg-hero { display: flex; align-items: center; gap: 26px; margin-bottom: 6px; }
     .pg-big { flex: none; font-family: "Anton", sans-serif; font-size: 112px; line-height: 1; color: #D9A955; }
     .pg-lab { font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.15; color: var(--color-cream, #f4f1ea); }
-    .cr { display: flex; flex-direction: column; gap: 16px; }
-    .cr-q { font-family: "Tinos", "Times New Roman", serif; font-size: 33px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
-    .cr-by { font-style: italic; color: rgba(244, 241, 234, 0.7); }
-    .cr-note { margin-top: 4px; font-family: "Tinos", "Times New Roman", serif; font-size: 29px; line-height: 1.2; color: rgba(244, 241, 234, 0.78); }
-    .pn-c { position: absolute; left: 0; right: 0; }
     .tl-svg { position: absolute; left: -72px; top: -846px; width: 1080px; height: 1920px; overflow: visible; }
     .tl-line { stroke: rgba(244, 241, 234, 0.35); stroke-width: 3; }
     .tl-dot { fill: #8a8f98; stroke: #13213a; stroke-width: 4; }
@@ -99,7 +92,6 @@
     <div id="lp-p1" class="pn">
       <div class="t-label">Programme</div>
       <div class="pg"><div id="lp-p1-r0" class="pg-hero"><span class="pg-big">€140bn</span><span class="pg-lab">savings by 2032</span></div><div id="lp-p1-r1" class="pg-row">End of birthright citizenship</div><div id="lp-p1-r2" class="pg-row">Constitutional referendum on immigration and "national preference"</div></div>
-      <div id="lp-p1-c" class="pn-c" style="top: 392px"><div class="pn-strip">Critics say</div><div id="lp-p1-cq"><p class="cr-q">Her savings plan "doesn't add up"<span class="cr-by"> (Bruno Retailleau)</span></p></div></div>
     </div>
     <div id="lp-p2" class="pn">
       <div class="t-label">The courts</div>
@@ -115,51 +107,38 @@
       <p id="lp-p2-l1" class="ct-d" style="right:139.3px; top:142px; text-align:right">Top court ruling possible by <b class="g">early April</b></p>
       <p id="lp-p2-l2" class="ct-d" style="right:0; top:296px; text-align:right"><b class="g">18 April</b>: first round</p>
     </div>
-    <div id="lp-p3" class="pn">
-      <div class="pn-strip">Critics say</div>
-      <div class="cr"><div id="lp-p3-0"><p class="cr-q">A constitutional rewrite by referendum (art. 11) would bypass Parliament<span class="cr-by"> (PS senator Eric Kerrouche)</span></p></div><div id="lp-p3-1"><p class="cr-q">And could open "a major crisis" with the Constitutional Council<span class="cr-by"> (legal experts quoted by AFP)</span></p></div><div id="lp-p3-2"><p class="cr-q">"Double discourse" on Russia<span class="cr-by"> (Gabriel Attal)</span></p><p class="cr-note">The RN took a loan from a Russian bank in 2014</p></div></div>
-    </div>
-    <div id="lp-p3-rep" class="pn" style="top: 1212px"><div class="pn-strip is-reply">RN says</div><div class="cr"><div id="lp-p3-rq"><p class="cr-q">Voters should decide by referendum; Russia cannot hope to dictate France's policy "through intimidation"<span class="cr-by"> (joint statement, 19 Sept)</span></p></div></div></div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline(), init = gsap.timeline();
-    tl.fromTo("#lepen-bg", { scale: 1 }, { scale: 1.05, duration: 33.78, ease: "none" }, 0);
+    tl.fromTo("#lepen-bg", { scale: 1 }, { scale: 1.05, duration: 18.52, ease: "none" }, 0);
     init.set("#lp-p0", { opacity: 0 }, 0);
-    tl.fromTo("#lp-p0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.13);
-    tl.to("#lp-p0", { opacity: 0, duration: 0.4, ease: "sine.in" }, 9.37);
+    tl.fromTo("#lp-p0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.19);
+    tl.to("#lp-p0", { opacity: 0, duration: 0.4, ease: "sine.in" }, 5.88);
+    tl.fromTo("#lp-p0-n0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.29);
+    tl.fromTo("#lp-p0-n1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.54);
+    tl.fromTo("#lp-p0-n2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.79);
     tl.fromTo("#lp-p0-n3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.28);
-    tl.fromTo("#lp-p0-n0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.34);
-    tl.fromTo("#lp-p0-n1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.73);
-    tl.fromTo("#lp-p0-n2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.58);
     init.set("#lp-p1", { opacity: 0 }, 0);
-    tl.fromTo("#lp-p1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.82);
-    tl.to("#lp-p1", { opacity: 0, duration: 0.4, ease: "sine.in" }, 16.43);
-    tl.fromTo("#lp-p1-r0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 10.31);
-    tl.fromTo("#lp-p1-c", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 12.18);
-    tl.fromTo("#lp-p1-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 13.03);
-    tl.fromTo("#lp-p1-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 14.29);
+    tl.fromTo("#lp-p1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.33);
+    tl.to("#lp-p1", { opacity: 0, duration: 0.4, ease: "sine.in" }, 12.95);
+    tl.fromTo("#lp-p1-r0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.83);
+    tl.fromTo("#lp-p1-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.55);
+    tl.fromTo("#lp-p1-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 10.81);
     init.set("#lp-p2", { opacity: 0 }, 0);
-    tl.fromTo("#lp-p2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 16.88);
-    tl.to("#lp-p2", { opacity: 0, duration: 0.4, ease: "sine.in" }, 20.88);
-    tl.fromTo("#lp-p2-a", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 17.03);
-    tl.fromTo(["#lp-p2-apr","#lp-p2-l1"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 17.87);
-    tl.fromTo(["#lp-p2-r1","#lp-p2-l2"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 18.77);
-    init.set("#lp-p3", { opacity: 0 }, 0);
-    tl.fromTo("#lp-p3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 21.33);
-    tl.fromTo("#lp-p3-0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 23.52);
-    tl.fromTo("#lp-p3-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 24.75);
-    tl.fromTo("#lp-p3-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 25.56);
-    tl.fromTo("#lp-p3-rep", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 28.1);
+    tl.fromTo("#lp-p2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 13.4);
+    tl.fromTo("#lp-p2-a", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 13.55);
+    tl.fromTo(["#lp-p2-apr","#lp-p2-l1"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 14.39);
+    tl.fromTo(["#lp-p2-r1","#lp-p2-l2"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 15.29);
     init.set("#lepen-band", { opacity: 0 }, 0);
-    tl.fromTo("#lepen-band", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 7.43);
-    tl.fromTo("#lepen-fill", { scaleX: 0 }, { scaleX: 0.85, duration: 1.2, ease: "sine.inOut" }, 7.63);
-    tl.fromTo("#lepen-range", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 8.63);
+    tl.fromTo("#lepen-band", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.95);
+    tl.fromTo("#lepen-fill", { scaleX: 0 }, { scaleX: 0.85, duration: 1.2, ease: "sine.inOut" }, 4.15);
+    tl.fromTo("#lepen-range", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 5.15);
     tl.fromTo("#lp-pic", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0);
     tl.fromTo("#lepen-name", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 0.05);
     tl.fromTo("#lepen-party", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 0.89);
     tl.fromTo("#lepen-role", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 2.39);
-    init.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-c", "#lp-p1-r1", "#lp-p1-r2", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2", "#lp-p3-0", "#lp-p3-1", "#lp-p3-2", "#lp-p3-rep"], { opacity: 0 }, 0);
+    init.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-r1", "#lp-p1-r2", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2"], { opacity: 0 }, 0);
     const root = gsap.timeline({ paused: true });
     root.add(init, 0);
     root.fromTo("#lepen-xf", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);

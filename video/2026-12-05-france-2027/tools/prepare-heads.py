@@ -15,8 +15,8 @@ For each portrait:
   4. Exposure is matched on the face (mean brightness of the skin around the eyes), and colour is
      calmed a little, so the six read as one set.
 Writes assets/footage/head-<name>.jpg (colour, 900 x 900) and head-<name>-grey.jpg (neutral grey,
-for a candidate who isn't the one being discussed), plus head-silhouette.jpg: Lisnard's own
-outline, filled flat grey, which the reveal turns into his photo in exactly the same crop.
+for a candidate who isn't the one being discussed). The mystery man before the reveal is a plain
+drawn figure on the same backdrop (tools/build-reel.mjs), not anyone's outline.
 The files are git-ignored (licensed photos, public repository).
 """
 
@@ -133,12 +133,6 @@ for name, ((lx, ly), (rx, ry)) in ((k, v) for k, v in EYES.items() if k in ONLY)
     # the grey version: neutral, a touch darker, same backdrop desaturated
     gl = lum(out)[..., None] * 0.86
     Image.fromarray((np.clip(np.repeat(gl, 3, axis=2), 0, 1) * 255).astype(np.uint8)).save(OUT / f"head-{name}-grey.jpg", quality=90)
-    if name == "lisnard":
-        # the mystery man: his own outline, flat grey on the same backdrop (the brief's grey silhouette)
-        sil = np.array([138, 143, 152], np.float32) / 255.0
-        al_s = np.asarray(Image.fromarray((al[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)), np.float32)[..., None] / 255.0
-        s = sil * al_s + BG * (1 - al_s)
-        Image.fromarray((np.clip(s, 0, 1) * 255).astype(np.uint8)).save(OUT / "head-silhouette.jpg", quality=92)
     print(f"{name:11} crop {size:6.0f} px of {im.size[0]}x{im.size[1]}, tilt {ang:+.1f} deg, gamma {g:.2f}")
     tiles.append(colour)
 

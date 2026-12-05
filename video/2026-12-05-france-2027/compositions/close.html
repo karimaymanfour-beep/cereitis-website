@@ -64,7 +64,7 @@
   </div>
   <script>
     const tl = gsap.timeline(), init = gsap.timeline();
-    tl.fromTo("#close-bg", { scale: 1 }, { scale: 1.05, duration: 9.35, ease: "none" }, 0);
+    tl.fromTo("#close-bg", { scale: 1 }, { scale: 1.05, duration: 7.99, ease: "none" }, 0);
     tl.fromTo("#cl-title", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 0.26);
     init.set(["#cl-ring", "#cl-br"], { opacity: 0 }, 0);
     tl.fromTo(["#cl-gaplab","#cl-foot"], { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 2.34);
@@ -73,13 +73,13 @@
     tl.fromTo("#cl-b0 text", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 2.49);
     tl.fromTo("#cl-b1 text", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 2.69);
     tl.fromTo("#cl-br", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 3.53);
-    tl.fromTo(["#cl-s0","#cl-n0"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.7);
-    tl.fromTo(["#cl-s1","#cl-n1"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.9);
-    tl.fromTo(["#cl-s2","#cl-n2"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.1);
-    tl.fromTo("#cl-line .cx-w", { opacity: 0, y: 10, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power2.out", stagger: 0.035 }, 5.2);
-    tl.fromTo("#cl-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "sine.inOut" }, 6.25);
-    tl.fromTo("#cl-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.6, ease: "sine.inOut" }, 6.25);
-    tl.fromTo("#cl-ring", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.35, duration: 1.6, ease: "sine.out", immediateRender: false }, 6.35);
+    tl.fromTo(["#cl-s0","#cl-n0"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.24);
+    tl.fromTo(["#cl-s1","#cl-n1"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.44);
+    tl.fromTo(["#cl-s2","#cl-n2"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.64);
+    tl.fromTo("#cl-line .cx-w", { opacity: 0, y: 10, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power2.out", stagger: 0.035 }, 4.74);
+    tl.fromTo("#cl-hl1 .hlx-band", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "sine.inOut" }, 5.8);
+    tl.fromTo("#cl-hl1 .hlx-txt", { backgroundPosition: "100% 0%" }, { backgroundPosition: "0% 0%", duration: 0.6, ease: "sine.inOut" }, 5.8);
+    tl.fromTo("#cl-ring", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.35, duration: 1.6, ease: "sine.out", immediateRender: false }, 5.9);
     const root = gsap.timeline({ paused: true });
     root.add(init, 0);
     root.fromTo("#close-xf", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);

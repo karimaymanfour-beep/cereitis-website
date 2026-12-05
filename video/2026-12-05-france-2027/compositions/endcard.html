@@ -56,14 +56,14 @@
   </div>
   <script>
     const tl = gsap.timeline(), init = gsap.timeline();
-    tl.fromTo("#ec-bg", { scale: 1 }, { scale: 1.05, duration: 3.9, ease: "none" }, 0);
+    tl.fromTo("#ec-bg", { scale: 1 }, { scale: 1.05, duration: 3.7, ease: "none" }, 0);
     tl.fromTo("#ec-logo", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 0);
     tl.fromTo("#ec-slogan", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 0.05);
     tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "sine.inOut" }, 0.15);
     tl.fromTo(["#ec-cta","#ec-small"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 0.1);
     const root = gsap.timeline({ paused: true });
     root.add(init, 0);
-    root.fromTo("#endcard-xf", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 0);
+    root.fromTo("#endcard-xf", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power2.inOut" }, 0);
     root.add(tl, 0.7);
     window.__timelines["endcard"] = root;
   </script>

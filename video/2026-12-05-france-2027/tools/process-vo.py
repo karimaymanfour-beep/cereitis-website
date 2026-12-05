@@ -7,10 +7,11 @@
 What it does, in order:
   1. A high-pass at 60 Hz and light compression: the take is synthetic, so no denoising.
   2. Splits the take into the script's paragraphs at the anchor words below.
-  3. Cuts the phrase the brief marks as the first to go when the take runs long, and any
-     phrase inside a line that the fixed script doesn't have (SNIP).
-  4. Shortens pauses: 0.30 s after a sentence, 0.20 s after a comma, and a little more after
-     the lines where the script asks for a [pause].
+  3. Cuts whole sentences to bring the reel to about 90 s (CUT, SNIP): always at the end of a
+     sentence, never inside one.
+  4. Shortens pauses: 0.28 s after a sentence, 0.18 s after a comma, and a little more after
+     the lines where the script asks for a [pause]. Pauses only ever get shorter: no silence is
+     added to the voice.
   5. Optional time-stretch (tempo > 1 = faster, pitch unchanged) to land the brief's length.
   6. One gain for every line: the mono voice at -17 LUFS (-14 LUFS once the reel plays it on
      both stereo channels), peaks limited to -1.5 dBTP.
@@ -32,21 +33,25 @@ out_dir.mkdir(parents=True, exist_ok=True)
 
 # First words of each paragraph of the ElevenLabs script, as Whisper spells them.
 ANCHORS = ["Who's", "What's", "First, the", "Marine", "Jean", "And the man", "His obstacle", "If they", "So far, these"]
-# A phrase that ends a paragraph and is cut whole: none in this take.
-CUT = []
-# Phrases inside a line that the brief's timed script doesn't have, as (word before, first word,
-# last word, word after). The cut falls in the quietest 10 ms near each end.
-#   Le Pen: "would bypass Parliament [and human rights]": not in the brief, no source.
-#   Mélenchon: "using the Palestinian cause [and minority groups] to win votes": in the brief's
-#   ElevenLabs block but not in its timed script ("the exact text read"), its on-screen text or
-#   its sources, which cite the Palestinian cause only. Empty a tuple here to put it back.
-SNIP = [("parliament", "and", "rights", "and"), ("cause", "and", "groups", "to")]
-# Pauses the script asks for ([pause], [long pause] and the "..." beats), in seconds; and one
-# for reading: after "Russia." (the critics on screen) and after "So far: 15%." (the line chart
-# of his rise and its sources), the screen stays up a moment before the voice moves on.
+# The cuts that bring the reel from 130 s to about 90 s (agreed on 5 December), each a whole
+# sentence. Sentences that end a paragraph are cut from their first words to the paragraph's end:
+#   stakes: "Two years in a row, France had none by the first of January."
+#   Le Pen: her critics and the RN's reply; Mélenchon: his critics and LFI's reply; Lisnard:
+#   "Critics question the label: ..." (the same for all three candidates).
+# Those critics sentences also held the two phrases the brief's timed script doesn't have
+# ("and human rights", "and minority groups"), so they go with them.
+CUT = ["two years in", "her critics", "his critics", "critics question"]
+# Sentences inside a paragraph, as (word before, first word, last word, word after); the cut falls
+# in the quietest 10 ms near each end:
+#   Le Pen: "Third in 2012, then runoffs in 2017 and 2022."
+#   Mélenchon: "Fourth twice, then third in 2022, 421,000 votes short."
+# Both keep "her (also a) fourth run". Delete an entry to put a sentence back.
+SNIP = [("run", "third", "2022", "so"), ("run", "fourth", "short", "so")]
+# Pauses the script asks for ([pause], [long pause] and the "..." beats), in seconds: at most
+# the take's own pause (a longer value leaves the take's pause as it is).
 PAUSE_AFTER = {"budget.": 0.42, "decision,": 0.3, "chasing.": 0.4, "immigration.": 0.42, "April.": 0.42,
-               "Russia.": 0.8, "policy.": 0.4, "service.": 0.42, "nowhere?": 1.3, "2%.": 0.42, "wages,": 0.3,
-               "servants.": 0.42, "15.": 1.0, "January.": 0.42, "race.": 0.4, "points.": 1.0}
+               "service.": 0.42, "nowhere?": 1.0, "2%.": 0.42, "wages,": 0.3,
+               "servants.": 0.42, "January.": 0.42, "race.": 0.4, "points.": 0.5}
 SENTENCE_PAUSE, COMMA_PAUSE, MIN_RUN = 0.28, 0.18, 0.2
 TARGET = -17.0
 SIL_DB = -40.0
@@ -126,11 +131,11 @@ lines = []
 for n, s in enumerate(starts):
     e = (starts[n + 1] if n + 1 < len(starts) else len(words)) - 1
     ws = words[s:e + 1]
-    # 2 · the phrase cut: a phrase at the end of a paragraph ends the paragraph early
-    for first, last in CUT:
-        a = next((k for k, w in enumerate(ws) if w["text"] == first), None)
-        b = next((k for k, w in enumerate(ws) if w["text"] == last), None)
-        if a is not None and b is not None and b == len(ws) - 1:
+    # 2 · the sentence cuts: a sentence that ends the paragraph ends it early
+    for phrase in CUT:
+        ph = phrase.split()
+        a = next((k for k in range(1, len(ws)) if [norm(w["text"]) for w in ws[k:k + len(ph)]] == ph), None)
+        if a is not None:
             print(f"  cut from line {n + 1}: {' '.join(w['text'] for w in ws[a:])}")
             ws = ws[:a]
     snips = []
@@ -169,32 +174,24 @@ for L in lines:
             k = j
         else:
             k += 1
-    keep, cur, inserts = [], L["t0"], []
+    keep, cur = [], L["t0"]
     for r0, r1 in runs:
         before = next((w for w in reversed(L["w"]) if w["end"] <= r0 + 0.15), None)
         txt = before["text"] if before else ""
         pause = PAUSE_AFTER.get(txt, SENTENCE_PAUSE if txt.endswith((".", "?", ":")) else COMMA_PAUSE)
         if r1 - r0 <= pause:
-            # a listed pause longer than the recorded gap: add silence in the middle of the gap
-            if txt in PAUSE_AFTER and pause - (r1 - r0) > 0.05:
-                inserts.append(((r0 + r1) / 2, pause - (r1 - r0)))
             continue
         keep.append((cur, r0 + pause / 2))
         cur = r1 - pause / 2
     keep.append((cur, L["t1"]))
     for c0, c1 in L["snips"]:
         keep = [iv for s0, s1 in keep for iv in ([(s0, s1)] if s1 <= c0 or s0 >= c1 else [(s0, c0), (c1, s1)]) if iv[1] - iv[0] > 0.005]
-    for ti, _ in inserts:
-        keep = [iv for s0, s1 in keep for iv in ([(s0, ti), (ti, s1)] if s0 < ti < s1 else [(s0, s1)])]
-    added = lambda t: sum(d for ti, d in inserts if abs(ti - t) < 1e-9)
     pieces = []
     for s0, s1 in keep:
         seg = clean[int(s0 * SR):int(s1 * SR)].copy()
         seg[:XF] *= np.linspace(0, 1, XF)
         seg[-XF:] *= np.linspace(1, 0, XF)
         pieces.append(seg)
-        if added(s1):
-            pieces.append(np.zeros(int(round(added(s1) * SR)), dtype=np.float32))
     y = np.concatenate(pieces)
 
     def remap(t, keep=keep):
@@ -204,7 +201,7 @@ for L in lines:
                 return acc
             if t <= s1:
                 return acc + (t - s0)
-            acc += s1 - s0 + added(s1)
+            acc += s1 - s0
         return acc
 
     # 4 · optional time-stretch, pitch unchanged
