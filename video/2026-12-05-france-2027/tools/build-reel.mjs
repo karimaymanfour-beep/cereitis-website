@@ -123,7 +123,10 @@ const BASE_CSS = `    .glyph { display: inline-block; fill: currentColor; vertic
     .t-label { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-gold, #d9a955); }
     .t-foot { font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 28px; line-height: 1.22; color: rgba(244, 241, 234, 0.66); }`;
 // A scene with xf > 0 starts xf seconds early and dissolves in over the scene before it; its own
-// timeline (tl, timed to the voice) then runs from xf, so every cue stays on its word.
+// timeline (tl, timed to the voice) then runs from xf, so every cue stays on its word. Starting
+// states (what is hidden, where the silhouette sits) go on `init`, which runs from the scene's
+// first frame: a set at 0 on tl would only land at xf, so during the dissolve the scene would
+// show its finished state and then pop back.
 const XF = { stakes: 0.6, camps: 0.6, lepen: 0.6, melenchon: 0.6, lisnard: 0.6, primary: 0.6, united: 0.6, close: 0.6, endcard: 0.7 };
 function scene({ id, style = "", body, js, bg = true }) {
   const xf = XF[id] || 0;
@@ -144,9 +147,10 @@ ${body}
     </div>
   </div>
   <script>
-    const tl = gsap.timeline();
+    const tl = gsap.timeline(), init = gsap.timeline();
     ${js}
     const root = gsap.timeline({ paused: true });
+    root.add(init, 0);
     ${xf ? `root.fromTo("#${id}-xf", { opacity: 0 }, { opacity: 1, duration: ${xf}, ease: "sine.inOut" }, 0);\n    ` : ""}root.add(tl, ${xf});
     window.__timelines["${id}"] = root;
   </script>
@@ -358,7 +362,7 @@ ${[["2025", 200], ["2026", 590]].map(([yr, x], i) => `      <div id="st-cal${i}"
       sweep("st2-hl2", tNuc - 0.1), toGold("#st-ic2", tNuc - 0.1),
       fadeOut("#st-s1", tBud - 0.45, 0.45),
       // the budget: two New Year's Days without one, then the 2027 bill
-      `tl.set(["#st-stamp0", "#st-stamp1", "#st-sub", "#st-hemi", "#st-l4"], { opacity: 0 }, 0);`,
+      `init.set(["#st-stamp0", "#st-stamp1", "#st-sub", "#st-hemi", "#st-l4"], { opacity: 0 }, 0);`,
       `tl.fromTo("#st-cal0", { rotationX: -80, opacity: 0, transformPerspective: 900 }, { rotationX: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, ${r2(tBud - 0.1)});`,
       `tl.fromTo("#st-cal1", { rotationX: -80, opacity: 0, transformPerspective: 900 }, { rotationX: 0, opacity: 1, duration: 0.8, ease: "power2.out" }, ${r2(tBud + 0.3)});`,
       wordsIn("#st-h2", tTwo - 0.15),
@@ -372,7 +376,7 @@ ${[["2025", 200], ["2026", 590]].map(([yr, x], i) => `      <div id="st-cal${i}"
       `tl.to("#st-hr", { x: 12, duration: 0.8, ease: "sine.inOut" }, ${r2(tNone + 0.6)});`,
       `tl.fromTo("#st-arrow", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, ${r2(tJan - 0.2)});`,
       `tl.fromTo("#st-sen", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out", immediateRender: false }, ${r2(tJan)});`,
-      `tl.set(["#st-sen", "#st-arrow"], { opacity: 0 }, 0);`,
+      `init.set(["#st-sen", "#st-arrow"], { opacity: 0 }, 0);`,
     ].join("\n    "),
   });
 }
@@ -517,12 +521,12 @@ ${panels.map((p) => p.html).join("\n")}`;
   // panels: one at a time, each fading out as the next comes in (unless it keeps its place)
   const js = [bg.js, picJs];
   panels.forEach((p, i) => {
-    js.push(`tl.set("#${p.id}", { opacity: 0 }, 0);`, riseIn(`#${p.id}`, p.t, 0.6));
+    js.push(`init.set("#${p.id}", { opacity: 0 }, 0);`, riseIn(`#${p.id}`, p.t, 0.6));
     if (i + 1 < panels.length && !p.keep) js.push(fadeOut(`#${p.id}`, panels[i + 1].t - 0.45, 0.4));
     js.push(...p.js);
   });
   // the band: the bar fills to the low figure, then the range to the high one
-  js.push(`tl.set("#${id}-band", { opacity: 0 }, 0);`, riseIn(`#${id}-band`, band.t - 0.2, 0.6));
+  js.push(`init.set("#${id}-band", { opacity: 0 }, 0);`, riseIn(`#${id}-band`, band.t - 0.2, 0.6));
   js.push(`tl.fromTo("#${id}-fill", { scaleX: ${+(bandPx(band.from ?? 0) / BAND.w).toFixed(4)} }, { scaleX: ${+(bandPx(band.lo) / BAND.w).toFixed(4)}, duration: ${band.dur || 1.2}, ease: "sine.inOut" }, ${r2(band.t)});`);
   if (band.hi) js.push(fadeIn(`#${id}-range`, band.t + 1.0, 0.6));
   js.push(...extraJs);
@@ -586,7 +590,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
     pic: head("lp-pic", "lepen", PIC),
     panels,
     extraJs: [riseIn("#lp-pic", 0.0, 0.7), blurIn("#lepen-name", 0.05), fadeIn("#lepen-party", wd("far") - 0.1, 0.6), fadeIn("#lepen-role", wd("far") + 1.4, 0.6),
-      `tl.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-c", "#lp-p1-r1", "#lp-p1-r2", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2", "#lp-p3-0", "#lp-p3-1", "#lp-p3-2", "#lp-p3-rep"], { opacity: 0 }, 0);`],
+      `init.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-c", "#lp-p1-r1", "#lp-p1-r2", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2", "#lp-p3-0", "#lp-p3-1", "#lp-p3-2", "#lp-p3-rep"], { opacity: 0 }, 0);`],
   });
 }
 
@@ -614,7 +618,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
     pic: head("jm-pic", "melenchon", PIC),
     panels,
     extraJs: [riseIn("#jm-pic", 0.0, 0.7), blurIn("#melenchon-name", 0.05), fadeIn("#melenchon-party", wd("far") - 0.1, 0.6),
-      `tl.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-n3", "#jm-p0-note", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2", "#jm-p2-0", "#jm-p2-rep"], { opacity: 0 }, 0);`],
+      `init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-n3", "#jm-p0-note", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2", "#jm-p2-0", "#jm-p2-rep"], { opacity: 0 }, 0);`],
   });
 }
 
@@ -636,6 +640,9 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
   const dx = (m, d) => G.x0 + ((G.x1 - G.x0) * (Date.UTC(2026, m - 1, d) - Date.UTC(2026, 5, 1))) / (Date.UTC(2026, 11, 1) - Date.UTC(2026, 5, 1));
   const pts = PT.map(([lab, v, m, d]) => ({ lab, x: r2(dx(m, d)), y: r2(G.y0 - ((G.y0 - G.y1) * v) / G.vmax) }));
   const lineD = "M" + pts.map((p) => `${p.x},${p.y}`).join("L");
+  // its length in user units: the line draws by its dash offset (an attribute tween; a CSS
+  // dash offset with pathLength showed the whole line in one frame)
+  const lineLen = Math.ceil(pts.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - pts[i].x, p.y - pts[i].y), 0)) + 2;
   const months = [["June", 6], ["July", 7], ["Aug", 8], ["Sept", 9], ["Oct", 10], ["Nov", 11]];
   const FOOT_LINE = ["Voting intentions, not results.", "LCP: June, Sept · Ifop-Fiducial: Oct, 27–30 Nov · *Entrevue, mid-Nov: to be confirmed"];
   const chart = `    <div id="dl-p1" class="pn">
@@ -644,7 +651,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
         ${[5, 10, 15].map((v) => { const y = r2(G.y0 - ((G.y0 - G.y1) * v) / G.vmax); return `<line x1="${G.x0}" y1="${y}" x2="${G.x1}" y2="${y}" stroke="rgba(244,241,234,0.12)" stroke-width="2" /><text class="ch-ax" x="${G.x0 - 16}" y="${y + 9}" text-anchor="end">${v}%</text>`; }).join("")}
         <line x1="${G.x0}" y1="${G.y0}" x2="${G.x1}" y2="${G.y0}" stroke="rgba(244,241,234,0.4)" stroke-width="2" />
         ${months.map(([m, n]) => `<text class="ch-ax" x="${r2(dx(n, 15))}" y="${G.y0 + 34}" text-anchor="middle">${m}</text>`).join("")}
-        <path id="dl-line" d="${lineD}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" fill="none" stroke="${GOLD}" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" />
+        <path id="dl-line" d="${lineD}" stroke-dasharray="${lineLen} ${lineLen}" stroke-dashoffset="${lineLen}" fill="none" stroke="${GOLD}" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" />
         ${pts.map((p, i) => `<g id="dl-pt${i}"><circle cx="${p.x}" cy="${p.y}" r="${i === 4 ? 13 : 9}" fill="${i === 3 ? NAVY : GOLD}" stroke="${GOLD}" stroke-width="4" /><text class="ch-v${i === 4 ? " is-big" : ""}" x="${p.x + (i === 4 ? -22 : 0)}" y="${p.y - (i === 4 ? 26 : 22)}" text-anchor="${i === 4 ? "end" : "middle"}">${esc(p.lab)}</text></g>`).join("")}
       </svg>
       <div class="t-foot" style="position:absolute; left:0; right:0; top:${G.y0 - 846 + 52}px">${FOOT_LINE.map((l) => `<p>${esc(l)}</p>`).join("")}</div>
@@ -653,7 +660,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
     { id: "dl-p0", t: tMayor + 0.2, html: listPanel("dl-p0", "Who he is", bio.map(cap)),
       js: [riseIn("#dl-p0-r0", tMayor + 0.25), riseIn("#dl-p0-r1", wd("head") - 0.1), riseIn("#dl-p0-r2", wd("former") - 0.1)] },
     { id: "dl-p1", t: wd("June") - 0.85, html: chart,
-      js: [`tl.fromTo("#dl-line", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: ${r2(wd("15.") - wd("June") + 0.3)}, ease: "sine.inOut" }, ${r2(wd("June") - 0.1)});`,
+      js: [`tl.fromTo("#dl-line", { attr: { "stroke-dashoffset": ${lineLen} } }, { attr: { "stroke-dashoffset": 0 }, duration: ${r2(wd("15.") - wd("June") + 0.3)}, ease: "sine.inOut" }, ${r2(wd("June") - 0.1)});`,
         ...pts.map((_, i) => fadeIn(`#dl-pt${i}`, r2(wd("June") - 0.1 + ((wd("15.") - wd("June") + 0.3) * i) / 4 - 0.1), 0.45))] },
     { id: "dl-p2", t: wd("wants") - 0.3, keep: true, html: listPanel("dl-p2", "Programme", prog.map(cap), "€80bn"),
       js: [riseIn("#dl-p2-r0", wd("80") - 0.15), riseIn("#dl-p2-r1", wd("fewer") - 0.35), riseIn("#dl-p2-r2", wd("fewer") + 0.15)] },
@@ -673,10 +680,10 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
     extraJs: [
       // the reveal: the corner silhouette comes to the centre; the "?" goes in the pause; his
       // photo comes through in exactly the same crop on "David"
-      `tl.set("#dl-sil", { x: ${corner.x}, y: ${corner.y}, scale: ${corner.scale} }, 0);`,
-      `tl.set("#dl-sil-ring", { attr: { "stroke-width": ${RING_CORNER} }, stroke: "${GREY}" }, 0);`,
-      `tl.set("#dl-sil-q", { color: "${NAVY}" }, 0);`,
-      `tl.set(["#dl-big", "#lisnard-name", "#lisnard-party", "#lisnard-role", "#dl-p0-r0", "#dl-p0-r1", "#dl-p0-r2", "#dl-p2-r0", "#dl-p2-r1", "#dl-p2-r2", "#dl-p3-0", "#dl-pt0", "#dl-pt1", "#dl-pt2", "#dl-pt3", "#dl-pt4"], { opacity: 0 }, 0);`,
+      `init.set("#dl-sil", { x: ${corner.x}, y: ${corner.y}, scale: ${corner.scale} }, 0);`,
+      `init.set("#dl-sil-ring", { attr: { "stroke-width": ${RING_CORNER} }, stroke: "${GREY}" }, 0);`,
+      `init.set("#dl-sil-q", { color: "${NAVY}" }, 0);`,
+      `init.set(["#dl-big", "#lisnard-name", "#lisnard-party", "#lisnard-role", "#dl-p0-r0", "#dl-p0-r1", "#dl-p0-r2", "#dl-p2-r0", "#dl-p2-r1", "#dl-p2-r2", "#dl-p3-0", "#dl-pt0", "#dl-pt1", "#dl-pt2", "#dl-pt3", "#dl-pt4"], { opacity: 0 }, 0);`,
       `tl.to("#dl-sil", { x: ${big.x}, y: ${big.y}, scale: 1, duration: 1.3, ease: "sine.inOut" }, ${r2(tAnd)});`,
       `tl.to("#dl-sil-ring", { attr: { "stroke-width": ${RING_BIG} }, stroke: "${GOLD}", duration: 1.3, ease: "sine.inOut" }, ${r2(tAnd)});`,
       fadeOut("#dl-sil-q", r2(tNo + 0.25), 0.5),
@@ -736,7 +743,7 @@ ${P.map(([k, n, s, x, y, v], i) => `    <div id="pr-c${i}" class="pr-c${k === "l
       bg.js,
       blurIn("#pr-title", 0.0),
       fadeIn("#pr-sub", w("primary", "four") - 0.3, 0.6),
-      `tl.set([${P.map((_, i) => `"#pr-b${i}"`).join(", ")}, "#pr-legend", "#pr-dinner"], { opacity: 0 }, 0);`,
+      `init.set([${P.map((_, i) => `"#pr-b${i}"`).join(", ")}, "#pr-legend", "#pr-dinner"], { opacity: 0 }, 0);`,
       ...P.map((_, i) => riseIn([`#pr-h${i}`, `#pr-c${i}`], 0.3 + i * 0.25, 0.65)),
       fadeIn("#pr-foot", 0.8, 0.6),
       ...P.map(([k], i) => `tl.fromTo("#pr-b${i}", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, ${r2(cue[k] - 0.1)});`),
@@ -793,26 +800,28 @@ ${P.map(([k, n, s, x, y, v], i) => `    <div id="pr-c${i}" class="pr-c${k === "l
     js: [
       bg.js,
       fadeIn(["#un-lab", "#un-foot"], 0.0, 0.6),
-      `tl.set(["#un-u", "#un-m", "#un-r0", "#un-r1", "#un-rlab", "#un-closest"], { opacity: 0 }, 0);`,
+      `init.set(["#un-u", "#un-m", "#un-r0", "#un-r1", "#un-rlab", "#un-closest"], { opacity: 0 }, 0);`,
       ...four.map((_, i) => riseIn(`#un-f${i}`, 0.05 + i * 0.12, 0.55)),
       // the four merge into one candidate's bar
       `tl.to("#un-four text", { opacity: 0, duration: 0.35, ease: "sine.in" }, ${r2(tU - 0.2)});`,
       ...four.map(([, , , x], i) => `tl.to("#un-f${i}", { x: ${UX - x}, opacity: 0, duration: 0.9, ease: "sine.inOut" }, ${r2(tU + 0.05)});`),
-      `tl.set("#un-u", { opacity: 1 }, ${r2(tU + 0.2)});`,
+      fadeIn("#un-u", tU + 0.2, 0.5),
       `tl.fromTo("#un-ubar", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.0, ease: "sine.inOut", immediateRender: false }, ${r2(tU + 0.2)});`,
       `tl.fromTo("#un-uv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, ${r2(t22 - 0.15)});`,
-      `tl.set("#un-uv", { opacity: 0 }, 0);`,
-      `tl.set("#un-m", { opacity: 1 }, ${r2(tAhead - 0.2)});`,
+      `init.set("#un-uv", { opacity: 0 }, 0);`,
+      fadeIn("#un-m", tAhead - 0.2, 0.5),
       `tl.fromTo("#un-mbar", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.9, ease: "sine.inOut", immediateRender: false }, ${r2(tAhead - 0.2)});`,
-      `tl.set("#un-mv", { opacity: 0 }, 0);`,
+      `init.set("#un-mv", { opacity: 0 }, 0);`,
       `tl.fromTo("#un-mv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, ${r2(tAhead + 0.4)});`,
       // the runoffs, from the middle out
       fadeIn("#un-rlab", tRun - 0.5, 0.5),
-      `tl.set(["#un-r0", "#un-r1"], { opacity: 1 }, ${r2(tRun - 0.35)});`,
+      `init.set(["#un-r0-a", "#un-r1-a"], { scaleX: 0, transformOrigin: "0% 50%" }, 0);`,
+      `init.set(["#un-r0-b", "#un-r1-b"], { scaleX: 0, transformOrigin: "100% 50%" }, 0);`,
+      fadeIn(["#un-r0", "#un-r1"], tRun - 0.35, 0.5),
       `tl.fromTo(["#un-r0-a", "#un-r1-a"], { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "sine.inOut", stagger: 0.25, immediateRender: false }, ${r2(tRun - 0.35)});`,
       `tl.fromTo(["#un-r0-b", "#un-r1-b"], { scaleX: 0, transformOrigin: "100% 50%" }, { scaleX: 1, duration: 0.9, ease: "sine.inOut", stagger: 0.25, immediateRender: false }, ${r2(tRun - 0.35)});`,
       `tl.fromTo(["#un-r0 text", "#un-r1 text"], { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, ${r2(tRun + 0.35)});`,
-      `tl.set(["#un-r0 text", "#un-r1 text"], { opacity: 0 }, 0);`,
+      `init.set(["#un-r0 text", "#un-r1 text"], { opacity: 0 }, 0);`,
       riseIn("#un-closest", tClose - 0.3, 0.55),
     ].join("\n    "),
   });
@@ -855,7 +864,7 @@ ${SL.map(([k, x], i) => (k ? head(`cl-s${i}`, k, { cx: x, cy: 960, d: 200 }, { g
     js: [
       bg.js,
       blurIn("#cl-title", tPolls - 0.9),
-      `tl.set(["#cl-ring", "#cl-br"], { opacity: 0 }, 0);`,
+      `init.set(["#cl-ring", "#cl-br"], { opacity: 0 }, 0);`,
       fadeIn(["#cl-gaplab", "#cl-foot"], tGap - 0.35, 0.5),
       ...bars.map((_, i) => `tl.fromTo("#cl-bar${i}", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "sine.inOut" }, ${r2(tGap - 0.3 + i * 0.2)});`),
       ...bars.map((_, i) => fadeIn(`#cl-b${i} text`, tGap - 0.2 + i * 0.2, 0.5)),
@@ -1005,6 +1014,7 @@ ${groups.map((g, i) => `    <p id="cg${i}" class="cg">${g.ws.map((x, j) => `<spa
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#cap-fade", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, ${r2(S.stakes.start - 0.3)});
+    tl.to("#cap-fade", { opacity: 0, duration: 0.6, ease: "sine.in" }, ${r2(CHROME_END - XF.endcard)});
     ${js.join("\n    ")}
     window.__timelines["captions"] = tl;
   </script>

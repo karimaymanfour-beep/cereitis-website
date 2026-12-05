@@ -123,35 +123,35 @@
     </div>
   </div>
   <script>
-    const tl = gsap.timeline();
+    const tl = gsap.timeline(), init = gsap.timeline();
     tl.fromTo("#lepen-bg", { scale: 1 }, { scale: 1.05, duration: 33.78, ease: "none" }, 0);
-    tl.set("#lp-p0", { opacity: 0 }, 0);
+    init.set("#lp-p0", { opacity: 0 }, 0);
     tl.fromTo("#lp-p0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.13);
     tl.to("#lp-p0", { opacity: 0, duration: 0.4, ease: "sine.in" }, 9.37);
     tl.fromTo("#lp-p0-n3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.28);
     tl.fromTo("#lp-p0-n0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.34);
     tl.fromTo("#lp-p0-n1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.73);
     tl.fromTo("#lp-p0-n2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.58);
-    tl.set("#lp-p1", { opacity: 0 }, 0);
+    init.set("#lp-p1", { opacity: 0 }, 0);
     tl.fromTo("#lp-p1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.82);
     tl.to("#lp-p1", { opacity: 0, duration: 0.4, ease: "sine.in" }, 16.43);
     tl.fromTo("#lp-p1-r0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 10.31);
     tl.fromTo("#lp-p1-c", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 12.18);
     tl.fromTo("#lp-p1-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 13.03);
     tl.fromTo("#lp-p1-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 14.29);
-    tl.set("#lp-p2", { opacity: 0 }, 0);
+    init.set("#lp-p2", { opacity: 0 }, 0);
     tl.fromTo("#lp-p2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 16.88);
     tl.to("#lp-p2", { opacity: 0, duration: 0.4, ease: "sine.in" }, 20.88);
     tl.fromTo("#lp-p2-a", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 17.03);
     tl.fromTo(["#lp-p2-apr","#lp-p2-l1"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 17.87);
     tl.fromTo(["#lp-p2-r1","#lp-p2-l2"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 18.77);
-    tl.set("#lp-p3", { opacity: 0 }, 0);
+    init.set("#lp-p3", { opacity: 0 }, 0);
     tl.fromTo("#lp-p3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 21.33);
     tl.fromTo("#lp-p3-0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 23.52);
     tl.fromTo("#lp-p3-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 24.75);
     tl.fromTo("#lp-p3-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 25.56);
     tl.fromTo("#lp-p3-rep", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 28.1);
-    tl.set("#lepen-band", { opacity: 0 }, 0);
+    init.set("#lepen-band", { opacity: 0 }, 0);
     tl.fromTo("#lepen-band", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 7.43);
     tl.fromTo("#lepen-fill", { scaleX: 0 }, { scaleX: 0.85, duration: 1.2, ease: "sine.inOut" }, 7.63);
     tl.fromTo("#lepen-range", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 8.63);
@@ -159,8 +159,9 @@
     tl.fromTo("#lepen-name", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 0.05);
     tl.fromTo("#lepen-party", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 0.89);
     tl.fromTo("#lepen-role", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 2.39);
-    tl.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-c", "#lp-p1-r1", "#lp-p1-r2", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2", "#lp-p3-0", "#lp-p3-1", "#lp-p3-2", "#lp-p3-rep"], { opacity: 0 }, 0);
+    init.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-c", "#lp-p1-r1", "#lp-p1-r2", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2", "#lp-p3-0", "#lp-p3-1", "#lp-p3-2", "#lp-p3-rep"], { opacity: 0 }, 0);
     const root = gsap.timeline({ paused: true });
+    root.add(init, 0);
     root.fromTo("#lepen-xf", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);
     root.add(tl, 0.6);
     window.__timelines["lepen"] = root;

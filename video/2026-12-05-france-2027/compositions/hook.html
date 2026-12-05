@@ -47,12 +47,13 @@
     </div>
   </div>
   <script>
-    const tl = gsap.timeline();
+    const tl = gsap.timeline(), init = gsap.timeline();
     tl.fromTo("#hook-bg", { scale: 1 }, { scale: 1.05, duration: 3.92, ease: "none" }, 0);
     // Frame 0 already reads: the cover is the question, the two known faces and the "?".
     tl.fromTo(["#hook-lp", "#hook-jlm"], { scale: 1 }, { scale: 1.03, duration: 3.92, ease: "none" }, 0);
     tl.to(["#hook-lp","#hook-jlm"], { opacity: 0, duration: 0.6, ease: "sine.in" }, 3.12);
     const root = gsap.timeline({ paused: true });
+    root.add(init, 0);
     root.add(tl, 0);
     window.__timelines["hook"] = root;
   </script>

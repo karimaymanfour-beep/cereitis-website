@@ -1,6 +1,6 @@
 # Clip list: "France 2027: the race for second place"
 
-Test cut 1: 130.3 s, 1080 × 1920, 30 fps, on the ElevenLabs Kimo take (eleven v4). The question
+Test cut 2: 130.3 s, 1080 × 1920, 30 fps, on the ElevenLabs Kimo take (eleven v4). The question
 opens the reel, the grey silhouette waits in the corner, and David Lisnard is named at 1:19.7.
 
 There is no footage: the only photos are the six licensed headshots the brief asks for. They are
@@ -50,6 +50,13 @@ These follow the notes on the Suez reel.
   - Highlights sweep in over 0.6 s.
   - Bars fill over about 1 s.
 - **Dissolves, not cuts.** Each scene dissolves in over the one before (0.6–0.7 s).
+  - What a scene hides at the start is already hidden from its first frame of the dissolve.
+    In test cut 1 it wasn't, so finished charts flashed up and the silhouette jumped at the
+    reveal.
+  - Test cut 2 also fixes these:
+    - Lisnard's line now draws from June to November; in test cut 1 it appeared in one frame;
+    - the runoff bars and the "if united" labels fade in rather than pop;
+    - the caption band fades out with the end card.
 - **No plain backgrounds.** A faint outline of France (Natural Earth) sits behind every screen,
   a shade off the navy, with a slow push-in. On the end card it is navy on cream.
 - **No outlines on text.**

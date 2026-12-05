@@ -61,10 +61,10 @@
     </div>
   </div>
   <script>
-    const tl = gsap.timeline();
+    const tl = gsap.timeline(), init = gsap.timeline();
     tl.fromTo("#united-bg", { scale: 1 }, { scale: 1.05, duration: 9.07, ease: "none" }, 0);
     tl.fromTo(["#un-lab","#un-foot"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 0);
-    tl.set(["#un-u", "#un-m", "#un-r0", "#un-r1", "#un-rlab", "#un-closest"], { opacity: 0 }, 0);
+    init.set(["#un-u", "#un-m", "#un-r0", "#un-r1", "#un-rlab", "#un-closest"], { opacity: 0 }, 0);
     tl.fromTo("#un-f0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.05);
     tl.fromTo("#un-f1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.17);
     tl.fromTo("#un-f2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.29);
@@ -74,22 +74,25 @@
     tl.to("#un-f1", { x: 65, opacity: 0, duration: 0.9, ease: "sine.inOut" }, 1.46);
     tl.to("#un-f2", { x: -65, opacity: 0, duration: 0.9, ease: "sine.inOut" }, 1.46);
     tl.to("#un-f3", { x: -195, opacity: 0, duration: 0.9, ease: "sine.inOut" }, 1.46);
-    tl.set("#un-u", { opacity: 1 }, 1.61);
+    tl.fromTo("#un-u", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 1.61);
     tl.fromTo("#un-ubar", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1.0, ease: "sine.inOut", immediateRender: false }, 1.61);
     tl.fromTo("#un-uv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, 2.66);
-    tl.set("#un-uv", { opacity: 0 }, 0);
-    tl.set("#un-m", { opacity: 1 }, 3.45);
+    init.set("#un-uv", { opacity: 0 }, 0);
+    tl.fromTo("#un-m", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 3.45);
     tl.fromTo("#un-mbar", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.9, ease: "sine.inOut", immediateRender: false }, 3.45);
-    tl.set("#un-mv", { opacity: 0 }, 0);
+    init.set("#un-mv", { opacity: 0 }, 0);
     tl.fromTo("#un-mv", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, 4.05);
     tl.fromTo("#un-rlab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 4.37);
-    tl.set(["#un-r0", "#un-r1"], { opacity: 1 }, 4.52);
+    init.set(["#un-r0-a", "#un-r1-a"], { scaleX: 0, transformOrigin: "0% 50%" }, 0);
+    init.set(["#un-r0-b", "#un-r1-b"], { scaleX: 0, transformOrigin: "100% 50%" }, 0);
+    tl.fromTo(["#un-r0","#un-r1"], { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 4.52);
     tl.fromTo(["#un-r0-a", "#un-r1-a"], { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "sine.inOut", stagger: 0.25, immediateRender: false }, 4.52);
     tl.fromTo(["#un-r0-b", "#un-r1-b"], { scaleX: 0, transformOrigin: "100% 50%" }, { scaleX: 1, duration: 0.9, ease: "sine.inOut", stagger: 0.25, immediateRender: false }, 4.52);
     tl.fromTo(["#un-r0 text", "#un-r1 text"], { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out", immediateRender: false }, 5.22);
-    tl.set(["#un-r0 text", "#un-r1 text"], { opacity: 0 }, 0);
+    init.set(["#un-r0 text", "#un-r1 text"], { opacity: 0 }, 0);
     tl.fromTo("#un-closest", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 7.27);
     const root = gsap.timeline({ paused: true });
+    root.add(init, 0);
     root.fromTo("#united-xf", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);
     root.add(tl, 0.6);
     window.__timelines["united"] = root;

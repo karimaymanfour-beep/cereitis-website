@@ -78,11 +78,11 @@
     </div>
   </div>
   <script>
-    const tl = gsap.timeline();
+    const tl = gsap.timeline(), init = gsap.timeline();
     tl.fromTo("#primary-bg", { scale: 1 }, { scale: 1.05, duration: 9.79, ease: "none" }, 0);
     tl.fromTo("#pr-title", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 0);
     tl.fromTo("#pr-sub", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 1.59);
-    tl.set(["#pr-b0", "#pr-b1", "#pr-b2", "#pr-b3", "#pr-legend", "#pr-dinner"], { opacity: 0 }, 0);
+    init.set(["#pr-b0", "#pr-b1", "#pr-b2", "#pr-b3", "#pr-legend", "#pr-dinner"], { opacity: 0 }, 0);
     tl.fromTo(["#pr-h0","#pr-c0"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 0.3);
     tl.fromTo(["#pr-h1","#pr-c1"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 0.55);
     tl.fromTo(["#pr-h2","#pr-c2"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 0.8);
@@ -95,6 +95,7 @@
     tl.fromTo("#pr-legend", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 2.8);
     tl.fromTo("#pr-dinner", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.97);
     const root = gsap.timeline({ paused: true });
+    root.add(init, 0);
     root.fromTo("#primary-xf", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);
     root.add(tl, 0.6);
     window.__timelines["primary"] = root;
