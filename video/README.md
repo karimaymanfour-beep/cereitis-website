@@ -17,6 +17,7 @@ Instagram Reels and Stories for Ceteris, built with [HyperFrames](https://hyperf
 | [`2026-12-02-egypt-tourism/`](2026-12-02-egypt-tourism/) | The region's tourists fell away. Egypt's still grew. | Voice and photos in; music needed: see its `CLIPS.md` |
 | [`2026-12-02-defence-stocks/`](2026-12-02-defence-stocks/) | Are defence stocks a cheat code for investors? | Test cut 5: voice, price data (Yahoo Finance), photos and one-colour logos in; photo credits and music needed: see its `CLIPS.md` |
 | [`2026-12-03-suez-comeback/`](2026-12-03-suez-comeback/) | The ships are coming back to Suez. Here's why. | Test cut 3: Andrew voice take, smoother motion (one camera, dissolves), drawn chart backgrounds, three supplied photos and the lines' logos; photo credits and music needed: see its `CLIPS.md` |
+| [`2026-12-05-france-2027/`](2026-12-05-france-2027/) | France 2027: the race for second place | Test cut 1: Kimo voice take, six licensed headshots (Wikimedia Commons) treated as one set, everything else drawn; runs 130 s against the brief's 110 s (split into two parts suggested); music needed: see its `CLIPS.md` |
 
 ## What the template looks like
 
