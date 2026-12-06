@@ -40,13 +40,13 @@
     .cd-band .t-foot { position: absolute; left: 0; top: 88px; }
     .pn { position: absolute; left: 72px; right: 72px; top: 846px; height: 470px; }
     .pn > .t-label { margin-bottom: 26px; }
-    .pg { display: flex; flex-direction: column; gap: 20px; }
-    .pg-row { position: relative; padding-left: 34px; font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.18; color: var(--color-cream, #f4f1ea); }
-    .pg-row::before { content: ""; position: absolute; left: 0; top: 17px; width: 14px; height: 14px; background: var(--color-brass, #b8873b); }
+    .pg { display: flex; flex-direction: column; gap: 12px; }
+    .pg-row { position: relative; padding-left: 30px; font-family: "Tinos", "Times New Roman", serif; font-size: 34px; line-height: 1.16; color: var(--color-cream, #f4f1ea); }
+    .pg-row::before { content: ""; position: absolute; left: 0; top: 14px; width: 12px; height: 12px; background: var(--color-brass, #b8873b); }
     .pg-line { font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.18; color: var(--color-cream, #f4f1ea); }
     .pg-hero { display: flex; align-items: center; gap: 26px; margin-bottom: 6px; }
-    .pg-big { flex: none; font-family: "Anton", sans-serif; font-size: 112px; line-height: 1; color: #D9A955; }
-    .pg-lab { font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.15; color: var(--color-cream, #f4f1ea); }
+    .pg-big { flex: none; font-family: "Anton", sans-serif; font-size: 96px; line-height: 1; color: #D9A955; }
+    .pg-lab { font-family: "Tinos", "Times New Roman", serif; font-size: 36px; line-height: 1.15; color: var(--color-cream, #f4f1ea); }
     .tl-svg { position: absolute; left: -72px; top: -846px; width: 1080px; height: 1920px; overflow: visible; }
     .tl-line { stroke: rgba(244, 241, 234, 0.35); stroke-width: 3; }
     .tl-dot { fill: #8a8f98; stroke: #13213a; stroke-width: 4; }
@@ -59,8 +59,8 @@
     .ct-m { font-family: "Tinos", "Times New Roman", serif; font-size: 28px; fill: rgba(244, 241, 234, 0.62); }
     .ct-d { position: absolute; white-space: nowrap; font-family: "Tinos", "Times New Roman", serif; font-size: 32px; line-height: 1.2; color: rgba(244, 241, 234, 0.86); }
     .tl-note { position: absolute; left: 348px; width: 460px; top: 322px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }
-    .cr-rule { position: absolute; left: 72px; top: 1258px; width: 4px; height: 148px; background: var(--color-brass, #b8873b); transform-origin: 50% 0; }
-    .cr { position: absolute; left: 102px; right: 72px; top: 1252px; }
+    .cr-rule { position: absolute; left: 72px; top: 1294px; width: 4px; height: 148px; background: var(--color-brass, #b8873b); transform-origin: 50% 0; }
+    .cr { position: absolute; left: 102px; right: 72px; top: 1288px; }
     .cr-q { margin-top: 8px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; line-height: 1.2; color: rgba(244, 241, 234, 0.94); }
     .cr-by { margin-top: 6px; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; line-height: 1.2; color: rgba(244, 241, 234, 0.64); }
 
@@ -95,7 +95,7 @@
     </div>
     <div id="lp-p1" class="pn">
       <div class="t-label">Programme</div>
-      <div class="pg"><div id="lp-p1-r0" class="pg-hero"><span class="pg-big">€140bn</span><span class="pg-lab">savings by 2032</span></div><div id="lp-p1-r1" class="pg-row">End of birthright citizenship</div><div id="lp-p1-r2" class="pg-row">Constitutional referendum on immigration and “national preference”</div></div>
+      <div class="pg"><div id="lp-p1-r0" class="pg-hero"><span class="pg-big">€140bn</span><span class="pg-lab">savings by 2032</span></div><div id="lp-p1-r1" class="pg-row">End of birthright citizenship</div><div id="lp-p1-r2" class="pg-row">Constitutional referendum on immigration and “national preference”</div><div id="lp-p1-r3" class="pg-row">Retirement at 62, or 60 if work began before 20</div><div id="lp-p1-r4" class="pg-row">A mandatory capitalisation pillar for pensions</div></div>
     </div>
     <div id="lp-p2" class="pn">
       <div class="t-label">The courts</div>
@@ -131,8 +131,10 @@
     tl.fromTo("#lp-p1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.33);
     tl.to("#lp-p1", { opacity: 0, duration: 0.4, ease: "sine.in" }, 12.95);
     tl.fromTo("#lp-p1-r0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.83);
-    tl.fromTo("#lp-p1-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.55);
-    tl.fromTo("#lp-p1-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 10.81);
+    tl.fromTo("#lp-p1-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.3);
+    tl.fromTo("#lp-p1-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.7);
+    tl.fromTo("#lp-p1-r3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 10.1);
+    tl.fromTo("#lp-p1-r4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 10.5);
     init.set("#lp-p2", { opacity: 0 }, 0);
     tl.fromTo("#lp-p2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 13.4);
     tl.fromTo("#lp-p2-a", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 13.55);
@@ -146,7 +148,7 @@
     tl.fromTo("#lepen-name", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 0.05);
     tl.fromTo("#lepen-party", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 0.89);
     tl.fromTo("#lepen-role", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 2.39);
-    init.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-r1", "#lp-p1-r2", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2"], { opacity: 0 }, 0);
+    init.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-r1", "#lp-p1-r2", "#lp-p1-r3", "#lp-p1-r4", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2"], { opacity: 0 }, 0);
     init.set(["#lepen-cr0", "#lepen-cr1", "#lepen-cr2"], { opacity: 0 }, 0);
     init.set("#lepen-crr", { scaleY: 0 }, 0);
     tl.to("#lepen-crr", { scaleY: 1, duration: 0.6, ease: "sine.inOut" }, 6.88);

@@ -1,8 +1,10 @@
 # Clip list: "France 2027: the race for second place"
 
-Test cut 5: 86.2 s, 1080 × 1920, 30 fps, on the ElevenLabs Kimo take (eleven v4). The voice and
+Test cut 6: 86.2 s, 1080 × 1920, 30 fps, on the ElevenLabs Kimo take (eleven v4). The voice and
 the timing are unchanged from test cut 3. The question opens the reel over a group portrait of
-the three (no names yet), and David Lisnard is named at 0:43.7.
+the three (no names yet), and David Lisnard is named at 0:43.7. Test cut 6 adds two programme
+measures per candidate, on screen only, that are not in the brief: the client asked for them
+and approved each one (see "Added at the client's request").
 
 There is no footage: the only photos are the six licensed headshots the brief asks for. They are
 all cut out, aligned, lit and toned the same way, in the house colours: round crops on the
@@ -17,7 +19,8 @@ figures:
 
 The whole of `compositions/` is written by `tools/build-reel.mjs`. Make copy and timing changes
 there and re-run it; don't edit the HTML by hand. The script refuses any on-screen line that
-isn't in the brief, and any of the words the brief bans.
+isn't in the brief or in its short list of approved additions (`ADDED`, with each line's
+source), and any of the words the brief bans.
 
 ## Length: what was cut
 
@@ -120,7 +123,9 @@ On screen:
   the National Assembly".
 - **Record:** timeline 2012 3rd, 2017 runoff 33.9%, 2022 runoff 41.45%, 2027 4th run.
 - **Poll band:** "So far" 34–39% (bar to 34, range to 39).
-- **Programme:** "€140bn" big, with "savings by 2032", plus two more lines.
+- **Programme:** "€140bn" big, with "savings by 2032", plus the brief's two lines and two
+  added ones (on screen only): "Retirement at 62, or 60 if work began before 20" and "A
+  mandatory capitalisation pillar for pensions".
 - **Critics strip** (on screen only), from "140" on: "Her savings plan 'doesn't add up'" (Bruno
   Retailleau); on "referendum", "A constitutional rewrite by referendum (art. 11) would bypass
   Parliament" (PS senator Eric Kerrouche); then "RN says: Voters should decide by referendum".
@@ -138,7 +143,9 @@ On screen:
 - **Record:** timeline 4th, 4th, 3rd 21.95%, 4th run, with "421,420 votes short of the runoff"
   under 2022 (on screen only).
 - **Poll band:** 17.5%.
-- **Programme (1,069 measures):** "€1,700" big, plus two lines.
+- **Programme (1,069 measures):** "€1,700" big, plus the brief's two lines and two added ones
+  (on screen only): "Pay gap capped at 1 to 20 within a company" and "Wealth tax (ISF)
+  restored, with a climate component".
 - **Critics strip** (on screen only), from "he's second": "LFI uses the Palestinian cause to win
   votes" (from Bruno Retailleau on the right to Olivier Faure, PS); then "LFI says: It is calling
   for international law and UN resolutions to be applied".
@@ -157,7 +164,8 @@ On screen:
 - **Since June:** a line chart 2 → 3.5 → 7 → 9* → 15.
 - **Poll band:** "2% (June) →" then 15%.
 - **Programme:** "€80bn" big, plus "Not every departing civil servant replaced" and "40–50
-  'provinces' by referendum" (on screen only).
+  'provinces' by referendum" (on screen only), and two added lines (on screen only): "Pensions
+  above €2,200 frozen" and "Legal entries cut to 100,000 a year (380,000 last year)".
 - **Critics strip** (on screen only), from "wants": "His liberalism is 'very illiberal'
   politically and socially" (quoted by LCP).
 
@@ -215,7 +223,8 @@ hook's question is already on screen.
 
 ### Where the screen departs from the brief's wording or layout
 
-Every on-screen line is the brief's own. These are placement and timing choices:
+Every on-screen line is the brief's own, except the six programme measures added at the
+client's request (next section). These are placement and timing choices:
 
 - **The critics, the parties' replies, Mélenchon's 421,420 and Lisnard's provinces are on screen
   only**, while the voice says something else (see Length). Le Pen's Russia lines and the "major
@@ -242,6 +251,32 @@ Every on-screen line is the brief's own. These are placement and timing choices:
 - **The four primary scores** are on screen for about 1.3 s in the "if united" bars before
   they merge. The brief's rule is 3 s for every number, but the same four scores were on
   screen for 8 s in the beat just before. Every other figure stays up for 3 s or more.
+
+## Added at the client's request (not in the brief)
+
+The client asked for more of each programme on screen ("More measures in the programme"). Each
+of these six lines was researched in the press, proposed, and approved by the client on 6
+December 2026 before it went in. They are on screen only; the voice is unchanged. The build
+holds them in `ADDED` in `tools/build-reel.mjs` and refuses any other line that isn't in the
+brief.
+
+| Card | On screen | Source |
+| --- | --- | --- |
+| Le Pen | Retirement at 62, or 60 if work began before 20 | Her pension plan, presented 17 Nov 2026 (France 24, Europe 1, Public Sénat) |
+| Le Pen | A mandatory capitalisation pillar for pensions | The same plan (LCP, Europe 1, Public Sénat) |
+| Mélenchon | Pay gap capped at 1 to 20 within a company | *L'Avenir en commun*, published 6 Nov 2026 (LCP; lavenirencommun.org) |
+| Mélenchon | Wealth tax (ISF) restored, with a climate component | The same programme (LCP) |
+| Lisnard | Pensions above €2,200 frozen | Lisnard on Europe 1 ("un gel des retraites de plus de 2200 euros") |
+| Lisnard | Legal entries cut to 100,000 a year (380,000 last year) | Lisnard to *Le Figaro Magazine*, reported by Europe 1 |
+
+To check before posting:
+
+- **Lisnard's 100,000.** It is the figure he gave in the *Figaro Magazine* interview. His
+  party's programme was reported elsewhere as "dividing by eight" legal entries (about 48,000).
+  We use the interview figure; switch it if the programme's own text says otherwise.
+- **Lisnard's €2,200.** The date of the Europe 1 interview is not confirmed.
+- **Sources on the end card.** Europe 1, LCP and Public Sénat are already on its sources line.
+  France 24 is not; Le Pen's two lines are also covered by the other three.
 
 ## Headshots
 
@@ -337,6 +372,9 @@ The voice files are git-ignored. Rebuild them with `tools/transcribe-vo.py`, the
 - [x] The three cards share one layout, with "critics say" lines on each (on screen only; Le
   Pen's Russia lines left out for time). Their screen time follows the voice: 18 s, 11 s and
   17 s.
+- [ ] The six added programme lines (not in the brief): check Lisnard's 100,000 against his
+  programme's own text and the date of his €2,200 interview (see "Added at the client's
+  request").
 - [x] Length: 86 s against the brief's 110 s, as agreed. The reveal lands at 0:43.7, not 1:04.
 - [ ] The corner silhouette: dropped at the client's request. The hook shows the three faces,
   unnamed, and Lisnard is named at the reveal.

@@ -40,13 +40,13 @@
     .cd-band .t-foot { position: absolute; left: 0; top: 88px; }
     .pn { position: absolute; left: 72px; right: 72px; top: 846px; height: 470px; }
     .pn > .t-label { margin-bottom: 26px; }
-    .pg { display: flex; flex-direction: column; gap: 20px; }
-    .pg-row { position: relative; padding-left: 34px; font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.18; color: var(--color-cream, #f4f1ea); }
-    .pg-row::before { content: ""; position: absolute; left: 0; top: 17px; width: 14px; height: 14px; background: var(--color-brass, #b8873b); }
+    .pg { display: flex; flex-direction: column; gap: 12px; }
+    .pg-row { position: relative; padding-left: 30px; font-family: "Tinos", "Times New Roman", serif; font-size: 34px; line-height: 1.16; color: var(--color-cream, #f4f1ea); }
+    .pg-row::before { content: ""; position: absolute; left: 0; top: 14px; width: 12px; height: 12px; background: var(--color-brass, #b8873b); }
     .pg-line { font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.18; color: var(--color-cream, #f4f1ea); }
     .pg-hero { display: flex; align-items: center; gap: 26px; margin-bottom: 6px; }
-    .pg-big { flex: none; font-family: "Anton", sans-serif; font-size: 112px; line-height: 1; color: #D9A955; }
-    .pg-lab { font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.15; color: var(--color-cream, #f4f1ea); }
+    .pg-big { flex: none; font-family: "Anton", sans-serif; font-size: 96px; line-height: 1; color: #D9A955; }
+    .pg-lab { font-family: "Tinos", "Times New Roman", serif; font-size: 36px; line-height: 1.15; color: var(--color-cream, #f4f1ea); }
     .tl-svg { position: absolute; left: -72px; top: -846px; width: 1080px; height: 1920px; overflow: visible; }
     .tl-line { stroke: rgba(244, 241, 234, 0.35); stroke-width: 3; }
     .tl-dot { fill: #8a8f98; stroke: #13213a; stroke-width: 4; }
@@ -59,8 +59,8 @@
     .ct-m { font-family: "Tinos", "Times New Roman", serif; font-size: 28px; fill: rgba(244, 241, 234, 0.62); }
     .ct-d { position: absolute; white-space: nowrap; font-family: "Tinos", "Times New Roman", serif; font-size: 32px; line-height: 1.2; color: rgba(244, 241, 234, 0.86); }
     .tl-note { position: absolute; left: 348px; width: 460px; top: 322px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }
-    .cr-rule { position: absolute; left: 72px; top: 1258px; width: 4px; height: 148px; background: var(--color-brass, #b8873b); transform-origin: 50% 0; }
-    .cr { position: absolute; left: 102px; right: 72px; top: 1252px; }
+    .cr-rule { position: absolute; left: 72px; top: 1294px; width: 4px; height: 148px; background: var(--color-brass, #b8873b); transform-origin: 50% 0; }
+    .cr { position: absolute; left: 102px; right: 72px; top: 1288px; }
     .cr-q { margin-top: 8px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; line-height: 1.2; color: rgba(244, 241, 234, 0.94); }
     .cr-by { margin-top: 6px; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; line-height: 1.2; color: rgba(244, 241, 234, 0.64); }
 
@@ -95,7 +95,7 @@
     </div>
     <div id="jm-p1" class="pn">
       <div class="t-label">Programme (1,069 measures)</div>
-      <div class="pg"><div id="jm-p1-r0" class="pg-hero"><span class="pg-big">€1,700</span><span class="pg-lab">net minimum wage</span></div><div id="jm-p1-r1" class="pg-row">Retirement at <b class="g">60</b> after 40 years (via 62 first)</div><div id="jm-p1-r2" class="pg-row">Compulsory ecological service</div></div>
+      <div class="pg"><div id="jm-p1-r0" class="pg-hero"><span class="pg-big">€1,700</span><span class="pg-lab">net minimum wage</span></div><div id="jm-p1-r1" class="pg-row">Retirement at <b class="g">60</b> after 40 years (via 62 first)</div><div id="jm-p1-r2" class="pg-row">Compulsory ecological service</div><div id="jm-p1-r3" class="pg-row">Pay gap capped at 1 to 20 within a company</div><div id="jm-p1-r4" class="pg-row">Wealth tax (ISF) restored, with a climate component</div></div>
     </div>
     <div id="melenchon-crr" class="cr-rule"></div>
     <div id="melenchon-cr0" class="cr"><p class="t-label">Critics say</p><p class="cr-q">LFI uses the Palestinian cause to win votes</p><p class="cr-by">From Bruno Retailleau on the right to Olivier Faure, PS</p></div>
@@ -116,15 +116,17 @@
     init.set("#jm-p1", { opacity: 0 }, 0);
     tl.fromTo("#jm-p1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.28);
     tl.fromTo("#jm-p1-r0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.05);
-    tl.fromTo("#jm-p1-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 7.98);
-    tl.fromTo("#jm-p1-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.35);
+    tl.fromTo("#jm-p1-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 7.63);
+    tl.fromTo("#jm-p1-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 7.93);
+    tl.fromTo("#jm-p1-r3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 8.23);
+    tl.fromTo("#jm-p1-r4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 8.53);
     init.set("#melenchon-band", { opacity: 0 }, 0);
     tl.fromTo("#melenchon-band", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.92);
     tl.fromTo("#melenchon-fill", { scaleX: 0 }, { scaleX: 0.4375, duration: 1.2, ease: "sine.inOut" }, 4.12);
     tl.fromTo("#jm-pic", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0);
     tl.fromTo("#melenchon-name", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 0.05);
     tl.fromTo("#melenchon-party", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 1.16);
-    init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-note", "#jm-p0-n3", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2"], { opacity: 0 }, 0);
+    init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-note", "#jm-p0-n3", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2", "#jm-p1-r3", "#jm-p1-r4"], { opacity: 0 }, 0);
     init.set(["#melenchon-cr0", "#melenchon-cr1"], { opacity: 0 }, 0);
     init.set("#melenchon-crr", { scaleY: 0 }, 0);
     tl.to("#melenchon-crr", { scaleY: 1, duration: 0.6, ease: "sine.inOut" }, 4.56);

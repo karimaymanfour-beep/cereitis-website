@@ -46,6 +46,20 @@ const CORPUS = flat(ONSCREEN + " · " + VISUAL);
 function fromBrief(...parts) {
   for (const p of parts) if (!CORPUS.includes(flat(p))) throw new Error(`Not in the brief's on-screen text: ${p}`);
 }
+// Measures added on screen at the client's request (approved 6 December 2026). They aren't in the
+// brief, so each carries its source here; the build refuses any on-screen line that is in neither.
+// Their outlets (Europe 1, LCP, Public Sénat) are already on the end card's sources line.
+const ADDED = {
+  "retirement at 62, or 60 if work began before 20": "Le Pen's pension plan, 17 Nov 2026 (France 24, Europe 1, Public Sénat)",
+  "a mandatory capitalisation pillar for pensions": "Le Pen's pension plan, 17 Nov 2026 (LCP, Europe 1, Public Sénat)",
+  "pay gap capped at 1 to 20 within a company": "L'Avenir en commun, 6 Nov 2026 (LCP; lavenirencommun.org)",
+  "wealth tax (isf) restored, with a climate component": "L'Avenir en commun, 6 Nov 2026 (LCP)",
+  "pensions above €2,200 frozen": "Lisnard on Europe 1: \"un gel des retraites de plus de 2200 euros\"",
+  "legal entries cut to 100,000 a year (380,000 last year)": "Lisnard to Le Figaro Magazine, reported by Europe 1",
+};
+function added(...parts) {
+  for (const p of parts) if (!(flat(p) in ADDED)) throw new Error(`Not in the brief or the approved additions: ${p}`);
+}
 const plain = (m) => m.replace(/\*\*|==/g, "");
 const cap = (s) => s.replace(/^([^A-Za-zÀ-ÿ0-9]*)([a-zà-ÿ])/, (m, a, b) => a + b.toUpperCase());
 // The brief's house rules: no "intelligence" or "spy" anywhere, no prediction in our own voice.
@@ -380,13 +394,13 @@ const CARD_CSS = `    .cd-head { position: absolute; left: 410px; right: 72px; t
     .cd-band .t-foot { position: absolute; left: 0; top: 88px; }
     .pn { position: absolute; left: 72px; right: 72px; top: 846px; height: 470px; }
     .pn > .t-label { margin-bottom: 26px; }
-    .pg { display: flex; flex-direction: column; gap: 20px; }
-    .pg-row { position: relative; padding-left: 34px; font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.18; color: var(--color-cream, #f4f1ea); }
-    .pg-row::before { content: ""; position: absolute; left: 0; top: 17px; width: 14px; height: 14px; background: var(--color-brass, #b8873b); }
+    .pg { display: flex; flex-direction: column; gap: 12px; }
+    .pg-row { position: relative; padding-left: 30px; font-family: "Tinos", "Times New Roman", serif; font-size: 34px; line-height: 1.16; color: var(--color-cream, #f4f1ea); }
+    .pg-row::before { content: ""; position: absolute; left: 0; top: 14px; width: 12px; height: 12px; background: var(--color-brass, #b8873b); }
     .pg-line { font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.18; color: var(--color-cream, #f4f1ea); }
     .pg-hero { display: flex; align-items: center; gap: 26px; margin-bottom: 6px; }
-    .pg-big { flex: none; font-family: "Anton", sans-serif; font-size: 112px; line-height: 1; color: ${GOLD}; }
-    .pg-lab { font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1.15; color: var(--color-cream, #f4f1ea); }
+    .pg-big { flex: none; font-family: "Anton", sans-serif; font-size: 96px; line-height: 1; color: ${GOLD}; }
+    .pg-lab { font-family: "Tinos", "Times New Roman", serif; font-size: 36px; line-height: 1.15; color: var(--color-cream, #f4f1ea); }
     .tl-svg { position: absolute; left: -72px; top: -846px; width: 1080px; height: 1920px; overflow: visible; }
     .tl-line { stroke: rgba(244, 241, 234, 0.35); stroke-width: 3; }
     .tl-dot { fill: #8a8f98; stroke: #13213a; stroke-width: 4; }
@@ -401,8 +415,8 @@ const CARD_CSS = `    .cd-head { position: absolute; left: 410px; right: 72px; t
     .tl-note { position: absolute; left: 348px; width: 460px; top: 322px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }`;
 // What the voice no longer says, on screen only: the brief's "Critics say" lines and the parties'
 // replies, word for word, in a strip under the panel, one at a time, behind a brass quote rule.
-const CRIT_CSS = `    .cr-rule { position: absolute; left: 72px; top: 1258px; width: 4px; height: 148px; background: var(--color-brass, #b8873b); transform-origin: 50% 0; }
-    .cr { position: absolute; left: 102px; right: 72px; top: 1252px; }
+const CRIT_CSS = `    .cr-rule { position: absolute; left: 72px; top: 1294px; width: 4px; height: 148px; background: var(--color-brass, #b8873b); transform-origin: 50% 0; }
+    .cr { position: absolute; left: 102px; right: 72px; top: 1288px; }
     .cr-q { margin-top: 8px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; line-height: 1.2; color: rgba(244, 241, 234, 0.94); }
     .cr-by { margin-top: 6px; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; line-height: 1.2; color: rgba(244, 241, 234, 0.64); }`;
 function criticsStrip(id, list) {
@@ -476,6 +490,9 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
   fromBrief("Marine Le Pen · " + party, role);
   fromBrief("So far: 34–39% (Ifop)", FOOT_IFOP, "4th run: 3rd in 2012, runoffs in 2017 (33.9%) and 2022 (41.45%)");
   const prog = ["**€140bn** savings by 2032", "end of birthright citizenship", 'constitutional referendum on immigration and "national preference"'];
+  // two more, on screen only (approved additions, see ADDED)
+  const more = ["retirement at 62, or 60 if work began before 20", "a mandatory capitalisation pillar for pensions"];
+  added(...more);
   fromBrief(...prog.map(plain));
   // The critics sentences were cut from the voice for length (see CLIPS.md); on screen they stay,
   // in the strip: two critics, each beside the programme line it answers, then the RN's reply.
@@ -504,8 +521,9 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
     // four seconds; 2027 lights on "fourth"
     { id: "lp-p0", t: wd("far") + 0.2, html: timelinePanel("lp-p0", [["2012", "3rd"], ["2017", "Runoff<br /><b>33.9%</b>"], ["2022", "Runoff<br /><b>41.45%</b>"], ["2027", "4th run"]]),
       js: [riseIn("#lp-p0-n0", wd("far") + 0.3), riseIn("#lp-p0-n1", wd("far") + 0.55), riseIn("#lp-p0-n2", wd("far") + 0.8), riseIn("#lp-p0-n3", wd("fourth") - 0.1)] },
-    { id: "lp-p1", t: wd("proposes") - 0.3, html: listPanel("lp-p1", "Programme", prog.map(cap), "€140bn"),
-      js: [riseIn("#lp-p1-r0", wd("140") - 0.15), riseIn("#lp-p1-r1", wd("birthright") - 0.15), riseIn("#lp-p1-r2", wd("referendum") - 0.15)] },
+    { id: "lp-p1", t: wd("proposes") - 0.3, html: listPanel("lp-p1", "Programme", [...prog, ...more].map(cap), "€140bn"),
+      // the list runs in from "birthright", so the two lines the voice doesn't read are up long enough
+      js: [riseIn("#lp-p1-r0", wd("140") - 0.15), ...[1, 2, 3, 4].map((k) => riseIn(`#lp-p1-r${k}`, wd("birthright") - 0.4 + (k - 1) * 0.4))] },
     // the whole calendar at once, so each line is up for the length of the sentence
     { id: "lp-p2", t: wd("Convicted") - 0.3, html: courts,
       js: [riseIn("#lp-p2-a", wd("Convicted") - 0.15), fadeIn(["#lp-p2-apr", "#lp-p2-l1"], wd("appeal") + 0.2, 0.6), fadeIn(["#lp-p2-r1", "#lp-p2-l2"], wd("eligible") + 0.1, 0.6)] },
@@ -521,7 +539,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
       { label: "RN says", q: "voters should decide by referendum", t: wd("she's") },
     ],
     extraJs: [riseIn("#lp-pic", 0.0, 0.7), blurIn("#lepen-name", 0.05), fadeIn("#lepen-party", wd("far") - 0.1, 0.6), fadeIn("#lepen-role", wd("far") + 1.4, 0.6),
-      `init.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-r1", "#lp-p1-r2", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2"], { opacity: 0 }, 0);`],
+      `init.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-r1", "#lp-p1-r2", "#lp-p1-r3", "#lp-p1-r4", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2"], { opacity: 0 }, 0);`],
   });
 }
 
@@ -531,12 +549,14 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
   const party = "La France insoumise · far left";
   fromBrief("Jean-Luc Mélenchon · " + party, "So far: 17.5% (Ifop)", "4th run: 4th in 2012 and 2017, 3rd in 2022 (21.95%, 421,420 votes short of the runoff)", "421,420 votes short of the runoff");
   const prog = ["**€1,700** net minimum wage", "retirement at **60** after 40 years (via 62 first)", "compulsory ecological service"];
+  const more = ["pay gap capped at 1 to 20 within a company", "wealth tax (ISF) restored, with a climate component"];
+  added(...more);
   fromBrief("Programme (1,069 measures)", ...prog.map(plain));
   const panels = [
     { id: "jm-p0", t: wd("far") + 0.2, html: timelinePanel("jm-p0", [["2012", "4th"], ["2017", "4th"], ["2022", "3rd<br /><b>21.95%</b>"], ["2027", "4th run"]], "421,420 votes short of the runoff"),
       js: [riseIn("#jm-p0-n0", wd("far") + 0.3), riseIn("#jm-p0-n1", wd("far") + 0.55), riseIn("#jm-p0-n2", wd("far") + 0.8), fadeIn("#jm-p0-note", wd("far") + 1.0, 0.5), riseIn("#jm-p0-n3", wd("fourth") - 0.1)] },
-    { id: "jm-p1", t: wd("proposes") - 0.3, html: listPanel("jm-p1", "Programme (1,069 measures)", prog.map(cap), "€1,700"),
-      js: [riseIn("#jm-p1-r0", wd("1,700") - 0.15), riseIn("#jm-p1-r1", wd("retirement") - 0.15), riseIn("#jm-p1-r2", wd("compulsory") - 0.15)] },
+    { id: "jm-p1", t: wd("proposes") - 0.3, html: listPanel("jm-p1", "Programme (1,069 measures)", [...prog, ...more].map(cap), "€1,700"),
+      js: [riseIn("#jm-p1-r0", wd("1,700") - 0.15), ...[1, 2, 3, 4].map((k) => riseIn(`#jm-p1-r${k}`, wd("retirement") - 0.5 + (k - 1) * 0.3))] },
   ];
   files.melenchon = card({
     id, who: "melenchon", nameLines: ["Jean-Luc", "Mélenchon"], party, role: "", bgBox: { x0: 360, y0: 760, x1: 1320, y1: 1720 },
@@ -548,7 +568,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
       { label: "LFI says", q: "it is calling for international law and UN resolutions to be applied", t: wd("retirement") - 0.4 },
     ],
     extraJs: [riseIn("#jm-pic", 0.0, 0.7), blurIn("#melenchon-name", 0.05), fadeIn("#melenchon-party", wd("far") - 0.1, 0.6),
-      `init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-note", "#jm-p0-n3", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2"], { opacity: 0 }, 0);`],
+      `init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-note", "#jm-p0-n3", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2", "#jm-p1-r3", "#jm-p1-r4"], { opacity: 0 }, 0);`],
   });
 }
 
@@ -560,6 +580,8 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
   const bio = ["mayor of Cannes since 2014 (re-elected 2026)", "head of France's mayors' association (AMF)", "ex-Les Républicains (left March 2026)"];
   // the provinces line is on screen only: the voice doesn't read it
   const prog = ["**€80bn** savings in year 1 → higher net wages", "not every departing civil servant replaced", '40–50 "provinces" by referendum'];
+  const more = ["pensions above €2,200 frozen", "legal entries cut to 100,000 a year (380,000 last year)"];
+  added(...more);
   fromBrief(...bio, "first run", ...prog.map(plain), "the man who came out of nowhere?");
   const tDavid = wd("David"), tMayor = wd("mayor");
   // The line since June: 2 → 3.5 → 7 → 9 → 15, on dates. Sources: LCP (June, late September),
@@ -591,8 +613,8 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
     { id: "dl-p1", t: wd("Liberal") - 0.3, html: chart,
       js: [`tl.fromTo("#dl-line", { attr: { "stroke-dashoffset": ${lineLen} } }, { attr: { "stroke-dashoffset": 0 }, duration: ${r2(wd("15.") - wd("June") + 0.3)}, ease: "sine.inOut" }, ${r2(wd("June") - 0.1)});`,
         ...pts.map((_, i) => fadeIn(`#dl-pt${i}`, r2(wd("June") - 0.1 + ((wd("15.") - wd("June") + 0.3) * i) / 4 - 0.1), 0.45))] },
-    { id: "dl-p2", t: wd("wants") - 0.3, html: listPanel("dl-p2", "Programme", prog.map(cap), "€80bn"),
-      js: [riseIn("#dl-p2-r0", wd("80") - 0.15), riseIn("#dl-p2-r1", wd("put") + 0.15), riseIn("#dl-p2-r2", wd("wages") + 0.15)] },
+    { id: "dl-p2", t: wd("wants") - 0.3, html: listPanel("dl-p2", "Programme", [...prog, ...more].map(cap), "€80bn"),
+      js: [riseIn("#dl-p2-r0", wd("80") - 0.15), ...[1, 2, 3, 4].map((k) => riseIn(`#dl-p2-r${k}`, wd("year") - 0.1 + (k - 1) * 0.3))] },
   ];
   files.lisnard = card({
     id, who: "lisnard", nameLines: ["David", "Lisnard"], party, role: "First run", bgBox: { x0: 380, y0: 700, x1: 1340, y1: 1660 },
@@ -610,7 +632,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
       // the reveal, in place, in the card: his portrait comes in like the others, in the cool tone,
       // beside the question; on "David" it turns to the gold tone, its ring turns gold, and the
       // question gives way to his name
-      `init.set(["#lisnard-name", "#lisnard-party", "#lisnard-role", "#dl-p0-r0", "#dl-p0-r1", "#dl-p0-r2", "#dl-p2-r0", "#dl-p2-r1", "#dl-p2-r2", "#dl-pt0", "#dl-pt1", "#dl-pt2", "#dl-pt3", "#dl-pt4"], { opacity: 0 }, 0);`,
+      `init.set(["#lisnard-name", "#lisnard-party", "#lisnard-role", "#dl-p0-r0", "#dl-p0-r1", "#dl-p0-r2", "#dl-p2-r0", "#dl-p2-r1", "#dl-p2-r2", "#dl-p2-r3", "#dl-p2-r4", "#dl-pt0", "#dl-pt1", "#dl-pt2", "#dl-pt3", "#dl-pt4"], { opacity: 0 }, 0);`,
       riseIn("#dl-pic", 0.0, 0.7),
       wordsIn("#dl-q", 0),
       `tl.to("#dl-pic .head-gr", { opacity: 0, duration: 0.9, ease: "sine.inOut" }, ${r2(tDavid - 0.15)});`,
