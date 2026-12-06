@@ -6,7 +6,9 @@
 // tools/prepare-heads.py (git-ignored).
 //
 // Colour code (the brief's): one accent, gold, for the candidate being discussed; everything
-// else in neutral grey. No party colours, no flags, no logos.
+// else in neutral grey. The headshots are toned in the house palette the same way: the candidate
+// being discussed in a navy-to-gold tone, anyone else in a cool navy-to-cream one. No party
+// colours, no flags, no logos.
 //
 // Run from this reel's folder. The France outline needs d3-geo, topojson-client and world-atlas
 // (Natural Earth) in a scratch folder, never in the website:
@@ -162,8 +164,9 @@ ${body}
 const files = {};
 
 // ───────────────────────────── headshots: one round crop for everyone ─────────────────────────────
-// tools/prepare-heads.py makes them alike (same eye line, scale, backdrop and light). The candidate
-// being discussed is in colour with a gold ring; anyone else is in grey with a grey ring.
+// tools/prepare-heads.py makes them alike (same eye line, scale, backdrop and light) and tones them:
+// head-<name>.jpg in the gold tone with a gold ring for the candidate being discussed,
+// head-<name>-grey.jpg in the cool tone with a grey ring for anyone else.
 const NAMES = { lepen: "Marine Le Pen", melenchon: "Jean-Luc Mélenchon", lisnard: "David Lisnard", philippe: "Édouard Philippe", attal: "Gabriel Attal", retailleau: "Bruno Retailleau" };
 const HEAD_CSS = `    .head { position: absolute; }
     .head-clip { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #1b2c4a; }
@@ -201,143 +204,108 @@ function franceBg(id, box, dur, { cls = "", mask = "", push = 1.05 } = {}) {
 }
 const MASK_LOW = "linear-gradient(to bottom, #000 0px, #000 1150px, transparent 1420px)";
 
-// The mystery man: a plain grey figure with a "?" in the same round crop as the headshots (a
-// pictogram, not anyone's outline). It never moves or zooms: it is big in the hook, small in the
-// corner under the logo until the reveal, and each change of place is a crossfade.
-const BIG = { cx: 540, cy: 700, d: 420 };
-const CORNER = { cx: 952, cy: 356, d: 112 };
+// The portrait's place on the candidate cards (a round crop, left of the name).
 const PIC = { cx: 222, cy: 468, d: 300 };
-const place = (to) => `translate(${to.cx - BIG.cx}px, ${to.cy - BIG.cy}px) scale(${r2((to.d / BIG.d) * 10000) / 10000})`;
-const SIL_CSS = `    .sil { position: absolute; left: ${BIG.cx - BIG.d / 2}px; top: ${BIG.cy - BIG.d / 2}px; width: ${BIG.d}px; height: ${BIG.d}px; transform-origin: 50% 50%; }
-    .sil.is-corner { transform: ${place(CORNER)}; }
-    .sil.is-pic { transform: ${place(PIC)}; }
-    .sil .head-clip img, .sil .head-clip svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-    .sil-ring { position: absolute; left: 0; top: 0; width: ${BIG.d}px; height: ${BIG.d}px; overflow: visible; }
-    .sil-ring circle { fill: none; }
-    .sil-q { position: absolute; left: 124px; width: 172px; top: 78px; text-align: center; font-family: "Anton", sans-serif; font-size: 150px; line-height: 1; color: ${NAVY}; }`;
-// the figure: a head and shoulders in flat grey on the headshots' own navy backdrop
-const FIGURE = `<svg viewBox="0 0 420 420"><defs><radialGradient id="__ID__-bd" cx="0.5" cy="0.38" r="0.8"><stop offset="0" stop-color="#34486c" /><stop offset="0.9" stop-color="#182640" /></radialGradient></defs><rect width="420" height="420" fill="url(#__ID__-bd)" /><g id="__ID__-fig"><circle cx="210" cy="168" r="86" fill="#8a8f98" /><path d="M52 420 C58 326 124 282 210 282 C296 282 362 326 368 420 Z" fill="#8a8f98" /></g></svg>`;
-// ring: gold while he's the subject (the hook, the reveal), grey in the corner; its stroke is set
-// in the figure's own units, so it reads 3-4 px at any size
-const silBody = (id, { corner = false, pic = false, photo = false } = {}) => `    <div id="${id}" class="sil${corner ? " is-corner" : pic ? " is-pic" : ""}">
-      <div class="head-clip">${FIGURE.replace(/__ID__/g, id)}${photo ? `<img id="${id}-photo" src="assets/footage/head-lisnard.jpg" alt="David Lisnard" style="opacity:0" />` : ""}</div>
-      <svg class="sil-ring" viewBox="0 0 ${BIG.d} ${BIG.d}"><circle id="${id}-ring" cx="${BIG.d / 2}" cy="${BIG.d / 2}" r="${BIG.d / 2 + 10}" stroke="${corner ? GREY : GOLD}" stroke-width="${r2(corner ? 3 / (CORNER.d / BIG.d) : pic ? 3 / (PIC.d / BIG.d) : 4)}" /></svg>
-      <div id="${id}-q" class="sil-q" data-layout-allow-overlap>?</div>
-    </div>`;
 
-// ───────────────────────────── 1 · HOOK ─────────────────────────────
+// ───────────────────────────── 1 · HOOK: the three, as one portrait ─────────────────────────────
+// No circles: a group portrait, like a magazine cover. The man the question is about stands in
+// front, in the centre, in the gold tone; the two he's chasing stand behind him, in the cool tone,
+// and fade into the navy at the shoulders (Le Pen's photo has podium microphones below that line).
+// No names: the question does the work.
+const CUT = (who, tone, { cx, eye, w: cw }, cls = "") => {
+  const h = r2((cw * 1000) / 900);
+  return `      <img id="hook-${who}" class="hk-cut${cls}" src="assets/footage/head-${who}-${tone}.png" alt="${esc(NAMES[who])}" style="left:${r2(cx - cw / 2)}px; top:${r2(eye - 0.36 * h)}px; width:${cw}px; height:${h}px" />`;
+};
 {
   fromBrief("Who's the man who came out of nowhere?");
-  const bg = franceBg("hook", { x0: 80, y0: 300, x1: 1000, y1: 1220 }, S.hook.dur, { mask: "linear-gradient(to bottom, #000 0px, #000 950px, transparent 1300px)" });
+  const bg = franceBg("hook", { x0: 80, y0: 260, x1: 1000, y1: 1180 }, S.hook.dur, { mask: "linear-gradient(to bottom, #000 0px, #000 950px, transparent 1300px)" });
+  const D = S.hook.dur;
   files.hook = scene({
     id: "hook",
-    style: `    #hook-text { position: absolute; left: 72px; right: 72px; bottom: 340px; }
+    style: `    #hook-group { position: absolute; inset: 0; transform-origin: 50% 36%; }
+    .hk-cut { position: absolute; }
+    .hk-back { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 73%); mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 73%); }
+    #hook-shade { position: absolute; left: 0; right: 0; top: 880px; bottom: 0; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0px, rgba(19, 33, 58, 0.78) 170px, #13213a 290px); }
+    #hook-text { position: absolute; left: 72px; right: 72px; bottom: 340px; }
     #hook-kicker { margin-bottom: 18px; }
     #hook-h { font-size: 128px; line-height: 0.95; color: var(--color-cream, #f4f1ea); }
     #hook-h span { display: block; }`,
     body: `${bg.body}
-${head("hook-lp", "lepen", { cx: 190, cy: 740, d: 250 }, { grey: true, ring: "grey" })}
-${head("hook-jlm", "melenchon", { cx: 890, cy: 740, d: 250 }, { grey: true, ring: "grey" })}
+    <div id="hook-group" data-layout-allow-overflow>
+${CUT("lepen", "cut-dim", { cx: 215, eye: 520, w: 640 }, " hk-back")}
+${CUT("melenchon", "cut-dim", { cx: 865, eye: 520, w: 640 }, " hk-back")}
+${CUT("lisnard", "cut", { cx: 540, eye: 640, w: 800 })}
+    </div>
+    <div id="hook-shade" data-layout-allow-occlusion></div>
     <div id="hook-text">
       <p id="hook-kicker" class="t-label">France's 2027 polls</p>
       <h1 id="hook-h" class="cx-anton"><span>Who's the man</span><span>who came <b class="g">out</b></span><span class="g">of nowhere?</span></h1>
     </div>`,
     js: `${bg.js}
-    // Frame 0 already reads: the cover is the question, the two known faces and the "?".
-    tl.fromTo(["#hook-lp", "#hook-jlm"], { scale: 1 }, { scale: 1.03, duration: ${S.hook.dur}, ease: "none" }, 0);
-    ${fadeOut(["#hook-lp", "#hook-jlm"], r2(S.hook.dur - 0.8), 0.6)}`,
+    // Frame 0 already reads (it is the cover). Then a slow push-in on the group, the two behind
+    // drifting apart a touch and the man in front rising a touch: depth, nothing more.
+    tl.fromTo("#hook-group", { scale: 1 }, { scale: 1.045, duration: ${D}, ease: "none" }, 0);
+    tl.fromTo("#hook-lepen", { x: 0 }, { x: -14, duration: ${D}, ease: "none" }, 0);
+    tl.fromTo("#hook-melenchon", { x: 0 }, { x: 14, duration: ${D}, ease: "none" }, 0);
+    tl.fromTo("#hook-lisnard", { y: 0 }, { y: -10, duration: ${D}, ease: "none" }, 0);`,
   });
 }
 
-// ───────────────────────────── THE MYSTERY MAN: in the hook, then in the corner until the reveal ─────────────────────────────
-{
-  const tMove = r2(S.hook.dur - 0.75);
-  files.sil = `<template>
-  <!-- Generated by tools/build-reel.mjs. The man who came out of nowhere: a grey figure with a
-       "?", centre stage in the hook, then in the corner under the logo until the reveal. -->
-  <link rel="stylesheet" href="assets/ceteris.css" />
-  <style>
-    #root { position: absolute; inset: 0; pointer-events: none; }
-${HEAD_CSS}
-${SIL_CSS}
-  </style>
-  <div id="root" data-composition-id="sil" data-width="1080" data-height="1920">
-${silBody("sq")}
-${silBody("sc", { corner: true })}
-  </div>
-  <script>
-    const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#sc", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, ${tMove});
-    tl.to(["#sq", "#sq-q"], { opacity: 0, duration: 0.6, ease: "sine.inOut" }, ${tMove});
-    window.__timelines["sil"] = tl;
-  </script>
-</template>
-`;
-}
-
 // ───────────────────────────── 2 · WHAT'S AT STAKE ─────────────────────────────
-const ICON = {
-  // the Élysée: a pediment on columns
-  elysee: `<path d="M12 36 L50 16 L88 36 Z" /><path d="M14 41 H86" /><path d="M22 46 V76 M36 46 V76 M50 46 V76 M64 46 V76 M78 46 V76" /><path d="M12 80 H88 M8 87 H92" />`,
-  // the army: a shield with two chevrons
-  army: `<path d="M50 12 L80 23 V48 C80 67 67 80 50 88 C33 80 20 67 20 48 V23 Z" /><path d="M35 44 L50 54 L65 44" /><path d="M35 58 L50 68 L65 58" />`,
-  // nuclear: an atom
-  nuclear: `<ellipse cx="50" cy="50" rx="38" ry="13" /><ellipse cx="50" cy="50" rx="38" ry="13" transform="rotate(60 50 50)" /><ellipse cx="50" cy="50" rx="38" ry="13" transform="rotate(120 50 50)" /><circle cx="50" cy="50" r="5" class="fill" />`,
-  // the budget: a calendar page on 1 January
-  budget: `<rect x="16" y="22" width="68" height="64" rx="6" /><path d="M16 40 H84" /><path d="M34 13 V29 M66 13 V29" /><path d="M43 55 L51 49 V76" />`,
-};
+// House style, no pictograms: Anton for what matters, a gold marker band on "can't run", hairline
+// rules, and a gold bar in the margin that moves down to the line being said. Lines already said
+// step back.
 {
-  // One clean list: what the winner inherits. Each row's icon ring draws on its words and the row
-  // being spoken is gold; the rows before it settle back to cream.
   const ROWS = [
-    { id: "mac", icon: "elysee", head: "Macron ==can't run==", sub: "Two-term limit" },
-    { id: "army", icon: "army", head: "Commands the army" },
-    { id: "nuc", icon: "nuclear", head: "Holds the nuclear decision", sub: "Art. 15" },
-    { id: "bud", icon: "budget", head: "No budget by 1 January,", sub: "two years running" },
+    { id: "army", head: "Commands the army" },
+    { id: "nuc", head: "Holds the nuclear decision", sub: "Art. 15" },
+    { id: "bud", head: "No budget by 1 January,", sub: "two years running" },
   ];
-  fromBrief("What's at stake", "Macron can't run (two-term limit)", "The winner", ...ROWS.map((r) => plain(r.head)), ...ROWS.filter((r) => r.sub).map((r) => r.sub));
-  const tMac = w("stakes", "Macron"), tWin = w("stakes", "winner"), tCom = w("stakes", "commands"), tNuc = w("stakes", "nuclear"), tDec = w("stakes", "decision");
-  const Y = { mac: 500, army: 790, nuc: 990, bud: 1190 }, IC = 150, RING = r2(2 * Math.PI * 96) + 1;
-  const T = { mac: tMac - 0.2, army: tCom - 0.15, nuc: tNuc - 0.15, bud: tDec + 0.45 };
+  fromBrief("What's at stake", "Macron can't run (two-term limit)", "The winner", ...ROWS.map((r) => r.head), ...ROWS.filter((r) => r.sub).map((r) => r.sub));
+  const tMac = w("stakes", "Macron"), tWin = w("stakes", "winner"), tDec = w("stakes", "decision");
+  const T = { mac: tMac - 0.2, army: w("stakes", "commands") - 0.15, nuc: w("stakes", "holds") - 0.15, bud: tDec + 0.45 };
+  // rows: top and height (px); the margin bar spans the block being said
+  const Y = { mac: [488, 172], army: [806, 88], nuc: [958, 140], bud: [1156, 140] };
+  const RULES = [710, 928, 1126];
   const bg = franceBg("stakes", { x0: 300, y0: 640, x1: 1260, y1: 1600 }, S.stakes.dur + XF.stakes, { mask: MASK_LOW });
   files.stakes = scene({
     id: "stakes",
-    style: `    .sk { position: absolute; left: 72px; right: 72px; height: ${IC}px; }
-    .sk-ic { position: absolute; left: 0; top: 0; width: ${IC}px; height: ${IC}px; color: rgba(244, 241, 234, 0.85); }
-    .sk-ic svg { width: 100%; height: 100%; overflow: visible; }
-    .sk-ic .ic-c { fill: none; stroke: currentColor; stroke-width: 3; }
-    .sk-ic .ic-g { fill: none; stroke: currentColor; stroke-width: 4.2; stroke-linejoin: round; stroke-linecap: round; }
-    .sk-ic .ic-g .fill { fill: currentColor; }
-    .sk-tx { position: absolute; left: ${IC + 36}px; right: 0; top: 50%; transform: translateY(-50%); }
-    .sk-h { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 58px; line-height: 1.1; color: var(--color-cream, #f4f1ea); }
-    .sk-s { margin-top: 8px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 36px; line-height: 1.2; color: rgba(244, 241, 234, 0.72); }
-    .sk-rule { position: absolute; left: 72px; right: 72px; height: 2px; background: rgba(244, 241, 234, 0.16); transform-origin: 0 50%; }
-    #sk-win { position: absolute; left: 72px; top: ${Y.army - 62}px; }`,
+    style: `    .sk { position: absolute; left: 112px; right: 72px; }
+    .sk-h { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 82px; line-height: 1.05; color: var(--color-cream, #f4f1ea); white-space: nowrap; }
+    #sk-mac .sk-h { font-size: 104px; line-height: 1.05; }
+    .sk-s { margin-top: 4px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 38px; line-height: 1.2; color: rgba(244, 241, 234, 0.75); }
+    .sk-rule { position: absolute; left: 72px; right: 72px; height: 2px; background: rgba(244, 241, 234, 0.18); transform-origin: 0 50%; }
+    #sk-bar { position: absolute; left: 72px; top: 0; width: 8px; height: 100px; background: ${GOLD}; transform-origin: 50% 0; }
+    #sk-win { position: absolute; left: 112px; top: 748px; }`,
     body: `${bg.body}
     <h2 id="st-title" class="t-title">What's <span class="g">at stake</span></h2>
-${ROWS.map((r) => `    <div id="sk-${r.id}" class="sk" style="top:${Y[r.id]}px">
-      <div id="sk-${r.id}-ic" class="sk-ic"><svg viewBox="0 0 200 200"><circle id="sk-${r.id}-ring" class="ic-c" cx="100" cy="100" r="96" stroke-dasharray="${RING} ${RING}" stroke-dashoffset="${RING}" transform="rotate(-90 100 100)" /><g id="sk-${r.id}-g" class="ic-g" transform="translate(45 45) scale(1.1)">${ICON[r.icon]}</g></svg></div>
-      <div class="sk-tx"><p id="sk-${r.id}-h" class="sk-h">${words(r.head, "sk" + r.id)}</p>${r.sub ? `<p id="sk-${r.id}-s" class="sk-s">${esc(r.sub)}</p>` : ""}</div>
-    </div>`).join("\n")}
-    <div id="sk-rule0" class="sk-rule" style="top:${Y.mac + IC + 38}px"></div>
-    <p id="sk-win" class="t-label">The winner</p>`,
+    <div id="sk-mac" class="sk" style="top:${Y.mac[0]}px"><p id="sk-mac-h" class="sk-h">${words("Macron ==can't run==", "skmac")}</p><p id="sk-mac-s" class="sk-s">Two-term limit</p></div>
+${RULES.map((y, i) => `    <div id="sk-rule${i}" class="sk-rule" style="top:${y}px"></div>`).join("\n")}
+    <p id="sk-win" class="t-label">The winner</p>
+${ROWS.map((r) => `    <div id="sk-${r.id}" class="sk" style="top:${Y[r.id][0]}px"><p id="sk-${r.id}-h" class="sk-h">${words(r.head, "sk" + r.id)}</p>${r.sub ? `<p id="sk-${r.id}-s" class="sk-s">${esc(r.sub)}</p>` : ""}</div>`).join("\n")}
+    <div id="sk-bar"></div>`,
     js: [
       bg.js,
       blurIn("#st-title", 0.0),
-      // each row: the ring draws, the icon and words come in, and the row is gold while it's said
-      ...ROWS.flatMap((r, i) => [
-        `tl.fromTo("#sk-${r.id}-ring", { attr: { "stroke-dashoffset": ${RING} } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: "sine.inOut" }, ${r2(T[r.id])});`,
-        `tl.fromTo("#sk-${r.id}-g", { opacity: 0, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, ${r2(T[r.id] + 0.15)});`,
-        wordsIn(`#sk-${r.id}-h`, T[r.id] + 0.1),
-        r.sub ? fadeIn(`#sk-${r.id}-s`, T[r.id] + 0.35, 0.5) : "",
-        toGold(`#sk-${r.id}-ic`, T[r.id]),
-        i + 1 < ROWS.length ? `tl.to("#sk-${r.id}-ic", { color: "rgba(244, 241, 234, 0.85)", duration: 0.6, ease: "sine.inOut" }, ${r2(T[ROWS[i + 1].id])});` : "",
-      ]),
+      `init.set(["#sk-mac-s", "#sk-win", ${ROWS.map((r) => `"#sk-${r.id}"`).join(", ")}], { opacity: 0 }, 0);`,
+      `init.set(["#sk-rule0", "#sk-rule1", "#sk-rule2"], { scaleX: 0 }, 0);`,
+      `init.set("#sk-bar", { y: ${Y.mac[0]}, height: ${Y.mac[1]}, opacity: 0 }, 0);`,
+      // Macron: the words come in, the band sweeps under "can't run"
+      wordsIn("#sk-mac-h", T.mac),
+      fadeIn("#sk-mac-s", T.mac + 0.4, 0.5),
+      fadeIn("#sk-bar", T.mac, 0.5),
       sweep("skmac-hl1", w("stakes", "can't") - 0.1),
-      // Macron steps back once the winner comes in
-      `tl.fromTo("#sk-rule0", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "sine.inOut" }, ${r2(tMac + 0.2)});`,
+      // the winner: the rule draws, the label comes in, Macron steps back
+      `tl.to("#sk-rule0", { scaleX: 1, duration: 0.8, ease: "sine.inOut" }, ${r2(tWin - 0.45)});`,
+      fadeIn("#sk-win", tWin - 0.3, 0.5),
       `tl.to("#sk-mac", { opacity: 0.5, duration: 0.6, ease: "sine.inOut" }, ${r2(tWin - 0.2)});`,
-      fadeIn("#sk-win", tWin - 0.25, 0.5),
+      // each line: it rises in, the bar moves to it, the line before steps back
+      ...ROWS.flatMap((r, i) => [
+        riseIn(`#sk-${r.id}`, T[r.id], 0.6),
+        `tl.to("#sk-bar", { y: ${Y[r.id][0]}, height: ${Y[r.id][1]}, duration: 0.6, ease: "sine.inOut" }, ${r2(T[r.id] - 0.05)});`,
+        i > 0 ? `tl.to("#sk-${ROWS[i - 1].id}", { opacity: 0.45, duration: 0.6, ease: "sine.inOut" }, ${r2(T[r.id])});` : "",
+        i > 0 ? `tl.to("#sk-rule${i}", { scaleX: 1, duration: 0.7, ease: "sine.inOut" }, ${r2(T[r.id] - 0.15)});` : "",
+      ]),
     ].filter(Boolean).join("\n    "),
   });
 }
@@ -560,7 +528,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
   const bio = ["mayor of Cannes since 2014 (re-elected 2026)", "head of France's mayors' association (AMF)", "ex-Les Républicains (left March 2026)"];
   const prog = ["**€80bn** savings in year 1 → higher net wages", "not every departing civil servant replaced"];
   fromBrief(...bio, "first run", ...prog.map(plain), "the man who came out of nowhere?");
-  const tAnd = wd("And"), tNo = wd("nowhere?"), tDavid = wd("David"), tMayor = wd("mayor");
+  const tDavid = wd("David"), tMayor = wd("mayor");
   // The line since June: 2 → 3.5 → 7 → 9 → 15, on dates. Sources: LCP (June, late September),
   // Ifop (late October; 27-30 November), Entrevue (mid-November, which the brief marks "to confirm").
   const PT = [["2%", 2, 6, 15], ["3.5%", 3.5, 9, 25], ["7%", 7, 10, 28], ["9%*", 9, 11, 15], ["15%", 15, 11, 28.5]];
@@ -596,27 +564,23 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
   files.lisnard = card({
     id, who: "lisnard", nameLines: ["David", "Lisnard"], party, role: "First run", bgBox: { x0: 380, y0: 700, x1: 1340, y1: 1660 },
     band: { t: wd("So"), lo: 15, from: 2, num: "15%", pre: "2% (June) →", foot: "15%: " + FOOT_IFOP + " 2% (June): LCP.", dur: 1.4 },
-    pic: `${silBody("dl-sc", { corner: true })}
-${silBody("dl-sil", { pic: true, photo: true })}
+    pic: `${head("dl-pic", "lisnard", PIC, { grey: true, ring: "grey" })}
     <h2 id="dl-q" class="cx-anton">${words("The man who came **out of nowhere?**", "dlq")}</h2>`,
     panels,
-    extraCss: `${SIL_CSS}
-    #dl-p2 { top: 884px; }
+    extraCss: `    #dl-p2 { top: 884px; }
     #dl-q { position: absolute; left: 410px; right: 72px; top: 330px; font-size: 72px; line-height: 1; color: var(--color-cream, #f4f1ea); }
     .ch-ax { font-family: "Tinos", "Times New Roman", serif; font-size: 28px; fill: rgba(244, 241, 234, 0.6); }
     .ch-v { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; fill: var(--color-cream, #f4f1ea); }
     .ch-v.is-big { font-family: "Anton", sans-serif; font-weight: 400; font-size: 60px; fill: ${GOLD}; }`,
     extraJs: [
-      // the reveal, in place, in the card: the corner figure gives way to the same figure in the
-      // portrait's place, beside the question; the "?" goes in the pause, his photo comes through
-      // in exactly the same crop on "David", and the question gives way to his name
-      `init.set(["#dl-sil", "#lisnard-name", "#lisnard-party", "#lisnard-role", "#dl-p0-r0", "#dl-p0-r1", "#dl-p0-r2", "#dl-p2-r0", "#dl-p2-r1", "#dl-pt0", "#dl-pt1", "#dl-pt2", "#dl-pt3", "#dl-pt4"], { opacity: 0 }, 0);`,
-      fadeOut("#dl-sc", tAnd - 0.1, 0.6),
-      fadeIn("#dl-sil", tAnd - 0.1, 0.7),
+      // the reveal, in place, in the card: his portrait comes in like the others, in the cool tone,
+      // beside the question; on "David" it turns to the gold tone, its ring turns gold, and the
+      // question gives way to his name
+      `init.set(["#lisnard-name", "#lisnard-party", "#lisnard-role", "#dl-p0-r0", "#dl-p0-r1", "#dl-p0-r2", "#dl-p2-r0", "#dl-p2-r1", "#dl-pt0", "#dl-pt1", "#dl-pt2", "#dl-pt3", "#dl-pt4"], { opacity: 0 }, 0);`,
+      riseIn("#dl-pic", 0.0, 0.7),
       wordsIn("#dl-q", 0),
-      // the figure and its "?" clear first, leaving the empty backdrop; then he comes through
-      fadeOut(["#dl-sil-q", "#dl-sil-fig"], r2(tNo + 0.15), 0.45),
-      `tl.fromTo("#dl-sil-photo", { opacity: 0 }, { opacity: 1, duration: ${r2(Math.max(0.5, tDavid - tNo - 0.6))}, ease: "sine.inOut" }, ${r2(tNo + 0.6)});`,
+      `tl.to("#dl-pic .head-gr", { opacity: 0, duration: 0.9, ease: "sine.inOut" }, ${r2(tDavid - 0.15)});`,
+      `tl.to("#dl-pic .head-ring", { borderColor: "${GOLD}", duration: 0.9, ease: "sine.inOut" }, ${r2(tDavid - 0.15)});`,
       fadeOut("#dl-q", tDavid - 0.25, 0.35),
       blurIn("#lisnard-name", tDavid + 0.05),
       fadeIn("#lisnard-party", wd("Liberal") - 0.1, 0.6),
@@ -803,7 +767,7 @@ ${SL.map(([k, x], i) => (k ? head(`cl-s${i}`, k, { cx: x, cy: 960, d: 200 }, { g
 }
 
 // ───────────────────────────── END CARD ─────────────────────────────
-const CREDITS = "Photos (Wikimedia Commons; cut out and regraded): Vox España, CC0 · jlm2017.fr, CC BY 4.0 · Grégor Sauvagère, CC BY-SA 4.0 · Wasasaq8, CC0 · Stenbocki maja, CC BY 4.0 · Anthonymontardyfr, CC BY 4.0 · Map: Natural Earth";
+const CREDITS = "Photos (Wikimedia Commons; cut out and toned): Vox España, CC0 · jlm2017.fr, CC BY 4.0 · Grégor Sauvagère, CC BY-SA 4.0 · Wasasaq8, CC0 · Stenbocki maja, CC BY 4.0 · Anthonymontardyfr, CC BY 4.0 · Map: Natural Earth";
 {
   const SOURCES = "Sources: Ifop-Fiducial, LCP, Public Sénat, Sénat, Vie publique, Europe 1, Euronews, AFP, Politis, AP, CS Monitor, Acteurs publics";
   const DATE = "Data as of 5 December 2026";
@@ -1000,7 +964,6 @@ const index = `<!doctype html>
       html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #13213a; }
       #root { position: relative; width: 100%; height: 100%; }
       #ground { position: absolute; inset: 0; background: var(--color-navy, #13213a); }
-      #sil { z-index: 6; }
       #captions { z-index: 7; }
       #chrome { z-index: 10; }
     </style>
@@ -1012,7 +975,6 @@ ${SCENES.map((s) => `      ${s.id.padEnd(10)} ${s.start.toFixed(2).padStart(6)} 
     <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1080" data-height="1920" data-fps="30">
       <div id="ground"></div>
 ${SCENES.map((s) => host(s.id, s.start, s.dur, 1)).join("\n")}
-${host("sil", 0, S.lisnard.start, 2)}
 ${host("captions", 0, CHROME_END, 3, "captions")}
 ${host("chrome", 0, CHROME_END, 4)}
 ${VOICE.map(([n, t0]) => `      <audio id="vo-${n}" class="clip" src="${vo(n).file}" data-start="${t0}" data-duration="${vo(n).dur}" data-track-index="5" data-volume="1"></audio>`).join("\n")}

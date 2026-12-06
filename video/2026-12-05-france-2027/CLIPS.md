@@ -1,13 +1,15 @@
 # Clip list: "France 2027: the race for second place"
 
-Test cut 3: 86.2 s, 1080 × 1920, 30 fps, on the ElevenLabs Kimo take (eleven v4). The question
-opens the reel, a grey "?" figure waits in the corner, and David Lisnard is named at 0:43.7.
+Test cut 4: 86.2 s, 1080 × 1920, 30 fps, on the ElevenLabs Kimo take (eleven v4). The voice and
+the timing are unchanged from test cut 3. The question opens the reel over a group portrait of
+the three (no names yet), and David Lisnard is named at 0:43.7.
 
 There is no footage: the only photos are the six licensed headshots the brief asks for. They are
-all cut out, aligned and lit the same way, in identical round crops. Every other beat is drawn
-from the brief's own figures:
+all cut out, aligned, lit and toned the same way, in the house colours: round crops on the
+cards, cut-outs for the hook's group portrait. Every other beat is drawn from the brief's own
+figures:
 
-- the icon list in "What's at stake";
+- the typographic list in "What's at stake";
 - the arc of the four camps;
 - the poll bars, record timelines and the courts calendar;
 - Lisnard's line chart;
@@ -50,7 +52,9 @@ before the end card.
   - Rings and lines draw on.
 - **Dissolves, not cuts.** Each scene dissolves in over the one before (0.6 s). The cream end
   card wipes up over the close instead: a dissolve from navy to cream passes through grey.
-- **Nothing zooms.** The "?" figure changes place by crossfading, never by scaling.
+- **Nothing zooms** except the house's slow push-ins: the faint map behind every screen, and
+  the hook's group portrait (4.5% over 3.4 s, with a few pixels of drift for depth). No head
+  scales up on its own.
 - **No pops.** What a scene hides at the start is hidden from its first frame of the dissolve,
   and every line and arc draws on (test cuts 1 and 2 had flashes and one-frame pops).
 - **No plain backgrounds.** A faint outline of France (Natural Earth) sits behind every screen,
@@ -60,8 +64,12 @@ before the end card.
 ## Colour code (the brief's)
 
 - **Gold:** the candidate being discussed, meaning their ring, poll bar, figures and name in
-  lists. It also marks the subject's key words (the highlight band) and the row being spoken.
-- **Grey:** everyone else. Headshots of anyone not being discussed are in grey.
+  lists. It also marks the subject's key words (the highlight band) and, in "What's at stake",
+  the line being spoken (a bar in the margin).
+- **Grey:** everyone else.
+- **The headshots follow the same code in the house palette:** the candidate being discussed is
+  toned navy → brass → sand → cream (warm), anyone else navy → slate → cream (cool). No camera
+  colour is left in any face.
 - There are no party colours, flags, logos, slogans or rally footage anywhere.
 
 ## Beats
@@ -70,26 +78,26 @@ before the end card.
 
 On screen:
 - Frame 0 already reads.
-- A grey "?" figure (a drawn head and shoulders, not anyone's outline) in a gold ring sits
-  between grey Le Pen and Mélenchon.
+- A group portrait, no circles: Lisnard in front, in the centre, in the warm tone; Le Pen and
+  Mélenchon behind him on either side, in the cool tone, fading into the navy at the
+  shoulders (Le Pen's photo has podium microphones below that line). Nobody is named.
 - "France's 2027 polls" sits above the Anton question "Who's the man who came out of
   nowhere?".
-- The figure then crossfades to a small one in the corner under the logo (grey ring), which
-  stays until the reveal.
+- A slow push-in on the group; the two behind drift apart a touch.
 
 Source on screen: none.
 
 ### What's at stake, 3.4–10.6 s
 
-On screen, one list, each row on its words:
-- **Macron can't run**, "Two-term limit".
-- Under "The winner":
-  - **Commands the army**;
-  - **Holds the nuclear decision**, "Art. 15";
-  - **No budget by 1 January,** "two years running".
+On screen, in the house type, with no icons, each line on its words:
+- **MACRON CAN'T RUN** (Anton), with the gold marker band sweeping under "can't run", and
+  "Two-term limit".
+- A hairline, then the label "The winner" and three Anton lines between hairlines:
+  - **COMMANDS THE ARMY**;
+  - **HOLDS THE NUCLEAR DECISION**, "Art. 15";
+  - **NO BUDGET BY 1 JANUARY,** "two years running".
 
-Each row has a line icon (Élysée, army, nuclear, a calendar page on 1 January). Its ring draws
-on, and the row is gold while it is spoken.
+A gold bar in the margin moves down to the line being said; lines already said step back.
 
 Source on screen: none.
 
@@ -131,11 +139,10 @@ Source on screen: Ifop-Fiducial.
 
 On screen:
 - The reveal happens in place, in the card.
-  - The corner figure gives way to the same figure in the portrait's place, beside "The man
+  - His portrait comes in like the others, in the cool tone with a grey ring, beside "The man
     who came out of nowhere?".
-  - In the pause, the figure and its "?" clear.
-  - His photo comes through in the same crop on "David", and the question gives way to his
-    name.
+  - On "David" it turns to the warm tone, the ring turns gold, and the question gives way to
+    his name.
 - **Who he is:** three lines.
 - **Since June:** a line chart 2 → 3.5 → 7 → 9* → 15.
 - **Poll band:** "2% (June) →" then 15%.
@@ -146,7 +153,8 @@ Source on screen: the chart footnote (LCP, Ifop-Fiducial, *Entrevue) and the ban
 ### His obstacle, 58.9–67.3 s
 
 On screen:
-- Four headshots with scores: Lisnard in colour and gold, the others in grey.
+- Four headshots with scores: Lisnard in the warm tone with a gold ring, the others in the
+  cool tone.
 - "For" ticks (Attal, Retailleau, Lisnard) and an "against" cross (Philippe).
 - The legend line.
 - A dinner-table icon with "30 Nov, Senate dinner: no deal", from "Philippe refuses".
@@ -167,7 +175,7 @@ Source on screen: Ifop-Fiducial.
 On screen:
 - "Polls, not votes."
 - Gap bars, Mélenchon 17.5% against Lisnard 15%, with a "2.5 pts" bracket.
-- Grey Le Pen and Mélenchon, and an empty dashed slot "?" labelled "Right-and-centre
+- Le Pen and Mélenchon in the cool tone, and an empty dashed slot "?" labelled "Right-and-centre
   candidate", which pulses once.
 - "The right still hasn't picked its candidate."
 
@@ -202,8 +210,11 @@ Every on-screen line is the brief's own. These are placement and timing choices:
 - **Lisnard's "first run"** sits in his header under the party line.
 - **The camps arc runs left to right as seen from the Assembly chair:** Left, Centre, Right,
   Far right. The brief's visual note lists them as far right, left, centre, right.
-- **The reveal** is in the card's portrait place, with no move to the centre. The brief's "the
-  corner silhouette moves to centre" was dropped at the client's request.
+- **No silhouette.** The brief's corner silhouette, and its "the corner silhouette moves to
+  centre", were dropped at the client's request. The hook shows the three faces instead,
+  unnamed, and the reveal is the name, in the card.
+- **The headshots are toned** in the house colours at the client's request. The style guide
+  otherwise asks for natural colour.
 - **Lisnard's line chart:**
   - The months of the points come from the brief's sources:
     - June and late September (LCP);
@@ -237,10 +248,12 @@ only: his Commons portrait is under the European Parliament's own terms, not a C
   and banners are gone.
 - **Crop.** The crop comes from the eyes, so every face sits at the same height and scale.
 - **Backdrop.** One navy studio backdrop goes behind everyone.
-- **Colour.** Face brightness is matched, and colour is calmed a little.
-- **Grey version.** It also writes a grey version of each head.
-
-The "?" figure is drawn by the build on the same backdrop, in the same round crop.
+- **Light.** Face brightness is matched.
+- **Tone.** Brightness is mapped onto a ramp of brand colours: warm (navy, brass, pale sand,
+  cream) for `head-<name>.jpg`, cool (navy, slate, cream) for `head-<name>-grey.jpg`.
+- **Cut-outs.** For the hook, Le Pen, Lisnard and Mélenchon are also written as head-and-shoulders
+  PNGs with a transparent background, in both tones, faded out wherever the source picture
+  ends.
 
 Rebuild the heads with:
 
@@ -249,7 +262,7 @@ python3 -I tools/prepare-heads.py <portraits-dir> <modnet.onnx>
 ```
 
 The photos are git-ignored, since the repository is public. The credits are on the end card
-and note "cut out and regraded", because CC BY asks for changes to be indicated.
+and note "cut out and toned", because CC BY asks for changes to be indicated.
 
 **ShareAlike:** Lisnard's photo is CC BY-SA 4.0, so our cut-out of it is itself under CC BY-SA
 4.0. Credit it that way wherever the headshot is reused on its own.
@@ -309,7 +322,8 @@ The voice files are git-ignored. Rebuild them with `tools/transcribe-vo.py`, the
 - [ ] The three cards share one layout, without the "critics say" lines (cut for length, see
   above). Their screen time follows the voice: 18 s, 11 s and 17 s.
 - [x] Length: 86 s against the brief's 110 s, as agreed. The reveal lands at 0:43.7, not 1:04.
-- [x] The "?" figure stays on screen until the reveal.
+- [ ] The corner silhouette: dropped at the client's request. The hook shows the three faces,
+  unnamed, and Lisnard is named at the reveal.
 - [x] "So far" is on every poll figure.
 - [ ] Each number on screen at least 3 s. All but the four scores in the merge (see above).
 - [ ] Instagram AI label switched on.
