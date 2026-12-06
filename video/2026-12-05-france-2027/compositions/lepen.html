@@ -58,7 +58,11 @@
     .tln.is-now .tln-yr, .tln.is-now .tln-res { color: #D9A955; }
     .ct-m { font-family: "Tinos", "Times New Roman", serif; font-size: 28px; fill: rgba(244, 241, 234, 0.62); }
     .ct-d { position: absolute; white-space: nowrap; font-family: "Tinos", "Times New Roman", serif; font-size: 32px; line-height: 1.2; color: rgba(244, 241, 234, 0.86); }
-    .tl-note { position: absolute; left: 348px; width: 460px; top: 300px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }
+    .tl-note { position: absolute; left: 348px; width: 460px; top: 322px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }
+    .cr-rule { position: absolute; left: 72px; top: 1258px; width: 4px; height: 148px; background: var(--color-brass, #b8873b); transform-origin: 50% 0; }
+    .cr { position: absolute; left: 102px; right: 72px; top: 1252px; }
+    .cr-q { margin-top: 8px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; line-height: 1.2; color: rgba(244, 241, 234, 0.94); }
+    .cr-by { margin-top: 6px; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; line-height: 1.2; color: rgba(244, 241, 234, 0.64); }
 
   </style>
   <div id="root" data-composition-id="lepen" data-width="1080" data-height="1920">
@@ -91,7 +95,7 @@
     </div>
     <div id="lp-p1" class="pn">
       <div class="t-label">Programme</div>
-      <div class="pg"><div id="lp-p1-r0" class="pg-hero"><span class="pg-big">€140bn</span><span class="pg-lab">savings by 2032</span></div><div id="lp-p1-r1" class="pg-row">End of birthright citizenship</div><div id="lp-p1-r2" class="pg-row">Constitutional referendum on immigration and "national preference"</div></div>
+      <div class="pg"><div id="lp-p1-r0" class="pg-hero"><span class="pg-big">€140bn</span><span class="pg-lab">savings by 2032</span></div><div id="lp-p1-r1" class="pg-row">End of birthright citizenship</div><div id="lp-p1-r2" class="pg-row">Constitutional referendum on immigration and “national preference”</div></div>
     </div>
     <div id="lp-p2" class="pn">
       <div class="t-label">The courts</div>
@@ -107,6 +111,10 @@
       <p id="lp-p2-l1" class="ct-d" style="right:139.3px; top:142px; text-align:right">Top court ruling possible by <b class="g">early April</b></p>
       <p id="lp-p2-l2" class="ct-d" style="right:0; top:296px; text-align:right"><b class="g">18 April</b>: first round</p>
     </div>
+    <div id="lepen-crr" class="cr-rule"></div>
+    <div id="lepen-cr0" class="cr"><p class="t-label">Critics say</p><p class="cr-q">Her savings plan “doesn’t add up”</p><p class="cr-by">— Bruno Retailleau</p></div>
+    <div id="lepen-cr1" class="cr"><p class="t-label">Critics say</p><p class="cr-q">A constitutional rewrite by referendum (art. 11) would bypass Parliament</p><p class="cr-by">— PS senator Eric Kerrouche</p></div>
+    <div id="lepen-cr2" class="cr"><p class="t-label">RN says</p><p class="cr-q">Voters should decide by referendum</p></div>
     </div>
   </div>
   <script>
@@ -139,6 +147,14 @@
     tl.fromTo("#lepen-party", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 0.89);
     tl.fromTo("#lepen-role", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 2.39);
     init.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-r1", "#lp-p1-r2", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2"], { opacity: 0 }, 0);
+    init.set(["#lepen-cr0", "#lepen-cr1", "#lepen-cr2"], { opacity: 0 }, 0);
+    init.set("#lepen-crr", { scaleY: 0 }, 0);
+    tl.to("#lepen-crr", { scaleY: 1, duration: 0.6, ease: "sine.inOut" }, 6.88);
+    tl.fromTo("#lepen-cr0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 6.98);
+    tl.to("#lepen-cr0", { opacity: 0, duration: 0.35, ease: "sine.in" }, 10.56);
+    tl.fromTo("#lepen-cr1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 10.96);
+    tl.to("#lepen-cr1", { opacity: 0, duration: 0.35, ease: "sine.in" }, 14.35);
+    tl.fromTo("#lepen-cr2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 14.75);
     const root = gsap.timeline({ paused: true });
     root.add(init, 0);
     root.fromTo("#lepen-xf", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);

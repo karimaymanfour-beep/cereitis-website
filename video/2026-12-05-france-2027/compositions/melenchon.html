@@ -58,7 +58,11 @@
     .tln.is-now .tln-yr, .tln.is-now .tln-res { color: #D9A955; }
     .ct-m { font-family: "Tinos", "Times New Roman", serif; font-size: 28px; fill: rgba(244, 241, 234, 0.62); }
     .ct-d { position: absolute; white-space: nowrap; font-family: "Tinos", "Times New Roman", serif; font-size: 32px; line-height: 1.2; color: rgba(244, 241, 234, 0.86); }
-    .tl-note { position: absolute; left: 348px; width: 460px; top: 300px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }
+    .tl-note { position: absolute; left: 348px; width: 460px; top: 322px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }
+    .cr-rule { position: absolute; left: 72px; top: 1258px; width: 4px; height: 148px; background: var(--color-brass, #b8873b); transform-origin: 50% 0; }
+    .cr { position: absolute; left: 102px; right: 72px; top: 1252px; }
+    .cr-q { margin-top: 8px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; line-height: 1.2; color: rgba(244, 241, 234, 0.94); }
+    .cr-by { margin-top: 6px; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; line-height: 1.2; color: rgba(244, 241, 234, 0.64); }
 
   </style>
   <div id="root" data-composition-id="melenchon" data-width="1080" data-height="1920">
@@ -87,12 +91,15 @@
       <div id="jm-p0-n1" class="tln" style="left:328px; top:120px"><div class="tln-yr">2017</div><div style="height:42px"></div><div class="tln-res">4th</div></div>
       <div id="jm-p0-n2" class="tln" style="left:578px; top:120px"><div class="tln-yr">2022</div><div style="height:42px"></div><div class="tln-res">3rd<br /><b>21.95%</b></div></div>
       <div id="jm-p0-n3" class="tln is-now" style="left:828px; top:120px"><div class="tln-yr">2027</div><div style="height:42px"></div><div class="tln-res">4th run</div></div>
-
+      <p id="jm-p0-note" class="tl-note">421,420 votes short of the runoff</p>
     </div>
     <div id="jm-p1" class="pn">
       <div class="t-label">Programme (1,069 measures)</div>
       <div class="pg"><div id="jm-p1-r0" class="pg-hero"><span class="pg-big">€1,700</span><span class="pg-lab">net minimum wage</span></div><div id="jm-p1-r1" class="pg-row">Retirement at <b class="g">60</b> after 40 years (via 62 first)</div><div id="jm-p1-r2" class="pg-row">Compulsory ecological service</div></div>
     </div>
+    <div id="melenchon-crr" class="cr-rule"></div>
+    <div id="melenchon-cr0" class="cr"><p class="t-label">Critics say</p><p class="cr-q">LFI uses the Palestinian cause to win votes</p><p class="cr-by">From Bruno Retailleau on the right to Olivier Faure, PS</p></div>
+    <div id="melenchon-cr1" class="cr"><p class="t-label">LFI says</p><p class="cr-q">It is calling for international law and UN resolutions to be applied</p></div>
     </div>
   </div>
   <script>
@@ -104,6 +111,7 @@
     tl.fromTo("#jm-p0-n0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.56);
     tl.fromTo("#jm-p0-n1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.81);
     tl.fromTo("#jm-p0-n2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.06);
+    tl.fromTo("#jm-p0-note", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 2.26);
     tl.fromTo("#jm-p0-n3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 3.42);
     init.set("#jm-p1", { opacity: 0 }, 0);
     tl.fromTo("#jm-p1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 5.28);
@@ -116,7 +124,13 @@
     tl.fromTo("#jm-pic", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0);
     tl.fromTo("#melenchon-name", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 0.05);
     tl.fromTo("#melenchon-party", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 1.16);
-    init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-n3", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2"], { opacity: 0 }, 0);
+    init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-note", "#jm-p0-n3", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2"], { opacity: 0 }, 0);
+    init.set(["#melenchon-cr0", "#melenchon-cr1"], { opacity: 0 }, 0);
+    init.set("#melenchon-crr", { scaleY: 0 }, 0);
+    tl.to("#melenchon-crr", { scaleY: 1, duration: 0.6, ease: "sine.inOut" }, 4.56);
+    tl.fromTo("#melenchon-cr0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.66);
+    tl.to("#melenchon-cr0", { opacity: 0, duration: 0.35, ease: "sine.in" }, 7.33);
+    tl.fromTo("#melenchon-cr1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 7.73);
     const root = gsap.timeline({ paused: true });
     root.add(init, 0);
     root.fromTo("#melenchon-xf", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);

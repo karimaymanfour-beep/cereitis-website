@@ -58,7 +58,11 @@
     .tln.is-now .tln-yr, .tln.is-now .tln-res { color: #D9A955; }
     .ct-m { font-family: "Tinos", "Times New Roman", serif; font-size: 28px; fill: rgba(244, 241, 234, 0.62); }
     .ct-d { position: absolute; white-space: nowrap; font-family: "Tinos", "Times New Roman", serif; font-size: 32px; line-height: 1.2; color: rgba(244, 241, 234, 0.86); }
-    .tl-note { position: absolute; left: 348px; width: 460px; top: 300px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }
+    .tl-note { position: absolute; left: 348px; width: 460px; top: 322px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }
+    .cr-rule { position: absolute; left: 72px; top: 1258px; width: 4px; height: 148px; background: var(--color-brass, #b8873b); transform-origin: 50% 0; }
+    .cr { position: absolute; left: 102px; right: 72px; top: 1252px; }
+    .cr-q { margin-top: 8px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; line-height: 1.2; color: rgba(244, 241, 234, 0.94); }
+    .cr-by { margin-top: 6px; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; line-height: 1.2; color: rgba(244, 241, 234, 0.64); }
     #dl-p2 { top: 884px; }
     #dl-q { position: absolute; left: 410px; right: 72px; top: 330px; font-size: 72px; line-height: 1; color: var(--color-cream, #f4f1ea); }
     .ch-ax { font-family: "Tinos", "Times New Roman", serif; font-size: 28px; fill: rgba(244, 241, 234, 0.6); }
@@ -87,7 +91,7 @@
     </div>
     <div id="dl-p0" class="pn">
       <div class="t-label">Who he is</div>
-      <div class="pg"><div id="dl-p0-r0" class="pg-row">Mayor of Cannes since 2014 (re-elected 2026)</div><div id="dl-p0-r1" class="pg-row">Head of France's mayors' association (AMF)</div><div id="dl-p0-r2" class="pg-row">Ex-Les Républicains (left March 2026)</div></div>
+      <div class="pg"><div id="dl-p0-r0" class="pg-row">Mayor of Cannes since 2014 (re-elected 2026)</div><div id="dl-p0-r1" class="pg-row">Head of France’s mayors’ association (AMF)</div><div id="dl-p0-r2" class="pg-row">Ex-Les Républicains (left March 2026)</div></div>
     </div>
     <div id="dl-p1" class="pn">
       <div class="t-label">Since June</div>
@@ -102,8 +106,10 @@
     </div>
     <div id="dl-p2" class="pn">
       <div class="t-label">Programme</div>
-      <div class="pg"><div id="dl-p2-r0" class="pg-hero"><span class="pg-big">€80bn</span><span class="pg-lab">savings in year 1 <svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg> higher net wages</span></div><div id="dl-p2-r1" class="pg-row">Not every departing civil servant replaced</div></div>
+      <div class="pg"><div id="dl-p2-r0" class="pg-hero"><span class="pg-big">€80bn</span><span class="pg-lab">savings in year 1 <svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg> higher net wages</span></div><div id="dl-p2-r1" class="pg-row">Not every departing civil servant replaced</div><div id="dl-p2-r2" class="pg-row">40–50 “provinces” by referendum</div></div>
     </div>
+    <div id="lisnard-crr" class="cr-rule"></div>
+    <div id="lisnard-cr0" class="cr"><p class="t-label">Critics say</p><p class="cr-q">His liberalism is “very illiberal” politically and socially</p><p class="cr-by">Quoted by LCP</p></div>
     </div>
   </div>
   <script>
@@ -127,11 +133,12 @@
     init.set("#dl-p2", { opacity: 0 }, 0);
     tl.fromTo("#dl-p2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 12.22);
     tl.fromTo("#dl-p2-r0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 12.51);
-    tl.fromTo("#dl-p2-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 15.32);
+    tl.fromTo("#dl-p2-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 14.68);
+    tl.fromTo("#dl-p2-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 15.37);
     init.set("#lisnard-band", { opacity: 0 }, 0);
     tl.fromTo("#lisnard-band", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 10.74);
     tl.fromTo("#lisnard-fill", { scaleX: 0.05 }, { scaleX: 0.375, duration: 1.4, ease: "sine.inOut" }, 10.94);
-    init.set(["#lisnard-name", "#lisnard-party", "#lisnard-role", "#dl-p0-r0", "#dl-p0-r1", "#dl-p0-r2", "#dl-p2-r0", "#dl-p2-r1", "#dl-pt0", "#dl-pt1", "#dl-pt2", "#dl-pt3", "#dl-pt4"], { opacity: 0 }, 0);
+    init.set(["#lisnard-name", "#lisnard-party", "#lisnard-role", "#dl-p0-r0", "#dl-p0-r1", "#dl-p0-r2", "#dl-p2-r0", "#dl-p2-r1", "#dl-p2-r2", "#dl-pt0", "#dl-pt1", "#dl-pt2", "#dl-pt3", "#dl-pt4"], { opacity: 0 }, 0);
     tl.fromTo("#dl-pic", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0);
     tl.fromTo("#dl-q .cx-w", { opacity: 0, y: 10, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power2.out", stagger: 0.035 }, 0);
     tl.to("#dl-pic .head-gr", { opacity: 0, duration: 0.9, ease: "sine.inOut" }, 2.04);
@@ -140,6 +147,10 @@
     tl.fromTo("#lisnard-name", { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 2.24);
     tl.fromTo("#lisnard-party", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 8.05);
     tl.fromTo("#lisnard-role", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 8.7);
+    init.set(["#lisnard-cr0"], { opacity: 0 }, 0);
+    init.set("#lisnard-crr", { scaleY: 0 }, 0);
+    tl.to("#lisnard-crr", { scaleY: 1, duration: 0.6, ease: "sine.inOut" }, 12.52);
+    tl.fromTo("#lisnard-cr0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 12.62);
     const root = gsap.timeline({ paused: true });
     root.add(init, 0);
     root.fromTo("#lisnard-xf", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);

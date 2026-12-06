@@ -1,6 +1,6 @@
 # Clip list: "France 2027: the race for second place"
 
-Test cut 4: 86.2 s, 1080 × 1920, 30 fps, on the ElevenLabs Kimo take (eleven v4). The voice and
+Test cut 5: 86.2 s, 1080 × 1920, 30 fps, on the ElevenLabs Kimo take (eleven v4). The voice and
 the timing are unchanged from test cut 3. The question opens the reel over a group portrait of
 the three (no names yet), and David Lisnard is named at 0:43.7.
 
@@ -25,18 +25,21 @@ Test cuts 1 and 2 ran 130 s. The take reads the brief's script in 144 s, so to r
 whole sentences were cut from the voice (agreed on 5 December). Each cut falls at the end of a
 sentence:
 
-| Beat | Cut from the voice | Also off the screen |
+| Beat | Cut from the voice | On screen now |
 | --- | --- | --- |
 | What's at stake | "Two years in a row, France had none by the first of January." | The calendars, the "special laws" line, the hemicycle and the 2027-budget line. "No budget by 1 January, two years running" stays, as the last row of the list. |
 | Le Pen | "Third in 2012, then runoffs in 2017 and 2022." | Nothing: the record timeline stays, from her name on. |
-| Le Pen | Her critics and the RN's reply ("Her critics, from the Socialists to the centre… Moscow can't dictate French policy.") | The "Critics say" block, Retailleau's "doesn't add up" and "RN says". |
-| Mélenchon | "Fourth twice, then third in 2022, 421,000 votes short." | The "421,420 votes short of the runoff" note; the timeline stays. |
-| Mélenchon | His critics and LFI's reply ("His critics, from the right to the Socialists… to be applied.") | The "Critics say" block and "LFI says". |
-| Lisnard | "Critics question the label: his liberalism has been called very illiberal, politically and socially." | The "Critics say" block, and the "40–50 provinces" programme line, which the voice never read. |
+| Le Pen | Her critics and the RN's reply ("Her critics, from the Socialists to the centre… Moscow can't dictate French policy.") | In the critics strip: Retailleau's "doesn't add up", Kerrouche on the referendum, and "RN says: voters should decide by referendum". Off screen: the Russia lines and the "major crisis" line (no time left on the card). |
+| Mélenchon | "Fourth twice, then third in 2022, 421,000 votes short." | The timeline, and "421,420 votes short of the runoff" under 2022. |
+| Mélenchon | His critics and LFI's reply ("His critics, from the right to the Socialists… to be applied.") | In the critics strip: the brief's "Critics say" line and "LFI says". |
+| Lisnard | "Critics question the label: his liberalism has been called very illiberal, politically and socially." | In the critics strip: "very illiberal" (quoted by LCP). The "40–50 provinces" programme line, which the voice never read, is the programme's third row. |
 
-**Each card is treated the same:** the critics go for all three candidates, so none is singled out.
-The brief asks for "critics say" lines on every card. Put them back by deleting the sentence's
-entry in `CUT` in `tools/process-vo.py`, then re-running it and the build.
+**The critics are on screen, not in the voice** (since test cut 5), and each card is treated the
+same way. Under the panel, a strip behind a brass quote rule shows the brief's "Critics say" lines
+word for word with their attribution, one at a time, and then the party's reply wherever the
+brief gives one (the RN and LFI; it gives none for Lisnard). Each stays up for at least 3 s. To
+put them back in the voice instead, delete the sentence's entry in `CUT` in
+`tools/process-vo.py`, then re-run it and the build.
 
 Nothing else in the audio changes from test cut 2. There is no added silence and no reading hold;
 the voice runs straight through. The only pause after a line is 0.5 s after the closing line,
@@ -118,6 +121,9 @@ On screen:
 - **Record:** timeline 2012 3rd, 2017 runoff 33.9%, 2022 runoff 41.45%, 2027 4th run.
 - **Poll band:** "So far" 34–39% (bar to 34, range to 39).
 - **Programme:** "€140bn" big, with "savings by 2032", plus two more lines.
+- **Critics strip** (on screen only), from "140" on: "Her savings plan 'doesn't add up'" (Bruno
+  Retailleau); on "referendum", "A constitutional rewrite by referendum (art. 11) would bypass
+  Parliament" (PS senator Eric Kerrouche); then "RN says: Voters should decide by referendum".
 - **The courts:** the conviction line and a calendar strip:
   - it runs from 5 Dec 2026 to the first round;
   - "early April" is marked;
@@ -129,9 +135,13 @@ Source on screen: the Ifop-Fiducial footnote.
 
 On screen:
 - The same card.
-- **Record:** timeline 4th, 4th, 3rd 21.95%, 4th run.
+- **Record:** timeline 4th, 4th, 3rd 21.95%, 4th run, with "421,420 votes short of the runoff"
+  under 2022 (on screen only).
 - **Poll band:** 17.5%.
 - **Programme (1,069 measures):** "€1,700" big, plus two lines.
+- **Critics strip** (on screen only), from "he's second": "LFI uses the Palestinian cause to win
+  votes" (from Bruno Retailleau on the right to Olivier Faure, PS); then "LFI says: It is calling
+  for international law and UN resolutions to be applied".
 
 Source on screen: Ifop-Fiducial.
 
@@ -146,7 +156,10 @@ On screen:
 - **Who he is:** three lines.
 - **Since June:** a line chart 2 → 3.5 → 7 → 9* → 15.
 - **Poll band:** "2% (June) →" then 15%.
-- **Programme:** "€80bn" big, plus "Not every departing civil servant replaced".
+- **Programme:** "€80bn" big, plus "Not every departing civil servant replaced" and "40–50
+  'provinces' by referendum" (on screen only).
+- **Critics strip** (on screen only), from "wants": "His liberalism is 'very illiberal'
+  politically and socially" (quoted by LCP).
 
 Source on screen: the chart footnote (LCP, Ifop-Fiducial, *Entrevue) and the band's footnote.
 
@@ -204,7 +217,9 @@ hook's question is already on screen.
 
 Every on-screen line is the brief's own. These are placement and timing choices:
 
-- **No "critics say" lines** on any card (see Length).
+- **The critics, the parties' replies, Mélenchon's 421,420 and Lisnard's provinces are on screen
+  only**, while the voice says something else (see Length). Le Pen's Russia lines and the "major
+  crisis" line didn't fit her card.
 - **The record timelines** stay on both cards though the voice now says only "fourth run". They
   come in with the name, so each is up for about 4 s.
 - **Lisnard's "first run"** sits in his header under the party line.
@@ -319,8 +334,9 @@ The voice files are git-ignored. Rebuild them with `tools/transcribe-vo.py`, the
   mid-November 9% (Entrevue).
 - [x] Every face: licensed photo, same crop and treatment. No rally footage, flags, party logos
   or slogans.
-- [ ] The three cards share one layout, without the "critics say" lines (cut for length, see
-  above). Their screen time follows the voice: 18 s, 11 s and 17 s.
+- [x] The three cards share one layout, with "critics say" lines on each (on screen only; Le
+  Pen's Russia lines left out for time). Their screen time follows the voice: 18 s, 11 s and
+  17 s.
 - [x] Length: 86 s against the brief's 110 s, as agreed. The reveal lands at 0:43.7, not 1:04.
 - [ ] The corner silhouette: dropped at the client's request. The hook shows the three faces,
   unnamed, and Lisnard is named at the reveal.

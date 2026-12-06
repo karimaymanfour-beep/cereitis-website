@@ -83,11 +83,13 @@ const CHROME_END = S.endcard.start;
 // ───────────────────────────── shared helpers ─────────────────────────────
 const GOLD = "#D9A955", CREAM = "#F4F1EA", NAVY = "#13213A", GREY = "#8A8F98", DARK_GOLD = "#9A6E2E";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// typographer's quotes and apostrophes for on-screen copy
+const curly = (x) => x.replace(/"([^"]*)"/g, "\u201c$1\u201d").replace(/'/g, "\u2019");
 // Tinos and Anton have no →: draw it, in the text's own colour.
 const ARROW = `<svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg>`;
 const glyph = (s) => s.replace(/→/g, ARROW);
 // Inline markup: **words** gold and bold.
-const md = (s) => glyph(esc(s)).replace(/\*\*(.+?)\*\*/g, '<b class="g">$1</b>');
+const md = (s) => glyph(esc(curly(s))).replace(/\*\*(.+?)\*\*/g, '<b class="g">$1</b>');
 // A gold band sweeps in under ==phrase== while its words wipe from cream to navy.
 const hl = (id, text) => `<span class="cx-w hlx" id="${id}"><span class="hlx-band" data-layout-allow-occlusion></span><span class="hlx-txt" data-layout-allow-overflow>${esc(text)}</span></span>`;
 function words(markup, pfx) {
@@ -396,7 +398,26 @@ const CARD_CSS = `    .cd-head { position: absolute; left: 410px; right: 72px; t
     .tln.is-now .tln-yr, .tln.is-now .tln-res { color: ${GOLD}; }
     .ct-m { font-family: "Tinos", "Times New Roman", serif; font-size: 28px; fill: rgba(244, 241, 234, 0.62); }
     .ct-d { position: absolute; white-space: nowrap; font-family: "Tinos", "Times New Roman", serif; font-size: 32px; line-height: 1.2; color: rgba(244, 241, 234, 0.86); }
-    .tl-note { position: absolute; left: 348px; width: 460px; top: 300px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }`;
+    .tl-note { position: absolute; left: 348px; width: 460px; top: 322px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 32px; color: rgba(244, 241, 234, 0.85); }`;
+// What the voice no longer says, on screen only: the brief's "Critics say" lines and the parties'
+// replies, word for word, in a strip under the panel, one at a time, behind a brass quote rule.
+const CRIT_CSS = `    .cr-rule { position: absolute; left: 72px; top: 1258px; width: 4px; height: 148px; background: var(--color-brass, #b8873b); transform-origin: 50% 0; }
+    .cr { position: absolute; left: 102px; right: 72px; top: 1252px; }
+    .cr-q { margin-top: 8px; font-family: "Tinos", "Times New Roman", serif; font-style: italic; font-size: 34px; line-height: 1.2; color: rgba(244, 241, 234, 0.94); }
+    .cr-by { margin-top: 6px; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; line-height: 1.2; color: rgba(244, 241, 234, 0.64); }`;
+function criticsStrip(id, list) {
+  fromBrief(...list.flatMap((c) => [c.label, c.q, c.by].filter(Boolean)));
+  const html = `    <div id="${id}-crr" class="cr-rule"></div>
+${list.map((c, i) => `    <div id="${id}-cr${i}" class="cr"><p class="t-label">${esc(c.label)}</p><p class="cr-q">${esc(curly(cap(c.q)))}</p>${c.by ? `<p class="cr-by">${c.dash ? "\u2014 " : ""}${esc(cap(c.by))}</p>` : ""}</div>`).join("\n")}`;
+  const js = [
+    `init.set([${list.map((_, i) => `"#${id}-cr${i}"`).join(", ")}], { opacity: 0 }, 0);`,
+    `init.set("#${id}-crr", { scaleY: 0 }, 0);`,
+    `tl.to("#${id}-crr", { scaleY: 1, duration: 0.6, ease: "sine.inOut" }, ${r2(list[0].t - 0.1)});`,
+    ...list.flatMap((c, i) => [riseIn(`#${id}-cr${i}`, c.t, 0.6), i + 1 < list.length ? fadeOut(`#${id}-cr${i}`, list[i + 1].t - 0.4, 0.35) : ""]),
+  ];
+  return { html, js };
+}
+
 // A record timeline: four runs, the current one in gold.
 function timelinePanel(pid, nodes, note) {
   const X = [150, 400, 650, 900], Y = 1040; // absolute
@@ -412,7 +433,8 @@ const listPanel = (pid, title, rows, hero) => `    <div id="${pid}" class="pn">
       <div class="t-label">${esc(title)}</div>
       <div class="pg">${rows.map((r, i) => (i === 0 && hero ? `<div id="${pid}-r0" class="pg-hero"><span class="pg-big">${esc(hero)}</span><span class="pg-lab">${md(r.replace(/^\*\*.+?\*\*\s*/, ""))}</span></div>` : `<div id="${pid}-r${i}" class="pg-row">${md(r)}</div>`)).join("")}</div>
     </div>`;
-function card({ id, who, nameLines, party, role, band, panels, pic, picJs = "", bgBox, extraCss = "", extraJs = [] }) {
+function card({ id, who, nameLines, party, role, band, panels, pic, picJs = "", bgBox, extraCss = "", extraJs = [], critics = [] }) {
+  const cr = critics.length ? criticsStrip(id, critics) : { html: "", js: [] };
   const bg = franceBg(id, bgBox, S[id].dur + XF[id], { mask: MASK_LOW });
   const range = band.hi ? `<div id="${id}-range" class="cd-range" style="left:${bandPx(band.lo)}px; width:${r2(bandPx(band.hi) - bandPx(band.lo))}px"></div>` : "";
   const body = `${bg.body}
@@ -429,7 +451,8 @@ ${role ? `      <p id="${id}-role" class="cd-role">${esc(role)}</p>` : ""}
       <div class="cd-num cx-anton"><span id="${id}-num">${esc(band.num)}</span><span class="cd-src">(Ifop)</span></div>
       <p class="t-foot">${esc(band.foot)}</p>
     </div>
-${panels.map((p) => p.html).join("\n")}`;
+${panels.map((p) => p.html).join("\n")}
+${cr.html}`;
   // panels: one at a time, each fading out as the next comes in (unless it keeps its place)
   const js = [bg.js, picJs];
   panels.forEach((p, i) => {
@@ -441,8 +464,8 @@ ${panels.map((p) => p.html).join("\n")}`;
   js.push(`init.set("#${id}-band", { opacity: 0 }, 0);`, riseIn(`#${id}-band`, band.t - 0.2, 0.6));
   js.push(`tl.fromTo("#${id}-fill", { scaleX: ${+(bandPx(band.from ?? 0) / BAND.w).toFixed(4)} }, { scaleX: ${+(bandPx(band.lo) / BAND.w).toFixed(4)}, duration: ${band.dur || 1.2}, ease: "sine.inOut" }, ${r2(band.t)});`);
   if (band.hi) js.push(fadeIn(`#${id}-range`, band.t + 1.0, 0.6));
-  js.push(...extraJs);
-  return scene({ id, style: CARD_CSS + "\n" + extraCss, body, js: js.filter(Boolean).join("\n    ") });
+  js.push(...extraJs, ...cr.js);
+  return scene({ id, style: CARD_CSS + "\n" + CRIT_CSS + "\n" + extraCss, body, js: js.filter(Boolean).join("\n    ") });
 }
 const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
 
@@ -454,8 +477,8 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
   fromBrief("So far: 34–39% (Ifop)", FOOT_IFOP, "4th run: 3rd in 2012, runoffs in 2017 (33.9%) and 2022 (41.45%)");
   const prog = ["**€140bn** savings by 2032", "end of birthright citizenship", 'constitutional referendum on immigration and "national preference"'];
   fromBrief(...prog.map(plain));
-  // No "critics say" line: the critics sentences were cut from the voice for all three candidates
-  // (see CLIPS.md), so none is on screen either.
+  // The critics sentences were cut from the voice for length (see CLIPS.md); on screen they stay,
+  // in the strip: two critics, each beside the programme line it answers, then the RN's reply.
   fromBrief("Convicted on appeal (July 2026), eligible", "Top court ruling possible by early April");
   // the courts: a calendar strip from the data date to the first round, months marked
   const day = (m, d) => (Date.UTC(m < 6 ? 2027 : 2026, m - 1, d) - Date.UTC(2026, 11, 5)) / 86400000;
@@ -492,6 +515,11 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
     band: { t: wd("So"), lo: 34, hi: 39, num: "34–39%", foot: FOOT_IFOP },
     pic: head("lp-pic", "lepen", PIC),
     panels,
+    critics: [
+      { label: "Critics say", q: 'her savings plan "doesn\'t add up"', by: "Bruno Retailleau", dash: true, t: wd("140") },
+      { label: "Critics say", q: "a constitutional rewrite by referendum (art. 11) would bypass Parliament", by: "PS senator Eric Kerrouche", dash: true, t: wd("referendum") },
+      { label: "RN says", q: "voters should decide by referendum", t: wd("she's") },
+    ],
     extraJs: [riseIn("#lp-pic", 0.0, 0.7), blurIn("#lepen-name", 0.05), fadeIn("#lepen-party", wd("far") - 0.1, 0.6), fadeIn("#lepen-role", wd("far") + 1.4, 0.6),
       `init.set(["#lp-p0-n0", "#lp-p0-n1", "#lp-p0-n2", "#lp-p0-n3", "#lp-p1-r0", "#lp-p1-r1", "#lp-p1-r2", "#lp-p2-a", "#lp-p2-apr", "#lp-p2-l1", "#lp-p2-r1", "#lp-p2-l2"], { opacity: 0 }, 0);`],
   });
@@ -501,12 +529,12 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
 {
   const id = "melenchon", wd = (x, k) => w(id, x, k);
   const party = "La France insoumise · far left";
-  fromBrief("Jean-Luc Mélenchon · " + party, "So far: 17.5% (Ifop)", "4th run: 4th in 2012 and 2017, 3rd in 2022 (21.95%, 421,420 votes short of the runoff)");
+  fromBrief("Jean-Luc Mélenchon · " + party, "So far: 17.5% (Ifop)", "4th run: 4th in 2012 and 2017, 3rd in 2022 (21.95%, 421,420 votes short of the runoff)", "421,420 votes short of the runoff");
   const prog = ["**€1,700** net minimum wage", "retirement at **60** after 40 years (via 62 first)", "compulsory ecological service"];
   fromBrief("Programme (1,069 measures)", ...prog.map(plain));
   const panels = [
-    { id: "jm-p0", t: wd("far") + 0.2, html: timelinePanel("jm-p0", [["2012", "4th"], ["2017", "4th"], ["2022", "3rd<br /><b>21.95%</b>"], ["2027", "4th run"]]),
-      js: [riseIn("#jm-p0-n0", wd("far") + 0.3), riseIn("#jm-p0-n1", wd("far") + 0.55), riseIn("#jm-p0-n2", wd("far") + 0.8), riseIn("#jm-p0-n3", wd("fourth") - 0.1)] },
+    { id: "jm-p0", t: wd("far") + 0.2, html: timelinePanel("jm-p0", [["2012", "4th"], ["2017", "4th"], ["2022", "3rd<br /><b>21.95%</b>"], ["2027", "4th run"]], "421,420 votes short of the runoff"),
+      js: [riseIn("#jm-p0-n0", wd("far") + 0.3), riseIn("#jm-p0-n1", wd("far") + 0.55), riseIn("#jm-p0-n2", wd("far") + 0.8), fadeIn("#jm-p0-note", wd("far") + 1.0, 0.5), riseIn("#jm-p0-n3", wd("fourth") - 0.1)] },
     { id: "jm-p1", t: wd("proposes") - 0.3, html: listPanel("jm-p1", "Programme (1,069 measures)", prog.map(cap), "€1,700"),
       js: [riseIn("#jm-p1-r0", wd("1,700") - 0.15), riseIn("#jm-p1-r1", wd("retirement") - 0.15), riseIn("#jm-p1-r2", wd("compulsory") - 0.15)] },
   ];
@@ -515,8 +543,12 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
     band: { t: wd("So"), lo: 17.5, num: "17.5%", foot: FOOT_IFOP },
     pic: head("jm-pic", "melenchon", PIC),
     panels,
+    critics: [
+      { label: "Critics say", q: "LFI uses the Palestinian cause to win votes", by: "from Bruno Retailleau on the right to Olivier Faure, PS", t: wd("he's") - 0.1 },
+      { label: "LFI says", q: "it is calling for international law and UN resolutions to be applied", t: wd("retirement") - 0.4 },
+    ],
     extraJs: [riseIn("#jm-pic", 0.0, 0.7), blurIn("#melenchon-name", 0.05), fadeIn("#melenchon-party", wd("far") - 0.1, 0.6),
-      `init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-n3", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2"], { opacity: 0 }, 0);`],
+      `init.set(["#jm-p0-n0", "#jm-p0-n1", "#jm-p0-n2", "#jm-p0-note", "#jm-p0-n3", "#jm-p1-r0", "#jm-p1-r1", "#jm-p1-r2"], { opacity: 0 }, 0);`],
   });
 }
 
@@ -526,7 +558,8 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
   const party = "Nouvelle Énergie · liberal right";
   fromBrief("David Lisnard · " + party, "So far: 2% (June) → 15% (Ifop)");
   const bio = ["mayor of Cannes since 2014 (re-elected 2026)", "head of France's mayors' association (AMF)", "ex-Les Républicains (left March 2026)"];
-  const prog = ["**€80bn** savings in year 1 → higher net wages", "not every departing civil servant replaced"];
+  // the provinces line is on screen only: the voice doesn't read it
+  const prog = ["**€80bn** savings in year 1 → higher net wages", "not every departing civil servant replaced", '40–50 "provinces" by referendum'];
   fromBrief(...bio, "first run", ...prog.map(plain), "the man who came out of nowhere?");
   const tDavid = wd("David"), tMayor = wd("mayor");
   // The line since June: 2 → 3.5 → 7 → 9 → 15, on dates. Sources: LCP (June, late September),
@@ -559,7 +592,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
       js: [`tl.fromTo("#dl-line", { attr: { "stroke-dashoffset": ${lineLen} } }, { attr: { "stroke-dashoffset": 0 }, duration: ${r2(wd("15.") - wd("June") + 0.3)}, ease: "sine.inOut" }, ${r2(wd("June") - 0.1)});`,
         ...pts.map((_, i) => fadeIn(`#dl-pt${i}`, r2(wd("June") - 0.1 + ((wd("15.") - wd("June") + 0.3) * i) / 4 - 0.1), 0.45))] },
     { id: "dl-p2", t: wd("wants") - 0.3, html: listPanel("dl-p2", "Programme", prog.map(cap), "€80bn"),
-      js: [riseIn("#dl-p2-r0", wd("80") - 0.15), riseIn("#dl-p2-r1", wd("wages") + 0.1)] },
+      js: [riseIn("#dl-p2-r0", wd("80") - 0.15), riseIn("#dl-p2-r1", wd("put") + 0.15), riseIn("#dl-p2-r2", wd("wages") + 0.15)] },
   ];
   files.lisnard = card({
     id, who: "lisnard", nameLines: ["David", "Lisnard"], party, role: "First run", bgBox: { x0: 380, y0: 700, x1: 1340, y1: 1660 },
@@ -567,6 +600,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
     pic: `${head("dl-pic", "lisnard", PIC, { grey: true, ring: "grey" })}
     <h2 id="dl-q" class="cx-anton">${words("The man who came **out of nowhere?**", "dlq")}</h2>`,
     panels,
+    critics: [{ label: "Critics say", q: 'his liberalism is "very illiberal" politically and socially', by: "quoted by LCP", t: wd("wants") + 0.1 }],
     extraCss: `    #dl-p2 { top: 884px; }
     #dl-q { position: absolute; left: 410px; right: 72px; top: 330px; font-size: 72px; line-height: 1; color: var(--color-cream, #f4f1ea); }
     .ch-ax { font-family: "Tinos", "Times New Roman", serif; font-size: 28px; fill: rgba(244, 241, 234, 0.6); }
@@ -576,7 +610,7 @@ const BG_CARD = { x0: 420, y0: 740, x1: 1380, y1: 1700 };
       // the reveal, in place, in the card: his portrait comes in like the others, in the cool tone,
       // beside the question; on "David" it turns to the gold tone, its ring turns gold, and the
       // question gives way to his name
-      `init.set(["#lisnard-name", "#lisnard-party", "#lisnard-role", "#dl-p0-r0", "#dl-p0-r1", "#dl-p0-r2", "#dl-p2-r0", "#dl-p2-r1", "#dl-pt0", "#dl-pt1", "#dl-pt2", "#dl-pt3", "#dl-pt4"], { opacity: 0 }, 0);`,
+      `init.set(["#lisnard-name", "#lisnard-party", "#lisnard-role", "#dl-p0-r0", "#dl-p0-r1", "#dl-p0-r2", "#dl-p2-r0", "#dl-p2-r1", "#dl-p2-r2", "#dl-pt0", "#dl-pt1", "#dl-pt2", "#dl-pt3", "#dl-pt4"], { opacity: 0 }, 0);`,
       riseIn("#dl-pic", 0.0, 0.7),
       wordsIn("#dl-q", 0),
       `tl.to("#dl-pic .head-gr", { opacity: 0, duration: 0.9, ease: "sine.inOut" }, ${r2(tDavid - 0.15)});`,
