@@ -18,6 +18,7 @@ Instagram Reels and Stories for Ceteris, built with [HyperFrames](https://hyperf
 | [`2026-12-02-defence-stocks/`](2026-12-02-defence-stocks/) | Are defence stocks a cheat code for investors? | Test cut 5: voice, price data (Yahoo Finance), photos and one-colour logos in; photo credits and music needed: see its `CLIPS.md` |
 | [`2026-12-03-suez-comeback/`](2026-12-03-suez-comeback/) | The ships are coming back to Suez. Here's why. | Test cut 3: Andrew voice take, smoother motion (one camera, dissolves), drawn chart backgrounds, three supplied photos and the lines' logos; photo credits and music needed: see its `CLIPS.md` |
 | [`2026-12-05-france-2027/`](2026-12-05-france-2027/) | France 2027: the race for second place | Test cut 6: 86 s, same voice and timing as test cut 3; the critics and the parties' replies on screen; two more programme measures per candidate, approved by the client (not in the brief); a group-portrait hook, "What's at stake" in house type, every headshot toned in the house colours (six licensed photos, Wikimedia Commons), everything else drawn; music needed: see its `CLIPS.md` |
+| [`2026-12-07-nvidia-huang/`](2026-12-07-nvidia-huang/) | Nvidia after Jensen Huang | Test cut 1: 40 s, ten cards of text and charts, no voiceover; the price line from Nasdaq daily closes (via Yahoo Finance) under cards 1–8, every brief figure checked against them; one licensed photo of Huang (Wikimedia Commons), toned; music needed: see its `CLIPS.md` |
 
 ## What the template looks like
 
