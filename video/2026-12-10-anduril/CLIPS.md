@@ -1,6 +1,6 @@
 # Clip list: "What is Anduril?"
 
-Test cut 1: 62.6 s, 1080 × 1920, 30 fps. The voice is the brief's ElevenLabs script, read by
+Test cut 1: 63.1 s, 1080 × 1920, 30 fps. The voice is the brief's ElevenLabs script, read by
 Travis (eleven v4). Captions are burned in, word by word, in the lower third. **There is no music
 yet, and the hook's Ghost Shark shot is a placeholder** (see "Still needed").
 
@@ -51,9 +51,10 @@ The take is 72.7 s. To bring the reel near the brief's 60 s, in the brief's own 
    get back to 60 seconds". It is still in `vo-03.wav`. Add `model: 3` to `LINE` in the build
    to put it back (+2.96 s); it then needs its card.
 
-That leaves 55.8 s of voice. The reel runs 62.6 s because of the end card (3 s) and short holds,
-so every number stays on screen for at least 3 s: the hardware map (1.2 s), the money card
-(0.2 s) and the brief's "[long pause]" before the open question (0.5 s and 0.6 s).
+That leaves 55.8 s of voice. The reel runs 63.1 s because of the end card (3 s) and short holds,
+so every number and line stays on screen long enough to read: the hardware map (1.2 s), the
+money card (0.2 s), and the names card (1.0 s) with the open question (0.6 s), which stand in
+for the brief's "[long pause]".
 
 Whisper hears "Andoril" and "Lucky". That suggests AN-dor-il and LUCK-ee, but **please listen
 to the take** for "Anduril" and "Palantir" (the brief's pronunciation check).
@@ -68,16 +69,16 @@ to the take** for "Anduril" and "Palantir" (the brief's pronunciation check).
 | The hardware | 26.2–32.3 s | Ghost Shark, underwater drones (Australia, US$1.1bn) · Fury, fighter drone (US Air Force) · Barracuda, cruise missiles · Factories: Ohio (about $1bn), near Baltimore ($3.7bn) · Europe: partnership with Germany's Rheinmetall (June 2025) | One row per product, on the voice's words. The world map lights up: a pin at Sydney, Germany highlighted with a dashed line from the US, then pins for both factories |
 | The money | 32.3–43.3 s | Revenue: about $1bn (2024), $2.2bn (2025) · Valuation: $14bn, $30.5bn, $61bn · "If it lists, watch:" the brief's three points · No IPO filing yet; Luckey: IPO "in the next few years" · Talks at about $100bn reported by Reuters, not confirmed · Not investment advice | Two flat bar charts, then the "watch" card, ticked off on "profits", "dependence" and "price". The valuation bars are dated from the brief's sources: Aug 2024, Jun 2025, May 2026 |
 | Critics | 43.3–48.5 s | "Critics say" · "Drone crashes and test failures, reported in late 2025" · "Anduril's CEO says" · "Traditional rivals are 'fighting dirty'" | A plain text card. The grey label strip is the same for both sides |
-| The names | 48.5–54.6 s | "Partners since December 2024" · Anduril: Aragorn's sword, "Flame of the West" · Palantir: Tolkien's seeing stones, AI software for the Pentagon · Erebor: Luckey's new bank · the Lonely Mountain in The Hobbit | The two logos side by side, in cream, then the three names with their meanings. Text only, no film stills |
-| Open question | 54.6–59.6 s | "Is AI defence the next tech boom?" · "And why does it keep borrowing from Tolkien?" · "Tell us in the comments" | A black screen; the two questions come in one after the other |
-| End card | 59.6–62.6 s | Logo, slogan, "Follow us for more · DM us to write for us", "Sources: TechCrunch, Reuters, WSJ, Semafor, Rheinmetall", "Information as of 10 December 2026", the credits | The cream ground wipes up from the bottom |
+| The names | 48.5–55.1 s | "Partners since December 2024" · Anduril: Aragorn's sword, "Flame of the West" · Palantir: Tolkien's seeing stones, AI software for the Pentagon · Erebor: Luckey's new bank · the Lonely Mountain in The Hobbit | The two logos side by side, in cream, then the three names with their meanings. Text only, no film stills |
+| Open question | 55.1–60.1 s | "Is AI defence the next tech boom?" · "And why does it keep borrowing from Tolkien?" · "Tell us in the comments" | A black screen; the two questions come in one after the other |
+| End card | 60.1–63.1 s | Logo, slogan, "Follow us for more · DM us to write for us", "Sources: TechCrunch, Reuters, WSJ, Semafor, Rheinmetall", "Information as of 10 December 2026", the credits | The cream ground wipes up from the bottom |
 
 Captions run from the founder beat to the names beat. The hook's question and the open question
 are on screen in full, so they have no captions. Numbers in the captions are gold.
 
 ## Where the screen departs from the brief or the style guide
 
-- **Length: 62.6 s**, not 60 (see "Voice"). The quickest way to 60 s is a faster voice (1.15×)
+- **Length: 63.1 s**, not 60 (see "Voice"). The quickest way to 60 s is a faster voice (1.15×)
   or a new, shorter read. Cutting more of the script would lose content.
 - **Footage.** The house rules allow two or three shots per reel, so the reel has three: the
   Oculus headset, the Ghost Shark and Luckey. The brief's "three quick product clips" in the
@@ -109,14 +110,14 @@ are on screen in full, so they have no captions. Numbers in the captions are gol
   `CREDIT.ghost` and the end-card credit.
 - **Music**: a low, steady instrumental with no lyrics. Save it as `assets/audio/music-bed.wav`
   and re-run the build, which adds it on its own; it still needs ducking under the voice. Or add
-  music in Instagram when posting. The beats change at 5.5, 18.7, 26.2, 32.3, 43.3, 48.5, 54.6
-  and 59.6 s.
+  music in Instagram when posting. The beats change at 5.5, 18.7, 26.2, 32.3, 43.3, 48.5, 55.1
+  and 60.1 s.
 
 ## Photos and logos
 
 | What | Source | Author | Licence |
 | --- | --- | --- | --- |
-| Oculus Rift headset, hook | [`Oculus-Rift-CV1-Headset-Front with transparent background.png`](https://commons.wikimedia.org/wiki/File:Oculus-Rift-CV1-Headset-Front_with_transparent_background.png) | Evan-Amos | Public domain |
+| Oculus Rift headset, hook | [`Oculus-Rift-CV1-Headset-Front with transparent background.png`](https://commons.wikimedia.org/wiki/File:Oculus-Rift-CV1-Headset-Front_with_transparent_background.png) (the 1280 px Commons thumbnail; the original file is rate-limited) | Evan-Amos | Public domain |
 | Palmer Luckey, founder beat only | [`CES 2026 - Palmer Luckey 01 (cropped).jpg`](https://commons.wikimedia.org/wiki/File:CES_2026_-_Palmer_Luckey_01_(cropped).jpg), CES, 7 January 2026 | Xuthoria | CC BY-SA 4.0 |
 | Anduril logo | [`Anduril Industries Logo.svg`](https://commons.wikimedia.org/wiki/File:Anduril_Industries_Logo.svg), in cream | Anduril Industries | Public domain (text logo), trademarked |
 | Palantir logo | [`Palantir Technologies logo.svg`](https://commons.wikimedia.org/wiki/File:Palantir_Technologies_logo.svg), in cream | Palantir Technologies | Public domain (text logo), trademarked |
@@ -132,7 +133,7 @@ Each photo is credited in its corner and again on the end card.
   been made. If either has, update the hook, the money beat and the caption. "Not investment
   advice" stays on the money card.
 - [ ] Confirm on Anduril's own site that the company is named after Aragorn's sword.
-- [ ] 60 seconds: this cut is 62.6 s (see above). Every number stays on screen for at least 3 s.
+- [ ] 60 seconds: this cut is 63.1 s (see above). Every number stays on screen for at least 3 s.
 - [x] Times New Roman only (Tinos). Real photos only, credited; no AI-generated visuals.
   Still to come: the Ghost Shark shot.
 - [x] The critics' line and the CEO's reply are both on screen, in the same layout.

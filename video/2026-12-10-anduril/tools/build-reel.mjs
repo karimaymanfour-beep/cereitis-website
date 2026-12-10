@@ -77,7 +77,7 @@ const LEAD = 0.06, TAIL = 0.1;
 const LINE = { hook: 1, founder: 2, lattice: 4, hardware: 5, money: 6, critics: 7, names: 8, question: 9 };
 // Holds after a line, so every number stays on screen for at least 3 s, and the script's
 // [long pause] before the open question.
-const HOLD = { hardware: 1.2, money: 0.2, names: 0.5, question: 0.6 };
+const HOLD = { hardware: 1.2, money: 0.2, names: 1.0, question: 0.6 };
 const V = Object.fromEntries(Object.keys(LINE).map((k) => [k, k === "hook" ? 0.05 : LEAD]));
 const w = (beat, word, k = 1) => r2(V[beat] + at(LINE[beat], word, k));
 const SCENES = [
@@ -231,13 +231,14 @@ const ARC = gpath({ type: "LineString", coordinates: [[-76.61, 39.29], [6.78, 51
     #hook-oc-lab { position: absolute; left: 72px; right: 72px; top: 1180px; text-align: center; font-style: italic; font-size: 40px; color: rgba(244, 241, 234, 0.8); }
     #hook-b { background: #0d1a30; }
     #hook-gs { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; object-position: 50% 50%; }
+    #hook-oc.ph { left: 72px; width: 936px; height: 520px; top: 560px; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(244, 241, 234, 0.4); font-family: ${SERIF}; font-size: 38px; color: rgba(244, 241, 234, 0.7); }
     #hook-ph { position: absolute; left: 72px; right: 72px; top: 420px; height: 560px; border: 2px dashed rgba(244, 241, 234, 0.4); display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; font-family: ${SERIF}; font-size: 38px; line-height: 1.3; color: rgba(244, 241, 234, 0.7); }
     #hook-fade { position: absolute; left: 0; right: 0; top: 760px; bottom: 0; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0%, rgba(19, 33, 58, 0.78) 34%, rgba(19, 33, 58, 0.94) 60%, #13213a 100%); }
     #hook-top { position: absolute; left: 0; right: 0; top: 0; height: 420px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.6), rgba(19, 33, 58, 0)); }
     #hook-q { position: absolute; left: 72px; right: 72px; top: 1040px; font-weight: 700; font-size: 82px; line-height: 1.06; }
     #hook-s { position: absolute; left: 72px; right: 72px; top: 1404px; font-size: 38px; line-height: 1.3; color: rgba(244, 241, 234, 0.86); }`,
     body: `      <div id="hook-a" class="shot">
-        <img id="hook-oc" src="assets/footage/oculus.png" alt="Oculus Rift headset" />
+        ${asset("assets/footage/oculus.png") ? `<img id="hook-oc" src="assets/footage/oculus.png" alt="Oculus Rift headset" />` : `<div id="hook-oc" class="ph">Placeholder: Oculus headset photo to come</div>`}
         <p id="hook-oc-lab" class="t">${esc(lab)}</p>
         <p class="credit" data-layout-ignore>${esc(CREDIT.oculus)}</p>
       </div>
@@ -332,8 +333,7 @@ ${nodes.map((n, i) => `      <div id="fo-n${i}x" class="tln" style="left:${X[i] 
     #la-d1 { font-size: 40px; line-height: 1.2; color: rgba(244, 241, 234, 0.86); }
     #la-d2 { margin-top: 6px; font-size: 40px; line-height: 1.1; }
     #la-big { font-weight: 700; font-size: 128px; line-height: 1; color: var(--color-gold, #d9a955); }`,
-    body: `      <p class="lab" id="la-lab">${esc(say("Lattice"))}</p>
-      <h1 id="la-h" class="t">${words("Lattice")}</h1>
+    body: `      <h1 id="la-h" class="t">${words("Lattice")}</h1>
       <p id="la-sub" class="t">${line("AI software linking sensors, drones and weapons")}</p>
       <svg id="la-svg" viewBox="0 0 1080 1920" data-layout-allow-occlusion>
 ${NODES.map(([, x, y], i) => `        <line id="la-l${i}" class="la-link" x1="${x}" y1="${y + 26}" x2="${HUB[0]}" y2="${HUB[1] - 52}" pathLength="1" stroke-dasharray="1 1" />`).join("\n")}
@@ -343,7 +343,7 @@ ${NODES.map(([, x, y], i) => `        <circle id="la-c${i}" class="la-node" cx="
 ${NODES.map(([lab, x, y], i) => `      <p id="la-n${i}" class="la-nl" style="left:${x - 130}px; top:${y - 84}px">${esc(say(lab))}</p>`).join("\n")}
       <p id="la-hl">Lattice</p>
       <div id="la-deal" class="t"><p id="la-d1">${line("US Army agreement:")}</p><p id="la-d2"><span id="la-up1" class="w">up to</span> <span id="la-big" class="w">$20bn</span> <span id="la-up" class="w">(March 2026)</span></p></div>`,
-    js: [fadeIn("#la-lab", 0.02, 0.4), wordsIn("#la-h", T.core - 0.1), wordsIn("#la-sub", T.core + 0.35, 0.03),
+    js: [wordsIn("#la-h", T.core - 0.1), wordsIn("#la-sub", T.core + 0.35, 0.03),
       `tl.fromTo(["#la-hub", "#la-hl"], { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.out" }, ${r2(T.core + 0.2)});`,
       ...NODES.flatMap(([, , , at], i) => [
         `tl.fromTo("#la-c${i}", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, ${r2(at - 0.1)});`,
@@ -495,8 +495,8 @@ ${WATCH.map((x, i) => `        <div id="mw-r${i}" class="mw-row" style="top:${50
   const logos = asset("assets/logos/anduril.svg") && asset("assets/logos/palantir.svg");
   const NAMES = [
     ["Anduril", line('Aragorn\'s sword, "Flame of the West"'), T.ar],
-    ["Palantir", line("Tolkien's seeing stones, AI software for the Pentagon"), T.pa],
-    ["Erebor", line("Luckey's new bank") + " · " + line("the Lonely Mountain in The Hobbit"), T.to + 0.3],
+    ["Palantir", line("Tolkien's seeing stones, AI software for the Pentagon"), r2(T.pa - 0.2)],
+    ["Erebor", line("Luckey's new bank") + ' <span class="w">·</span> ' + line("the Lonely Mountain in The Hobbit"), r2(T.pa + 0.6)],
   ];
   NAMES.forEach(([n]) => say(n));
   files.names = scene({
@@ -632,7 +632,10 @@ for (const [n, text] of Object.entries(CAPS)) {
     cur.push(x);
     const len = cur.map((y) => y.text).join(" ").length;
     if (/^billion/.test(ws[i + 1]?.text || "")) return;
-    if ((/[.?!:;]$/.test(x.text) && len >= 12) || (/,$/.test(x.text) && len >= 26) || len >= 42) flush();
+    // two lines at most (about 44 characters each): break at a sentence end, else at a comma once
+    // the line is long enough, else at 62 characters
+    const next = ws[i + 1] ? len + 1 + ws[i + 1].text.length : 0;
+    if ((/[.?!:;]$/.test(x.text) && len >= 12) || (/,$/.test(x.text) && len >= 16) || next > 62) flush();
   });
   flush();
 }

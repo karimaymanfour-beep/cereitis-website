@@ -5,7 +5,7 @@
 Sources (Wikimedia Commons, original files):
   <luckey.jpg>    "CES 2026 - Palmer Luckey 01 (cropped).jpg", Xuthoria, CC BY-SA 4.0
   <oculus.png>    "Oculus-Rift-CV1-Headset-Front with transparent background.png", Evan-Amos,
-                  public domain
+                  public domain (the 1280 px thumbnail: Commons rate-limits the original)
   <anduril.svg>   "Anduril Industries Logo.svg" (public domain: text logo; trademark)
   <palantir.svg>  "Palantir Technologies logo.svg" (public domain: text logo; trademark)
 <modnet.onnx> is MODNet, the portrait-matting model (Apache-2.0), from huggingface.co/Xenova/modnet
@@ -120,7 +120,8 @@ if oc is None:
     sys.exit(f"{oculus_src} is not a PNG (download it again): the headset was skipped")
 bb = oc.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
 oc = oc.crop(bb)
-oc = oc.resize((1600, round(oc.height * 1600 / oc.width)), Image.LANCZOS)
+if oc.width > 1600:
+    oc = oc.resize((1600, round(oc.height * 1600 / oc.width)), Image.LANCZOS)
 arr = np.asarray(oc, np.float32) / 255.0
 c = arr[..., :3]
 c = 1 - (1 - c) ** 1.35  # lift: the shadows open, the highlights barely move

@@ -18,11 +18,11 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#world-svg", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 0);
-    tl.fromTo("#world-g", { scale: 1, transformOrigin: "540px 1080px" }, { scale: 1.025, duration: 49.13, ease: "none" }, 0);
+    tl.fromTo("#world-g", { scale: 1, transformOrigin: "540px 1080px" }, { scale: 1.025, duration: 49.63, ease: "none" }, 0);
     tl.set("#world-lit", { opacity: 0 }, 0);
     tl.to("#world-lit", { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 20.71);
     tl.to("#world-lit", { opacity: 0, duration: 0.6, ease: "sine.inOut" }, 26.43);
-    tl.to("#world-svg", { opacity: 0, duration: 0.4, ease: "sine.in" }, 48.73);
+    tl.to("#world-svg", { opacity: 0, duration: 0.4, ease: "sine.in" }, 49.23);
     window.__timelines["world"] = tl;
   </script>
 </template>
