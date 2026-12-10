@@ -9,89 +9,114 @@
     .w { display: inline-block; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
     .t { font-family: "Tinos", "Times New Roman", serif; color: var(--color-cream, #f4f1ea); }
-    .lab { position: absolute; left: 72px; top: 318px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.62); }
+    .k { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.66); }
     .credit { position: absolute; left: 72px; top: 1630px; font-family: "Tinos", "Times New Roman", serif; font-size: 24px; line-height: 1.2; color: rgba(244, 241, 234, 0.66); }
-    .mc { position: absolute; left: 72px; right: 72px; font-family: "Tinos", "Times New Roman", serif; }
-    .mc-t { font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.62); margin-bottom: 22px; }
-    .mc-row { display: flex; align-items: center; height: 84px; }
-    .mc-n { flex: none; width: 176px; font-size: 34px; color: rgba(244, 241, 234, 0.86); }
-    .mc-b { flex: none; height: 46px; background: #8A8F98; transform-origin: 0% 50%; }
-    .mc-b.is-hi { background: var(--color-cream, #f4f1ea); }
-    .mc-v { margin-left: 20px; font-weight: 700; font-size: 46px; line-height: 1; color: var(--color-gold, #d9a955); white-space: nowrap; }
-    #mo-a { position: absolute; inset: 0; }
-    #mo-b { position: absolute; inset: 0; }
-    #mo-ipo { position: absolute; left: 72px; right: 72px; top: 1066px; font-size: 32px; line-height: 1.3; color: rgba(244, 241, 234, 0.78); }
-    #mw-h { position: absolute; left: 72px; top: 372px; font-weight: 700; font-size: 80px; line-height: 1; }
-    .mw-row { position: absolute; left: 72px; right: 72px; display: flex; gap: 28px; align-items: flex-start; font-family: "Tinos", "Times New Roman", serif; }
-    .mw-box { flex: none; width: 52px; height: 52px; margin-top: 4px; }
-    .mw-box rect { fill: none; stroke: rgba(244, 241, 234, 0.6); stroke-width: 3; }
-    .mw-tick { fill: none; stroke: var(--color-cream, #f4f1ea); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-    .mw-txt { font-size: 46px; line-height: 1.18; color: rgba(244, 241, 234, 0.6); }
-    .mw-num { font-weight: 700; margin-right: 0.3em; }
-    #mo-small { position: absolute; left: 72px; right: 72px; top: 1114px; font-family: "Tinos", "Times New Roman", serif; font-size: 32px; line-height: 1.3; color: rgba(244, 241, 234, 0.78); }
-    #mo-small p + p { margin-top: 6px; }
+    .band { position: absolute; left: 0; right: 0; overflow: hidden; }
+    .band img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .odo { display: inline-flex; align-items: flex-start; height: var(--h); line-height: var(--h); vertical-align: bottom; }
+    .odo-ch { display: inline-block; height: var(--h); }
+    .odo-reel { position: relative; display: inline-block; height: var(--h); clip-path: inset(0 -40px 0 -40px); }
+    .odo-size { visibility: hidden; }
+    .odo-strip { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+    .odo-strip::before { content: attr(data-s); white-space: pre; display: block; line-height: var(--h); }
+    #mo-lab { position: absolute; left: 72px; top: 318px; }
+    .mc-t { position: absolute; top: 400px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.7); }
+    #mo-base { position: absolute; left: 72px; right: 72px; top: 1110px; height: 2px; background: rgba(244, 241, 234, 0.4); }
+    #mo-sep { position: absolute; left: 539px; top: 400px; width: 2px; height: 710px; background: rgba(244, 241, 234, 0.16); }
+    .mc-col { position: absolute; background: rgba(244, 241, 234, 0.5); }
+    .mc-col.is-hi { background: var(--color-gold, #d9a955); }
+    .mc-v { position: absolute; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 38px; line-height: 1.1; color: var(--color-cream, #f4f1ea); }
+    .mc-v.is-hi { font-size: 64px; color: var(--color-gold, #d9a955); }
+    .mc-n { position: absolute; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-size: 30px; line-height: 1.1; color: rgba(244, 241, 234, 0.82); }
+    #mo-ipo { position: absolute; left: 72px; right: 72px; top: 1216px; font-size: 36px; line-height: 1.3; color: rgba(244, 241, 234, 0.88); }
+    #mo-band { top: 0; height: 880px; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%); }
+    #mo-shade { position: absolute; left: 0; right: 0; top: 0; height: 880px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.5), rgba(19, 33, 58, 0.15) 40%, rgba(19, 33, 58, 0.6) 100%); }
+    #mw-h { position: absolute; left: 72px; top: 690px; font-weight: 700; font-size: 84px; line-height: 1; }
+    .mw-row { position: absolute; left: 72px; right: 72px; display: flex; gap: 26px; align-items: flex-start; font-family: "Tinos", "Times New Roman", serif; }
+    .mw-num { flex: none; width: 64px; font-weight: 700; font-size: 84px; line-height: 0.9; color: var(--color-gold, #d9a955); }
+    .mw-txt { font-size: 42px; line-height: 1.2; color: var(--color-cream, #f4f1ea); opacity: 0.5; }
+    #mo-small { position: absolute; left: 72px; right: 72px; top: 1300px; font-family: "Tinos", "Times New Roman", serif; font-size: 30px; line-height: 1.3; color: rgba(244, 241, 234, 0.8); }
   </style>
   <div id="root" data-composition-id="money" data-width="1080" data-height="1920">
     <div id="money-all">
-      <p class="lab" id="mo-lab">The money</p>
+      <p id="mo-lab" class="k">The money</p>
       <div id="mo-a">
-      <div id="mo-rev" class="mc" style="top:400px">
-        <p class="mc-t">Revenue</p>
-        <div class="mc-row"><span id="mo-rev-n0" class="mc-n">2024</span><span id="mo-rev-b0" class="mc-b" style="width:213.64px"></span><span id="mo-rev-v0" class="mc-v">about $1bn</span></div>
-        <div class="mc-row"><span id="mo-rev-n1" class="mc-n">2025</span><span id="mo-rev-b1" class="mc-b is-hi" style="width:470px"></span><span id="mo-rev-v1" class="mc-v">$2.2bn</span></div>
+        <p id="mo-tr" class="mc-t" style="left:72px">Revenue</p>
+        <p id="mo-tv" class="mc-t" style="left:580px">Valuation</p>
+        <div id="mo-sep"></div>
+        <div id="mo-rev-c0" class="mc-col" style="left:120px; width:150px; top:882.73px; height:227.27px"></div>
+        <p id="mo-rev-v0" class="mc-v" style="left:60px; width:270px; top:824.73px">about $1bn</p>
+        <p id="mo-rev-n0" class="mc-n" style="left:80px; width:230px; top:1128px">2024</p>
+        <div id="mo-rev-c1" class="mc-col is-hi" style="left:320px; width:150px; top:610px; height:500px"></div>
+        <p id="mo-rev-v1" class="mc-v is-hi" style="left:260px; width:270px; top:526px"><span id="mo-22" class="odo" style="--h:69px; font-size:64px"><span class="odo-ch">$</span><span class="odo-reel"><span class="odo-size">2</span><span id="mo-22-r0" class="odo-strip" data-s="0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0&#10;1&#10;2" data-layout-ignore></span></span><span class="odo-ch">.</span><span class="odo-reel"><span class="odo-size">2</span><span id="mo-22-r1" class="odo-strip" data-s="0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0&#10;1&#10;2" data-layout-ignore></span></span><span class="odo-ch">b</span><span class="odo-ch">n</span></span></p>
+        <p id="mo-rev-n1" class="mc-n" style="left:280px; width:230px; top:1128px">2025</p>
+        <div id="mo-val-c0" class="mc-col" style="left:600px; width:112px; top:995.25px; height:114.75px"></div>
+        <p id="mo-val-v0" class="mc-v" style="left:540px; width:232px; top:937.25px">$14bn</p>
+        <p id="mo-val-n0" class="mc-n" style="left:560px; width:192px; top:1128px">Aug 2024</p>
+        <div id="mo-val-c1" class="mc-col" style="left:742px; width:112px; top:860px; height:250px"></div>
+        <p id="mo-val-v1" class="mc-v" style="left:682px; width:232px; top:802px">$30.5bn</p>
+        <p id="mo-val-n1" class="mc-n" style="left:702px; width:192px; top:1128px">Jun 2025</p>
+        <div id="mo-val-c2" class="mc-col is-hi" style="left:884px; width:112px; top:610px; height:500px"></div>
+        <p id="mo-val-v2" class="mc-v is-hi" style="left:824px; width:232px; top:526px">$61bn</p>
+        <p id="mo-val-n2" class="mc-n" style="left:844px; width:192px; top:1128px">May 2026</p>
+        <div id="mo-base"></div>
+        <p id="mo-ipo" class="t"><span class="w">No</span> <span class="w">IPO</span> <span class="w">filing</span> <span class="w">yet;</span> <span class="w">Luckey:</span> <span class="w">IPO</span> <span class="w">“in</span> <span class="w">the</span> <span class="w">next</span> <span class="w">few</span> <span class="w">years”</span></p>
       </div>
-      <div id="mo-val" class="mc" style="top:680px">
-        <p class="mc-t">Valuation</p>
-        <div class="mc-row"><span id="mo-val-n0" class="mc-n">Aug 2024</span><span id="mo-val-b0" class="mc-b" style="width:107.87px"></span><span id="mo-val-v0" class="mc-v">$14bn</span></div>
-        <div class="mc-row"><span id="mo-val-n1" class="mc-n">Jun 2025</span><span id="mo-val-b1" class="mc-b" style="width:235px"></span><span id="mo-val-v1" class="mc-v">$30.5bn</span></div>
-        <div class="mc-row"><span id="mo-val-n2" class="mc-n">May 2026</span><span id="mo-val-b2" class="mc-b is-hi" style="width:470px"></span><span id="mo-val-v2" class="mc-v">$61bn</span></div>
-      </div>
-      </div>
-      <p id="mo-ipo" class="t"><span class="w">No</span> <span class="w">IPO</span> <span class="w">filing</span> <span class="w">yet;</span> <span class="w">Luckey:</span> <span class="w">IPO</span> <span class="w">“in</span> <span class="w">the</span> <span class="w">next</span> <span class="w">few</span> <span class="w">years”</span></p>
       <div id="mo-b">
+        <div id="mo-band" class="band"></div>
+        <div id="mo-shade" data-layout-allow-occlusion></div>
         <h2 id="mw-h" class="t"><span class="w">If</span> <span class="w">it</span> <span class="w">lists,</span> <span class="w">watch:</span></h2>
-        <div id="mw-r0" class="mw-row" style="top:500px"><svg class="mw-box" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="3" /><path id="mw-k0" class="mw-tick" d="M11 25 L20 34 L37 14" pathLength="1" stroke-dasharray="1 1" /></svg><p id="mw-t0" class="mw-txt"><span class="mw-num">1.</span><span class="w">profits,</span> <span class="w">in</span> <span class="w">its</span> <span class="w">first</span> <span class="w">audited</span> <span class="w">accounts</span></p></div>
-        <div id="mw-r1" class="mw-row" style="top:660px"><svg class="mw-box" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="3" /><path id="mw-k1" class="mw-tick" d="M11 25 L20 34 L37 14" pathLength="1" stroke-dasharray="1 1" /></svg><p id="mw-t1" class="mw-txt"><span class="mw-num">2.</span><span class="w">how</span> <span class="w">much</span> <span class="w">depends</span> <span class="w">on</span> <span class="w">the</span> <span class="w">US</span> <span class="w">government</span></p></div>
-        <div id="mw-r2" class="mw-row" style="top:820px"><svg class="mw-box" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="3" /><path id="mw-k2" class="mw-tick" d="M11 25 L20 34 L37 14" pathLength="1" stroke-dasharray="1 1" /></svg><p id="mw-t2" class="mw-txt"><span class="mw-num">3.</span><span class="w">the</span> <span class="w">share</span> <span class="w">price</span> <span class="w">vs</span> <span class="w">the</span> <span class="w"><span class="g">$61bn</span></span> <span class="w">private</span> <span class="w">valuation</span></p></div>
+        <div id="mw-r0" class="mw-row" style="top:830px"><p class="mw-num">1</p><p id="mw-t0" class="mw-txt"><span class="w">profits,</span> <span class="w">in</span> <span class="w">its</span> <span class="w">first</span> <span class="w">audited</span> <span class="w">accounts</span></p></div>
+        <div id="mw-r1" class="mw-row" style="top:980px"><p class="mw-num">2</p><p id="mw-t1" class="mw-txt"><span class="w">how</span> <span class="w">much</span> <span class="w">depends</span> <span class="w">on</span> <span class="w">the</span> <span class="w">US</span> <span class="w">government</span></p></div>
+        <div id="mw-r2" class="mw-row" style="top:1130px"><p class="mw-num">3</p><p id="mw-t2" class="mw-txt"><span class="w">the</span> <span class="w">share</span> <span class="w">price</span> <span class="w">vs</span> <span class="w">the</span> <span class="w"><span class="g">$61bn</span></span> <span class="w">private</span> <span class="w">valuation</span></p></div>
         <div id="mo-small"><p>Talks at about $100bn reported by Reuters, not confirmed</p><p>Not investment advice</p></div>
+        
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#mo-lab", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 0.02);
+    tl.fromTo("#money-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
+    tl.fromTo("#mo-lab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.1);
+    tl.fromTo(["#mo-tr","#mo-tv","#mo-base","#mo-sep"], { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.1);
+    tl.set(".mc-col, .mc-v, .mc-n", { opacity: 0 }, 0);
+    tl.set("#mo-rev-c0", { opacity: 1 }, 0.06);
+    tl.fromTo("#mo-rev-c0", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power2.inOut" }, 0.06);
+    tl.fromTo("#mo-rev-n0", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 0.06);
+    tl.fromTo("#mo-rev-v0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.56);
+    tl.set("#mo-rev-c1", { opacity: 1 }, 0.31);
+    tl.fromTo("#mo-rev-c1", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1, ease: "power2.inOut" }, 0.31);
+    tl.fromTo("#mo-rev-n1", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 0.31);
+    tl.fromTo("#mo-rev-v1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.51);
+    tl.set("#mo-val-c0", { opacity: 1 }, 1.86);
+    tl.fromTo("#mo-val-c0", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power2.inOut" }, 1.86);
+    tl.fromTo("#mo-val-n0", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 1.86);
+    tl.fromTo("#mo-val-v0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.36);
+    tl.set("#mo-val-c1", { opacity: 1 }, 2.36);
+    tl.fromTo("#mo-val-c1", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power2.inOut" }, 2.36);
+    tl.fromTo("#mo-val-n1", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 2.36);
+    tl.fromTo("#mo-val-v1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.86);
+    tl.set("#mo-val-c2", { opacity: 1 }, 2.86);
+    tl.fromTo("#mo-val-c2", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1, ease: "power2.inOut" }, 2.86);
+    tl.fromTo("#mo-val-n2", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 2.86);
+    tl.fromTo("#mo-val-v2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.06);
+    tl.fromTo("#mo-22-r0", { y: 0 }, { y: -828, duration: 1.35, ease: "power3.inOut" }, 0.41);
+    tl.fromTo("#mo-22-r1", { y: 0 }, { y: -1518, duration: 1.45, ease: "power3.inOut" }, 0.41);
+    tl.fromTo("#mo-ipo .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.03 }, 2.93);
+    tl.to("#mo-a", { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 6.03);
+    tl.to("#mo-lab", { opacity: 0, duration: 0.5, ease: "sine.inOut" }, 6.03);
     tl.set("#mo-b", { opacity: 0 }, 0);
-    tl.fromTo("#mo-rev-n0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 0.11);
-    tl.fromTo("#mo-rev-b0", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 0.16);
-    tl.fromTo("#mo-rev-v0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 0.56);
-    tl.fromTo("#mo-rev-n1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 0.31);
-    tl.fromTo("#mo-rev-b1", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 0.36);
-    tl.fromTo("#mo-rev-v1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 0.76);
-    tl.fromTo("#mo-val-n0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 1.06);
-    tl.fromTo("#mo-val-b0", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 1.11);
-    tl.fromTo("#mo-val-v0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 1.51);
-    tl.fromTo("#mo-val-n1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 1.26);
-    tl.fromTo("#mo-val-b1", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 1.31);
-    tl.fromTo("#mo-val-v1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 1.71);
-    tl.fromTo("#mo-val-n2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 1.46);
-    tl.fromTo("#mo-val-b2", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 1.51);
-    tl.fromTo("#mo-val-v2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 1.91);
-    tl.fromTo("#mo-ipo .w", { opacity: 0, y: 8, filter: "blur(5px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out", stagger: 0.03 }, 3.53);
-    tl.to("#mo-a", { opacity: 0, duration: 0.35, ease: "sine.in" }, 5.88);
-    tl.to("#mo-lab", { opacity: 0, duration: 0.35, ease: "sine.in" }, 5.88);
-    tl.to("#mo-b", { opacity: 1, duration: 0.01 }, 6.24);
-    tl.fromTo("#mw-h .w", { opacity: 0, y: 8, filter: "blur(5px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out", stagger: 0.04 }, 6.26);
-    tl.fromTo("#mw-r0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 6.48);
-    tl.fromTo("#mw-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 6.6);
-    tl.fromTo("#mw-r2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 6.72);
-    tl.fromTo("#mo-small", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.out" }, 6.78);
-    tl.fromTo("#mw-k0", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.35, ease: "sine.inOut" }, 7.78);
-    tl.to("#mw-t0", { color: "#F4F1EA", duration: 0.35, ease: "sine.out" }, 7.78);
-    tl.fromTo("#mw-k1", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.35, ease: "sine.inOut" }, 8.54);
-    tl.to("#mw-t1", { color: "#F4F1EA", duration: 0.35, ease: "sine.out" }, 8.54);
-    tl.fromTo("#mw-k2", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.35, ease: "sine.inOut" }, 10.14);
-    tl.to("#mw-t2", { color: "#F4F1EA", duration: 0.35, ease: "sine.out" }, 10.14);
-    tl.to("#money-all", { opacity: 0, duration: 0.3, ease: "sine.in" }, 10.65);
+    tl.fromTo("#mo-b", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 6.33);
+    
+    tl.fromTo("#mw-h .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.04 }, 6.43);
+    tl.fromTo("#mw-r0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 6.63);
+    tl.fromTo("#mw-r1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 6.77);
+    tl.fromTo("#mw-r2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 6.91);
+    tl.fromTo("#mo-small", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 7.03);
+    tl.to("#mw-t0", { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 7.73);
+    tl.to("#mw-t1", { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 8.49);
+    tl.to("#mw-t2", { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 10.09);
+    tl.to("#money-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 10.77);
     window.__timelines["money"] = tl;
   </script>
 </template>

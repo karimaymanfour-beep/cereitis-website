@@ -9,51 +9,68 @@
     .w { display: inline-block; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
     .t { font-family: "Tinos", "Times New Roman", serif; color: var(--color-cream, #f4f1ea); }
-    .lab { position: absolute; left: 72px; top: 318px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.62); }
+    .k { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.66); }
     .credit { position: absolute; left: 72px; top: 1630px; font-family: "Tinos", "Times New Roman", serif; font-size: 24px; line-height: 1.2; color: rgba(244, 241, 234, 0.66); }
+    .band { position: absolute; left: 0; right: 0; overflow: hidden; }
+    .band img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .odo { display: inline-flex; align-items: flex-start; height: var(--h); line-height: var(--h); vertical-align: bottom; }
+    .odo-ch { display: inline-block; height: var(--h); }
+    .odo-reel { position: relative; display: inline-block; height: var(--h); clip-path: inset(0 -40px 0 -40px); }
+    .odo-size { visibility: hidden; }
+    .odo-strip { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+    .odo-strip::before { content: attr(data-s); white-space: pre; display: block; line-height: var(--h); }
     .shot { position: absolute; inset: 0; overflow: hidden; }
-    #hook-a { background: var(--color-navy, #13213a); }
-    #hook-oc { position: absolute; left: 90px; top: 520px; width: 900px; height: auto; }
-    #hook-oc-lab { position: absolute; left: 72px; right: 72px; top: 1180px; text-align: center; font-style: italic; font-size: 40px; color: rgba(244, 241, 234, 0.8); }
-    #hook-b { background: #0d1a30; }
-    #hook-gs { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; object-position: 50% 50%; }
-    #hook-oc.ph { left: 72px; width: 936px; height: 520px; top: 560px; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(244, 241, 234, 0.4); font-family: "Tinos", "Times New Roman", serif; font-size: 38px; color: rgba(244, 241, 234, 0.7); }
-    #hook-ph { position: absolute; left: 72px; right: 72px; top: 420px; height: 560px; border: 2px dashed rgba(244, 241, 234, 0.4); display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; font-family: "Tinos", "Times New Roman", serif; font-size: 38px; line-height: 1.3; color: rgba(244, 241, 234, 0.7); }
-    #hook-fade { position: absolute; left: 0; right: 0; top: 760px; bottom: 0; background: linear-gradient(to bottom, rgba(19, 33, 58, 0) 0%, rgba(19, 33, 58, 0.78) 34%, rgba(19, 33, 58, 0.94) 60%, #13213a 100%); }
-    #hook-top { position: absolute; left: 0; right: 0; top: 0; height: 420px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.6), rgba(19, 33, 58, 0)); }
-    #hook-q { position: absolute; left: 72px; right: 72px; top: 1040px; font-weight: 700; font-size: 82px; line-height: 1.06; }
-    #hook-s { position: absolute; left: 72px; right: 72px; top: 1404px; font-size: 38px; line-height: 1.3; color: rgba(244, 241, 234, 0.86); }
+    #hk-word { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 196px; line-height: 1; letter-spacing: 0.06em; color: rgba(244, 241, 234, 0.07); }
+    #hk-wordlogo { position: absolute; left: 90px; width: 900px; top: 520px; height: auto; opacity: 0.07; }
+    #hk-floor { position: absolute; left: 190px; width: 700px; top: 1080px; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(5, 10, 20, 0.55), rgba(5, 10, 20, 0)); }
+    #hk-oc { position: absolute; left: 70px; top: 520px; width: 940px; height: auto; }
+    #hk-lab { position: absolute; left: 72px; right: 72px; top: 1236px; text-align: center; font-style: italic; font-size: 42px; color: rgba(244, 241, 234, 0.82); }
+    #hk-gs { position: absolute; left: 0; top: 0; width: 1080px; height: 1180px; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+    #hk-top { position: absolute; left: 0; right: 0; top: 0; height: 640px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.85), rgba(19, 33, 58, 0)); }
+    #hk-fade { position: absolute; left: 0; right: 0; top: 1300px; bottom: 0; background: linear-gradient(to bottom, rgba(19, 33, 58, 0), rgba(19, 33, 58, 0.9) 30%, #13213a 60%); }
+    #hk-q { position: absolute; left: 72px; right: 72px; top: 300px; font-weight: 700; font-size: 86px; line-height: 1.05; }
+    #hk-s { position: absolute; left: 72px; right: 72px; top: 1420px; font-size: 40px; line-height: 1.25; color: rgba(244, 241, 234, 0.9); }
+    .hk-row { display: flex; align-items: center; gap: 22px; height: 66px; }
+    .hk-row .flag { flex: none; height: 40px; width: 80px; box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.35); }
+    #hk-and { height: 30px; width: auto; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <div id="hook-all">
-      <div id="hook-a" class="shot">
-        <img id="hook-oc" src="assets/footage/oculus.png" alt="Oculus Rift headset" />
-        <p id="hook-oc-lab" class="t">The Oculus VR headset</p>
+      <div id="hk-a" class="shot">
+        <p id="hk-word">OCULUS</p>
+        <div id="hk-floor"></div>
+        <img id="hk-oc" src="assets/footage/oculus.png" alt="Oculus Rift headset" />
+        <p id="hk-lab" class="t">The Oculus VR headset</p>
         <p class="credit" data-layout-ignore>Photo: Evan-Amos, public domain (Wikimedia Commons)</p>
       </div>
-      <div id="hook-b" class="shot">
-        <div id="hook-ph">Placeholder: Ghost Shark shot to come</div>
-        <div id="hook-top" data-layout-allow-occlusion></div>
-        <div id="hook-fade" data-layout-allow-occlusion></div>
-        <h1 id="hook-q" class="t"><span class="w">Why</span> <span class="w">is</span> <span class="w">the</span> <span class="w">Oculus</span> <span class="w">founder</span> <span class="w">building</span> <span class="w">AI</span> <span class="w">underwater</span> <span class="w">drones?</span></h1>
-        <div id="hook-s" class="t"><p id="hook-s1"><span class="w">Ghost</span> <span class="w">Shark,</span> <span class="w">Australia’s</span> <span class="w"><span class="g">US$1.1bn</span></span> <span class="w">order</span></p><p id="hook-s2"><span class="w">Anduril,</span> <span class="w">valued</span> <span class="w">at</span> <span class="w"><span class="g">$61bn</span></span></p></div>
-        <p class="credit" data-layout-ignore>Photo: to come</p>
+      <div id="hk-b" class="shot">
+        
+        <div id="hk-top" data-layout-allow-occlusion></div>
+        <div id="hk-fade" data-layout-allow-occlusion></div>
+        <h1 id="hk-q" class="t"><span class="w">Why</span> <span class="w">is</span> <span class="w">the</span> <span class="w">Oculus</span> <span class="w">founder</span> <span class="w">building</span> <span class="w">AI</span> <span class="w">underwater</span> <span class="w">drones?</span></h1>
+        <div id="hk-s" class="t">
+          <div id="hk-s1" class="hk-row"><svg id="hk-au" class="flag" viewBox="0 0 10080 5040" preserveAspectRatio="none" role="img" aria-label="Flag of Australia"><rect width="10080" height="5040" fill="#012169"/><svg width="5040" height="2520" viewBox="0 0 60 30"><clipPath id="hk-au-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#hk-au-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><polygon points="2520.0,3024.0 2665.8,3477.3 3111.1,3308.6 2847.6,3705.2 3257.0,3948.2 2782.7,3989.5 2848.0,4461.1 2520.0,4116.0 2192.0,4461.1 2257.3,3989.5 1783.0,3948.2 2192.4,3705.2 1928.9,3308.6 2374.2,3477.3" fill="#FFFFFF"/><polygon points="7560.0,3840.0 7629.4,4055.8 7841.5,3975.5 7716.0,4164.4 7911.0,4280.1 7685.1,4299.8 7716.2,4524.3 7560.0,4360.0 7403.8,4524.3 7434.9,4299.8 7209.0,4280.1 7404.0,4164.4 7278.5,3975.5 7490.6,4055.8" fill="#FFFFFF"/><polygon points="6300.0,1845.0 6369.4,2060.8 6581.5,1980.5 6456.0,2169.4 6651.0,2285.1 6425.1,2304.8 6456.2,2529.3 6300.0,2365.0 6143.8,2529.3 6174.9,2304.8 5949.0,2285.1 6144.0,2169.4 6018.5,1980.5 6230.6,2060.8" fill="#FFFFFF"/><polygon points="7560.0,480.0 7629.4,695.8 7841.5,615.5 7716.0,804.4 7911.0,920.1 7685.1,939.8 7716.2,1164.3 7560.0,1000.0 7403.8,1164.3 7434.9,939.8 7209.0,920.1 7404.0,804.4 7278.5,615.5 7490.6,695.8" fill="#FFFFFF"/><polygon points="8680.0,1509.0 8749.4,1724.8 8961.5,1644.5 8836.0,1833.4 9031.0,1949.1 8805.1,1968.8 8836.2,2193.3 8680.0,2029.0 8523.8,2193.3 8554.9,1968.8 8329.0,1949.1 8524.0,1833.4 8398.5,1644.5 8610.6,1724.8" fill="#FFFFFF"/><polygon points="8064.0,2520.0 8113.4,2662.0 8263.7,2665.1 8143.9,2756.0 8187.4,2899.9 8064.0,2814.0 7940.6,2899.9 7984.1,2756.0 7864.3,2665.1 8014.6,2662.0" fill="#FFFFFF"/></svg><p><span class="w">Ghost</span> <span class="w">Shark,</span> <span class="w">Australia’s</span> <span class="w"><span class="g">US$1.1bn</span></span> <span class="w">order</span></p></div>
+          <div id="hk-s2" class="hk-row"><img id="hk-and" class="" src="assets/logos/anduril.svg" alt="Anduril" /><p><span class="w">valued</span> <span class="w">at</span> <span class="w"><span class="g">$61bn</span></span></p></div>
+        </div>
+        <p class="credit" data-layout-ignore>Map: Natural Earth</p>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#hook-oc", { scale: 1 }, { scale: 1.05, duration: 2.42, ease: "none" }, 0);
-    tl.fromTo("#hook-oc", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 0);
-    tl.fromTo("#hook-oc-lab", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 0.35);
-    tl.fromTo("#hook-b", { opacity: 0 }, { opacity: 1, duration: 0.04, ease: "none" }, 2.42);
-    tl.to("#hook-a", { opacity: 0, duration: 0.02, ease: "none" }, 2.48);
     
-    tl.fromTo("#hook-q .w", { opacity: 0, y: 8, filter: "blur(5px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out", stagger: 0.04 }, 2.44);
-    tl.fromTo("#hook-s1 .w", { opacity: 0, y: 8, filter: "blur(5px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out", stagger: 0.02 }, 2.52);
-    tl.fromTo("#hook-s2 .w", { opacity: 0, y: 8, filter: "blur(5px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out", stagger: 0.02 }, 2.72);
-    tl.to(["#hook-q","#hook-s"], { opacity: 0, duration: 0.28, ease: "sine.in" }, 5.21);
+    tl.fromTo("#hk-oc", { scale: 1, transformOrigin: "50% 60%" }, { scale: 1.07, duration: 2.42, ease: "none" }, 0);
+    tl.fromTo("#hk-oc", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 0);
+    tl.fromTo(["#hk-word","#hk-wordlogo","#hk-floor"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hk-lab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.4);
+    tl.set("#hk-b", { opacity: 0 }, 0);
+    tl.to("#hk-b", { opacity: 1, duration: 0.03, ease: "none" }, 2.42);
+    tl.to("#hk-a", { opacity: 0, duration: 0.03, ease: "none" }, 2.46);
     
+    tl.fromTo("#hk-q .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.045 }, 2.44);
+    tl.fromTo("#hk-s1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.72);
+    tl.fromTo("#hk-s2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.97);
+    tl.to("#hook-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 5.31);
     window.__timelines["hook"] = tl;
   </script>
 </template>

@@ -9,18 +9,26 @@
     .w { display: inline-block; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
     .t { font-family: "Tinos", "Times New Roman", serif; color: var(--color-cream, #f4f1ea); }
-    .lab { position: absolute; left: 72px; top: 318px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.62); }
+    .k { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.66); }
     .credit { position: absolute; left: 72px; top: 1630px; font-family: "Tinos", "Times New Roman", serif; font-size: 24px; line-height: 1.2; color: rgba(244, 241, 234, 0.66); }
+    .band { position: absolute; left: 0; right: 0; overflow: hidden; }
+    .band img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .odo { display: inline-flex; align-items: flex-start; height: var(--h); line-height: var(--h); vertical-align: bottom; }
+    .odo-ch { display: inline-block; height: var(--h); }
+    .odo-reel { position: relative; display: inline-block; height: var(--h); clip-path: inset(0 -40px 0 -40px); }
+    .odo-size { visibility: hidden; }
+    .odo-strip { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+    .odo-strip::before { content: attr(data-s); white-space: pre; display: block; line-height: var(--h); }
     #ec-ground { position: absolute; inset: 0; background: var(--color-cream, #f4f1ea); }
-    #ec-stack { position: absolute; left: 72px; right: 72px; top: 640px; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--color-navy, #13213a); font-family: "Tinos", "Times New Roman", serif; }
+    #ec-stack { position: absolute; left: 72px; right: 72px; top: 600px; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--color-navy, #13213a); font-family: "Tinos", "Times New Roman", serif; }
     #ec-logo { width: 500px; height: auto; }
     #ec-slogan { margin-top: 36px; font-style: italic; font-size: 46px; line-height: 1.2; }
     #ec-rule { width: 88px; height: 3px; margin: 40px 0 36px; background: var(--color-brass, #b8873b); }
     #ec-cta { font-size: 42px; line-height: 1.3; }
     #ec-cta .dot { color: var(--color-gold-dark, #9a6e2e); padding: 0 0.3em; }
-    #ec-small { position: absolute; left: 72px; right: 72px; bottom: 262px; text-align: center; color: #5a5446; font-family: "Tinos", "Times New Roman", serif; font-size: 28px; line-height: 1.34; }
+    #ec-small { position: absolute; left: 72px; right: 72px; bottom: 262px; text-align: center; color: #5a5446; font-family: "Tinos", "Times New Roman", serif; font-size: 24px; line-height: 1.32; }
     #ec-small p + p { margin-top: 8px; }
-    #ec-date { color: var(--color-navy, #13213a); font-weight: 700; }
+    #ec-date { color: var(--color-navy, #13213a); font-weight: 700; font-size: 28px; }
   </style>
   <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
     <div id="endcard-all">
@@ -36,18 +44,20 @@
       <div id="ec-small" data-layout-ignore>
         <p id="ec-sources">Sources: TechCrunch, Reuters, WSJ, Semafor, Rheinmetall</p>
         <p id="ec-date">Information as of 10 December 2026</p>
-        <p id="ec-credits0">Photos: Oculus headset, Evan-Amos (public domain); Palmer Luckey, Xuthoria (CC BY-SA 4.0; cut out and toned); Ghost Shark: to come</p>
-        <p id="ec-credits1">Map: Natural Earth · Logos: Anduril, Palantir</p>
+        <p id="ec-credits0">Photos: Oculus headset, Evan-Amos (public domain); Palmer Luckey, Xuthoria (CC BY-SA 4.0; cut out and toned); Lattice on screen, Daniel Hernandez, US Air Force (public domain; cropped and toned); YFQ-44A Fury, US Air Force (public domain)</p>
+        <p id="ec-credits1">Map: Natural Earth · Logos: Rheinmetall, Anduril, Palantir</p>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#ec-ground", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power2.inOut" }, 0);
-    tl.fromTo("#ec-logo", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, 0.2);
-    tl.fromTo(["#ec-slogan","#ec-cta"], { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.out" }, 0.22);
+    
+    tl.fromTo("#ec-ground", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power2.inOut" }, 0);
+    tl.set(["#ec-logo", "#ec-slogan", "#ec-cta", "#ec-small"], { opacity: 0 }, 0);
+    tl.fromTo("#ec-logo", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out" }, 0.2);
+    tl.fromTo(["#ec-slogan","#ec-cta"], { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 0.12);
     tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "sine.inOut" }, 0.5);
-    tl.fromTo("#ec-small", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.out" }, 0.4);
+    tl.fromTo("#ec-small", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.45);
     
     window.__timelines["endcard"] = tl;
   </script>

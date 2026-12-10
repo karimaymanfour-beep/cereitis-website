@@ -9,60 +9,87 @@
     .w { display: inline-block; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
     .t { font-family: "Tinos", "Times New Roman", serif; color: var(--color-cream, #f4f1ea); }
-    .lab { position: absolute; left: 72px; top: 318px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.62); }
+    .k { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.66); }
     .credit { position: absolute; left: 72px; top: 1630px; font-family: "Tinos", "Times New Roman", serif; font-size: 24px; line-height: 1.2; color: rgba(244, 241, 234, 0.66); }
-    #la-h { position: absolute; left: 72px; top: 372px; font-weight: 700; font-size: 104px; line-height: 1; }
-    #la-sub { position: absolute; left: 72px; right: 72px; top: 506px; font-size: 48px; line-height: 1.2; }
-    #la-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    .la-link { stroke: rgba(244, 241, 234, 0.55); stroke-width: 3; fill: none; }
-    .la-node { fill: var(--color-navy, #13213a); stroke: var(--color-cream, #f4f1ea); stroke-width: 3; }
-    .la-hub { fill: var(--color-navy, #13213a); stroke: var(--color-cream, #f4f1ea); stroke-width: 3; }
-    .la-nl { position: absolute; width: 260px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-size: 38px; line-height: 1; color: var(--color-cream, #f4f1ea); }
-    #la-hl { position: absolute; left: 410px; top: 1016px; width: 260px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 44px; line-height: 1; color: var(--color-cream, #f4f1ea); }
-    #la-deal { position: absolute; left: 72px; right: 72px; top: 1150px; }
-    #la-d1 { font-size: 40px; line-height: 1.2; color: rgba(244, 241, 234, 0.86); }
-    #la-d2 { margin-top: 6px; font-size: 40px; line-height: 1.1; }
-    #la-big { font-weight: 700; font-size: 128px; line-height: 1; color: var(--color-gold, #d9a955); }
+    .band { position: absolute; left: 0; right: 0; overflow: hidden; }
+    .band img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .odo { display: inline-flex; align-items: flex-start; height: var(--h); line-height: var(--h); vertical-align: bottom; }
+    .odo-ch { display: inline-block; height: var(--h); }
+    .odo-reel { position: relative; display: inline-block; height: var(--h); clip-path: inset(0 -40px 0 -40px); }
+    .odo-size { visibility: hidden; }
+    .odo-strip { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+    .odo-strip::before { content: attr(data-s); white-space: pre; display: block; line-height: var(--h); }
+    #la-band { top: 200px; height: 600px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 62%, transparent 100%); }
+    #la-h { position: absolute; left: 72px; top: 690px; font-weight: 700; font-size: 116px; line-height: 1; }
+    #la-sub { position: absolute; left: 72px; right: 72px; top: 830px; font-size: 46px; line-height: 1.18; }
+    #la-bus { position: absolute; left: 218px; width: 644px; top: 1000px; height: 3px; background: var(--color-gold, #d9a955); }
+    .la-drop { position: absolute; top: 1000px; width: 3px; height: 30px; margin-left: -1px; background: var(--color-gold, #d9a955); }
+    .la-tile { position: absolute; top: 1030px; width: 292px; height: 220px; overflow: hidden; background: #1a2b49; }
+    .la-tile img { width: 100%; height: 100%; object-fit: cover; }
+    .la-tl.is-word { top: 1060px; font-weight: 700; font-size: 48px; }
+    .la-tl { position: absolute; top: 1266px; width: 292px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-size: 38px; line-height: 1; color: var(--color-cream, #f4f1ea); }
+    #la-deal { position: absolute; left: 72px; right: 72px; top: 660px; font-family: "Tinos", "Times New Roman", serif; color: var(--color-cream, #f4f1ea); }
+    #la-d1 { display: flex; align-items: center; gap: 20px; font-size: 44px; line-height: 1.2; }
+    #la-d1 .flag { flex: none; height: 44px; width: 84px; }
+    #la-d2 { margin-top: 14px; font-size: 44px; line-height: 1; }
+    #la-d2 .up { vertical-align: 46px; margin-right: 16px; color: rgba(244, 241, 234, 0.88); }
+    #la-d2 .when { vertical-align: 46px; margin-left: 16px; color: rgba(244, 241, 234, 0.88); }
+    #la-d2 .odo { font-weight: 700; color: var(--color-gold, #d9a955); }
   </style>
   <div id="root" data-composition-id="lattice" data-width="1080" data-height="1920">
     <div id="lattice-all">
-      <h1 id="la-h" class="t"><span class="w">Lattice</span></h1>
-      <p id="la-sub" class="t"><span class="w">AI</span> <span class="w">software</span> <span class="w">linking</span> <span class="w">sensors,</span> <span class="w">drones</span> <span class="w">and</span> <span class="w">weapons</span></p>
-      <svg id="la-svg" viewBox="0 0 1080 1920" data-layout-allow-occlusion>
-        <line id="la-l0" class="la-link" x1="180" y1="846" x2="540" y2="988" pathLength="1" stroke-dasharray="1 1" />
-        <line id="la-l1" class="la-link" x1="540" y1="786" x2="540" y2="988" pathLength="1" stroke-dasharray="1 1" />
-        <line id="la-l2" class="la-link" x1="900" y1="846" x2="540" y2="988" pathLength="1" stroke-dasharray="1 1" />
-        <circle id="la-c0" class="la-node" cx="180" cy="820" r="24" />
-        <circle id="la-c1" class="la-node" cx="540" cy="760" r="24" />
-        <circle id="la-c2" class="la-node" cx="900" cy="820" r="24" />
-        <rect id="la-hub" class="la-hub" x="390" y="988" width="300" height="104" rx="6" />
-      </svg>
-      <p id="la-n0" class="la-nl" style="left:50px; top:736px">sensors</p>
-      <p id="la-n1" class="la-nl" style="left:410px; top:676px">drones</p>
-      <p id="la-n2" class="la-nl" style="left:770px; top:736px">weapons</p>
-      <p id="la-hl">Lattice</p>
-      <div id="la-deal" class="t"><p id="la-d1"><span class="w">US</span> <span class="w">Army</span> <span class="w">agreement:</span></p><p id="la-d2"><span id="la-up1" class="w">up to</span> <span id="la-big" class="w">$20bn</span> <span id="la-up" class="w">(March 2026)</span></p></div>
+      <div id="la-band" class="band"><img id="la-img" src="assets/footage/lattice.jpg" alt="Lattice software on a screen" /></div>
+      <div id="la-top">
+        <h1 id="la-h" class="t"><span class="w">Lattice</span></h1>
+        <p id="la-sub" class="t"><span class="w">AI</span> <span class="w">software</span> <span class="w">linking</span> <span class="w">sensors,</span> <span class="w">drones</span> <span class="w">and</span> <span class="w">weapons</span></p>
+      </div>
+      <div id="la-links">
+        <div id="la-bus"></div>
+        <div id="la-dr0" class="la-drop" style="left:218px"></div>
+        
+        <p id="la-l0" class="la-tl is-word" style="left:72px">sensors</p>
+        <div id="la-dr1" class="la-drop" style="left:540px"></div>
+        
+        <p id="la-l1" class="la-tl is-word" style="left:394px">drones</p>
+        <div id="la-dr2" class="la-drop" style="left:862px"></div>
+        
+        <p id="la-l2" class="la-tl is-word" style="left:716px">weapons</p>
+      </div>
+      <div id="la-deal">
+        <p id="la-d1"><svg id="la-us" class="flag" viewBox="0 0 1235 650" preserveAspectRatio="none" role="img" aria-label="Flag of the United States"><rect y="0.0" width="1235" height="50.0" fill="#B22234"/><rect y="50.0" width="1235" height="50.0" fill="#FFFFFF"/><rect y="100.0" width="1235" height="50.0" fill="#B22234"/><rect y="150.0" width="1235" height="50.0" fill="#FFFFFF"/><rect y="200.0" width="1235" height="50.0" fill="#B22234"/><rect y="250.0" width="1235" height="50.0" fill="#FFFFFF"/><rect y="300.0" width="1235" height="50.0" fill="#B22234"/><rect y="350.0" width="1235" height="50.0" fill="#FFFFFF"/><rect y="400.0" width="1235" height="50.0" fill="#B22234"/><rect y="450.0" width="1235" height="50.0" fill="#FFFFFF"/><rect y="500.0" width="1235" height="50.0" fill="#B22234"/><rect y="550.0" width="1235" height="50.0" fill="#FFFFFF"/><rect y="600.0" width="1235" height="50.0" fill="#B22234"/><rect width="494" height="350.0" fill="#3C3B6E"/><polygon points="41.2,15.0 45.9,28.5 60.2,28.8 48.8,37.5 53.0,51.2 41.2,43.0 29.4,51.2 33.6,37.5 22.2,28.8 36.5,28.5" fill="#FFFFFF"/><polygon points="123.6,15.0 128.3,28.5 142.6,28.8 131.2,37.5 135.4,51.2 123.6,43.0 111.8,51.2 116.0,37.5 104.6,28.8 118.9,28.5" fill="#FFFFFF"/><polygon points="206.0,15.0 210.7,28.5 225.0,28.8 213.6,37.5 217.8,51.2 206.0,43.0 194.2,51.2 198.4,37.5 187.0,28.8 201.3,28.5" fill="#FFFFFF"/><polygon points="288.4,15.0 293.1,28.5 307.4,28.8 296.0,37.5 300.2,51.2 288.4,43.0 276.6,51.2 280.8,37.5 269.4,28.8 283.7,28.5" fill="#FFFFFF"/><polygon points="370.8,15.0 375.5,28.5 389.8,28.8 378.4,37.5 382.6,51.2 370.8,43.0 359.0,51.2 363.2,37.5 351.8,28.8 366.1,28.5" fill="#FFFFFF"/><polygon points="453.2,15.0 457.9,28.5 472.2,28.8 460.8,37.5 465.0,51.2 453.2,43.0 441.4,51.2 445.6,37.5 434.2,28.8 448.5,28.5" fill="#FFFFFF"/><polygon points="82.4,50.0 87.1,63.5 101.4,63.8 90.0,72.5 94.2,86.2 82.4,78.0 70.6,86.2 74.8,72.5 63.4,63.8 77.7,63.5" fill="#FFFFFF"/><polygon points="164.8,50.0 169.5,63.5 183.8,63.8 172.4,72.5 176.6,86.2 164.8,78.0 153.0,86.2 157.2,72.5 145.8,63.8 160.1,63.5" fill="#FFFFFF"/><polygon points="247.2,50.0 251.9,63.5 266.2,63.8 254.8,72.5 259.0,86.2 247.2,78.0 235.4,86.2 239.6,72.5 228.2,63.8 242.5,63.5" fill="#FFFFFF"/><polygon points="329.6,50.0 334.3,63.5 348.6,63.8 337.2,72.5 341.4,86.2 329.6,78.0 317.8,86.2 322.0,72.5 310.6,63.8 324.9,63.5" fill="#FFFFFF"/><polygon points="412.0,50.0 416.7,63.5 431.0,63.8 419.6,72.5 423.8,86.2 412.0,78.0 400.2,86.2 404.4,72.5 393.0,63.8 407.3,63.5" fill="#FFFFFF"/><polygon points="41.2,85.0 45.9,98.5 60.2,98.8 48.8,107.5 53.0,121.2 41.2,113.0 29.4,121.2 33.6,107.5 22.2,98.8 36.5,98.5" fill="#FFFFFF"/><polygon points="123.6,85.0 128.3,98.5 142.6,98.8 131.2,107.5 135.4,121.2 123.6,113.0 111.8,121.2 116.0,107.5 104.6,98.8 118.9,98.5" fill="#FFFFFF"/><polygon points="206.0,85.0 210.7,98.5 225.0,98.8 213.6,107.5 217.8,121.2 206.0,113.0 194.2,121.2 198.4,107.5 187.0,98.8 201.3,98.5" fill="#FFFFFF"/><polygon points="288.4,85.0 293.1,98.5 307.4,98.8 296.0,107.5 300.2,121.2 288.4,113.0 276.6,121.2 280.8,107.5 269.4,98.8 283.7,98.5" fill="#FFFFFF"/><polygon points="370.8,85.0 375.5,98.5 389.8,98.8 378.4,107.5 382.6,121.2 370.8,113.0 359.0,121.2 363.2,107.5 351.8,98.8 366.1,98.5" fill="#FFFFFF"/><polygon points="453.2,85.0 457.9,98.5 472.2,98.8 460.8,107.5 465.0,121.2 453.2,113.0 441.4,121.2 445.6,107.5 434.2,98.8 448.5,98.5" fill="#FFFFFF"/><polygon points="82.4,120.0 87.1,133.5 101.4,133.8 90.0,142.5 94.2,156.2 82.4,148.0 70.6,156.2 74.8,142.5 63.4,133.8 77.7,133.5" fill="#FFFFFF"/><polygon points="164.8,120.0 169.5,133.5 183.8,133.8 172.4,142.5 176.6,156.2 164.8,148.0 153.0,156.2 157.2,142.5 145.8,133.8 160.1,133.5" fill="#FFFFFF"/><polygon points="247.2,120.0 251.9,133.5 266.2,133.8 254.8,142.5 259.0,156.2 247.2,148.0 235.4,156.2 239.6,142.5 228.2,133.8 242.5,133.5" fill="#FFFFFF"/><polygon points="329.6,120.0 334.3,133.5 348.6,133.8 337.2,142.5 341.4,156.2 329.6,148.0 317.8,156.2 322.0,142.5 310.6,133.8 324.9,133.5" fill="#FFFFFF"/><polygon points="412.0,120.0 416.7,133.5 431.0,133.8 419.6,142.5 423.8,156.2 412.0,148.0 400.2,156.2 404.4,142.5 393.0,133.8 407.3,133.5" fill="#FFFFFF"/><polygon points="41.2,155.0 45.9,168.5 60.2,168.8 48.8,177.5 53.0,191.2 41.2,183.0 29.4,191.2 33.6,177.5 22.2,168.8 36.5,168.5" fill="#FFFFFF"/><polygon points="123.6,155.0 128.3,168.5 142.6,168.8 131.2,177.5 135.4,191.2 123.6,183.0 111.8,191.2 116.0,177.5 104.6,168.8 118.9,168.5" fill="#FFFFFF"/><polygon points="206.0,155.0 210.7,168.5 225.0,168.8 213.6,177.5 217.8,191.2 206.0,183.0 194.2,191.2 198.4,177.5 187.0,168.8 201.3,168.5" fill="#FFFFFF"/><polygon points="288.4,155.0 293.1,168.5 307.4,168.8 296.0,177.5 300.2,191.2 288.4,183.0 276.6,191.2 280.8,177.5 269.4,168.8 283.7,168.5" fill="#FFFFFF"/><polygon points="370.8,155.0 375.5,168.5 389.8,168.8 378.4,177.5 382.6,191.2 370.8,183.0 359.0,191.2 363.2,177.5 351.8,168.8 366.1,168.5" fill="#FFFFFF"/><polygon points="453.2,155.0 457.9,168.5 472.2,168.8 460.8,177.5 465.0,191.2 453.2,183.0 441.4,191.2 445.6,177.5 434.2,168.8 448.5,168.5" fill="#FFFFFF"/><polygon points="82.4,190.0 87.1,203.5 101.4,203.8 90.0,212.5 94.2,226.2 82.4,218.0 70.6,226.2 74.8,212.5 63.4,203.8 77.7,203.5" fill="#FFFFFF"/><polygon points="164.8,190.0 169.5,203.5 183.8,203.8 172.4,212.5 176.6,226.2 164.8,218.0 153.0,226.2 157.2,212.5 145.8,203.8 160.1,203.5" fill="#FFFFFF"/><polygon points="247.2,190.0 251.9,203.5 266.2,203.8 254.8,212.5 259.0,226.2 247.2,218.0 235.4,226.2 239.6,212.5 228.2,203.8 242.5,203.5" fill="#FFFFFF"/><polygon points="329.6,190.0 334.3,203.5 348.6,203.8 337.2,212.5 341.4,226.2 329.6,218.0 317.8,226.2 322.0,212.5 310.6,203.8 324.9,203.5" fill="#FFFFFF"/><polygon points="412.0,190.0 416.7,203.5 431.0,203.8 419.6,212.5 423.8,226.2 412.0,218.0 400.2,226.2 404.4,212.5 393.0,203.8 407.3,203.5" fill="#FFFFFF"/><polygon points="41.2,225.0 45.9,238.5 60.2,238.8 48.8,247.5 53.0,261.2 41.2,253.0 29.4,261.2 33.6,247.5 22.2,238.8 36.5,238.5" fill="#FFFFFF"/><polygon points="123.6,225.0 128.3,238.5 142.6,238.8 131.2,247.5 135.4,261.2 123.6,253.0 111.8,261.2 116.0,247.5 104.6,238.8 118.9,238.5" fill="#FFFFFF"/><polygon points="206.0,225.0 210.7,238.5 225.0,238.8 213.6,247.5 217.8,261.2 206.0,253.0 194.2,261.2 198.4,247.5 187.0,238.8 201.3,238.5" fill="#FFFFFF"/><polygon points="288.4,225.0 293.1,238.5 307.4,238.8 296.0,247.5 300.2,261.2 288.4,253.0 276.6,261.2 280.8,247.5 269.4,238.8 283.7,238.5" fill="#FFFFFF"/><polygon points="370.8,225.0 375.5,238.5 389.8,238.8 378.4,247.5 382.6,261.2 370.8,253.0 359.0,261.2 363.2,247.5 351.8,238.8 366.1,238.5" fill="#FFFFFF"/><polygon points="453.2,225.0 457.9,238.5 472.2,238.8 460.8,247.5 465.0,261.2 453.2,253.0 441.4,261.2 445.6,247.5 434.2,238.8 448.5,238.5" fill="#FFFFFF"/><polygon points="82.4,260.0 87.1,273.5 101.4,273.8 90.0,282.5 94.2,296.2 82.4,288.0 70.6,296.2 74.8,282.5 63.4,273.8 77.7,273.5" fill="#FFFFFF"/><polygon points="164.8,260.0 169.5,273.5 183.8,273.8 172.4,282.5 176.6,296.2 164.8,288.0 153.0,296.2 157.2,282.5 145.8,273.8 160.1,273.5" fill="#FFFFFF"/><polygon points="247.2,260.0 251.9,273.5 266.2,273.8 254.8,282.5 259.0,296.2 247.2,288.0 235.4,296.2 239.6,282.5 228.2,273.8 242.5,273.5" fill="#FFFFFF"/><polygon points="329.6,260.0 334.3,273.5 348.6,273.8 337.2,282.5 341.4,296.2 329.6,288.0 317.8,296.2 322.0,282.5 310.6,273.8 324.9,273.5" fill="#FFFFFF"/><polygon points="412.0,260.0 416.7,273.5 431.0,273.8 419.6,282.5 423.8,296.2 412.0,288.0 400.2,296.2 404.4,282.5 393.0,273.8 407.3,273.5" fill="#FFFFFF"/><polygon points="41.2,295.0 45.9,308.5 60.2,308.8 48.8,317.5 53.0,331.2 41.2,323.0 29.4,331.2 33.6,317.5 22.2,308.8 36.5,308.5" fill="#FFFFFF"/><polygon points="123.6,295.0 128.3,308.5 142.6,308.8 131.2,317.5 135.4,331.2 123.6,323.0 111.8,331.2 116.0,317.5 104.6,308.8 118.9,308.5" fill="#FFFFFF"/><polygon points="206.0,295.0 210.7,308.5 225.0,308.8 213.6,317.5 217.8,331.2 206.0,323.0 194.2,331.2 198.4,317.5 187.0,308.8 201.3,308.5" fill="#FFFFFF"/><polygon points="288.4,295.0 293.1,308.5 307.4,308.8 296.0,317.5 300.2,331.2 288.4,323.0 276.6,331.2 280.8,317.5 269.4,308.8 283.7,308.5" fill="#FFFFFF"/><polygon points="370.8,295.0 375.5,308.5 389.8,308.8 378.4,317.5 382.6,331.2 370.8,323.0 359.0,331.2 363.2,317.5 351.8,308.8 366.1,308.5" fill="#FFFFFF"/><polygon points="453.2,295.0 457.9,308.5 472.2,308.8 460.8,317.5 465.0,331.2 453.2,323.0 441.4,331.2 445.6,317.5 434.2,308.8 448.5,308.5" fill="#FFFFFF"/></svg><span><span class="w">US</span> <span class="w">Army</span> <span class="w">agreement:</span></span></p>
+        <p id="la-d2"><span class="up">up to</span><span id="la-20" class="odo" style="--h:162px; font-size:150px"><span class="odo-ch">$</span><span class="odo-reel"><span class="odo-size">2</span><span id="la-20-r0" class="odo-strip" data-s="0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0&#10;1&#10;2" data-layout-ignore></span></span><span class="odo-reel"><span class="odo-size">0</span><span id="la-20-r1" class="odo-strip" data-s="0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0" data-layout-ignore></span></span><span class="odo-ch">b</span><span class="odo-ch">n</span></span><span class="when">(March 2026)</span></p>
+      </div>
+      <p class="credit" data-layout-ignore>Photo: Daniel Hernandez, US Air Force, public domain (cropped and toned) · Map: Natural Earth</p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#la-h .w", { opacity: 0, y: 8, filter: "blur(5px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out", stagger: 0.035 }, 0.75);
-    tl.fromTo("#la-sub .w", { opacity: 0, y: 8, filter: "blur(5px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out", stagger: 0.03 }, 1.2);
-    tl.fromTo(["#la-hub", "#la-hl"], { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.out" }, 1.05);
-    tl.fromTo("#la-c0", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 2.43);
-    tl.fromTo("#la-n0", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 2.48);
-    tl.fromTo("#la-l0", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "sine.inOut" }, 2.58);
-    tl.fromTo("#la-c1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 3.23);
-    tl.fromTo("#la-n1", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 3.28);
-    tl.fromTo("#la-l1", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "sine.inOut" }, 3.38);
-    tl.fromTo("#la-c2", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 3.85);
-    tl.fromTo("#la-n2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 3.9);
-    tl.fromTo("#la-l2", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: "sine.inOut" }, 4);
-    tl.fromTo("#la-d1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 4.35);
-    tl.fromTo("#la-up1", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 4.45);
-    tl.fromTo("#la-big", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, 4.55);
-    tl.fromTo("#la-up", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 4.85);
-    tl.to("#lattice-all", { opacity: 0, duration: 0.3, ease: "sine.in" }, 7.2);
+    tl.fromTo("#lattice-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
+    tl.fromTo("#la-band", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 0.05);
+    tl.fromTo("#la-img", { scale: 1, transformOrigin: "50% 40%" }, { scale: 1.07, duration: 8.02, ease: "none" }, 0);
+    tl.fromTo("#la-h .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.05 }, 0.6);
+    tl.fromTo("#la-sub .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.03 }, 1.15);
+    tl.fromTo("#la-bus", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.3, ease: "power2.inOut" }, 2.11);
+    tl.set(".la-drop, .la-tile, .la-tl", { opacity: 0 }, 0);
+    tl.fromTo("#la-dr0", { opacity: 0, scaleY: 0, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: 0.45, ease: "sine.inOut" }, 2.33);
+    
+    
+    tl.fromTo("#la-l0", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 2.48);
+    tl.fromTo("#la-dr1", { opacity: 0, scaleY: 0, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: 0.45, ease: "sine.inOut" }, 3.13);
+    
+    
+    tl.fromTo("#la-l1", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 3.28);
+    tl.fromTo("#la-dr2", { opacity: 0, scaleY: 0, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: 0.45, ease: "sine.inOut" }, 3.75);
+    
+    
+    tl.fromTo("#la-l2", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 3.9);
+    tl.to("#la-top", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 4.25);
+    tl.set("#la-deal", { opacity: 0 }, 0);
+    tl.fromTo("#la-deal", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 4.6);
+    tl.fromTo("#la-20-r0", { y: 0 }, { y: -1944, duration: 1.1, ease: "power3.inOut" }, 4.75);
+    tl.fromTo("#la-20-r1", { y: 0 }, { y: -3240, duration: 1.2, ease: "power3.inOut" }, 4.75);
+    tl.to("#la-links", { opacity: 0, duration: 0.6, ease: "sine.inOut" }, 5.75);
+    tl.to("#lattice-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 7.32);
     window.__timelines["lattice"] = tl;
   </script>
 </template>

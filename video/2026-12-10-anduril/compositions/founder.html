@@ -9,59 +9,99 @@
     .w { display: inline-block; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
     .t { font-family: "Tinos", "Times New Roman", serif; color: var(--color-cream, #f4f1ea); }
-    .lab { position: absolute; left: 72px; top: 318px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.62); }
+    .k { font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.66); }
     .credit { position: absolute; left: 72px; top: 1630px; font-family: "Tinos", "Times New Roman", serif; font-size: 24px; line-height: 1.2; color: rgba(244, 241, 234, 0.66); }
-    #fo-pic { position: absolute; left: 500px; top: 300px; width: 560px; height: auto; }
-    #fo-name { position: absolute; left: 72px; top: 520px; width: 470px; }
-    #fo-n1 { font-weight: 700; font-size: 72px; line-height: 1.02; }
-    #fo-n2 { margin-top: 14px; font-size: 44px; line-height: 1.15; color: rgba(244, 241, 234, 0.86); }
-    #fo-tl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    .tl-line { stroke: rgba(244, 241, 234, 0.35); stroke-width: 3; }
-    .tl-dot { fill: var(--color-cream, #f4f1ea); }
-    .tln { position: absolute; width: 300px; text-align: center; font-family: "Tinos", "Times New Roman", serif; }
-    .tln-yr { font-weight: 700; font-size: 40px; line-height: 1; color: var(--color-gold, #d9a955); }
-    .tln-t { margin-top: 10px; font-size: 30px; line-height: 1.2; color: rgba(244, 241, 234, 0.92); }
-    .tln-s { margin-top: 4px; font-size: 30px; line-height: 1.2; color: rgba(244, 241, 234, 0.92); }
-    .qt { position: absolute; top: 1176px; width: 438px; font-family: "Tinos", "Times New Roman", serif; }
-    .qt-who { font-weight: 700; font-size: 28px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244, 241, 234, 0.62); }
-    .qt-q { margin-top: 10px; font-size: 36px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
-    #fo-q-rule { position: absolute; left: 539px; top: 1176px; width: 2px; height: 190px; background: rgba(244, 241, 234, 0.3); transform-origin: 50% 0%; }
+    .band { position: absolute; left: 0; right: 0; overflow: hidden; }
+    .band img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .odo { display: inline-flex; align-items: flex-start; height: var(--h); line-height: var(--h); vertical-align: bottom; }
+    .odo-ch { display: inline-block; height: var(--h); }
+    .odo-reel { position: relative; display: inline-block; height: var(--h); clip-path: inset(0 -40px 0 -40px); }
+    .odo-size { visibility: hidden; }
+    .odo-strip { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+    .odo-strip::before { content: attr(data-s); white-space: pre; display: block; line-height: var(--h); }
+    #fo-pic { position: absolute; left: 500px; top: 236px; width: 560px; height: auto; }
+    #fo-lab { position: absolute; left: 72px; top: 330px; }
+    #fo-name { position: absolute; left: 72px; top: 470px; width: 420px; }
+    #fo-n1 { font-weight: 700; font-size: 80px; line-height: 1.0; }
+    #fo-n2 { margin-top: 16px; font-size: 44px; line-height: 1.15; color: rgba(244, 241, 234, 0.88); }
+    #fo-exit { position: absolute; left: 72px; top: 410px; width: 420px; font-family: "Tinos", "Times New Roman", serif; color: var(--color-cream, #f4f1ea); }
+    #fo-out { font-weight: 700; font-size: 48px; line-height: 1.05; }
+    .qt { position: relative; margin-top: 34px; padding-left: 26px; }
+    .qt-rule { position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; background: var(--color-brass, #b8873b); }
+    .qt-who { font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(244, 241, 234, 0.7); }
+    .qt-q { margin-top: 12px; font-size: 38px; line-height: 1.2; }
+    #fo-rail { position: absolute; left: 190px; width: 700px; top: 958px; height: 4px; background: rgba(244, 241, 234, 0.3); }
+    .fo-dot { position: absolute; top: 947px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: var(--color-cream, #f4f1ea); box-shadow: 0 0 0 5px #13213a; }
+    .fo-yr { position: absolute; top: 990px; width: 300px; margin-left: -150px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 44px; line-height: 1; color: var(--color-gold, #d9a955); }
+    .fo-p { position: absolute; left: 72px; right: 72px; top: 1086px; text-align: center; font-family: "Tinos", "Times New Roman", serif; color: var(--color-cream, #f4f1ea); }
+    #fo-p1 .row { display: flex; align-items: center; justify-content: center; gap: 34px; height: 90px; }
+    #fo-p1 .lg { height: 56px; width: auto; }
+    #fo-p1 .wd { font-weight: 700; font-size: 60px; line-height: 1; }
+    #fo-p1 .arr { font-size: 52px; color: rgba(244, 241, 234, 0.7); }
+    .fo-p .sub { margin-top: 20px; font-size: 40px; line-height: 1.2; }
+    .fo-p .big { margin-top: 6px; font-weight: 700; color: var(--color-gold, #d9a955); }
+    .fo-p .pre { font-size: 44px; font-weight: 400; color: rgba(244, 241, 234, 0.85); margin-right: 14px; vertical-align: 30px; }
+    #fo-and { height: 74px; width: auto; }
   </style>
   <div id="root" data-composition-id="founder" data-width="1080" data-height="1920">
     <div id="founder-all">
-      <p class="lab" id="fo-lab">The founder</p>
       <img id="fo-pic" src="assets/footage/luckey-cut.png" alt="Palmer Luckey" />
+      <p id="fo-lab" class="k">The founder</p>
       <div id="fo-name" class="t"><p id="fo-n1"><span class="w">Palmer</span> <span class="w">Luckey</span></p><p id="fo-n2"><span class="w">created</span> <span class="w">Oculus</span></p></div>
-      <svg id="fo-tl" viewBox="0 0 1080 1920" data-layout-allow-occlusion><line id="fo-tl-l" class="tl-line" x1="170" y1="930" x2="850" y2="930" /><circle id="fo-d0" class="tl-dot" cx="170" cy="930" r="11" /><circle id="fo-d1" class="tl-dot" cx="510" cy="930" r="11" /><circle id="fo-d2" class="tl-dot" cx="850" cy="930" r="11" /></svg>
-      <div id="fo-n0x" class="tln" style="left:20px; top:960px"><div class="tln-yr">2014</div><div class="tln-t"><span class="w">Sold</span> <span class="w">to</span> <span class="w">Facebook</span></div><div class="tln-s"><span class="w">about</span> <span class="w"><span class="g">$2bn</span></span></div></div>
-      <div id="fo-n1x" class="tln" style="left:360px; top:960px"><div class="tln-yr">March 2017</div><div class="tln-t"><span class="w">Out</span></div></div>
-      <div id="fo-n2x" class="tln" style="left:700px; top:960px"><div class="tln-yr">2017</div><div class="tln-t"><span class="w">Anduril</span> <span class="w">co-founded</span> <span class="w">the</span> <span class="w">same</span> <span class="w">year</span></div><div class="tln-s"><span class="w">valued</span> <span class="w">at</span> <span class="w"><span class="g">$61bn</span></span></div></div>
-      <div id="fo-q1" class="qt" style="left:72px"><p class="qt-who">Luckey</p><p class="qt-q"><span class="w">Facebook</span> <span class="w">“fired</span> <span class="w">me”</span></p></div>
-      <div id="fo-q-rule"></div>
-      <div id="fo-q2" class="qt" style="left:570px"><p class="qt-who">Facebook (2018)</p><p class="qt-q"><span class="w">his</span> <span class="w">departure</span> <span class="w">“was</span> <span class="w">not</span> <span class="w">due</span> <span class="w">to</span> <span class="w">his</span> <span class="w">political</span> <span class="w">views”</span></p></div>
+      <div id="fo-exit">
+        <p id="fo-out"><span class="w">Out</span> <span class="w">in</span> <span class="w"><span class="g">March</span></span> <span class="w"><span class="g">2017</span></span></p>
+        <div id="fo-q1" class="qt"><div class="qt-rule"></div><p class="qt-who">Luckey</p><p class="qt-q"><span class="w">Facebook</span> <span class="w">“fired</span> <span class="w">me”</span></p></div>
+        <div id="fo-q2" class="qt"><div class="qt-rule"></div><p class="qt-who">Facebook (2018)</p><p class="qt-q"><span class="w">his</span> <span class="w">departure</span> <span class="w">“was</span> <span class="w">not</span> <span class="w">due</span> <span class="w">to</span> <span class="w">his</span> <span class="w">political</span> <span class="w">views”</span></p></div>
+      </div>
+      <div id="fo-rail"></div>
+      <div id="fo-d0" class="fo-dot" style="left:190px"></div><p id="fo-y0" class="fo-yr" style="left:190px">2014</p>
+      <div id="fo-d1" class="fo-dot" style="left:540px"></div><p id="fo-y1" class="fo-yr" style="left:540px">March 2017</p>
+      <div id="fo-d2" class="fo-dot" style="left:890px"></div><p id="fo-y2" class="fo-yr" style="left:890px">2017</p>
+      <div id="fo-p1" class="fo-p">
+        <div class="row"><span class="wd">Oculus</span><span class="arr"><svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg></span><span class="wd">Facebook</span></div>
+        <p class="sub"><span class="w">Sold</span> <span class="w">to</span> <span class="w">Facebook</span> <span class="w">in</span> <span class="w"><span class="g">2014</span></span></p>
+        <p class="big"><span class="pre">about</span><span id="fo-2bn" class="odo" style="--h:104px; font-size:96px"><span class="odo-ch">$</span><span class="odo-reel"><span class="odo-size">2</span><span id="fo-2bn-r0" class="odo-strip" data-s="0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0&#10;1&#10;2" data-layout-ignore></span></span><span class="odo-ch">b</span><span class="odo-ch">n</span></span></p>
+      </div>
+      <div id="fo-p3" class="fo-p">
+        <img id="fo-and" class="" src="assets/logos/anduril.svg" alt="Anduril" />
+        <p class="sub"><span class="w">co-founded</span> <span class="w">the</span> <span class="w">same</span> <span class="w">year</span></p>
+        <p class="big"><span class="pre">valued at</span><span id="fo-61" class="odo" style="--h:130px; font-size:120px"><span class="odo-ch">$</span><span class="odo-reel"><span class="odo-size">6</span><span id="fo-61-r0" class="odo-strip" data-s="0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6" data-layout-ignore></span></span><span class="odo-reel"><span class="odo-size">1</span><span id="fo-61-r1" class="odo-strip" data-s="0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0&#10;1" data-layout-ignore></span></span><span class="odo-ch">b</span><span class="odo-ch">n</span></span></p>
+      </div>
       <p class="credit" id="fo-credit" data-layout-ignore>Photo: Xuthoria, CC BY-SA 4.0 (Wikimedia Commons; cut out and toned)</p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#fo-pic", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.out" }, 0);
-    tl.fromTo("#fo-pic", { scale: 1, transformOrigin: "60% 30%" }, { scale: 1.035, duration: 13.19, ease: "none" }, 0);
-    tl.fromTo("#fo-lab", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 0.02);
-    tl.fromTo("#fo-credit", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 0.3);
-    tl.fromTo("#fo-n1 .w", { opacity: 0, y: 8, filter: "blur(5px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out", stagger: 0.035 }, 0.1);
-    tl.fromTo("#fo-n2 .w", { opacity: 0, y: 8, filter: "blur(5px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power2.out", stagger: 0.035 }, 0.6);
-    tl.fromTo("#fo-tl-l", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 1.87);
-    tl.fromTo("#fo-d0", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 2.29);
-    tl.fromTo("#fo-n0x", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 2.37);
-    tl.fromTo("#fo-d1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 3.48);
-    tl.fromTo("#fo-n1x", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 3.56);
-    tl.fromTo("#fo-d2", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 9.49);
-    tl.fromTo("#fo-n2x", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 9.57);
-    tl.fromTo("#fo-q1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.23);
-    tl.fromTo("#fo-q-rule", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "sine.inOut" }, 5.33);
-    tl.fromTo("#fo-q2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 7.39);
-    tl.set(["#fo-d0", "#fo-d1", "#fo-d2"], { scale: 0 }, 0);
-    tl.to("#founder-all", { opacity: 0, duration: 0.3, ease: "sine.in" }, 12.87);
+    tl.fromTo("#founder-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
+    tl.fromTo("#fo-pic", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 0.05);
+    tl.fromTo("#fo-pic", { scale: 1, transformOrigin: "60% 30%" }, { scale: 1.04, duration: 13.69, ease: "none" }, 0);
+    tl.fromTo("#fo-lab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.1);
+    tl.fromTo("#fo-credit", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.3);
+    tl.fromTo("#fo-n1 .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.035 }, 0.05);
+    tl.fromTo("#fo-n2 .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.035 }, 0.6);
+    tl.to("#fo-name", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 4.21);
+    tl.set(["#fo-out", "#fo-q1", "#fo-q2"], { opacity: 0 }, 0);
+    tl.fromTo("#fo-out", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 4.71);
+    tl.fromTo("#fo-q1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 5.18);
+    tl.fromTo("#fo-q2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 7.34);
+    tl.fromTo("#fo-rail", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 1.27);
+    tl.set([".fo-dot", ".fo-yr"], { opacity: 0 }, 0);
+    tl.fromTo("#fo-d0", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 1.47);
+    tl.fromTo("#fo-y0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.52);
+    tl.fromTo("#fo-d1", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 3.46);
+    tl.fromTo("#fo-y1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.51);
+    tl.fromTo("#fo-d2", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 8.66);
+    tl.fromTo("#fo-y2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 8.71);
+    tl.to(["#fo-y0", "#fo-d0"], { opacity: 0.45, duration: 0.5, ease: "sine.inOut" }, 3.46);
+    tl.to(["#fo-y1", "#fo-d1"], { opacity: 0.45, duration: 0.5, ease: "sine.inOut" }, 8.66);
+    tl.set("#fo-p3", { opacity: 0 }, 0);
+    tl.fromTo("#fo-p1", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "sine.inOut" }, 1.47);
+    tl.fromTo("#fo-2bn-r0", { y: 0 }, { y: -1248, duration: 0.9, ease: "power3.inOut" }, 1.97);
+    tl.to("#fo-p1", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 8.31);
+    tl.fromTo("#fo-p3", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 8.76);
+    tl.fromTo("#fo-61-r0", { y: 0 }, { y: -2080, duration: 2.45, ease: "power3.inOut" }, 9.37);
+    tl.fromTo("#fo-61-r1", { y: 0 }, { y: -2730, duration: 2.55, ease: "power3.inOut" }, 9.37);
+    tl.to("#founder-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 12.99);
     window.__timelines["founder"] = tl;
   </script>
 </template>
