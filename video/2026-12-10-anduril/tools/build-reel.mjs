@@ -575,6 +575,7 @@ ${X.map((x, i) => `      <div id="fo-d${i}" class="fo-dot" style="left:${x}px"><
   const odo20 = odometer("la-20", "$20bn", T.army + 0.1, T.army + 1.3, 150);
   say("up to $20bn"); say("(March 2026)");
   const TX = [72, 394, 716], TW = 292;
+  const tiles = TILES.every(([k]) => has(k));
   const credits = [has("lattice") && PHOTO.lattice.corner, "Map: Natural Earth"].filter(Boolean).join(" · ");
   files.lattice = scene({
     id: "lattice",
@@ -602,8 +603,8 @@ ${X.map((x, i) => `      <div id="fo-d${i}" class="fo-dot" style="left:${x}px"><
       <div id="la-links">
         <div id="la-bus"></div>
 ${TILES.map(([k, lab, alt], i) => `        <div id="la-dr${i}" class="la-drop" style="left:${TX[i] + TW / 2}px"></div>
-        ${has(k) ? `<div id="la-t${i}" class="la-tile" style="left:${TX[i]}px">${img(k, `la-i${i}`, alt)}</div>` : ""}
-        <p id="la-l${i}" class="la-tl${has(k) ? "" : " is-word"}" style="left:${TX[i]}px">${esc(say(lab))}</p>`).join("\n")}
+        ${tiles ? `<div id="la-t${i}" class="la-tile" style="left:${TX[i]}px">${img(k, `la-i${i}`, alt)}</div>` : ""}
+        <p id="la-l${i}" class="la-tl${tiles ? "" : " is-word"}" style="left:${TX[i]}px">${esc(say(lab))}</p>`).join("\n")}
       </div>
       <div id="la-deal">
         <p id="la-d1">${flag("us", "la-us", "Flag of the United States")}<span>${line("US Army agreement:")}</span></p>
@@ -615,8 +616,8 @@ ${TILES.map(([k, lab, alt], i) => `        <div id="la-dr${i}" class="la-drop" s
       growX("#la-bus", T.link - 0.1, 1.3),
       `tl.set(".la-drop, .la-tile, .la-tl", { opacity: 0 }, 0);`,
       ...TILES.flatMap(([k, , , at], i) => [`tl.fromTo("#la-dr${i}", { opacity: 0, scaleY: 0, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: 0.45, ease: "sine.inOut" }, ${r2(at - 0.2)});`,
-        has(k) ? `tl.fromTo("#la-t${i}", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, ${r2(at - 0.15)});` : "",
-        has(k) ? push(`#la-i${i}`, at - 0.15, S.lattice.dur - at + XF, 1.0, 1.06) : "", fadeIn(`#la-l${i}`, at - 0.05, 0.45)]),
+        tiles ? `tl.fromTo("#la-t${i}", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, ${r2(at - 0.15)});` : "",
+        tiles ? push(`#la-i${i}`, at - 0.15, S.lattice.dur - at + XF, 1.0, 1.06) : "", fadeIn(`#la-l${i}`, at - 0.05, 0.45)]),
       fadeOut("#la-top", T.army - 0.4, 0.45),
       `tl.set("#la-deal", { opacity: 0 }, 0);`,
       fadeIn("#la-deal", T.army - 0.05, 0.5), odo20.js,
@@ -696,8 +697,8 @@ ${rows.map(([n, d], i) => `      <p id="hw-r${i}" class="hw-row" style="top:${79
     .mc-v.is-hi { font-size: 64px; color: var(--color-gold, #d9a955); }
     .mc-n { position: absolute; text-align: center; font-family: ${SERIF}; font-size: 30px; line-height: 1.1; color: rgba(244, 241, 234, 0.82); }
     #mo-ipo { position: absolute; left: 72px; right: 72px; top: 1216px; font-size: 36px; line-height: 1.3; color: rgba(244, 241, 234, 0.88); }
-    #mo-band { top: 0; height: 880px; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%); }
-    #mo-shade { position: absolute; left: 0; right: 0; top: 0; height: 880px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.5), rgba(19, 33, 58, 0.15) 40%, rgba(19, 33, 58, 0.6) 100%); }
+    #mo-band { top: 190px; height: 660px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 56%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 56%, transparent 100%); }
+    #mo-shade { position: absolute; left: 0; right: 0; top: 520px; height: 320px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0), rgba(19, 33, 58, 0.7) 60%, rgba(19, 33, 58, 0.7) 100%); }
     #mw-h { position: absolute; left: 72px; top: 690px; font-weight: 700; font-size: 84px; line-height: 1; }
     .mw-row { position: absolute; left: 72px; right: 72px; display: flex; gap: 26px; align-items: flex-start; font-family: ${SERIF}; }
     .mw-num { flex: none; width: 64px; font-weight: 700; font-size: 84px; line-height: 0.9; color: var(--color-gold, #d9a955); }
