@@ -3,7 +3,7 @@
   <link rel="stylesheet" href="assets/ceteris.css" />
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
-    #question-all { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.86); }
+    #question-all { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.86); opacity: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
     .w { display: inline-block; }
@@ -33,7 +33,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#question-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
+    tl.to("#question-all", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
     tl.fromTo("#qu-lab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.1);
     tl.fromTo("#qu-1 .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.05 }, 0.1);
     tl.fromTo("#qu-2 .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.05 }, 2.25);

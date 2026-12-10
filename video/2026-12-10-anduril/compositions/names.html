@@ -3,7 +3,7 @@
   <link rel="stylesheet" href="assets/ceteris.css" />
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
-    #names-all { position: absolute; inset: 0; }
+    #names-all { position: absolute; inset: 0; opacity: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
     .w { display: inline-block; }
@@ -45,7 +45,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#names-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
+    tl.to("#names-all", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
     tl.fromTo("#nm-band", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 0.05);
     tl.fromTo("#nm-img", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.06, duration: 7.17, ease: "none" }, 0);
     tl.fromTo("#nm-lab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.1);

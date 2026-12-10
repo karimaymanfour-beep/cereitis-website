@@ -3,7 +3,7 @@
   <link rel="stylesheet" href="assets/ceteris.css" />
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
-    #critics-all { position: absolute; inset: 0; }
+    #critics-all { position: absolute; inset: 0; opacity: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-arrow { width: 0.9em; height: 0.54em; vertical-align: 0.05em; }
     .w { display: inline-block; }
@@ -19,29 +19,28 @@
     .odo-size { visibility: hidden; }
     .odo-strip { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
     .odo-strip::before { content: attr(data-s); white-space: pre; display: block; line-height: var(--h); }
+    #cs-wm { position: absolute; left: 70px; top: 330px; width: 940px; height: auto; opacity: 0; }
     .cs { position: absolute; left: 72px; right: 72px; font-family: "Tinos", "Times New Roman", serif; }
-    #cs-band { top: 150px; height: 560px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 64%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 64%, transparent 100%); }
     .cs-m { position: absolute; right: -10px; top: -120px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 300px; line-height: 1; color: var(--color-cream, #f4f1ea); }
     .cs-k { position: relative; display: inline-block; padding: 10px 18px 8px; font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; }
     #cs-ak { background: #8A8F98; color: var(--color-navy, #13213a); }
     #cs-bk { background: var(--color-gold, #d9a955); color: var(--color-navy, #13213a); }
     .cs-t { position: relative; margin-top: 26px; font-size: 62px; line-height: 1.14; color: var(--color-cream, #f4f1ea); }
-    #cs-rule { position: absolute; left: 72px; right: 72px; top: 968px; height: 2px; background: rgba(244, 241, 234, 0.25); }
+    #cs-rule { position: absolute; left: 72px; right: 72px; top: 900px; height: 2px; background: rgba(244, 241, 234, 0.25); }
   </style>
   <div id="root" data-composition-id="critics" data-width="1080" data-height="1920">
     <div id="critics-all">
-      <div id="cs-band" class="band"></div>
-      <div id="cs-a" class="cs" style="top:660px"><p class="cs-m" data-layout-ignore>“</p><p id="cs-ak" class="cs-k">Critics say</p><p id="cs-at" class="cs-t"><span class="w">Drone</span> <span class="w">crashes</span> <span class="w">and</span> <span class="w">test</span> <span class="w">failures,</span> <span class="w">reported</span> <span class="w">in</span> <span class="w"><span class="g">late</span></span> <span class="w"><span class="g">2025</span></span></p></div>
+      <img id="cs-wm" class="" src="assets/logos/anduril.svg" alt="Anduril" />
+      <div id="cs-a" class="cs" style="top:590px"><p class="cs-m" data-layout-ignore>“</p><p id="cs-ak" class="cs-k">Critics say</p><p id="cs-at" class="cs-t"><span class="w">Drone</span> <span class="w">crashes</span> <span class="w">and</span> <span class="w">test</span> <span class="w">failures,</span> <span class="w">reported</span> <span class="w">in</span> <span class="w"><span class="g">late</span></span> <span class="w"><span class="g">2025</span></span></p></div>
       <div id="cs-rule"></div>
-      <div id="cs-b" class="cs" style="top:1020px"><p class="cs-m" data-layout-ignore>“</p><p id="cs-bk" class="cs-k">Anduril’s CEO says</p><p id="cs-bt" class="cs-t"><span class="w">Traditional</span> <span class="w">rivals</span> <span class="w">are</span> <span class="w">“fighting</span> <span class="w">dirty”</span></p></div>
-      
+      <div id="cs-b" class="cs" style="top:950px"><p class="cs-m" data-layout-ignore>“</p><p id="cs-bk" class="cs-k">Anduril’s CEO says</p><p id="cs-bt" class="cs-t"><span class="w">Traditional</span> <span class="w">rivals</span> <span class="w">are</span> <span class="w">“fighting</span> <span class="w">dirty”</span></p></div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#critics-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
-    tl.fromTo("#cs-band", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 0.05);
-    
+    tl.to("#critics-all", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
+    tl.to("#cs-wm", { opacity: 0.06, duration: 0.8, ease: "sine.inOut" }, 0.1);
+    tl.fromTo("#cs-wm", { x: 0 }, { x: -30, duration: 5.66, ease: "none" }, 0);
     tl.set(["#cs-a .cs-m", "#cs-b .cs-m"], { opacity: 0 }, 0);
     tl.to("#cs-a .cs-m", { opacity: 0.1, duration: 0.6, ease: "sine.inOut" }, -0.1);
     tl.fromTo("#cs-ak", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 0.05);

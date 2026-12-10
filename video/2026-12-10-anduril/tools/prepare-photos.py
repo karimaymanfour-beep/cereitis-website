@@ -12,17 +12,16 @@ skipped (the build leaves that photo out):
   ghostx-flight.jpg  "Anduril Ghost-X UAS in flight near Mihail Kogălniceanu Air Base,
                   Romania.jpg", US Army, public domain
   roadrunner.jpg  "Anduril Roadrunner at IDEX 2025.jpg", Mztourist, CC BY 4.0
-  fury-aim.jpg    "A YFQ-44A fires an AIM-120 over the Mojave Desert 260710-F-UU560-1115.jpg",
-                  US Air Force, public domain
   pentagon.jpg    "The Pentagon January 2008.jpg", US Department of Defense, public domain
   hob-colina.jpg  "Colina de Hobbiton.jpg", tara hunt, CC BY-SA 2.0: Hobbiton, the films' set at
                   Matamata, New Zealand (no people in it), for the names beat
 
 Each crop leaves out faces, names and screens' personal details (the Lattice photo's crop drops
-the operators in front of the screen, the webcam tile and the signed-in e-mail address).
+the operators in front of the screen, the webcam tile and the signed-in e-mail address; the
+Roadrunner's drops the visitors at the trade show).
 
 Writes, git-ignored, to assets/footage/: lattice.jpg, fury.jpg, sentry.jpg, ghostx.jpg,
-roadrunner.jpg, fury-aim.jpg, pentagon.jpg, tolkien.jpg.
+roadrunner.jpg, pentagon.jpg, tolkien.jpg.
 """
 
 import sys
@@ -66,8 +65,7 @@ JOBS = {
     "fury": ("fury-cca.jpg", "fury.jpg", (0, 0, 1, 1), 1600, COOL),
     "sentry": ("sentry-cc0.jpg", "sentry.jpg", (420 / 1280, 250 / 1920, 980 / 1280, 670 / 1920), 640, COOL),
     "ghostx": ("ghostx-flight.jpg", "ghostx.jpg", (200 / 1280, 100 / 853, 1000 / 1280, 703 / 853), 640, COOL),
-    "roadrunner": ("roadrunner.jpg", "roadrunner.jpg", (0, 0, 1, 1), 640, COOL),
-    "furyaim": ("fury-aim.jpg", "fury-aim.jpg", (0, 0, 1, 1), 1600, COOL),
+    "roadrunner": ("roadrunner.jpg", "roadrunner.jpg", (300 / 1280, 130 / 1707, 870 / 1280, 560 / 1707), 640, COOL),
     "pentagon": ("pentagon.jpg", "pentagon.jpg", (100 / 1280, 60 / 732, 1180 / 1280, 712 / 732), 1600, COOL),
     "tolkien": ("hob-colina.jpg", "tolkien.jpg", (216 / 1280, 770 / 1920, 1198 / 1280, 1425 / 1920), 1080, WARM),
 }

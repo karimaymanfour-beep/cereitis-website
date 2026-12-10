@@ -181,7 +181,7 @@ function scene({ id, style = "", body, js, fadeIn: fin = true, fadeOut: fout = t
   <link rel="stylesheet" href="assets/ceteris.css" />
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
-    #${id}-all { position: absolute; inset: 0;${bg ? ` background: ${bg};` : ""} }
+    #${id}-all { position: absolute; inset: 0;${bg ? ` background: ${bg};` : ""}${fin ? " opacity: 0;" : ""} }
 ${BASE_CSS}
 ${style}
   </style>
@@ -192,7 +192,7 @@ ${body}
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    ${fin ? `tl.fromTo("#${id}-all", { opacity: 0 }, { opacity: 1, duration: ${XF}, ease: "sine.inOut" }, ${XIN});` : ""}
+    ${fin ? `tl.to("#${id}-all", { opacity: 1, duration: ${XF}, ease: "sine.inOut" }, ${XIN});` : ""}
     ${js}
     ${fout ? `tl.to("#${id}-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, ${r2(dur - XOUT)});` : ""}
     window.__timelines["${id}"] = tl;
@@ -214,7 +214,6 @@ const PHOTO = {
   ghostx: { src: "assets/footage/ghostx.jpg", corner: "", end: "Ghost-X, Pfc. Nathan Arellano Tlaczani, US Army (public domain)" },
   roadrunner: { src: "assets/footage/roadrunner.jpg", corner: "", end: "Roadrunner, Mztourist (CC BY 4.0; cropped and toned)" },
   fury: { src: "assets/footage/fury.jpg", corner: "Photo: US Air Force, public domain (toned)", end: "YFQ-44A Fury, US Air Force (public domain)" },
-  furyaim: { src: "assets/footage/fury-aim.jpg", corner: "Photo: US Air Force, public domain (toned)", end: "YFQ-44A test firing over the Mojave Desert, US Air Force (public domain)" },
   pentagon: { src: "assets/footage/pentagon.jpg", corner: "Photo: US Department of Defense, public domain (toned)", end: "The Pentagon, US Department of Defense (public domain)" },
   tolkien: { src: "assets/footage/tolkien.jpg", corner: "Photo: Hobbiton, the films' set in New Zealand · tara hunt, CC BY-SA 2.0 (cropped and toned)", end: "Hobbiton, New Zealand, tara hunt (CC BY-SA 2.0; cropped and toned)" },
 };
@@ -740,28 +739,30 @@ ${WATCH.map((x, i) => `        <div id="mw-r${i}" class="mw-row" style="top:${83
 }
 
 // ───────────────────────────── 7 · CRITICS ─────────────────────────────
-// The two sides in the same layout: the grey "Critics say" strip and the gold-ruled reply, each
-// under a large brass quotation mark. The globe turns slowly behind.
+// The two sides in the same layout: the grey "Critics say" strip and the gold strip of the reply,
+// each under a large quotation mark, with the company's logo, faint and large, behind (no photo
+// here: a picture of any one product beside "crashes and test failures" would point at it). The
+// globe turns slowly below.
 {
   const T = { cr: w("critics", "Critics"), ceo: w("critics", "CEO") };
   const A = line("Drone crashes and test failures, reported in **late 2025**");
   const B = line('Traditional rivals are "fighting dirty"');
   files.critics = scene({
     id: "critics",
-    style: `    .cs { position: absolute; left: 72px; right: 72px; font-family: ${SERIF}; }
-    #cs-band { top: 150px; height: 560px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 64%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 64%, transparent 100%); }
+    style: `    #cs-wm { position: absolute; left: 70px; top: 330px; width: 940px; height: auto; opacity: 0; }
+    .cs { position: absolute; left: 72px; right: 72px; font-family: ${SERIF}; }
     .cs-m { position: absolute; right: -10px; top: -120px; font-family: ${SERIF}; font-weight: 700; font-size: 300px; line-height: 1; color: var(--color-cream, #f4f1ea); }
     .cs-k { position: relative; display: inline-block; padding: 10px 18px 8px; font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; }
     #cs-ak { background: ${GREY}; color: var(--color-navy, #13213a); }
     #cs-bk { background: var(--color-gold, #d9a955); color: var(--color-navy, #13213a); }
     .cs-t { position: relative; margin-top: 26px; font-size: 62px; line-height: 1.14; color: var(--color-cream, #f4f1ea); }
-    #cs-rule { position: absolute; left: 72px; right: 72px; top: 968px; height: 2px; background: rgba(244, 241, 234, 0.25); }`,
-    body: `      <div id="cs-band" class="band">${img("furyaim", "cs-img", "YFQ-44A test firing")}</div>
-      <div id="cs-a" class="cs" style="top:660px"><p class="cs-m" data-layout-ignore>“</p><p id="cs-ak" class="cs-k">${esc(say("Critics say"))}</p><p id="cs-at" class="cs-t">${A}</p></div>
+    #cs-rule { position: absolute; left: 72px; right: 72px; top: 900px; height: 2px; background: rgba(244, 241, 234, 0.25); }`,
+    body: `      ${logo("anduril", "cs-wm", "Anduril")}
+      <div id="cs-a" class="cs" style="top:590px"><p class="cs-m" data-layout-ignore>“</p><p id="cs-ak" class="cs-k">${esc(say("Critics say"))}</p><p id="cs-at" class="cs-t">${A}</p></div>
       <div id="cs-rule"></div>
-      <div id="cs-b" class="cs" style="top:1020px"><p class="cs-m" data-layout-ignore>“</p><p id="cs-bk" class="cs-k">${esc(curly(say("Anduril's CEO says")))}</p><p id="cs-bt" class="cs-t">${B}</p></div>
-      ${has("furyaim") ? `<p class="credit" data-layout-ignore>${esc(PHOTO.furyaim.corner)}</p>` : ""}`,
-    js: [fadeIn("#cs-band", 0.05, 0.8), has("furyaim") ? push("#cs-img", 0, S.critics.dur + XF, 1.0, 1.06) : "",
+      <div id="cs-b" class="cs" style="top:950px"><p class="cs-m" data-layout-ignore>“</p><p id="cs-bk" class="cs-k">${esc(curly(say("Anduril's CEO says")))}</p><p id="cs-bt" class="cs-t">${B}</p></div>`,
+    js: [`tl.to("#cs-wm", { opacity: 0.06, duration: 0.8, ease: "sine.inOut" }, 0.1);`,
+      `tl.fromTo("#cs-wm", { x: 0 }, { x: -30, duration: ${r2(S.critics.dur + XF)}, ease: "none" }, 0);`,
       `tl.set(["#cs-a .cs-m", "#cs-b .cs-m"], { opacity: 0 }, 0);`,
       `tl.to("#cs-a .cs-m", { opacity: 0.1, duration: 0.6, ease: "sine.inOut" }, ${r2(T.cr - 0.3)});`,
       fadeIn("#cs-ak", T.cr - 0.15, 0.45), wordsIn("#cs-at", T.cr + 0.05, 0.035),
