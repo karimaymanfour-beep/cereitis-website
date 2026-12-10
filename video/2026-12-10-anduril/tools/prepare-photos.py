@@ -15,7 +15,8 @@ skipped (the build leaves that photo out):
   fury-aim.jpg    "A YFQ-44A fires an AIM-120 over the Mojave Desert 260710-F-UU560-1115.jpg",
                   US Air Force, public domain
   pentagon.jpg    "The Pentagon January 2008.jpg", US Department of Defense, public domain
-  tolkien.jpg     the Tolkien picture for the names beat (see CLIPS.md)
+  hob-colina.jpg  "Colina de Hobbiton.jpg", tara hunt, CC BY-SA 2.0: Hobbiton, the films' set at
+                  Matamata, New Zealand (no people in it), for the names beat
 
 Each crop leaves out faces, names and screens' personal details (the Lattice photo's crop drops
 the operators in front of the screen, the webcam tile and the signed-in e-mail address).
@@ -39,7 +40,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 # picture: a warm one (navy -> brass -> sand -> cream). A little of each photo's own colour is
 # kept (KEEP), so they read as photographs, not as prints.
 COOL = [(0.0, "#0a1424"), (0.3, "#1b2e50"), (0.68, "#8f99ab"), (1.0, "#F4F1EA")]
-WARM = [(0.0, "#0e1830"), (0.32, "#3a3524"), (0.62, "#B8873B"), (0.85, "#E8DAC0"), (1.0, "#F7F2E6")]
+WARM = [(0.0, "#0c1529"), (0.36, "#34301f"), (0.72, "#9a7436"), (0.93, "#d6c095"), (1.0, "#ece0c6")]
 KEEP = 0.12
 
 
@@ -68,7 +69,7 @@ JOBS = {
     "roadrunner": ("roadrunner.jpg", "roadrunner.jpg", (0, 0, 1, 1), 640, COOL),
     "furyaim": ("fury-aim.jpg", "fury-aim.jpg", (0, 0, 1, 1), 1600, COOL),
     "pentagon": ("pentagon.jpg", "pentagon.jpg", (100 / 1280, 60 / 732, 1180 / 1280, 712 / 732), 1600, COOL),
-    "tolkien": ("tolkien.jpg", "tolkien.jpg", (0, 0, 1, 1), 1600, WARM),
+    "tolkien": ("hob-colina.jpg", "tolkien.jpg", (216 / 1280, 770 / 1920, 1198 / 1280, 1425 / 1920), 1080, WARM),
 }
 only = set(sys.argv[2:])
 for key, (name, out, box, width, ramp) in JOBS.items():

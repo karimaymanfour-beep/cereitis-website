@@ -19,35 +19,35 @@
     .odo-size { visibility: hidden; }
     .odo-strip { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
     .odo-strip::before { content: attr(data-s); white-space: pre; display: block; line-height: var(--h); }
-    #nm-band { top: 0; height: 820px; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); }
-    #nm-shade { position: absolute; left: 0; right: 0; top: 0; height: 820px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.5), rgba(19, 33, 58, 0.1) 45%, rgba(19, 33, 58, 0.5)); }
-    #nm-lab { position: absolute; left: 72px; top: 318px; }
+    #nm-band { top: 200px; height: 720px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 66%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 66%, transparent 100%); }
+    #nm-shade { position: absolute; left: 0; right: 0; top: 640px; height: 300px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0), rgba(19, 33, 58, 0.75) 70%); }
+    #nm-lab { position: absolute; left: 72px; top: 760px; }
     .nm { position: absolute; left: 72px; right: 72px; font-family: "Tinos", "Times New Roman", serif; }
     .nm-lg { height: 58px; width: auto; display: block; }
     .nm-w { font-weight: 700; font-size: 72px; line-height: 1; color: var(--color-cream, #f4f1ea); }
     .nm-m { margin-top: 18px; font-size: 44px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
-    #nm-p { position: absolute; left: 72px; right: 72px; top: 1120px; font-size: 38px; color: rgba(244, 241, 234, 0.9); }
-    #nm-e { position: absolute; left: 72px; right: 72px; top: 1200px; font-family: "Tinos", "Times New Roman", serif; }
+    #nm-p { position: absolute; left: 72px; right: 72px; top: 1180px; font-size: 38px; color: rgba(244, 241, 234, 0.9); }
+    #nm-e { position: absolute; left: 72px; right: 72px; top: 1248px; font-family: "Tinos", "Times New Roman", serif; }
     #nm-e .nm-w { font-size: 54px; }
     #nm-e .nm-m { margin-top: 8px; font-size: 34px; color: rgba(244, 241, 234, 0.86); }
   </style>
   <div id="root" data-composition-id="names" data-width="1080" data-height="1920">
     <div id="names-all">
-      <div id="nm-band" class="band"></div>
-      
+      <div id="nm-band" class="band"><img id="nm-img" src="assets/footage/tolkien.jpg" alt="Tolkien" /></div>
+      <div id="nm-shade" data-layout-allow-occlusion></div>
       <p id="nm-lab" class="k">The names</p>
-      <div id="nm-a" class="nm" style="top:520px"><img id="nm-lg-a" class="nm-lg" src="assets/logos/anduril.svg" alt="Anduril" /><p id="nm-am" class="nm-m"><span class="w">Aragorn’s</span> <span class="w">sword,</span> <span class="w">“Flame</span> <span class="w">of</span> <span class="w">the</span> <span class="w">West”</span></p></div>
-      <div id="nm-p" class="nm" style="top:780px"><img id="nm-lg-p" class="nm-lg" src="assets/logos/palantir.svg" alt="Palantir" /><p id="nm-pm" class="nm-m"><span class="w">Tolkien’s</span> <span class="w">seeing</span> <span class="w">stones,</span> <span class="w">AI</span> <span class="w">software</span> <span class="w">for</span> <span class="w">the</span> <span class="w">Pentagon</span></p></div>
+      <div id="nm-a" class="nm" style="top:820px"><img id="nm-lg-a" class="nm-lg" src="assets/logos/anduril.svg" alt="Anduril" /><p id="nm-am" class="nm-m"><span class="w">Aragorn’s</span> <span class="w">sword,</span> <span class="w">“Flame</span> <span class="w">of</span> <span class="w">the</span> <span class="w">West”</span></p></div>
+      <div id="nm-p" class="nm" style="top:985px"><img id="nm-lg-p" class="nm-lg" src="assets/logos/palantir.svg" alt="Palantir" /><p id="nm-pm" class="nm-m"><span class="w">Tolkien’s</span> <span class="w">seeing</span> <span class="w">stones,</span> <span class="w">AI</span> <span class="w">software</span> <span class="w">for</span> <span class="w">the</span> <span class="w">Pentagon</span></p></div>
       <p id="nm-p" class="t"><span class="w">Partners</span> <span class="w">since</span> <span class="w"><span class="g">December</span></span> <span class="w"><span class="g">2024</span></span></p>
       <div id="nm-e"><p class="nm-w">Erebor</p><p id="nm-em" class="nm-m"><span class="w">Luckey’s</span> <span class="w">new</span> <span class="w">bank</span> <span class="w">·</span> <span class="w">the</span> <span class="w">Lonely</span> <span class="w">Mountain</span> <span class="w">in</span> <span class="w">The</span> <span class="w">Hobbit</span></p></div>
-      
+      <p class="credit" data-layout-ignore>Photo: Hobbiton, the films' set in New Zealand · tara hunt, CC BY-SA 2.0 (cropped and toned)</p>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#names-all", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
     tl.fromTo("#nm-band", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 0.05);
-    
+    tl.fromTo("#nm-img", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.06, duration: 7.17, ease: "none" }, 0);
     tl.fromTo("#nm-lab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.1);
     tl.fromTo("#nm-a .nm-lg, #nm-a .nm-w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out" }, 0.91);
     tl.fromTo("#nm-am .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.03 }, 1.16);

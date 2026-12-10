@@ -216,7 +216,7 @@ const PHOTO = {
   fury: { src: "assets/footage/fury.jpg", corner: "Photo: US Air Force, public domain (toned)", end: "YFQ-44A Fury, US Air Force (public domain)" },
   furyaim: { src: "assets/footage/fury-aim.jpg", corner: "Photo: US Air Force, public domain (toned)", end: "YFQ-44A test firing over the Mojave Desert, US Air Force (public domain)" },
   pentagon: { src: "assets/footage/pentagon.jpg", corner: "Photo: US Department of Defense, public domain (toned)", end: "The Pentagon, US Department of Defense (public domain)" },
-  tolkien: { src: "assets/footage/tolkien.jpg", corner: "", end: "" },
+  tolkien: { src: "assets/footage/tolkien.jpg", corner: "Photo: Hobbiton, the films' set in New Zealand · tara hunt, CC BY-SA 2.0 (cropped and toned)", end: "Hobbiton, New Zealand, tara hunt (CC BY-SA 2.0; cropped and toned)" },
 };
 const has = (k) => asset(PHOTO[k].src);
 const used = new Set();
@@ -785,21 +785,21 @@ ${WATCH.map((x, i) => `        <div id="mw-r${i}" class="mw-row" style="top:${83
   say("Anduril"); say("Palantir"); say("Erebor");
   files.names = scene({
     id: "names",
-    style: `    #nm-band { top: 0; height: 820px; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); }
-    #nm-shade { position: absolute; left: 0; right: 0; top: 0; height: 820px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.5), rgba(19, 33, 58, 0.1) 45%, rgba(19, 33, 58, 0.5)); }
-    #nm-lab { position: absolute; left: 72px; top: 318px; }
+    style: `    #nm-band { top: 200px; height: 720px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 66%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 66%, transparent 100%); }
+    #nm-shade { position: absolute; left: 0; right: 0; top: 640px; height: 300px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0), rgba(19, 33, 58, 0.75) 70%); }
+    #nm-lab { position: absolute; left: 72px; top: ${has("tolkien") ? 760 : 318}px; }
     .nm { position: absolute; left: 72px; right: 72px; font-family: ${SERIF}; }
     .nm-lg { height: 58px; width: auto; display: block; }
     .nm-w { font-weight: 700; font-size: 72px; line-height: 1; color: var(--color-cream, #f4f1ea); }
     .nm-m { margin-top: 18px; font-size: 44px; line-height: 1.2; color: var(--color-cream, #f4f1ea); }
-    #nm-p { position: absolute; left: 72px; right: 72px; top: 1120px; font-size: 38px; color: rgba(244, 241, 234, 0.9); }
-    #nm-e { position: absolute; left: 72px; right: 72px; top: 1200px; font-family: ${SERIF}; }
+    #nm-p { position: absolute; left: 72px; right: 72px; top: ${has("tolkien") ? 1180 : 1120}px; font-size: 38px; color: rgba(244, 241, 234, 0.9); }
+    #nm-e { position: absolute; left: 72px; right: 72px; top: ${has("tolkien") ? 1248 : 1200}px; font-family: ${SERIF}; }
     #nm-e .nm-w { font-size: 54px; }
     #nm-e .nm-m { margin-top: 8px; font-size: 34px; color: rgba(244, 241, 234, 0.86); }`,
     body: `      <div id="nm-band" class="band">${img("tolkien", "nm-img", "Tolkien")}</div>
       ${has("tolkien") ? `<div id="nm-shade" data-layout-allow-occlusion></div>` : ""}
       <p id="nm-lab" class="k">The names</p>
-${NAMES.map(([k, lg, m], i) => `      <div id="nm-${k}" class="nm" style="top:${has("tolkien") ? 700 + i * 220 : 520 + i * 260}px">${lg}<p id="nm-${k}m" class="nm-m">${m}</p></div>`).join("\n")}
+${NAMES.map(([k, lg, m], i) => `      <div id="nm-${k}" class="nm" style="top:${has("tolkien") ? 820 + i * 165 : 520 + i * 260}px">${lg}<p id="nm-${k}m" class="nm-m">${m}</p></div>`).join("\n")}
       <p id="nm-p" class="t">${line("Partners since **December 2024**")}</p>
       <div id="nm-e"><p class="nm-w">Erebor</p><p id="nm-em" class="nm-m">${line("Luckey's new bank")} <span class="w">·</span> ${line("the Lonely Mountain in The Hobbit")}</p></div>
       ${has("tolkien") && PHOTO.tolkien.corner ? `<p class="credit" data-layout-ignore>${esc(PHOTO.tolkien.corner)}</p>` : ""}`,
