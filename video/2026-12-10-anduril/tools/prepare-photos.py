@@ -7,12 +7,12 @@ skipped (the build leaves that photo out):
   lattice.jpg     "Lattice at Advanced Battle Management System Onramp 2 (cropped).jpg",
                   Daniel Hernandez, US Air Force, public domain
   fury-cca.jpg    "YFQ-44A - Collaborative Combat Aircraft (CCA) program (cropped).jpg",
-                  US Air Force, public domain
+                  Secretary of the Air Force Public Affairs (US Air Force), public domain
   sentry-cc0.jpg  "Anduril Sentry Tower - BFSP 1.jpg", Toyonbro, CC0
   ghostx-flight.jpg  "Anduril Ghost-X UAS in flight near Mihail Kogălniceanu Air Base,
                   Romania.jpg", US Army, public domain
   roadrunner.jpg  "Anduril Roadrunner at IDEX 2025.jpg", Mztourist, CC BY 4.0
-  pentagon.jpg    "The Pentagon January 2008.jpg", US Department of Defense, public domain
+  pentagon.jpg    "The Pentagon January 2008.jpg", David B. Gleason, CC BY-SA 2.0
   hob-colina.jpg  "Colina de Hobbiton.jpg", tara hunt, CC BY-SA 2.0: Hobbiton, the films' set at
                   Matamata, New Zealand (no people in it), for the names beat
 

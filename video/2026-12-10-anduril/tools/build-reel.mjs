@@ -3,7 +3,8 @@
 // Every on-screen line is checked against the brief (BRIEF below: say() refuses any line that
 // isn't in it, unless SOURCED lists where it comes from) and every beat is timed to the
 // ElevenLabs voiceover (assets/audio/vo.json, from tools/process-vo.py). The photos and logos come
-// from tools/prepare-assets.py (git-ignored: licensed photos and trademarks, public repository).
+// from tools/prepare-assets.py and tools/prepare-photos.py (git-ignored: licensed photos and
+// trademarks, public repository).
 //
 // The look (test cut 2, after the client's notes on cut 1: "more visual, smoother, more engaging;
 // no cheap visuals; no monotone icons; always a visual, photos and logos, no plain screens"):
@@ -11,7 +12,8 @@
 //   single camera turns it between the beats, lights the countries as the voice names them, and
 //   pins the places; it sinks to a slow horizon behind the beats that have no place;
 // - real photos in every beat that has one (the Oculus headset, Luckey, the Lattice screen, the
-//   products, the Pentagon), cut out or toned in the house colours, and the companies' logos;
+//   products, the Pentagon, Hobbiton), cut out or toned in the house colours, and the companies'
+//   logos;
 // - numbers roll in on odometers; bars and columns grow on the spoken figure;
 // - scenes dissolve into each other (0.5 s), and every reveal takes at least 0.45 s on a sine or
 //   power2 ease. No outline icons, tick boxes, dashed boxes or placeholders.
@@ -169,7 +171,7 @@ const BASE_CSS = `    .glyph { display: inline-block; fill: currentColor; vertic
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
     .t { font-family: ${SERIF}; color: var(--color-cream, #f4f1ea); }
     .k { font-family: ${SERIF}; font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(244, 241, 234, 0.66); }
-    .credit { position: absolute; left: 72px; top: 1630px; font-family: ${SERIF}; font-size: 24px; line-height: 1.2; color: rgba(244, 241, 234, 0.66); }
+    .credit { position: absolute; left: 72px; right: 72px; top: 1630px; font-family: ${SERIF}; font-size: 24px; line-height: 1.2; color: rgba(244, 241, 234, 0.66); }
     .band { position: absolute; left: 0; right: 0; overflow: hidden; }
     .band img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
 ${ODO_CSS}`;
@@ -204,17 +206,18 @@ const files = {};
 const asset = (p) => existsSync(join(ROOT, p));
 
 // Photos and logos: each credited in its corner and on the end card. A photo that isn't on disk
-// is left out (its beat still has the globe and its logos); prepare-assets.py makes them.
+// is left out (its beat still has the globe and its logos); prepare-assets.py and
+// prepare-photos.py make them.
 const PHOTO = {
   oculus: { src: "assets/footage/oculus.png", corner: "Photo: Evan-Amos, public domain (Wikimedia Commons)", end: "Oculus headset, Evan-Amos (public domain)" },
   luckey: { src: "assets/footage/luckey-cut.png", corner: "Photo: Xuthoria, CC BY-SA 4.0 (Wikimedia Commons; cut out and toned)", end: "Palmer Luckey, Xuthoria (CC BY-SA 4.0; cut out and toned)" },
   ghost: { src: "assets/footage/ghost-shark.jpg", corner: "Photo: to come", end: "Ghost Shark: to come" },
   lattice: { src: "assets/footage/lattice.jpg", corner: "Photo: Daniel Hernandez, US Air Force, public domain (cropped and toned)", end: "Lattice on screen, Daniel Hernandez, US Air Force (public domain; cropped and toned)" },
-  sentry: { src: "assets/footage/sentry.jpg", corner: "", end: "Sentry tower, Toyonbro (CC0)" },
-  ghostx: { src: "assets/footage/ghostx.jpg", corner: "", end: "Ghost-X, Pfc. Nathan Arellano Tlaczani, US Army (public domain)" },
-  roadrunner: { src: "assets/footage/roadrunner.jpg", corner: "", end: "Roadrunner, Mztourist (CC BY 4.0; cropped and toned)" },
-  fury: { src: "assets/footage/fury.jpg", corner: "Photo: US Air Force, public domain (toned)", end: "YFQ-44A Fury, US Air Force (public domain)" },
-  pentagon: { src: "assets/footage/pentagon.jpg", corner: "Photo: US Department of Defense, public domain (toned)", end: "The Pentagon, US Department of Defense (public domain)" },
+  sentry: { src: "assets/footage/sentry.jpg", corner: "Sentry tower, Toyonbro, CC0", end: "Sentry tower, Toyonbro (CC0; cropped and toned)" },
+  ghostx: { src: "assets/footage/ghostx.jpg", corner: "Ghost-X, Pfc. Nathan Arellano Tlaczani, US Army, public domain", end: "Ghost-X, Pfc. Nathan Arellano Tlaczani, US Army (public domain; cropped and toned)" },
+  roadrunner: { src: "assets/footage/roadrunner.jpg", corner: "Roadrunner, Mztourist, CC BY 4.0", end: "Roadrunner, Mztourist (CC BY 4.0; cropped and toned)" },
+  fury: { src: "assets/footage/fury.jpg", corner: "Photo: US Air Force (Secretary of the Air Force Public Affairs), public domain (toned)", end: "YFQ-44A Fury, US Air Force (public domain; toned)" },
+  pentagon: { src: "assets/footage/pentagon.jpg", corner: "Photo: David B. Gleason, CC BY-SA 2.0 (Wikimedia Commons; cropped and toned)", end: "The Pentagon, David B. Gleason (CC BY-SA 2.0; cropped and toned)" },
   tolkien: { src: "assets/footage/tolkien.jpg", corner: "Photo: Hobbiton, the films' set in New Zealand · tara hunt, CC BY-SA 2.0 (cropped and toned)", end: "Hobbiton, New Zealand, tara hunt (CC BY-SA 2.0; cropped and toned)" },
 };
 const has = (k) => asset(PHOTO[k].src);
@@ -575,7 +578,10 @@ ${X.map((x, i) => `      <div id="fo-d${i}" class="fo-dot" style="left:${x}px"><
   say("up to $20bn"); say("(March 2026)");
   const TX = [72, 394, 716], TW = 292;
   const tiles = TILES.every(([k]) => has(k));
-  const credits = [has("lattice") && PHOTO.lattice.corner, "Map: Natural Earth"].filter(Boolean).join(" · ");
+  // The three tiles are credited with the Lattice photo, in the same corner line.
+  const credits = tiles
+    ? `Photos: ${[has("lattice") && "Lattice screen, Daniel Hernandez, US Air Force, public domain", ...TILES.map(([k]) => PHOTO[k].corner)].filter(Boolean).join("; ")} (all cropped and toned) · Map: Natural Earth`
+    : [has("lattice") && PHOTO.lattice.corner, "Map: Natural Earth"].filter(Boolean).join(" · ");
   files.lattice = scene({
     id: "lattice",
     style: `    #la-band { top: 200px; height: 600px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 62%, transparent 100%); }
