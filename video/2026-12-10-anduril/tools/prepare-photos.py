@@ -65,7 +65,7 @@ JOBS = {
     "lattice": ("lattice.jpg", "lattice.jpg", (62 / 1280, 62 / 721, 1222 / 1280, 555 / 721), 1600, COOL),
     "fury": ("fury-cca.jpg", "fury.jpg", (0, 0, 1, 1), 1600, COOL),
     "sentry": ("sentry-cc0.jpg", "sentry.jpg", (420 / 1280, 250 / 1920, 980 / 1280, 670 / 1920), 640, COOL),
-    "ghostx": ("ghostx-flight.jpg", "ghostx.jpg", (0, 0, 1, 1), 640, COOL),
+    "ghostx": ("ghostx-flight.jpg", "ghostx.jpg", (200 / 1280, 100 / 853, 1000 / 1280, 703 / 853), 640, COOL),
     "roadrunner": ("roadrunner.jpg", "roadrunner.jpg", (0, 0, 1, 1), 640, COOL),
     "furyaim": ("fury-aim.jpg", "fury-aim.jpg", (0, 0, 1, 1), 1600, COOL),
     "pentagon": ("pentagon.jpg", "pentagon.jpg", (100 / 1280, 60 / 732, 1180 / 1280, 712 / 732), 1600, COOL),
