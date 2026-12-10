@@ -1,0 +1,994 @@
+{
+ "tempo": 1.1,
+ "lufs_before": -21.8,
+ "gain_db": 4.8,
+ "lines": [
+  {
+   "n": 1,
+   "file": "assets/audio/vo-01.wav",
+   "dur": 5.364,
+   "source": [
+    0.0,
+    6.04
+   ],
+   "removed_silence_s": 0.15,
+   "text": "Why is the man who created the Oculus VR headset now building AI underwater drones?",
+   "words": [
+    {
+     "text": "Why",
+     "start": 0.0,
+     "end": 0.382
+    },
+    {
+     "text": "is",
+     "start": 0.382,
+     "end": 0.582
+    },
+    {
+     "text": "the",
+     "start": 0.582,
+     "end": 0.709
+    },
+    {
+     "text": "man",
+     "start": 0.709,
+     "end": 0.909
+    },
+    {
+     "text": "who",
+     "start": 0.909,
+     "end": 1.055
+    },
+    {
+     "text": "created",
+     "start": 1.055,
+     "end": 1.382
+    },
+    {
+     "text": "the",
+     "start": 1.382,
+     "end": 1.618
+    },
+    {
+     "text": "Oculus",
+     "start": 1.618,
+     "end": 1.927
+    },
+    {
+     "text": "VR",
+     "start": 1.927,
+     "end": 2.345
+    },
+    {
+     "text": "headset",
+     "start": 2.345,
+     "end": 2.836
+    },
+    {
+     "text": "now",
+     "start": 2.836,
+     "end": 3.264
+    },
+    {
+     "text": "building",
+     "start": 3.264,
+     "end": 3.609
+    },
+    {
+     "text": "AI",
+     "start": 3.609,
+     "end": 4.064
+    },
+    {
+     "text": "underwater",
+     "start": 4.064,
+     "end": 4.536
+    },
+    {
+     "text": "drones?",
+     "start": 4.536,
+     "end": 5.155
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "file": "assets/audio/vo-02.wav",
+   "dur": 13.03,
+   "source": [
+    6.46,
+    22.09
+   ],
+   "removed_silence_s": 1.31,
+   "text": "Palmer Luckey sold Oculus to Facebook in 2014. By 2017, he was out. He says he was fired over his politics. Facebook said it wasn't. Months later, he co -founded Andoril, now valued at $61 billion.",
+   "words": [
+    {
+     "text": "Palmer",
+     "start": 0.091,
+     "end": 0.327
+    },
+    {
+     "text": "Luckey",
+     "start": 0.327,
+     "end": 0.655
+    },
+    {
+     "text": "sold",
+     "start": 0.655,
+     "end": 1.0
+    },
+    {
+     "text": "Oculus",
+     "start": 1.0,
+     "end": 1.382
+    },
+    {
+     "text": "to",
+     "start": 1.382,
+     "end": 1.636
+    },
+    {
+     "text": "Facebook",
+     "start": 1.636,
+     "end": 1.982
+    },
+    {
+     "text": "in",
+     "start": 1.982,
+     "end": 2.309
+    },
+    {
+     "text": "2014.",
+     "start": 2.309,
+     "end": 2.891
+    },
+    {
+     "text": "By",
+     "start": 3.373,
+     "end": 3.5
+    },
+    {
+     "text": "2017,",
+     "start": 3.5,
+     "end": 4.191
+    },
+    {
+     "text": "he",
+     "start": 4.445,
+     "end": 4.573
+    },
+    {
+     "text": "was",
+     "start": 4.573,
+     "end": 4.7
+    },
+    {
+     "text": "out.",
+     "start": 4.7,
+     "end": 4.936
+    },
+    {
+     "text": "He",
+     "start": 5.164,
+     "end": 5.273
+    },
+    {
+     "text": "says",
+     "start": 5.273,
+     "end": 5.527
+    },
+    {
+     "text": "he",
+     "start": 5.527,
+     "end": 5.673
+    },
+    {
+     "text": "was",
+     "start": 5.673,
+     "end": 5.8
+    },
+    {
+     "text": "fired",
+     "start": 5.8,
+     "end": 6.164
+    },
+    {
+     "text": "over",
+     "start": 6.164,
+     "end": 6.382
+    },
+    {
+     "text": "his",
+     "start": 6.382,
+     "end": 6.564
+    },
+    {
+     "text": "politics.",
+     "start": 6.564,
+     "end": 7.055
+    },
+    {
+     "text": "Facebook",
+     "start": 7.427,
+     "end": 7.773
+    },
+    {
+     "text": "said",
+     "start": 7.773,
+     "end": 8.027
+    },
+    {
+     "text": "it",
+     "start": 8.027,
+     "end": 8.191
+    },
+    {
+     "text": "wasn't.",
+     "start": 8.191,
+     "end": 8.5
+    },
+    {
+     "text": "Months",
+     "start": 8.655,
+     "end": 8.818
+    },
+    {
+     "text": "later,",
+     "start": 8.818,
+     "end": 9.164
+    },
+    {
+     "text": "he",
+     "start": 9.4,
+     "end": 9.509
+    },
+    {
+     "text": "co",
+     "start": 9.509,
+     "end": 9.727
+    },
+    {
+     "text": "-founded",
+     "start": 9.727,
+     "end": 9.982
+    },
+    {
+     "text": "Andoril,",
+     "start": 9.982,
+     "end": 10.545
+    },
+    {
+     "text": "now",
+     "start": 10.755,
+     "end": 10.864
+    },
+    {
+     "text": "valued",
+     "start": 10.864,
+     "end": 11.227
+    },
+    {
+     "text": "at",
+     "start": 11.227,
+     "end": 11.536
+    },
+    {
+     "text": "$61",
+     "start": 11.536,
+     "end": 12.064
+    },
+    {
+     "text": "billion.",
+     "start": 12.064,
+     "end": 12.573
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "file": "assets/audio/vo-03.wav",
+   "dur": 2.797,
+   "source": [
+    22.37,
+    25.43
+   ],
+   "removed_silence_s": 0.0,
+   "text": "It builds with its own money first, then sells.",
+   "words": [
+    {
+     "text": "It",
+     "start": 0.045,
+     "end": 0.427
+    },
+    {
+     "text": "builds",
+     "start": 0.427,
+     "end": 0.682
+    },
+    {
+     "text": "with",
+     "start": 0.682,
+     "end": 0.845
+    },
+    {
+     "text": "its",
+     "start": 0.845,
+     "end": 0.973
+    },
+    {
+     "text": "own",
+     "start": 0.973,
+     "end": 1.209
+    },
+    {
+     "text": "money",
+     "start": 1.209,
+     "end": 1.445
+    },
+    {
+     "text": "first,",
+     "start": 1.445,
+     "end": 1.827
+    },
+    {
+     "text": "then",
+     "start": 2.045,
+     "end": 2.245
+    },
+    {
+     "text": "sells.",
+     "start": 2.245,
+     "end": 2.627
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "file": "assets/audio/vo-04.wav",
+   "dur": 7.357,
+   "source": [
+    25.77,
+    34.29
+   ],
+   "removed_silence_s": 0.44,
+   "text": "Its core is Lattice, AI software linking sensors, drones, and weapons. The U .S. Army signed a deal worth up to $20 billion.",
+   "words": [
+    {
+     "text": "Its",
+     "start": 0.045,
+     "end": 0.227
+    },
+    {
+     "text": "core",
+     "start": 0.227,
+     "end": 0.518
+    },
+    {
+     "text": "is",
+     "start": 0.518,
+     "end": 0.791
+    },
+    {
+     "text": "Lattice,",
+     "start": 0.791,
+     "end": 1.227
+    },
+    {
+     "text": "AI",
+     "start": 1.227,
+     "end": 1.655
+    },
+    {
+     "text": "software",
+     "start": 1.655,
+     "end": 2.145
+    },
+    {
+     "text": "linking",
+     "start": 2.145,
+     "end": 2.473
+    },
+    {
+     "text": "sensors,",
+     "start": 2.473,
+     "end": 2.945
+    },
+    {
+     "text": "drones,",
+     "start": 3.273,
+     "end": 3.545
+    },
+    {
+     "text": "and",
+     "start": 3.727,
+     "end": 3.891
+    },
+    {
+     "text": "weapons.",
+     "start": 3.891,
+     "end": 4.236
+    },
+    {
+     "text": "The",
+     "start": 4.591,
+     "end": 4.645
+    },
+    {
+     "text": "U",
+     "start": 4.645,
+     "end": 4.809
+    },
+    {
+     "text": ".S.",
+     "start": 4.809,
+     "end": 4.973
+    },
+    {
+     "text": "Army",
+     "start": 5.045,
+     "end": 5.209
+    },
+    {
+     "text": "signed",
+     "start": 5.209,
+     "end": 5.5
+    },
+    {
+     "text": "a",
+     "start": 5.5,
+     "end": 5.682
+    },
+    {
+     "text": "deal",
+     "start": 5.682,
+     "end": 5.827
+    },
+    {
+     "text": "worth",
+     "start": 5.827,
+     "end": 6.045
+    },
+    {
+     "text": "up",
+     "start": 6.045,
+     "end": 6.245
+    },
+    {
+     "text": "to",
+     "start": 6.245,
+     "end": 6.755
+    },
+    {
+     "text": "$20",
+     "start": 6.755,
+     "end": 6.809
+    },
+    {
+     "text": "billion.",
+     "start": 6.809,
+     "end": 7.209
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "file": "assets/audio/vo-05.wav",
+   "dur": 4.76,
+   "source": [
+    34.87,
+    41.1
+   ],
+   "removed_silence_s": 1.0,
+   "text": "Underwater drones, but also fighter drones and cruise missiles, built in its own factories",
+   "words": [
+    {
+     "text": "Underwater",
+     "start": 0.045,
+     "end": 0.464
+    },
+    {
+     "text": "drones,",
+     "start": 0.464,
+     "end": 0.9
+    },
+    {
+     "text": "but",
+     "start": 1.164,
+     "end": 1.3
+    },
+    {
+     "text": "also",
+     "start": 1.3,
+     "end": 1.7
+    },
+    {
+     "text": "fighter",
+     "start": 1.7,
+     "end": 2.082
+    },
+    {
+     "text": "drones",
+     "start": 2.082,
+     "end": 2.464
+    },
+    {
+     "text": "and",
+     "start": 2.464,
+     "end": 2.755
+    },
+    {
+     "text": "cruise",
+     "start": 2.755,
+     "end": 2.973
+    },
+    {
+     "text": "missiles,",
+     "start": 2.973,
+     "end": 3.355
+    },
+    {
+     "text": "built",
+     "start": 3.555,
+     "end": 3.755
+    },
+    {
+     "text": "in",
+     "start": 3.755,
+     "end": 3.955
+    },
+    {
+     "text": "its",
+     "start": 3.955,
+     "end": 4.064
+    },
+    {
+     "text": "own",
+     "start": 4.064,
+     "end": 4.355
+    },
+    {
+     "text": "factories",
+     "start": 4.355,
+     "end": 4.755
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "file": "assets/audio/vo-06.wav",
+   "dur": 10.609,
+   "source": [
+    43.35,
+    55.59
+   ],
+   "removed_silence_s": 0.59,
+   "text": "Revenue doubled to $2.2 billion in 2025, and Lucky says an IPO is coming in the next few years. Watch three things, profits, dependence on the Pentagon, and the price.",
+   "words": [
+    {
+     "text": "Revenue",
+     "start": 0.1,
+     "end": 0.355
+    },
+    {
+     "text": "doubled",
+     "start": 0.355,
+     "end": 0.755
+    },
+    {
+     "text": "to",
+     "start": 0.755,
+     "end": 0.991
+    },
+    {
+     "text": "$2.2",
+     "start": 0.991,
+     "end": 1.7
+    },
+    {
+     "text": "billion",
+     "start": 1.7,
+     "end": 2.045
+    },
+    {
+     "text": "in",
+     "start": 2.045,
+     "end": 2.3
+    },
+    {
+     "text": "2025,",
+     "start": 2.3,
+     "end": 2.973
+    },
+    {
+     "text": "and",
+     "start": 3.245,
+     "end": 3.518
+    },
+    {
+     "text": "Lucky",
+     "start": 3.518,
+     "end": 3.7
+    },
+    {
+     "text": "says",
+     "start": 3.7,
+     "end": 4.027
+    },
+    {
+     "text": "an",
+     "start": 4.027,
+     "end": 4.264
+    },
+    {
+     "text": "IPO",
+     "start": 4.264,
+     "end": 4.682
+    },
+    {
+     "text": "is",
+     "start": 4.682,
+     "end": 4.9
+    },
+    {
+     "text": "coming",
+     "start": 4.9,
+     "end": 5.136
+    },
+    {
+     "text": "in",
+     "start": 5.136,
+     "end": 5.282
+    },
+    {
+     "text": "the",
+     "start": 5.282,
+     "end": 5.373
+    },
+    {
+     "text": "next",
+     "start": 5.373,
+     "end": 5.573
+    },
+    {
+     "text": "few",
+     "start": 5.573,
+     "end": 5.755
+    },
+    {
+     "text": "years.",
+     "start": 5.755,
+     "end": 6.155
+    },
+    {
+     "text": "Watch",
+     "start": 6.573,
+     "end": 6.773
+    },
+    {
+     "text": "three",
+     "start": 6.773,
+     "end": 7.082
+    },
+    {
+     "text": "things,",
+     "start": 7.082,
+     "end": 7.445
+    },
+    {
+     "text": "profits,",
+     "start": 7.773,
+     "end": 8.191
+    },
+    {
+     "text": "dependence",
+     "start": 8.527,
+     "end": 8.873
+    },
+    {
+     "text": "on",
+     "start": 8.873,
+     "end": 9.073
+    },
+    {
+     "text": "the",
+     "start": 9.073,
+     "end": 9.218
+    },
+    {
+     "text": "Pentagon,",
+     "start": 9.218,
+     "end": 9.509
+    },
+    {
+     "text": "and",
+     "start": 9.764,
+     "end": 9.945
+    },
+    {
+     "text": "the",
+     "start": 9.945,
+     "end": 10.127
+    },
+    {
+     "text": "price.",
+     "start": 10.127,
+     "end": 10.418
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "file": "assets/audio/vo-07.wav",
+   "dur": 4.996,
+   "source": [
+    55.24,
+    61.26
+   ],
+   "removed_silence_s": 0.52,
+   "text": "Critics point to test failures last year. Its CEO says rivals are fighting dirty.",
+   "words": [
+    {
+     "text": "Critics",
+     "start": 0.145,
+     "end": 0.618
+    },
+    {
+     "text": "point",
+     "start": 0.618,
+     "end": 0.909
+    },
+    {
+     "text": "to",
+     "start": 0.909,
+     "end": 1.091
+    },
+    {
+     "text": "test",
+     "start": 1.091,
+     "end": 1.382
+    },
+    {
+     "text": "failures",
+     "start": 1.382,
+     "end": 1.709
+    },
+    {
+     "text": "last",
+     "start": 1.709,
+     "end": 2.0
+    },
+    {
+     "text": "year.",
+     "start": 2.0,
+     "end": 2.364
+    },
+    {
+     "text": "Its",
+     "start": 2.636,
+     "end": 2.727
+    },
+    {
+     "text": "CEO",
+     "start": 2.727,
+     "end": 3.164
+    },
+    {
+     "text": "says",
+     "start": 3.164,
+     "end": 3.564
+    },
+    {
+     "text": "rivals",
+     "start": 3.564,
+     "end": 4.0
+    },
+    {
+     "text": "are",
+     "start": 4.0,
+     "end": 4.218
+    },
+    {
+     "text": "fighting",
+     "start": 4.218,
+     "end": 4.473
+    },
+    {
+     "text": "dirty.",
+     "start": 4.473,
+     "end": 4.891
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "file": "assets/audio/vo-08.wav",
+   "dur": 5.506,
+   "source": [
+    61.68,
+    67.89
+   ],
+   "removed_silence_s": 0.17,
+   "text": "Its name comes from Aragorn's sword in The Lord of the Rings. Palantir's comes from Tolkien's Seeing Stones.",
+   "words": [
+    {
+     "text": "Its",
+     "start": 0.091,
+     "end": 0.182
+    },
+    {
+     "text": "name",
+     "start": 0.182,
+     "end": 0.455
+    },
+    {
+     "text": "comes",
+     "start": 0.455,
+     "end": 0.727
+    },
+    {
+     "text": "from",
+     "start": 0.727,
+     "end": 1.0
+    },
+    {
+     "text": "Aragorn's",
+     "start": 1.0,
+     "end": 1.636
+    },
+    {
+     "text": "sword",
+     "start": 1.636,
+     "end": 1.818
+    },
+    {
+     "text": "in",
+     "start": 1.818,
+     "end": 1.982
+    },
+    {
+     "text": "The",
+     "start": 1.982,
+     "end": 2.109
+    },
+    {
+     "text": "Lord",
+     "start": 2.109,
+     "end": 2.236
+    },
+    {
+     "text": "of",
+     "start": 2.236,
+     "end": 2.364
+    },
+    {
+     "text": "the",
+     "start": 2.364,
+     "end": 2.455
+    },
+    {
+     "text": "Rings.",
+     "start": 2.455,
+     "end": 2.782
+    },
+    {
+     "text": "Palantir's",
+     "start": 3.173,
+     "end": 3.718
+    },
+    {
+     "text": "comes",
+     "start": 3.718,
+     "end": 3.882
+    },
+    {
+     "text": "from",
+     "start": 3.882,
+     "end": 4.173
+    },
+    {
+     "text": "Tolkien's",
+     "start": 4.173,
+     "end": 4.682
+    },
+    {
+     "text": "Seeing",
+     "start": 4.682,
+     "end": 4.864
+    },
+    {
+     "text": "Stones.",
+     "start": 4.864,
+     "end": 5.318
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "file": "assets/audio/vo-09.wav",
+   "dur": 4.157,
+   "source": [
+    68.31,
+    72.88
+   ],
+   "removed_silence_s": 0.0,
+   "text": "Is AI defense the next tech boom? And why does it keep borrowing from Tolkien?",
+   "words": [
+    {
+     "text": "Is",
+     "start": 0.045,
+     "end": 0.173
+    },
+    {
+     "text": "AI",
+     "start": 0.173,
+     "end": 0.464
+    },
+    {
+     "text": "defense",
+     "start": 0.464,
+     "end": 0.827
+    },
+    {
+     "text": "the",
+     "start": 0.827,
+     "end": 1.064
+    },
+    {
+     "text": "next",
+     "start": 1.064,
+     "end": 1.3
+    },
+    {
+     "text": "tech",
+     "start": 1.3,
+     "end": 1.555
+    },
+    {
+     "text": "boom?",
+     "start": 1.555,
+     "end": 1.809
+    },
+    {
+     "text": "And",
+     "start": 2.191,
+     "end": 2.318
+    },
+    {
+     "text": "why",
+     "start": 2.318,
+     "end": 2.591
+    },
+    {
+     "text": "does",
+     "start": 2.591,
+     "end": 2.718
+    },
+    {
+     "text": "it",
+     "start": 2.718,
+     "end": 2.845
+    },
+    {
+     "text": "keep",
+     "start": 2.845,
+     "end": 3.009
+    },
+    {
+     "text": "borrowing",
+     "start": 3.009,
+     "end": 3.409
+    },
+    {
+     "text": "from",
+     "start": 3.409,
+     "end": 3.645
+    },
+    {
+     "text": "Tolkien?",
+     "start": 3.645,
+     "end": 4.027
+    }
+   ]
+  }
+ ]
+}
