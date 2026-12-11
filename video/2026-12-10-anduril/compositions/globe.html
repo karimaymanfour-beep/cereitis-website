@@ -22,70 +22,110 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    const CAM = [[0,-104,24,1300,540,2520,0.7],[2.419,-100,24,1300,540,2520,0.7],[2.42,138,-25,600,540,1210,1],[5.51,146,-26,640,540,1210,1],[7.31,244,32,1000,540,1760,0.55],[18.7,252,32,1000,540,1760,0.55],[20.2,262,8,900,540,1780,0.65],[26.22,265,8,900,540,1780,0.65],[27.52,145,-26,600,540,1290,1],[27.69,148,-26,600,540,1290,1],[28.49,232,8,500,540,1340,1],[29.29,325,40,640,540,1400,1],[32.34,328,40,640,540,1400,1],[33.94,335,22,1350,540,2660,0.5],[55.14,380,22,1350,540,2660,0.45],[60.56,384,22,1350,540,2660,0.3]];
-    const LIT = {"aus":[[0,0],[2.419,0],[2.42,0.85],[5.81,0.85],[6.71,0],[26.72,0],[27.42,0.85],[27.84,0.85],[28.54,0]],"usa":[[0,0],[23.25,0],[23.95,0.8],[26.42,0.8],[27.12,0],[27.68,0],[28.38,0.8],[32.64,0.8],[33.44,0]],"deu":[[0,0],[28.43,0],[29.03,0.9],[32.64,0.9],[33.44,0]]};
-    const PINS = [{"id":"sydney","ll":[151.21,-33.87],"pulse":true,"a":[[0,0],[2.62,0],[3.07,1],[5.71,1],[6.21,0],[27.12,0],[27.57,1],[27.79,1],[28.29,0]]},{"id":"germany","ll":[6.78,51.23],"pulse":true,"a":[[0,0],[28.93,0],[29.38,1],[32.54,1],[33.04,0]]},{"id":"ohio","ll":[-82.99,39.96],"pulse":false,"a":[[0,0],[29.59,0],[30.04,1],[32.54,1],[33.04,0]]},{"id":"baltimore","ll":[-76.61,39.29],"pulse":false,"a":[[0,0],[29.74,0],[30.19,1],[32.54,1],[33.04,0]]}];
-    const ARCS = [{"from":[-76.61,39.29],"to":[6.78,51.23],"p":[[0,0],[28.43,0],[29.48,1]],"a":[[0,0],[28.43,0],[28.48,1],[32.54,1],[33.04,0]]}];
-    const LABS = [{"id":"syd","ll":[151.21,-33.87],"a":[[0,0],[2.62,0],[3.07,1],[5.71,1],[6.21,0],[27.12,0],[27.57,1],[27.79,1],[28.29,0]]},{"id":"deu","ll":[6.78,51.23],"a":[[0,0],[29.08,0],[29.58,1],[32.44,1],[32.94,0]]},{"id":"fac","ll":[-82.99,39.96],"a":[[0,0],[29.69,0],[30.19,1],[32.44,1],[32.94,0]]}];
+    const CAM = [[0,-104,24,1300,540,2520,0.7],[2.419,-100,24,1300,540,2520,0.7],[2.42,138,-25,600,540,1210,1],[5.5,146,-26,640,540,1210,1,1],[9.5,244,32,1000,540,1760,0.55],[18.68,252,32,1000,540,1760,0.55,1],[20.68,262,8,900,540,1780,0.65],[24.53,263,8,900,540,1780,0.65],[26.88,160,-22,560,540,1200,1],[27.35,162,-22,560,540,1200,1],[29.65,325,40,640,540,1400,1],[32.09,327,40,640,540,1400,1,1],[34.69,335,22,1350,540,2660,0.5],[55.05,380,22,1350,540,2660,0.45,1],[60.46,384,22,1350,540,2660,0.3]];
+    const LIT = {"aus":[[0,0],[2.419,0],[2.42,0.85],[5.8,0.85],[6.7,0],[26.08,0],[26.78,0.85],[27.8,0.85],[28.5,0]],"usa":[[0,0],[23.23,0],[23.93,0.8],[26.38,0.8],[27.08,0],[27.64,0],[28.34,0.8],[29.45,0.8],[30.05,0]],"deu":[[0,0],[28.39,0],[28.99,0.9],[32.59,0.9],[33.39,0]]};
+    const PINS = [{"id":"sydney","ll":[151.21,-33.87],"pulse":true,"a":[[0,0],[2.62,0],[3.07,1],[5.7,1],[6.2,0],[26.48,0],[26.93,1],[27.75,1],[28.25,0]]},{"id":"germany","ll":[6.78,51.23],"pulse":true,"a":[[0,0],[28.89,0],[29.34,1],[32.49,1],[32.99,0]]},{"id":"ohio","ll":[-82.99,39.96],"pulse":false,"a":[[0,0],[29.55,0],[30,1],[32.49,1],[32.99,0]]},{"id":"baltimore","ll":[-76.61,39.29],"pulse":false,"a":[[0,0],[29.7,0],[30.15,1],[32.49,1],[32.99,0]]}];
+    const ARCS = [{"from":[-76.61,39.29],"to":[6.78,51.23],"p":[[0,0],[28.39,0],[29.44,1]],"a":[[0,0],[28.39,0],[28.44,1],[32.49,1],[32.99,0]]}];
+    const LABS = [{"id":"syd","ll":[151.21,-33.87],"a":[[0,0],[2.62,0],[3.07,1],[5.7,1],[6.2,0],[26.48,0],[26.93,1],[27.75,1],[28.25,0]]},{"id":"deu","ll":[6.78,51.23],"a":[[0,0],[29.04,0],[29.54,1],[32.39,1],[32.89,0]]},{"id":"fac","ll":[-82.99,39.96],"a":[[0,0],[29.65,0],[30.15,1],[32.39,1],[32.89,0]]}];
     const W = window.WORLD;
     const cv = document.getElementById("gl-cv");
     const ctx = cv.getContext("2d");
     const P = d3.geoOrthographic().clipAngle(90).precision(0.35);
-    const path = d3.geoPath(P, ctx);
     const GRAT = d3.geoGraticule10();
     const SPHERE = { type: "Sphere" };
-    const ease = (u) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
+    // Cubic Hermite between keys. A key's slope is 0 (it lands) unless it is marked via (k[7]):
+    // then the harmonic mean of the two slopes around it, 0 where they disagree (monotone).
+    function slope(keys, i, k) {
+      const a = keys[i - 1], b = keys[i], c = keys[i + 1];
+      if (!a || !c || !b[7]) return 0;
+      const d0 = (b[k] - a[k]) / (b[0] - a[0]), d1 = (c[k] - b[k]) / (c[0] - b[0]);
+      return d0 * d1 <= 0 ? 0 : 2 / (1 / d0 + 1 / d1);
+    }
     function pw(keys, t, k) {
       if (t <= keys[0][0]) return keys[0][k];
       for (let i = 0; i < keys.length - 1; i++) {
         const a = keys[i], b = keys[i + 1];
-        if (t < b[0]) return a[k] + (b[k] - a[k]) * ease((t - a[0]) / (b[0] - a[0]));
+        if (t < b[0]) {
+          const h = b[0] - a[0], u = (t - a[0]) / h, u2 = u * u, u3 = u2 * u;
+          return (2 * u3 - 3 * u2 + 1) * a[k] + (u3 - 2 * u2 + u) * slope(keys, i, k) * h + (3 * u2 - 2 * u3) * b[k] + (u3 - u2) * slope(keys, i + 1, k) * h;
+        }
       }
       return keys[keys.length - 1][k];
     }
     const labEls = LABS.map((l) => document.getElementById("gl-l-" + l.id));
-    function draw(t) {
+    function globe(c, t) {
       const lon = pw(CAM, t, 1), lat = pw(CAM, t, 2), r = pw(CAM, t, 3), cx = pw(CAM, t, 4), cy = pw(CAM, t, 5), ga = pw(CAM, t, 6);
       const centre = [lon, lat];
+      const path = d3.geoPath(P, c);
       P.rotate([-lon, -lat]).scale(r).translate([cx, cy]);
-      ctx.clearRect(0, 0, 1080, 1920);
-      ctx.globalAlpha = ga;
-      ctx.beginPath(); path(SPHERE); ctx.fillStyle = "#182a4b"; ctx.fill();
-      ctx.beginPath(); path(GRAT); ctx.strokeStyle = "rgba(244, 241, 234, 0.07)"; ctx.lineWidth = 1; ctx.stroke();
-      ctx.beginPath(); path(W.land); ctx.fillStyle = "#2c4064"; ctx.fill();
-      ctx.strokeStyle = "rgba(244, 241, 234, 0.2)"; ctx.lineWidth = 1; ctx.lineJoin = "round"; ctx.stroke();
+      c.clearRect(0, 0, 1080, 1920);
+      c.globalAlpha = ga;
+      c.beginPath(); path(SPHERE); c.fillStyle = "#182a4b"; c.fill();
+      c.beginPath(); path(GRAT); c.strokeStyle = "rgba(244, 241, 234, 0.07)"; c.lineWidth = 1; c.stroke();
+      c.beginPath(); path(W.land); c.fillStyle = "#2c4064"; c.fill();
+      c.strokeStyle = "rgba(244, 241, 234, 0.2)"; c.lineWidth = 1; c.lineJoin = "round"; c.stroke();
       for (const k of Object.keys(LIT)) {
         const a = pw(LIT[k], t, 1);
         if (a < 0.004) continue;
-        ctx.globalAlpha = ga * a;
-        ctx.beginPath(); path(W[k]); ctx.fillStyle = "#D9A955"; ctx.fill();
-        ctx.strokeStyle = "rgba(244, 241, 234, 0.5)"; ctx.lineWidth = 1; ctx.stroke();
+        c.globalAlpha = ga * a;
+        c.beginPath(); path(W[k]); c.fillStyle = "#D9A955"; c.fill();
+        c.strokeStyle = "rgba(244, 241, 234, 0.5)"; c.lineWidth = 1; c.stroke();
       }
-      ctx.globalAlpha = ga;
-      ctx.beginPath(); path(SPHERE); ctx.strokeStyle = "rgba(244, 241, 234, 0.24)"; ctx.lineWidth = 1.5; ctx.stroke();
+      c.globalAlpha = ga;
+      c.beginPath(); path(SPHERE); c.strokeStyle = "rgba(244, 241, 234, 0.24)"; c.lineWidth = 1.5; c.stroke();
       for (const A of ARCS) {
         const p = pw(A.p, t, 1), a = pw(A.a, t, 1);
         if (p < 0.002 || a < 0.004) continue;
         const I = d3.geoInterpolate(A.from, A.to), pts = [];
         for (let i = 0; i <= 80; i++) pts.push(I((i / 80) * p));
-        ctx.globalAlpha = ga * a;
-        ctx.beginPath(); path({ type: "LineString", coordinates: pts });
-        ctx.strokeStyle = "#D9A955"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.stroke();
+        c.globalAlpha = ga * a;
+        c.beginPath(); path({ type: "LineString", coordinates: pts });
+        c.strokeStyle = "#D9A955"; c.lineWidth = 4; c.lineCap = "round"; c.stroke();
       }
       for (const p of PINS) {
         const a = pw(p.a, t, 1);
         if (a < 0.004 || d3.geoDistance(p.ll, centre) > Math.PI / 2 - 0.03) continue;
         const [x, y] = P(p.ll);
-        ctx.globalAlpha = ga * a;
+        c.globalAlpha = ga * a;
         if (p.pulse) for (const ph of [0, 0.5]) {
           const u = (t * 0.55 + ph) % 1;
-          ctx.beginPath(); ctx.arc(x, y, 10 + u * 34, 0, 2 * Math.PI);
-          ctx.strokeStyle = "rgba(244, 241, 234, " + (0.6 * (1 - u)).toFixed(3) + ")"; ctx.lineWidth = 2; ctx.stroke();
+          c.beginPath(); c.arc(x, y, 10 + u * 34, 0, 2 * Math.PI);
+          c.strokeStyle = "rgba(244, 241, 234, " + (0.6 * (1 - u)).toFixed(3) + ")"; c.lineWidth = 2; c.stroke();
         }
-        ctx.beginPath(); ctx.arc(x, y, 9, 0, 2 * Math.PI);
-        ctx.fillStyle = "#F4F1EA"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#13213A"; ctx.stroke();
+        c.beginPath(); c.arc(x, y, 9, 0, 2 * Math.PI);
+        c.fillStyle = "#F4F1EA"; c.fill(); c.lineWidth = 3; c.strokeStyle = "#13213A"; c.stroke();
       }
-      ctx.globalAlpha = 1;
+      c.globalAlpha = 1;
+    }
+    // Motion blur: a half-frame shutter (1/60 s) around t. When the globe's centre moves more
+    // than 2.5 px across it, the frame is the average of up to 10 drawings spread over the
+    // shutter. The shutter never reaches across a cut.
+    const SHUT = 1 / 60;
+    const CUTS = CAM.filter((k, i) => i > 0 && k[0] - CAM[i - 1][0] < 0.01).map((k) => k[0]);
+    const off = document.createElement("canvas");
+    off.width = 1080; off.height = 1920;
+    const octx = off.getContext("2d");
+    function smear(t0, t1) {
+      const r = (pw(CAM, t0, 3) + pw(CAM, t1, 3)) / 2;
+      const ang = d3.geoDistance([pw(CAM, t0, 1), pw(CAM, t0, 2)], [pw(CAM, t1, 1), pw(CAM, t1, 2)]);
+      return ang * r + Math.abs(pw(CAM, t1, 3) - pw(CAM, t0, 3)) + Math.abs(pw(CAM, t1, 5) - pw(CAM, t0, 5));
+    }
+    function draw(t) {
+      let lo = t - SHUT / 2, hi = t + SHUT / 2;
+      for (const c of CUTS) { if (c > lo && c <= t) lo = c; if (c > t && c < hi) hi = c - 1e-4; }
+      const n = Math.min(10, Math.ceil(smear(lo, hi) / 2.5));
+      if (n <= 1) globe(ctx, t);
+      else {
+        ctx.clearRect(0, 0, 1080, 1920);
+        for (let i = 0; i < n; i++) {
+          globe(octx, lo + ((hi - lo) * i) / (n - 1));
+          ctx.globalAlpha = 1 / (i + 1);
+          ctx.drawImage(off, 0, 0);
+        }
+        ctx.globalAlpha = 1;
+      }
+      P.rotate([-pw(CAM, t, 1), -pw(CAM, t, 2)]).scale(pw(CAM, t, 3)).translate([pw(CAM, t, 4), pw(CAM, t, 5)]);
+      const centre = [pw(CAM, t, 1), pw(CAM, t, 2)];
       LABS.forEach((l, i) => {
         const el = labEls[i], a = pw(l.a, t, 1);
         const front = d3.geoDistance(l.ll, centre) < Math.PI / 2 - 0.05;
@@ -95,7 +135,7 @@
       });
     }
     const cam = { t: 0 };
-    tl.fromTo(cam, { t: 0 }, { t: 60.56, duration: 60.56, ease: "none", immediateRender: false, onUpdate: () => draw(cam.t) }, 0);
+    tl.fromTo(cam, { t: 0 }, { t: 60.46, duration: 60.46, ease: "none", immediateRender: false, onUpdate: () => draw(cam.t) }, 0);
     draw(0);
     window.__timelines["globe"] = tl;
   </script>

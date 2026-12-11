@@ -15,13 +15,21 @@ skipped (the build leaves that photo out):
   pentagon.jpg    "The Pentagon January 2008.jpg", David B. Gleason, CC BY-SA 2.0
   hob-colina.jpg  "Colina de Hobbiton.jpg", tara hunt, CC BY-SA 2.0: Hobbiton, the films' set at
                   Matamata, New Zealand (no people in it), for the names beat
+  oculus.png      "Oculus-Rift-CV1-Headset-Front with transparent background.png", Evan-Amos,
+                  public domain (the 1280 px thumbnail: Commons rate-limits the original)
+  meta-logo.png   "Meta Platforms Inc. logo.svg" (Commons' 1280 px PNG rendering), Meta Platforms,
+                  public domain (text logo; trademark)
+  oculus-logo.png "Logo Oculus horizontal.svg" (Commons' 1280 px PNG rendering), Oculus VR /
+                  Facebook Technologies, public domain (text logo; trademark)
 
 Each crop leaves out faces, names and screens' personal details (the Lattice photo's crop drops
 the operators in front of the screen, the webcam tile and the signed-in e-mail address; the
 Roadrunner's drops the visitors at the trade show).
 
 Writes, git-ignored, to assets/footage/: lattice.jpg, fury.jpg, sentry.jpg, ghostx.jpg,
-roadrunner.jpg, pentagon.jpg, tolkien.jpg.
+roadrunner.jpg, pentagon.jpg, tolkien.jpg, and oculus.png (the headset, cut out, in navy and slate
+with gold in its highlights); and to assets/logos/: meta.png and oculus.png, in cream, one colour,
+like the other logos.
 """
 
 import sys
@@ -87,3 +95,46 @@ for key, (name, out, box, width, ramp) in JOBS.items():
     px = px.filter(ImageFilter.UnsharpMask(radius=2, percent=40, threshold=2))
     px.save(OUT / out, quality=90)
     print(f"{key}: {out} {px.width}x{px.height}")
+
+# ── the Oculus headset (the hook) ── already cut out. One colour way, no colour of its own:
+# navy and slate for the body, gold only in the highlights (the strap, the edges, the hinges),
+# so it reads on the navy ground and the gold ties it to the reel's numbers.
+HEADSET = [(0.0, "#1a2c4e"), (0.35, "#3c5076"), (0.62, "#8f99ab"), (0.8, "#d9a955"), (1.0, "#f6e3b4")]
+p = src / "oculus.png"
+if only and "oculus" not in only:
+    pass
+elif not p.exists() or p.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+    print("oculus: oculus.png not found (or not a PNG), skipped")
+else:
+    oc = Image.open(p).convert("RGBA")
+    oc = oc.crop(oc.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+    if oc.width > 1600:
+        oc = oc.resize((1600, round(oc.height * 1600 / oc.width)), Image.LANCZOS)
+    arr = np.asarray(oc, np.float32) / 255.0
+    L = lum(arr[..., :3])
+    body = arr[..., 3] > 0.5
+    lo, hi = np.percentile(L[body], 1), np.percentile(L[body], 99.5)
+    L = np.clip((L - lo) / max(hi - lo, 1e-3), 0, 1) ** 0.9
+    xs = [x for x, _ in HEADSET]
+    cs = np.array([[int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)] for _, h in HEADSET], np.float32)
+    arr[..., :3] = np.stack([np.interp(L, xs, cs[:, k]) for k in range(3)], -1)
+    Image.fromarray((arr * 255).astype(np.uint8), "RGBA").save(OUT / "oculus.png", optimize=True)
+    print(f"oculus: oculus.png {oc.width}x{oc.height}")
+
+# ── the Meta and Oculus logos (the founder beat, and the hook's faint mark) ── in cream, one
+# colour: the logo's own shape is kept in the alpha channel, its colours are dropped.
+for name, out in (("meta-logo.png", "meta.png"), ("oculus-logo.png", "oculus.png")):
+    key = out[:-4] + "-logo"
+    if only and key not in only:
+        continue
+    p = src / name
+    if not p.exists() or p.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+        print(f"{key}: {name} not found (or not a PNG), skipped")
+        continue
+    lg = Image.open(p).convert("RGBA")
+    lg = lg.crop(lg.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+    arr = np.asarray(lg, np.float32) / 255.0
+    arr[..., :3] = np.array([0xF4, 0xF1, 0xEA], np.float32) / 255
+    (ROOT / "assets" / "logos").mkdir(parents=True, exist_ok=True)
+    Image.fromarray((arr * 255).astype(np.uint8), "RGBA").save(ROOT / "assets" / "logos" / out, optimize=True)
+    print(f"{key}: {out} {lg.width}x{lg.height}")

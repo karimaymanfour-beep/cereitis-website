@@ -1,11 +1,10 @@
-"""The reel's outside pictures: Palmer Luckey's photo, the Oculus headset and the two logos.
+"""The reel's outside pictures: Palmer Luckey's photo and the two logos. (The Oculus headset is
+made by tools/prepare-photos.py since test cut 3, toned with gold highlights.)
 
-    python3 -I tools/prepare-assets.py <luckey.jpg> <modnet.onnx> <oculus.png> <anduril.svg> <palantir.svg>
+    python3 -I tools/prepare-assets.py <luckey.jpg> <modnet.onnx> <anduril.svg> <palantir.svg>
 
 Sources (Wikimedia Commons, original files):
   <luckey.jpg>    "CES 2026 - Palmer Luckey 01 (cropped).jpg", Xuthoria, CC BY-SA 4.0
-  <oculus.png>    "Oculus-Rift-CV1-Headset-Front with transparent background.png", Evan-Amos,
-                  public domain (the 1280 px thumbnail: Commons rate-limits the original)
   <anduril.svg>   "Anduril Industries Logo.svg" (public domain: text logo; trademark)
   <palantir.svg>  "Palantir Technologies logo.svg" (public domain: text logo; trademark)
 <modnet.onnx> is MODNet, the portrait-matting model (Apache-2.0), from huggingface.co/Xenova/modnet
@@ -15,8 +14,6 @@ Writes, all git-ignored (licensed photos and trademarks, public repository):
   assets/footage/luckey-cut.png   head and shoulders, cut out (MODNet), toned in the house
                                   palette's neutral ramp (navy -> slate -> cream) like the France
                                   and Nvidia portraits, so gold stays for the numbers
-  assets/footage/oculus.png       the headset on its own (already cut out), natural colours,
-                                  lifted a little so the black plastic reads on navy
   assets/logos/anduril.svg        the logos in cream, one colour
   assets/logos/palantir.svg
 """
@@ -29,7 +26,7 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image, ImageFilter, ImageOps
 
-luckey_src, model_path, oculus_src, anduril_svg, palantir_svg = (Path(a) for a in sys.argv[1:6])
+luckey_src, model_path, anduril_svg, palantir_svg = (Path(a) for a in sys.argv[1:5])
 ROOT = Path(__file__).resolve().parent.parent
 (ROOT / "assets" / "footage").mkdir(parents=True, exist_ok=True)
 (ROOT / "assets" / "logos").mkdir(parents=True, exist_ok=True)
@@ -113,19 +110,3 @@ for src, name in ((anduril_svg, "anduril"), (palantir_svg, "palantir")):
     svg = svg.replace("<path ", '<path fill="#F4F1EA" ')
     (ROOT / "assets/logos" / f"{name}.svg").write_text(svg)
     print(f"{name}.svg written ({svg.count('<path')} paths)")
-
-# ── the Oculus headset ── (already cut out; natural colours, a gentle lift of the shadows)
-oc = Image.open(oculus_src).convert("RGBA") if oculus_src.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" else None
-if oc is None:
-    sys.exit(f"{oculus_src} is not a PNG (download it again): the headset was skipped")
-bb = oc.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox()
-oc = oc.crop(bb)
-if oc.width > 1600:
-    oc = oc.resize((1600, round(oc.height * 1600 / oc.width)), Image.LANCZOS)
-arr = np.asarray(oc, np.float32) / 255.0
-c = arr[..., :3]
-c = 1 - (1 - c) ** 1.35  # lift: the shadows open, the highlights barely move
-arr[..., :3] = np.clip(c, 0, 1)
-Image.fromarray((arr * 255).astype(np.uint8), "RGBA").save(ROOT / "assets/footage/oculus.png", optimize=True)
-print(f"oculus.png {oc.width}x{oc.height}")
-

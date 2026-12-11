@@ -10,8 +10,11 @@ What it does, in order:
   3. Makes the brief's two cuts (CUT, SNIP): "yes" and "in Ohio and near Baltimore".
   4. Shortens pauses: 0.28 s after a sentence, 0.18 s after a comma, and a little more after
      the lines where the script asks for a [pause]. Pauses only ever get shorter: no silence is
-     added to the voice.
-  5. Optional time-stretch (tempo > 1 = faster, pitch unchanged) to land the brief's length.
+     added to the voice. Each cut falls where the take is quietest inside the pause (never
+     through a breath or a word's tail), and the two sides are crossfaded over 20 ms.
+  5. Optional time-stretch (tempo > 1 = faster, pitch unchanged) to land the brief's length,
+     with Rubber Band (ffmpeg's rubberband filter, "mixed" transients for speech): ffmpeg's
+     atempo smeared some consonants.
   6. One gain for every line: the mono voice at -17 LUFS (-14 LUFS once the reel plays it on
      both stereo channels), peaks limited to -1.5 dBTP.
   7. Writes vo-01.wav ... and vo.json (each line's length and every word's time in its clip).
@@ -155,7 +158,26 @@ for n, s in enumerate(starts):
     lines.append({"n": n + 1, "w": ws, "t0": max(0.0, t0 - 0.05), "t1": t1, "snips": snips})
 
 # 3 · shorten pauses
-XF = int(0.008 * SR)
+XF = int(0.008 * SR)  # the fade-in at a line's start
+XC = int(0.02 * SR)  # the crossfade at each cut
+# the take's level in 5 ms steps (dB), on the processed voice the reel plays
+H5 = SR // 200
+lev5 = np.array([20 * np.log10(np.sqrt(np.mean(clean[i:i + H5] ** 2)) + 1e-9) for i in range(0, len(clean), H5)])
+
+
+def quietest_cut(r0, r1, rem, margin=0.03):
+    """Where to remove `rem` seconds inside the pause r0..r1: the place whose two edges (and the
+    crossfade after the first) are the quietest."""
+    lo, hi = r0 + margin, r1 - margin - rem - XC / SR
+    if hi <= lo:
+        return r0 + (r1 - r0 - rem) / 2
+    best, bc = None, lo
+    for c in np.arange(lo, hi, 0.005):
+        a, b = int(c * 200), int((c + rem) * 200)
+        score = max(lev5[a - 2:a + 5].max(), lev5[b - 1:b + 3].max())
+        if best is None or score < best:
+            best, bc = score, c
+    return float(bc)
 for L in lines:
     a, b = int(L["t0"] * 100), int(L["t1"] * 100)
     runs, k = [], a
@@ -176,18 +198,32 @@ for L in lines:
         pause = PAUSE_AFTER.get(txt, SENTENCE_PAUSE if txt.endswith((".", "?", ":")) else COMMA_PAUSE)
         if r1 - r0 <= pause:
             continue
-        keep.append((cur, r0 + pause / 2))
-        cur = r1 - pause / 2
+        c = quietest_cut(r0, r1, (r1 - r0) - pause)
+        keep.append((cur, c))
+        cur = c + (r1 - r0) - pause
     keep.append((cur, L["t1"]))
     for c0, c1 in L["snips"]:
         keep = [iv for s0, s1 in keep for iv in ([(s0, s1)] if s1 <= c0 or s0 >= c1 else [(s0, c0), (c1, s1)]) if iv[1] - iv[0] > 0.005]
-    pieces = []
-    for s0, s1 in keep:
-        seg = clean[int(s0 * SR):int(s1 * SR)].copy()
-        seg[:XF] *= np.linspace(0, 1, XF)
-        seg[-XF:] *= np.linspace(1, 0, XF)
-        pieces.append(seg)
-    y = np.concatenate(pieces)
+    # Every piece but the last runs on 20 ms into the cut-out part, which the crossfade then
+    # lays over the next piece's start: the line keeps its exact length. Where the cut-out part
+    # isn't silent there (the snipped "yes" starts right after its cut), the two sides get 8 ms
+    # fades instead, so nothing of the cut-out word is heard.
+    y, ext = None, []
+    for n_, (s0, s1) in enumerate(keep):
+        last = n_ == len(keep) - 1
+        quiet_after = not last and lev5[int(s1 * 200):int(s1 * 200) + XC // H5 + 1].max() < -55
+        seg = clean[int(s0 * SR):int(s1 * SR) + (XC if quiet_after else 0)].copy()
+        if y is None:
+            seg[:XF] *= np.linspace(0, 1, XF)
+            y = seg
+        elif ext[-1]:
+            fo, fi = np.cos(np.linspace(0, np.pi / 2, XC)), np.sin(np.linspace(0, np.pi / 2, XC))
+            y = np.concatenate([y[:-XC], y[-XC:] * fo + seg[:XC] * fi, seg[XC:]])
+        else:
+            y[-XF:] *= np.linspace(1, 0, XF)
+            seg[:XF] *= np.linspace(0, 1, XF)
+            y = np.concatenate([y, seg])
+        ext.append(quiet_after)
 
     def remap(t, keep=keep):
         acc = 0.0
@@ -201,7 +237,7 @@ for L in lines:
 
     # 4 · optional time-stretch, pitch unchanged
     if abs(TEMPO - 1.0) > 1e-3:
-        y = ffmpeg_pipe(y, f"atempo={TEMPO}")
+        y = ffmpeg_pipe(y, f"rubberband=tempo={TEMPO}:pitchq=quality:transients=mixed:window=standard")
     fo = int(0.04 * SR)
     y[-fo:] *= np.linspace(1, 0, fo)
     L["audio"] = y

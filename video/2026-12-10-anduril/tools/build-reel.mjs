@@ -218,6 +218,7 @@ const PHOTO = {
   roadrunner: { src: "assets/footage/roadrunner.jpg", corner: "Roadrunner, Mztourist, CC BY 4.0", end: "Roadrunner, Mztourist (CC BY 4.0; cropped and toned)" },
   fury: { src: "assets/footage/fury.jpg", corner: "Photo: US Air Force (Secretary of the Air Force Public Affairs), public domain (toned)", end: "YFQ-44A Fury, US Air Force (public domain; toned)" },
   pentagon: { src: "assets/footage/pentagon.jpg", corner: "Photo: David B. Gleason, CC BY-SA 2.0 (Wikimedia Commons; cropped and toned)", end: "The Pentagon, David B. Gleason (CC BY-SA 2.0; cropped and toned)" },
+  eye: { src: "assets/footage/eye.mp4", corner: "GIF: the Eye of Sauron, The Lord of the Rings films (New Line Cinema), via GIPHY", end: "" },
   tolkien: { src: "assets/footage/tolkien.jpg", corner: "Photo: Hobbiton, the films' set in New Zealand · tara hunt, CC BY-SA 2.0 (cropped and toned)", end: "Hobbiton, New Zealand, tara hunt (CC BY-SA 2.0; cropped and toned)" },
 };
 const has = (k) => asset(PHOTO[k].src);
@@ -282,38 +283,44 @@ function flag(name, id, alt) {
 }
 const PLACE = { sydney: [151.21, -33.87], ohio: [-82.99, 39.96], baltimore: [-76.61, 39.29], germany: [6.78, 51.23] };
 const CUT = r2(w("hook", "headset") + 0.02); // the hook's hard cut, on "headset"
-// The camera: [time, centre longitude, centre latitude, radius px, centre x, centre y, opacity].
-// Between two keys it eases (sine); two keys a millisecond apart are a cut. Longitudes are
-// unwrapped so each move turns the short way.
+// The camera: [time, centre longitude, centre latitude, radius px, centre x, centre y, opacity,
+// via]. Between two keys it moves on a cubic curve. A key marked via (1) is passed through
+// without stopping (each value keeps moving the way it was going, monotone, no overshoot); any
+// other key is a landing, where the camera comes to rest. Two keys a millisecond apart are a
+// cut. Longitudes are unwrapped so each move turns the short way. The turns are spread over at
+// least 1.9 s and the fast ones zoom out as they go (less movement on screen), and the globe is
+// drawn with motion blur whenever it moves more than a few pixels a frame.
 const HW = { but: G("hardware", "but"), fighter: G("hardware", "fighter"), cruise: G("hardware", "cruise"), built: G("hardware", "built") };
-const ATL = [HW.but + 1.85, 325, 40, 640, 540, 1400, 1]; // the Atlantic: the US factories and Germany
+const ATL = [HW.built - 0.15, 325, 40, 640, 540, 1400, 1]; // the Atlantic: the US factories and Germany
+const PAC = [S.hardware.start + 0.7, 160, -22, 560, 540, 1200, 1]; // Australia, Sydney, above the captions
 const CAM = [
   [0, -104, 24, 1300, 540, 2520, 0.7],
   [CUT - 0.001, -100, 24, 1300, 540, 2520, 0.7],
   [CUT, 138, -25, 600, 540, 1210, 1],
-  [S.founder.start, 146, -26, 640, 540, 1210, 1],
-  [S.founder.start + 1.8, 244, 32, 1000, 540, 1760, 0.55],
-  [S.lattice.start, 252, 32, 1000, 540, 1760, 0.55],
-  [S.lattice.start + 1.5, 262, 8, 900, 540, 1780, 0.65],
-  [S.hardware.start, 265, 8, 900, 540, 1780, 0.65],
-  [S.hardware.start + 1.3, 145, -26, 600, 540, 1290, 1],
-  [HW.but + 0.25, 148, -26, 600, 540, 1290, 1],
-  [HW.but + 1.05, 232, 8, 500, 540, 1340, 1],
+  [S.founder.start, 146, -26, 640, 540, 1210, 1, 1],
+  [S.founder.start + 4.0, 244, 32, 1000, 540, 1760, 0.55],
+  [S.lattice.start, 252, 32, 1000, 540, 1760, 0.55, 1],
+  [S.lattice.start + 2.0, 262, 8, 900, 540, 1780, 0.65],
+  // to Australia: starts once the $20bn has landed, while the US is still lit
+  [S.hardware.start - 1.65, 263, 8, 900, 540, 1780, 0.65],
+  PAC,
+  [HW.but - 0.05, 162, -22, 560, 540, 1200, 1],
+  // one sweep east: over the US on "fighter drones", to the Atlantic on "cruise missiles"
   ATL,
-  [S.money.start, 328, 40, 640, 540, 1400, 1],
-  [S.money.start + 1.6, 335, 22, 1350, 540, 2660, 0.5],
-  [S.question.start, 380, 22, 1350, 540, 2660, 0.45],
+  [S.money.start - 0.2, 327, 40, 640, 540, 1400, 1, 1],
+  [S.money.start + 2.4, 335, 22, 1350, 540, 2660, 0.5],
+  [S.question.start, 380, 22, 1350, 540, 2660, 0.45, 1],
   [S.endcard.start + XF, 384, 22, 1350, 540, 2660, 0.3],
 ].map((k) => k.map(r3));
 // Opacity keys [[time, value], ...] for the lit countries, pins, the arc and the labels.
 const k01 = (pairs) => [[0, 0], ...pairs].map(([a, b]) => [r3(a), b]);
 const LIT = {
-  aus: k01([[CUT - 0.001, 0], [CUT, 0.85], [S.founder.start + 0.3, 0.85], [S.founder.start + 1.2, 0], [S.hardware.start + 0.5, 0], [S.hardware.start + 1.2, 0.85], [HW.but + 0.4, 0.85], [HW.but + 1.1, 0]]),
-  usa: k01([[G("lattice", "The") - 0.1, 0], [G("lattice", "The") + 0.6, 0.8], [S.hardware.start + 0.2, 0.8], [S.hardware.start + 0.9, 0], [HW.fighter - 0.3, 0], [HW.fighter + 0.4, 0.8], [S.money.start + 0.3, 0.8], [S.money.start + 1.1, 0]]),
+  aus: k01([[CUT - 0.001, 0], [CUT, 0.85], [S.founder.start + 0.3, 0.85], [S.founder.start + 1.2, 0], [S.hardware.start - 0.1, 0], [S.hardware.start + 0.6, 0.85], [HW.but + 0.4, 0.85], [HW.but + 1.1, 0]]),
+  usa: k01([[G("lattice", "The") - 0.1, 0], [G("lattice", "The") + 0.6, 0.8], [S.hardware.start + 0.2, 0.8], [S.hardware.start + 0.9, 0], [HW.fighter - 0.3, 0], [HW.fighter + 0.4, 0.8], [HW.built - 0.35, 0.8], [HW.built + 0.25, 0]]),
   deu: k01([[HW.cruise - 0.6, 0], [HW.cruise, 0.9], [S.money.start + 0.3, 0.9], [S.money.start + 1.1, 0]]),
 };
 const PINS = [
-  { id: "sydney", ll: PLACE.sydney, pulse: true, a: k01([[CUT + 0.2, 0], [CUT + 0.65, 1], [S.founder.start + 0.2, 1], [S.founder.start + 0.7, 0], [S.hardware.start + 0.9, 0], [S.hardware.start + 1.35, 1], [HW.but + 0.35, 1], [HW.but + 0.85, 0]]) },
+  { id: "sydney", ll: PLACE.sydney, pulse: true, a: k01([[CUT + 0.2, 0], [CUT + 0.65, 1], [S.founder.start + 0.2, 1], [S.founder.start + 0.7, 0], [S.hardware.start + 0.3, 0], [S.hardware.start + 0.75, 1], [HW.but + 0.35, 1], [HW.but + 0.85, 0]]) },
   { id: "germany", ll: PLACE.germany, pulse: true, a: k01([[HW.cruise - 0.1, 0], [HW.cruise + 0.35, 1], [S.money.start + 0.2, 1], [S.money.start + 0.7, 0]]) },
   { id: "ohio", ll: PLACE.ohio, pulse: false, a: k01([[HW.built - 0.25, 0], [HW.built + 0.2, 1], [S.money.start + 0.2, 1], [S.money.start + 0.7, 0]]) },
   { id: "baltimore", ll: PLACE.baltimore, pulse: false, a: k01([[HW.built - 0.1, 0], [HW.built + 0.35, 1], [S.money.start + 0.2, 1], [S.money.start + 0.7, 0]]) },
@@ -360,61 +367,101 @@ ${LABS.map((l) => `    <div id="gl-l-${l.id}" class="gl-lab" data-layout-ignore>
     const cv = document.getElementById("gl-cv");
     const ctx = cv.getContext("2d");
     const P = d3.geoOrthographic().clipAngle(90).precision(0.35);
-    const path = d3.geoPath(P, ctx);
     const GRAT = d3.geoGraticule10();
     const SPHERE = { type: "Sphere" };
-    const ease = (u) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
+    // Cubic Hermite between keys. A key's slope is 0 (it lands) unless it is marked via (k[7]):
+    // then the harmonic mean of the two slopes around it, 0 where they disagree (monotone).
+    function slope(keys, i, k) {
+      const a = keys[i - 1], b = keys[i], c = keys[i + 1];
+      if (!a || !c || !b[7]) return 0;
+      const d0 = (b[k] - a[k]) / (b[0] - a[0]), d1 = (c[k] - b[k]) / (c[0] - b[0]);
+      return d0 * d1 <= 0 ? 0 : 2 / (1 / d0 + 1 / d1);
+    }
     function pw(keys, t, k) {
       if (t <= keys[0][0]) return keys[0][k];
       for (let i = 0; i < keys.length - 1; i++) {
         const a = keys[i], b = keys[i + 1];
-        if (t < b[0]) return a[k] + (b[k] - a[k]) * ease((t - a[0]) / (b[0] - a[0]));
+        if (t < b[0]) {
+          const h = b[0] - a[0], u = (t - a[0]) / h, u2 = u * u, u3 = u2 * u;
+          return (2 * u3 - 3 * u2 + 1) * a[k] + (u3 - 2 * u2 + u) * slope(keys, i, k) * h + (3 * u2 - 2 * u3) * b[k] + (u3 - u2) * slope(keys, i + 1, k) * h;
+        }
       }
       return keys[keys.length - 1][k];
     }
     const labEls = LABS.map((l) => document.getElementById("gl-l-" + l.id));
-    function draw(t) {
+    function globe(c, t) {
       const lon = pw(CAM, t, 1), lat = pw(CAM, t, 2), r = pw(CAM, t, 3), cx = pw(CAM, t, 4), cy = pw(CAM, t, 5), ga = pw(CAM, t, 6);
       const centre = [lon, lat];
+      const path = d3.geoPath(P, c);
       P.rotate([-lon, -lat]).scale(r).translate([cx, cy]);
-      ctx.clearRect(0, 0, 1080, 1920);
-      ctx.globalAlpha = ga;
-      ctx.beginPath(); path(SPHERE); ctx.fillStyle = "#182a4b"; ctx.fill();
-      ctx.beginPath(); path(GRAT); ctx.strokeStyle = "rgba(244, 241, 234, 0.07)"; ctx.lineWidth = 1; ctx.stroke();
-      ctx.beginPath(); path(W.land); ctx.fillStyle = "#2c4064"; ctx.fill();
-      ctx.strokeStyle = "rgba(244, 241, 234, 0.2)"; ctx.lineWidth = 1; ctx.lineJoin = "round"; ctx.stroke();
+      c.clearRect(0, 0, 1080, 1920);
+      c.globalAlpha = ga;
+      c.beginPath(); path(SPHERE); c.fillStyle = "#182a4b"; c.fill();
+      c.beginPath(); path(GRAT); c.strokeStyle = "rgba(244, 241, 234, 0.07)"; c.lineWidth = 1; c.stroke();
+      c.beginPath(); path(W.land); c.fillStyle = "#2c4064"; c.fill();
+      c.strokeStyle = "rgba(244, 241, 234, 0.2)"; c.lineWidth = 1; c.lineJoin = "round"; c.stroke();
       for (const k of Object.keys(LIT)) {
         const a = pw(LIT[k], t, 1);
         if (a < 0.004) continue;
-        ctx.globalAlpha = ga * a;
-        ctx.beginPath(); path(W[k]); ctx.fillStyle = "${GOLD}"; ctx.fill();
-        ctx.strokeStyle = "rgba(244, 241, 234, 0.5)"; ctx.lineWidth = 1; ctx.stroke();
+        c.globalAlpha = ga * a;
+        c.beginPath(); path(W[k]); c.fillStyle = "${GOLD}"; c.fill();
+        c.strokeStyle = "rgba(244, 241, 234, 0.5)"; c.lineWidth = 1; c.stroke();
       }
-      ctx.globalAlpha = ga;
-      ctx.beginPath(); path(SPHERE); ctx.strokeStyle = "rgba(244, 241, 234, 0.24)"; ctx.lineWidth = 1.5; ctx.stroke();
+      c.globalAlpha = ga;
+      c.beginPath(); path(SPHERE); c.strokeStyle = "rgba(244, 241, 234, 0.24)"; c.lineWidth = 1.5; c.stroke();
       for (const A of ARCS) {
         const p = pw(A.p, t, 1), a = pw(A.a, t, 1);
         if (p < 0.002 || a < 0.004) continue;
         const I = d3.geoInterpolate(A.from, A.to), pts = [];
         for (let i = 0; i <= 80; i++) pts.push(I((i / 80) * p));
-        ctx.globalAlpha = ga * a;
-        ctx.beginPath(); path({ type: "LineString", coordinates: pts });
-        ctx.strokeStyle = "${GOLD}"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.stroke();
+        c.globalAlpha = ga * a;
+        c.beginPath(); path({ type: "LineString", coordinates: pts });
+        c.strokeStyle = "${GOLD}"; c.lineWidth = 4; c.lineCap = "round"; c.stroke();
       }
       for (const p of PINS) {
         const a = pw(p.a, t, 1);
         if (a < 0.004 || d3.geoDistance(p.ll, centre) > Math.PI / 2 - 0.03) continue;
         const [x, y] = P(p.ll);
-        ctx.globalAlpha = ga * a;
+        c.globalAlpha = ga * a;
         if (p.pulse) for (const ph of [0, 0.5]) {
           const u = (t * 0.55 + ph) % 1;
-          ctx.beginPath(); ctx.arc(x, y, 10 + u * 34, 0, 2 * Math.PI);
-          ctx.strokeStyle = "rgba(244, 241, 234, " + (0.6 * (1 - u)).toFixed(3) + ")"; ctx.lineWidth = 2; ctx.stroke();
+          c.beginPath(); c.arc(x, y, 10 + u * 34, 0, 2 * Math.PI);
+          c.strokeStyle = "rgba(244, 241, 234, " + (0.6 * (1 - u)).toFixed(3) + ")"; c.lineWidth = 2; c.stroke();
         }
-        ctx.beginPath(); ctx.arc(x, y, 9, 0, 2 * Math.PI);
-        ctx.fillStyle = "${CREAM}"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "${NAVY}"; ctx.stroke();
+        c.beginPath(); c.arc(x, y, 9, 0, 2 * Math.PI);
+        c.fillStyle = "${CREAM}"; c.fill(); c.lineWidth = 3; c.strokeStyle = "${NAVY}"; c.stroke();
       }
-      ctx.globalAlpha = 1;
+      c.globalAlpha = 1;
+    }
+    // Motion blur: a half-frame shutter (1/60 s) around t. When the globe's centre moves more
+    // than 2.5 px across it, the frame is the average of up to 10 drawings spread over the
+    // shutter. The shutter never reaches across a cut.
+    const SHUT = 1 / 60;
+    const CUTS = CAM.filter((k, i) => i > 0 && k[0] - CAM[i - 1][0] < 0.01).map((k) => k[0]);
+    const off = document.createElement("canvas");
+    off.width = 1080; off.height = 1920;
+    const octx = off.getContext("2d");
+    function smear(t0, t1) {
+      const r = (pw(CAM, t0, 3) + pw(CAM, t1, 3)) / 2;
+      const ang = d3.geoDistance([pw(CAM, t0, 1), pw(CAM, t0, 2)], [pw(CAM, t1, 1), pw(CAM, t1, 2)]);
+      return ang * r + Math.abs(pw(CAM, t1, 3) - pw(CAM, t0, 3)) + Math.abs(pw(CAM, t1, 5) - pw(CAM, t0, 5));
+    }
+    function draw(t) {
+      let lo = t - SHUT / 2, hi = t + SHUT / 2;
+      for (const c of CUTS) { if (c > lo && c <= t) lo = c; if (c > t && c < hi) hi = c - 1e-4; }
+      const n = Math.min(10, Math.ceil(smear(lo, hi) / 2.5));
+      if (n <= 1) globe(ctx, t);
+      else {
+        ctx.clearRect(0, 0, 1080, 1920);
+        for (let i = 0; i < n; i++) {
+          globe(octx, lo + ((hi - lo) * i) / (n - 1));
+          ctx.globalAlpha = 1 / (i + 1);
+          ctx.drawImage(off, 0, 0);
+        }
+        ctx.globalAlpha = 1;
+      }
+      P.rotate([-pw(CAM, t, 1), -pw(CAM, t, 2)]).scale(pw(CAM, t, 3)).translate([pw(CAM, t, 4), pw(CAM, t, 5)]);
+      const centre = [pw(CAM, t, 1), pw(CAM, t, 2)];
       LABS.forEach((l, i) => {
         const el = labEls[i], a = pw(l.a, t, 1);
         const front = d3.geoDistance(l.ll, centre) < Math.PI / 2 - 0.05;
@@ -446,7 +493,8 @@ ${LABS.map((l) => `    <div id="gl-l-${l.id}" class="gl-lab" data-layout-ignore>
     fadeIn: false,
     style: `    .shot { position: absolute; inset: 0; overflow: hidden; }
     #hk-word { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-family: ${SERIF}; font-weight: 700; font-size: 196px; line-height: 1; letter-spacing: 0.06em; color: rgba(244, 241, 234, 0.07); }
-    #hk-wordlogo { position: absolute; left: 90px; width: 900px; top: 520px; height: auto; opacity: 0.07; }
+    #hk-wlw { position: absolute; left: 90px; width: 900px; top: 520px; opacity: 0.08; }
+    #hk-wordlogo { display: block; width: 100%; height: auto; }
     #hk-floor { position: absolute; left: 190px; width: 700px; top: 1080px; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(5, 10, 20, 0.55), rgba(5, 10, 20, 0)); }
     #hk-oc { position: absolute; left: 70px; top: 520px; width: 940px; height: auto; }
     #hk-lab { position: absolute; left: 72px; right: 72px; top: 1236px; text-align: center; font-style: italic; font-size: 42px; color: rgba(244, 241, 234, 0.82); }
@@ -459,7 +507,7 @@ ${LABS.map((l) => `    <div id="gl-l-${l.id}" class="gl-lab" data-layout-ignore>
     .hk-row .flag { flex: none; height: 40px; width: 80px; box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.35); }
     #hk-and { height: 30px; width: auto; }`,
     body: `      <div id="hk-a" class="shot">
-        ${ocLogo ? `<img id="hk-wordlogo" src="${ocLogo}" alt="Oculus" />` : `<p id="hk-word">OCULUS</p>`}
+        ${ocLogo ? `<div id="hk-wlw">${logo("oculus", "hk-wordlogo", "Oculus")}</div>` : `<p id="hk-word">OCULUS</p>`}
         <div id="hk-floor"></div>
         ${img("oculus", "hk-oc", "Oculus Rift headset")}
         <p id="hk-lab" class="t">${esc(lab)}</p>
@@ -497,7 +545,9 @@ ${LABS.map((l) => `    <div id="gl-l-${l.id}" class="gl-lab" data-layout-ignore>
   const STEP = [T.sold - 0.9, T.y17 - 0.1, T.months - 0.05];
   const yrs = ["2014", "March 2017", "2017"];
   say("Out in March 2017");
-  const fbLogo = LOGO("facebook"), ocLogo = LOGO("oculus");
+  // Facebook has been Meta since October 2021: its logo now is Meta's (the client's note on cut 2).
+  // The line under it still says Facebook, as the brief does.
+  const fbLogo = LOGO("meta"), ocLogo = LOGO("oculus");
   const odo2 = odometer("fo-2bn", "$2bn", T.sold - 0.4, T.sold + 0.5, 96);
   const odo61 = odometer("fo-61", "$61bn", T.co - 0.2, T.b61 - 0.2, 120);
   say("about $2bn"); say("valued at $61bn");
@@ -537,7 +587,7 @@ ${LABS.map((l) => `    <div id="gl-l-${l.id}" class="gl-lab" data-layout-ignore>
       <div id="fo-rail"></div>
 ${X.map((x, i) => `      <div id="fo-d${i}" class="fo-dot" style="left:${x}px"></div><p id="fo-y${i}" class="fo-yr" style="left:${x}px">${esc(yrs[i])}</p>`).join("\n")}
       <div id="fo-p1" class="fo-p">
-        <div class="row">${ocLogo ? `<img class="lg" src="${ocLogo}" alt="Oculus" />` : `<span class="wd">Oculus</span>`}<span class="arr">${ARROW}</span>${fbLogo ? `<img class="lg" src="${fbLogo}" alt="Facebook" />` : `<span class="wd">Facebook</span>`}</div>
+        <div class="row">${ocLogo ? logo("oculus", "fo-oc", "Oculus", "lg") : `<span class="wd">Oculus</span>`}<span class="arr">${ARROW}</span>${fbLogo ? logo("meta", "fo-meta", "Meta (Facebook)", "lg") : `<span class="wd">Facebook</span>`}</div>
         <p class="sub">${line("Sold to Facebook in **2014**")}</p>
         <p class="big"><span class="pre">about</span>${odo2.html}</p>
       </div>
@@ -779,11 +829,15 @@ ${WATCH.map((x, i) => `        <div id="mw-r${i}" class="mw-row" style="top:${83
 }
 
 // ───────────────────────────── 8 · THE NAMES ─────────────────────────────
-// A Tolkien photo at the top (when it's on disk), the two logos with their Tolkien meanings on
-// the voice's words, the partnership, then Erebor.
+// Hobbiton at the top (when it's on disk); on "The Lord of the Rings" the Eye of Sauron (the
+// client's GIF, from GIPHY) comes in over it and stays to the end. The two logos with their
+// Tolkien meanings on the voice's words, the partnership, then Erebor.
 {
   say("The names");
-  const T = { name: w("names", "name"), ar: w("names", "Aragorn's"), pa: w("names", "Palantir's"), to: w("names", "Tolkien's") };
+  const T = { name: w("names", "name"), ar: w("names", "Aragorn's"), lord: w("names", "Lord"), pa: w("names", "Palantir's"), to: w("names", "Tolkien's") };
+  // The GIF (15 frames, 2.55 s, looping) is made into a 30 fps clip of three loops, 1080 px wide.
+  const eye = has("eye"), eyeAt = T.lord - 0.35;
+  if (eye) used.add("eye");
   const anLogo = logo("anduril", "nm-lg-a", "Anduril", "nm-lg"), paLogo = logo("palantir", "nm-lg-p", "Palantir", "nm-lg");
   const NAMES = [
     ["a", anLogo || `<p class="nm-w">Anduril</p>`, line('Aragorn\'s sword, "Flame of the West"'), T.ar - 0.15],
@@ -793,6 +847,10 @@ ${WATCH.map((x, i) => `        <div id="mw-r${i}" class="mw-row" style="top:${83
   files.names = scene({
     id: "names",
     style: `    #nm-band { top: 200px; height: 720px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 66%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 66%, transparent 100%); }
+    #nm-eye { top: 200px; height: 720px; opacity: 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 66%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 66%, transparent 100%); }
+    #nm-eyew { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    #nm-vid { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+    #nm-cr2 { opacity: 0; }
     #nm-shade { position: absolute; left: 0; right: 0; top: 640px; height: 300px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0), rgba(19, 33, 58, 0.75) 70%); }
     #nm-lab { position: absolute; left: 72px; top: ${has("tolkien") ? 760 : 318}px; }
     .nm { position: absolute; left: 72px; right: 72px; font-family: ${SERIF}; }
@@ -804,16 +862,20 @@ ${WATCH.map((x, i) => `        <div id="mw-r${i}" class="mw-row" style="top:${83
     #nm-e .nm-w { font-size: 54px; }
     #nm-e .nm-m { margin-top: 8px; font-size: 34px; color: rgba(244, 241, 234, 0.86); }`,
     body: `      <div id="nm-band" class="band">${img("tolkien", "nm-img", "Tolkien")}</div>
+      ${eye ? `<div id="nm-eye" class="band"><div id="nm-eyew"><video id="nm-vid" class="clip" src="${PHOTO.eye.src}" data-start="${r2(eyeAt)}" data-duration="${r2(S.names.dur + XF - eyeAt)}" data-hf-media-start-basis="local" muted playsinline></video></div></div>` : ""}
       ${has("tolkien") ? `<div id="nm-shade" data-layout-allow-occlusion></div>` : ""}
       <p id="nm-lab" class="k">The names</p>
 ${NAMES.map(([k, lg, m], i) => `      <div id="nm-${k}" class="nm" style="top:${has("tolkien") ? 820 + i * 165 : 520 + i * 260}px">${lg}<p id="nm-${k}m" class="nm-m">${m}</p></div>`).join("\n")}
       <p id="nm-p" class="t">${line("Partners since **December 2024**")}</p>
       <div id="nm-e"><p class="nm-w">Erebor</p><p id="nm-em" class="nm-m">${line("Luckey's new bank")} <span class="w">·</span> ${line("the Lonely Mountain in The Hobbit")}</p></div>
-      ${has("tolkien") && PHOTO.tolkien.corner ? `<p class="credit" data-layout-ignore>${esc(PHOTO.tolkien.corner)}</p>` : ""}`,
+      ${has("tolkien") && PHOTO.tolkien.corner ? `<p id="nm-cr1" class="credit" data-layout-ignore>${esc(PHOTO.tolkien.corner)}</p>` : ""}
+      ${eye ? `<p id="nm-cr2" class="credit" data-layout-ignore>${esc(PHOTO.eye.corner)}</p>` : ""}`,
     js: [fadeIn("#nm-band", 0.05, 0.8), has("tolkien") ? push("#nm-img", 0, S.names.dur + XF, 1.0, 1.06) : "", fadeIn("#nm-lab", 0.1, 0.5),
       ...NAMES.flatMap(([k, , , at]) => [blurIn(`#nm-${k} .nm-lg, #nm-${k} .nm-w`, at), wordsIn(`#nm-${k}m`, at + 0.25, 0.03)]),
       wordsIn("#nm-p", T.pa + 0.3, 0.04),
-      blurIn("#nm-e .nm-w", T.to - 0.3), wordsIn("#nm-em", T.to - 0.1, 0.03)].join("\n    "),
+      blurIn("#nm-e .nm-w", T.to - 0.3), wordsIn("#nm-em", T.to - 0.1, 0.03),
+      eye ? fadeIn("#nm-eye", eyeAt, 0.7) : "", eye ? push("#nm-eyew", eyeAt, S.names.dur + XF - eyeAt, 1.0, 1.05, "50% 30%") : "",
+      eye && has("tolkien") ? fadeOut("#nm-cr1", eyeAt, 0.45) : "", eye ? fadeIn("#nm-cr2", eyeAt + 0.2, 0.5) : ""].join("\n    "),
   });
 }
 
@@ -840,7 +902,7 @@ ${NAMES.map(([k, lg, m], i) => `      <div id="nm-${k}" class="nm" style="top:${
 {
   const SOURCES = say("Sources: TechCrunch, Reuters, WSJ, Semafor, Rheinmetall"), DATE = say("Information as of 10 December 2026");
   const photos = [...used].map((k) => PHOTO[k].end).filter(Boolean);
-  const CREDITS = [`Photos: ${photos.join("; ")}`, `Map: Natural Earth · Logos: ${[...logosUsed].join(", ")}`];
+  const CREDITS = [`Photos: ${photos.join("; ")}`, ...(used.has("eye") ? ["GIF: the Eye of Sauron, The Lord of the Rings films (New Line Cinema), via GIPHY"] : []), `Map: Natural Earth · Logos: ${[...logosUsed].join(", ")}`];
   files.endcard = scene({
     id: "endcard",
     fadeIn: false,

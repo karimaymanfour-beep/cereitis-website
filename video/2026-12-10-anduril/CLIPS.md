@@ -1,12 +1,38 @@
 # Clip list: "What is Anduril?"
 
-Test cut 2: 63.1 s, 1080 × 1920, 30 fps. The voice is the brief's ElevenLabs script, read by
+Test cut 3: 63.0 s, 1080 × 1920, 30 fps. The voice is the brief's ElevenLabs script, read by
 Travis (eleven v4). Captions are burned in, word by word, in the lower third. **There is no music
 yet, and the hook's Ghost Shark shot is still to come** (see "Still needed").
 
 Eight beats and the end card, in the brief's order. The model beat is cut (see "Voice").
 Everything on screen is in Times New Roman (Tinos, the open font with the same letter widths,
 which the house already ships). Text is cream on navy, and gold marks the numbers.
+
+## What changed in test cut 3
+
+The notes on cut 2: good, but the audio glitches now and then, the globe isn't smooth; add the
+Eye of Sauron GIF to the Lord of the Rings beat (credit GIPHY); make the Oculus headset monotone
+in our colours with gold highlights; add the Facebook (Meta) and Oculus logos.
+
+- **Voice.** The glitches came from the pause cuts, not the render (the reel's sound matches the
+  voice files sample for sample). Some cuts fell through a breath with an 8 ms fade, so the
+  breath started abruptly. Each cut now falls at the quietest point of its pause, with a 20 ms
+  crossfade, and the 10% speed-up uses Rubber Band instead of ffmpeg's atempo, which smeared some
+  consonants. The words land within 0.03 s of where they were, so the picture is unchanged.
+- **Globe.** Its camera used to stop and restart at every key: four stops in three seconds in the
+  hardware beat, with 80 to 120 degree turns in under a second. Now it moves on smooth curves,
+  stops only where it changes direction, and each turn takes 2 s or more:
+  - the US to Australia starts once the $20bn has landed;
+  - Australia to the Atlantic is one sweep east, over the US on "fighter drones";
+  - the founder turn takes 4 s.
+  The globe is also drawn with motion blur whenever it moves more than a few pixels a frame.
+  Australia now sits higher, clear of the captions. The US light fades on "built in its own
+  factories", so the factories label reads on plain land.
+- **The names beat.** Hobbiton opens it. On "The Lord of the Rings" the Eye of Sauron GIF fades in
+  over it and stays to the end of the beat, credited "via GIPHY".
+- **The hook.** The headset is toned in navy and slate with gold highlights (the strap, the edges,
+  the hinges). The faint mark behind it is now the Oculus logo.
+- **The founder beat.** The Oculus logo → the Meta logo, over "Sold to Facebook in 2014".
 
 ## What changed from test cut 1
 
@@ -52,7 +78,7 @@ python3 -I tools/process-vo.py assets/audio/vo-take.mp3 assets/audio/words.json 
 ```
 
 ```bash
-python3 -I tools/prepare-assets.py <luckey.jpg> <modnet.onnx> <oculus.png> <anduril.svg> <palantir.svg>
+python3 -I tools/prepare-assets.py <luckey.jpg> <modnet.onnx> <anduril.svg> <palantir.svg>
 ```
 
 ```bash
@@ -64,10 +90,16 @@ cp ../2026-12-02-defence-stocks/assets/logos/rheinmetall.png assets/logos/
 ```
 
 ```bash
+ffmpeg -ignore_loop 0 -i <the GIF> -t 7.65 -vf "fps=30,scale=1080:-2:flags=lanczos,unsharp=5:5:0.4,format=yuv420p" -c:v libx264 -crf 15 -preset slow -an -movflags +faststart assets/footage/eye.mp4
+```
+
+```bash
 NODE_PATH_MAPGEN=/tmp/mapgen node tools/build-reel.mjs
 ```
 
-The arguments and file names of both Python tools are listed in their docstrings; the globe
+The arguments and file names of both Python tools are listed in their docstrings (the photo
+tool also makes the toned headset and the cream Meta and Oculus logos); the ffmpeg line makes the
+GIF a 30 fps clip of three loops; the globe
 needs three packages in a scratch folder (see the top of `build-reel.mjs`). A photo that isn't on
 disk is left out and its beat keeps the globe and the logos. The voice files, photos, logos and
 renders are git-ignored: licensed media and trademarks in a public repository.
@@ -77,15 +109,16 @@ renders are git-ignored: licensed media and trademarks in a public repository.
 The take is 72.7 s. To bring the reel near the brief's 60 s, in the brief's own order:
 
 1. Pauses shortened: 0.28 s after a sentence, 0.18 s after a comma, a little more where the
-   script asks for a pause. No silence is added.
+   script asks for a pause. No silence is added. Each cut falls at the quietest point of its
+   pause and is crossfaded over 20 ms (8 ms fades at the "yes" cut, where the next word is close).
 2. "yes" and "in Ohio and near Baltimore" cut, as the brief says to do first. The hardware line
    now ends "built in its own factories"; the globe still pins both factories.
-3. Played 10% faster, pitch unchanged (the France reel used the same).
+3. Played 10% faster, pitch unchanged, with Rubber Band (ffmpeg's rubberband filter).
 4. The model beat cut ("It builds with its own money first, then sells."), the brief's cut "to
    get back to 60 seconds". It is still in `vo-03.wav`. Add `model: 3` to `LINE` in the build
    to put it back (+2.96 s); it then needs its card.
 
-That leaves 55.8 s of voice. The reel runs 63.1 s because of the end card (3 s) and short holds,
+That leaves 55.8 s of voice. The reel runs 63.0 s because of the end card (3 s) and short holds,
 so every number and line stays on screen long enough to read: the hardware globe (1.2 s), the
 money beat (0.2 s), and the names (1.0 s) with the open question (0.6 s), which stand in for the
 brief's "[long pause]".
@@ -97,41 +130,45 @@ to the take** for "Anduril" and "Palantir" (the brief's pronunciation check).
 
 | Beat | Time | On screen | Visual |
 | --- | --- | --- | --- |
-| Hook | 0–5.5 s | "Why is the Oculus founder building AI underwater drones?", then the Australian flag with "Ghost Shark, Australia's US$1.1bn order" and the Anduril logo with "valued at $61bn" | The Oculus headset, large, over a faint giant "OCULUS", labelled "The Oculus VR headset", with a slow push-in and the globe's horizon below. A hard cut on "headset" (2.4 s) turns the globe to Australia, lit gold, with Sydney pinned and pulsing; the question comes in on the cut. The Ghost Shark shot goes across the top when it arrives |
-| The founder | 5.5–18.7 s | "Palmer Luckey created Oculus". A 2014 → March 2017 → 2017 rail. Under it: Oculus → Facebook, "Sold to Facebook in 2014", about $2bn, then the Anduril logo, "co-founded the same year", valued at $61bn. Beside the photo: "Out in March 2017", "Luckey: Facebook 'fired me'" and "Facebook (2018): his departure 'was not due to his political views'" | Luckey's photo, cut out and toned (the reel's only face), the globe turning to the US behind. Each dot lands on its year in the voice; $2bn and $61bn roll in on odometers; the two quotes come in on "He says" and "Facebook said" and stay up to the end of the beat |
+| Hook | 0–5.5 s | "Why is the Oculus founder building AI underwater drones?", then the Australian flag with "Ghost Shark, Australia's US$1.1bn order" and the Anduril logo with "valued at $61bn" | The Oculus headset, large, toned navy and slate with gold highlights, over the Oculus logo, faint and large, labelled "The Oculus VR headset", with a slow push-in and the globe's horizon below. A hard cut on "headset" (2.4 s) turns the globe to Australia, lit gold, with Sydney pinned and pulsing; the question comes in on the cut. The Ghost Shark shot goes across the top when it arrives |
+| The founder | 5.5–18.7 s | "Palmer Luckey created Oculus". A 2014 → March 2017 → 2017 rail. Under it: the Oculus logo → the Meta logo, "Sold to Facebook in 2014", about $2bn, then the Anduril logo, "co-founded the same year", valued at $61bn. Beside the photo: "Out in March 2017", "Luckey: Facebook 'fired me'" and "Facebook (2018): his departure 'was not due to his political views'" | Luckey's photo, cut out and toned (the reel's only face), the globe turning to the US behind. Each dot lands on its year in the voice; $2bn and $61bn roll in on odometers; the two quotes come in on "He says" and "Facebook said" and stay up to the end of the beat |
 | Lattice | 18.7–26.2 s | "Lattice" · "AI software linking sensors, drones and weapons" · the US flag, "US Army agreement: up to $20bn (March 2026)" | A US Air Force photo of Lattice on a screen at an exercise, toned, across the top. A gold line links three photos as the voice names them: a Sentry tower (sensors), a Ghost-X drone (drones) and a Roadrunner (weapons). On "The US Army" the deal takes the title's place, $20bn rolls in, and the links give way to the globe, where the United States lights up |
 | The hardware | 26.2–32.3 s | Ghost Shark, underwater drones (Australia, US$1.1bn) · Fury, fighter drone (US Air Force) · Barracuda, cruise missiles · on the globe: Factories: Ohio (about $1bn), near Baltimore ($3.7bn) · Rheinmetall's logo with "Europe: partnership with Germany's Rheinmetall (June 2025)" | One line per product, on the voice's words. The globe turns to Australia (lit, Sydney pinned), then to the Atlantic as the Fury photo (US Air Force) comes in across the top on "fighter drones": the US lit, a gold line drawn to Germany on "cruise missiles", then both factories pinned |
-| The money | 32.3–43.3 s | Revenue: about $1bn (2024), $2.2bn (2025) · Valuation: $14bn (Aug 2024), $30.5bn (Jun 2025), $61bn (May 2026) · No IPO filing yet; Luckey: IPO "in the next few years" · "If it lists, watch:" the brief's three points · Talks at about $100bn reported by Reuters, not confirmed · Not investment advice | Two column charts, each to scale, the gold column's figure rolling in. Then the Pentagon (aerial photo, toned) across the top, "If it lists, watch:" and three lines numbered in large gold numerals, each lighting up on "profits", "dependence" and "price" |
-| Critics | 43.3–48.5 s | "Critics say" · "Drone crashes and test failures, reported in late 2025" · "Anduril's CEO says" · "Traditional rivals are 'fighting dirty'" | The two sides in the same layout, each under a large faint quotation mark, the Anduril logo faint and large behind them, the globe below. No product photo here: a picture of one product beside "crashes and test failures" would point at it |
-| The names | 48.5–55.1 s | Anduril: Aragorn's sword, "Flame of the West" · Palantir: Tolkien's seeing stones, AI software for the Pentagon · Partners since December 2024 · Erebor: Luckey's new bank · the Lonely Mountain in The Hobbit | A photo of a hobbit hole at Hobbiton, the films' set in New Zealand, toned warm, across the top; the two logos in cream with their Tolkien meanings, each on the voice's words; then the partnership and Erebor |
-| Open question | 55.1–60.1 s | "Is AI defence the next tech boom?" · "And why does it keep borrowing from Tolkien?" · "Tell us in the comments" | Near black, as the brief asks, with the globe turning faintly behind; the two questions one after the other |
-| End card | 60.1–63.1 s | Logo, slogan, "Follow us for more · DM us to write for us", "Sources: TechCrunch, Reuters, WSJ, Semafor, Rheinmetall", "Information as of 10 December 2026", the credits | The cream ground wipes up from the bottom |
+| The money | 32.3–43.2 s | Revenue: about $1bn (2024), $2.2bn (2025) · Valuation: $14bn (Aug 2024), $30.5bn (Jun 2025), $61bn (May 2026) · No IPO filing yet; Luckey: IPO "in the next few years" · "If it lists, watch:" the brief's three points · Talks at about $100bn reported by Reuters, not confirmed · Not investment advice | Two column charts, each to scale, the gold column's figure rolling in. Then the Pentagon (aerial photo, toned) across the top, "If it lists, watch:" and three lines numbered in large gold numerals, each lighting up on "profits", "dependence" and "price" |
+| Critics | 43.2–48.4 s | "Critics say" · "Drone crashes and test failures, reported in late 2025" · "Anduril's CEO says" · "Traditional rivals are 'fighting dirty'" | The two sides in the same layout, each under a large faint quotation mark, the Anduril logo faint and large behind them, the globe below. No product photo here: a picture of one product beside "crashes and test failures" would point at it |
+| The names | 48.4–55.1 s | Anduril: Aragorn's sword, "Flame of the West" · Palantir: Tolkien's seeing stones, AI software for the Pentagon · Partners since December 2024 · Erebor: Luckey's new bank · the Lonely Mountain in The Hobbit | A photo of a hobbit hole at Hobbiton, the films' set in New Zealand, toned warm, across the top; on "The Lord of the Rings" the Eye of Sauron (the GIF, from the films) fades in over it and stays to the end of the beat; the two logos in cream with their Tolkien meanings, each on the voice's words; then the partnership and Erebor |
+| Open question | 55.1–60.0 s | "Is AI defence the next tech boom?" · "And why does it keep borrowing from Tolkien?" · "Tell us in the comments" | Near black, as the brief asks, with the globe turning faintly behind; the two questions one after the other |
+| End card | 60.0–63.0 s | Logo, slogan, "Follow us for more · DM us to write for us", "Sources: TechCrunch, Reuters, WSJ, Semafor, Rheinmetall", "Information as of 10 December 2026", the credits | The cream ground wipes up from the bottom |
 
 Captions run from the founder beat to the names beat. The hook's question and the open question
 are on screen in full, so they have no captions. Numbers in the captions are gold.
 
 ## Where the screen departs from the brief or the style guide
 
-- **Length: 63.1 s**, not 60 (see "Voice"). The quickest way to 60 s is a faster voice (1.15×)
+- **Length: 63.0 s**, not 60 (see "Voice"). The quickest way to 60 s is a faster voice (1.15×)
   or a new, shorter read. Cutting more of the script would lose content.
 - **More photos than the house's two or three shots**, as the notes on cut 1 asked ("always a
   visual", photos and logos, no plain screens). They are stills, not clips, and each beat still
   has its drawn part: the globe, the columns, the odometers.
-- **The names beat** has a photo of Hobbiton, where the brief says "Text only, no film stills".
-  It is a photo of the place (the films' set in New Zealand, no people), not a still from the
-  films, and the notes asked for a Tolkien photo. To go back to text only, delete
-  `assets/footage/tolkien.jpg` and re-run the build.
+- **The names beat** has a photo of Hobbiton and the Eye of Sauron GIF, where the brief says
+  "Text only, no film stills". The notes on cut 1 asked for a Tolkien photo and the notes on cut 2
+  for this GIF. The GIF is footage from the films (New Line Cinema), passed around on GIPHY:
+  GIPHY doesn't license it for reuse, and the rights are the studio's. To leave it out, delete
+  `assets/footage/eye.mp4` and re-run the build; deleting `assets/footage/tolkien.jpg` too
+  brings the beat back to text only.
 - **Lattice**: the brief's press-kit interface footage isn't available (the build machine can't
   reach Anduril's site), so a US Air Force photo of Lattice on a screen stands in, with three
   product photos for "sensors, drones and weapons".
 - **The critics beat has no product photo**: a picture of one product beside "drone crashes and
   test failures" would point at that product, and the brief doesn't say which ones failed. The
   Anduril logo sits faint behind both sides instead.
-- **The founder beat** writes "Oculus → Facebook" in type: the two companies' logos couldn't be
-  fetched (Wikimedia Commons rate-limited the downloads). Send them if you want them in.
+- **The founder beat** shows the Meta logo for Facebook, as the notes on cut 2 asked: the company
+  has been Meta since October 2021. The line under it still says "Sold to Facebook in 2014", as
+  the brief does.
 - **Photos are toned** in the house colours (cool for the technology, warm for Hobbiton), keeping
   a little of their own colour, so gold stays for the numbers. The style guide otherwise asks for
-  natural colour. The Oculus headset keeps its own colours. The flags are the one other place
+  natural colour. The Oculus headset is toned too, navy and slate with gold in its highlights, as
+  the notes on cut 2 asked. The Eye of Sauron GIF keeps its own colours (navy and fire). The flags are the one other place
   where other colours appear.
 - **The hook's cut comes at 2.4 s**, on "headset", so the voice and picture match. That puts the
   question just after the style guide's first 2 seconds; the tag and the headset carry them.
@@ -156,14 +193,14 @@ are on screen in full, so they have no captions. Numbers in the captions are gol
   `PHOTO.ghost` (corner and end-card credit) in the build.
 - **Music**: a low, steady instrumental with no lyrics. Save it as `assets/audio/music-bed.wav`
   and re-run the build, which adds it on its own; it still needs ducking under the voice. Or add
-  music in Instagram when posting. The beats change at 5.5, 18.7, 26.2, 32.3, 43.3, 48.5, 55.1
-  and 60.1 s.
+  music in Instagram when posting. The beats change at 5.5, 18.7, 26.2, 32.3, 43.2, 48.4, 55.1
+  and 60.0 s.
 
 ## Photos and logos
 
 | What | Source (Wikimedia Commons) | Author | Licence |
 | --- | --- | --- | --- |
-| Oculus Rift headset, hook | [`Oculus-Rift-CV1-Headset-Front with transparent background.png`](https://commons.wikimedia.org/wiki/File:Oculus-Rift-CV1-Headset-Front_with_transparent_background.png) (the 1280 px thumbnail; the original is rate-limited) | Evan-Amos | Public domain |
+| Oculus Rift headset, hook | [`Oculus-Rift-CV1-Headset-Front with transparent background.png`](https://commons.wikimedia.org/wiki/File:Oculus-Rift-CV1-Headset-Front_with_transparent_background.png) (the 1280 px thumbnail; the original is rate-limited), toned with gold highlights | Evan-Amos | Public domain |
 | Palmer Luckey, founder beat only | [`CES 2026 - Palmer Luckey 01 (cropped).jpg`](https://commons.wikimedia.org/wiki/File:CES_2026_-_Palmer_Luckey_01_(cropped).jpg), CES, 7 January 2026 | Xuthoria | CC BY-SA 4.0 |
 | Lattice on a screen, Lattice beat | [`Lattice at Advanced Battle Management System Onramp 2 (cropped).jpg`](https://commons.wikimedia.org/wiki/File:Lattice_at_Advanced_Battle_Management_System_Onramp_2_(cropped).jpg), 1 September 2020 | Daniel Hernandez, US Air Force | Public domain |
 | Sentry tower, Lattice beat ("sensors") | [`Anduril Sentry Tower - BFSP 1.jpg`](https://commons.wikimedia.org/wiki/File:Anduril_Sentry_Tower_-_BFSP_1.jpg) | Toyonbro | CC0 |
@@ -174,6 +211,9 @@ are on screen in full, so they have no captions. Numbers in the captions are gol
 | Hobbiton, names beat | [`Colina de Hobbiton.jpg`](https://commons.wikimedia.org/wiki/File:Colina_de_Hobbiton.jpg), 22 November 2007 | tara hunt | CC BY-SA 2.0 |
 | Anduril logo | [`Anduril Industries Logo.svg`](https://commons.wikimedia.org/wiki/File:Anduril_Industries_Logo.svg), in cream | Anduril Industries | Public domain (text logo), trademarked |
 | Palantir logo | [`Palantir Technologies logo.svg`](https://commons.wikimedia.org/wiki/File:Palantir_Technologies_logo.svg), in cream | Palantir Technologies | Public domain (text logo), trademarked |
+| Oculus logo, hook (faint) and founder beat | [`Logo Oculus horizontal.svg`](https://commons.wikimedia.org/wiki/File:Logo_Oculus_horizontal.svg), in cream | Oculus VR / Facebook Technologies | Public domain (text logo), trademarked |
+| Meta logo, founder beat | [`Meta Platforms Inc. logo.svg`](https://commons.wikimedia.org/wiki/File:Meta_Platforms_Inc._logo.svg), in cream | Meta Platforms | Public domain (text logo), trademarked |
+| Eye of Sauron, names beat | The GIF sent with the notes on cut 2 (15 frames, 2.55 s, looped), from GIPHY: footage from The Lord of the Rings films | New Line Cinema | Not licensed for reuse; credited "via GIPHY" |
 | Rheinmetall emblem | The cream emblem made for the defence-stocks reel (`2026-12-02-defence-stocks/`) | Rheinmetall | Trademarked |
 | Globe | Natural Earth 1:50m, via world-atlas; drawn with d3-geo | | Public domain; d3-geo ISC |
 | Flags (Australia, United States) | Drawn in the build from their official constructions | | |
@@ -190,7 +230,7 @@ the end card names the author and the licence. Every photo is credited in the co
   been made. If either has, update the hook, the money beat and the caption. "Not investment
   advice" stays on the money card.
 - [ ] Confirm on Anduril's own site that the company is named after Aragorn's sword.
-- [ ] 60 seconds: this cut is 63.1 s (see above). Every number stays on screen for at least 3 s.
+- [ ] 60 seconds: this cut is 63.0 s (see above). Every number stays on screen for at least 3 s.
 - [x] Times New Roman only (Tinos). Real photos only, credited; no AI-generated visuals. One face
   (Luckey, founder beat only). Still to come: the Ghost Shark shot.
 - [x] The critics' line and the CEO's reply are both on screen, in the same layout.

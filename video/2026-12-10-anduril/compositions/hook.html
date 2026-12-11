@@ -21,7 +21,8 @@
     .odo-strip::before { content: attr(data-s); white-space: pre; display: block; line-height: var(--h); }
     .shot { position: absolute; inset: 0; overflow: hidden; }
     #hk-word { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 196px; line-height: 1; letter-spacing: 0.06em; color: rgba(244, 241, 234, 0.07); }
-    #hk-wordlogo { position: absolute; left: 90px; width: 900px; top: 520px; height: auto; opacity: 0.07; }
+    #hk-wlw { position: absolute; left: 90px; width: 900px; top: 520px; opacity: 0.08; }
+    #hk-wordlogo { display: block; width: 100%; height: auto; }
     #hk-floor { position: absolute; left: 190px; width: 700px; top: 1080px; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(5, 10, 20, 0.55), rgba(5, 10, 20, 0)); }
     #hk-oc { position: absolute; left: 70px; top: 520px; width: 940px; height: auto; }
     #hk-lab { position: absolute; left: 72px; right: 72px; top: 1236px; text-align: center; font-style: italic; font-size: 42px; color: rgba(244, 241, 234, 0.82); }
@@ -37,7 +38,7 @@
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
     <div id="hook-all">
       <div id="hk-a" class="shot">
-        <p id="hk-word">OCULUS</p>
+        <div id="hk-wlw"><img id="hk-wordlogo" class="" src="assets/logos/oculus.png" alt="Oculus" /></div>
         <div id="hk-floor"></div>
         <img id="hk-oc" src="assets/footage/oculus.png" alt="Oculus Rift headset" />
         <p id="hk-lab" class="t">The Oculus VR headset</p>
@@ -70,7 +71,7 @@
     tl.fromTo("#hk-q .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.045 }, 2.44);
     tl.fromTo("#hk-s1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.72);
     tl.fromTo("#hk-s2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.97);
-    tl.to("#hook-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 5.31);
+    tl.to("#hook-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 5.3);
     window.__timelines["hook"] = tl;
   </script>
 </template>

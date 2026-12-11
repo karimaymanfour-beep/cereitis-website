@@ -1,12 +1,12 @@
 {
  "tempo": 1.1,
- "lufs_before": -21.8,
- "gain_db": 4.8,
+ "lufs_before": -23.9,
+ "gain_db": 6.9,
  "lines": [
   {
    "n": 1,
    "file": "assets/audio/vo-01.wav",
-   "dur": 5.364,
+   "dur": 5.355,
    "source": [
     0.0,
     6.04
@@ -94,7 +94,7 @@
   {
    "n": 2,
    "file": "assets/audio/vo-02.wav",
-   "dur": 13.03,
+   "dur": 13.018,
    "source": [
     6.46,
     22.09
@@ -225,7 +225,7 @@
     {
      "text": "wasn't.",
      "start": 8.191,
-     "end": 8.5
+     "end": 8.532
     },
     {
      "text": "Months",
@@ -287,7 +287,7 @@
   {
    "n": 3,
    "file": "assets/audio/vo-03.wav",
-   "dur": 2.797,
+   "dur": 2.782,
    "source": [
     22.37,
     25.43
@@ -345,7 +345,7 @@
   {
    "n": 4,
    "file": "assets/audio/vo-04.wav",
-   "dur": 7.357,
+   "dur": 7.345,
    "source": [
     25.77,
     34.29
@@ -473,7 +473,7 @@
   {
    "n": 5,
    "file": "assets/audio/vo-05.wav",
-   "dur": 4.76,
+   "dur": 4.755,
    "source": [
     34.87,
     41.1
@@ -556,7 +556,7 @@
   {
    "n": 6,
    "file": "assets/audio/vo-06.wav",
-   "dur": 10.609,
+   "dur": 10.591,
    "source": [
     43.35,
     55.59
@@ -701,7 +701,7 @@
     },
     {
      "text": "and",
-     "start": 9.764,
+     "start": 9.791,
      "end": 9.945
     },
     {
@@ -719,7 +719,7 @@
   {
    "n": 7,
    "file": "assets/audio/vo-07.wav",
-   "dur": 4.996,
+   "dur": 5.0,
    "source": [
     55.24,
     61.26
@@ -802,7 +802,7 @@
   {
    "n": 8,
    "file": "assets/audio/vo-08.wav",
-   "dur": 5.506,
+   "dur": 5.491,
    "source": [
     61.68,
     67.89
@@ -905,7 +905,7 @@
   {
    "n": 9,
    "file": "assets/audio/vo-09.wav",
-   "dur": 4.157,
+   "dur": 4.155,
    "source": [
     68.31,
     72.88

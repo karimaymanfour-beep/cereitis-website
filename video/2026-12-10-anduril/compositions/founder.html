@@ -58,7 +58,7 @@
       <div id="fo-d1" class="fo-dot" style="left:540px"></div><p id="fo-y1" class="fo-yr" style="left:540px">March 2017</p>
       <div id="fo-d2" class="fo-dot" style="left:890px"></div><p id="fo-y2" class="fo-yr" style="left:890px">2017</p>
       <div id="fo-p1" class="fo-p">
-        <div class="row"><span class="wd">Oculus</span><span class="arr"><svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg></span><span class="wd">Facebook</span></div>
+        <div class="row"><img id="fo-oc" class="lg" src="assets/logos/oculus.png" alt="Oculus" /><span class="arr"><svg class="glyph glyph-arrow" viewBox="0 0 100 60" aria-label="→"><path d="M0 24 H70 V8 L100 30 L70 52 V36 H0 Z" /></svg></span><img id="fo-meta" class="lg" src="assets/logos/meta.png" alt="Meta (Facebook)" /></div>
         <p class="sub"><span class="w">Sold</span> <span class="w">to</span> <span class="w">Facebook</span> <span class="w">in</span> <span class="w"><span class="g">2014</span></span></p>
         <p class="big"><span class="pre">about</span><span id="fo-2bn" class="odo" style="--h:104px; font-size:96px"><span class="odo-ch">$</span><span class="odo-reel"><span class="odo-size">2</span><span id="fo-2bn-r0" class="odo-strip" data-s="0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0&#10;1&#10;2" data-layout-ignore></span></span><span class="odo-ch">b</span><span class="odo-ch">n</span></span></p>
       </div>
@@ -74,7 +74,7 @@
     const tl = gsap.timeline({ paused: true });
     tl.to("#founder-all", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
     tl.fromTo("#fo-pic", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 0.05);
-    tl.fromTo("#fo-pic", { scale: 1, transformOrigin: "60% 30%" }, { scale: 1.04, duration: 13.69, ease: "none" }, 0);
+    tl.fromTo("#fo-pic", { scale: 1, transformOrigin: "60% 30%" }, { scale: 1.04, duration: 13.68, ease: "none" }, 0);
     tl.fromTo("#fo-lab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.1);
     tl.fromTo("#fo-credit", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.3);
     tl.fromTo("#fo-n1 .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.035 }, 0.05);
@@ -101,7 +101,7 @@
     tl.fromTo("#fo-p3", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 8.76);
     tl.fromTo("#fo-61-r0", { y: 0 }, { y: -2080, duration: 2.45, ease: "power3.inOut" }, 9.37);
     tl.fromTo("#fo-61-r1", { y: 0 }, { y: -2730, duration: 2.55, ease: "power3.inOut" }, 9.37);
-    tl.to("#founder-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 12.99);
+    tl.to("#founder-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 12.98);
     window.__timelines["founder"] = tl;
   </script>
 </template>
