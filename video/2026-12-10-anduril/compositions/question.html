@@ -35,10 +35,10 @@
     const tl = gsap.timeline({ paused: true });
     tl.to("#question-all", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
     tl.fromTo("#qu-lab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.1);
-    tl.fromTo("#qu-1 .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.05 }, 0.1);
-    tl.fromTo("#qu-2 .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.05 }, 2.25);
-    tl.fromTo("#qu-c", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 2.85);
-    tl.to("#question-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 4.71);
+    tl.fromTo("#qu-1 .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.05 }, 0.14);
+    tl.fromTo("#qu-2 .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.05 }, 2.29);
+    tl.fromTo("#qu-c", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 2.89);
+    tl.to("#question-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 4.78);
     window.__timelines["question"] = tl;
   </script>
 </template>

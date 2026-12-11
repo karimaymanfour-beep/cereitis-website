@@ -38,7 +38,7 @@
   <div id="root" data-composition-id="names" data-width="1080" data-height="1920">
     <div id="names-all">
       <div id="nm-band" class="band"><img id="nm-img" src="assets/footage/tolkien.jpg" alt="Tolkien" /></div>
-      <div id="nm-eye" class="band"><div id="nm-eyew"><video id="nm-vid" class="clip" src="assets/footage/eye.mp4" data-start="1.82" data-duration="5.33" data-hf-media-start-basis="local" muted playsinline></video></div></div>
+      <div id="nm-eye" class="band"><div id="nm-eyew"><video id="nm-vid" class="clip" src="assets/footage/eye.mp4" data-start="1.86" data-duration="5.28" data-hf-media-start-basis="local" muted playsinline></video></div></div>
       <div id="nm-shade" data-layout-allow-occlusion></div>
       <p id="nm-lab" class="k">The names</p>
       <div id="nm-a" class="nm" style="top:820px"><img id="nm-lg-a" class="nm-lg" src="assets/logos/anduril.svg" alt="Anduril" /><p id="nm-am" class="nm-m"><span class="w">Aragorn’s</span> <span class="w">sword,</span> <span class="w">“Flame</span> <span class="w">of</span> <span class="w">the</span> <span class="w">West”</span></p></div>
@@ -53,20 +53,20 @@
     const tl = gsap.timeline({ paused: true });
     tl.to("#names-all", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
     tl.fromTo("#nm-band", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 0.05);
-    tl.fromTo("#nm-img", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.06, duration: 7.15, ease: "none" }, 0);
+    tl.fromTo("#nm-img", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.06, duration: 7.14, ease: "none" }, 0);
     tl.fromTo("#nm-lab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.1);
-    tl.fromTo("#nm-a .nm-lg, #nm-a .nm-w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out" }, 0.91);
-    tl.fromTo("#nm-am .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.03 }, 1.16);
-    tl.fromTo("#nm-p .nm-lg, #nm-p .nm-w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out" }, 3.08);
-    tl.fromTo("#nm-pm .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.03 }, 3.33);
-    tl.fromTo("#nm-p .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.04 }, 3.53);
-    tl.fromTo("#nm-e .nm-w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out" }, 3.93);
-    tl.fromTo("#nm-em .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.03 }, 4.13);
-    tl.fromTo("#nm-eye", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 1.82);
-    tl.fromTo("#nm-eyew", { scale: 1, transformOrigin: "50% 30%" }, { scale: 1.05, duration: 5.33, ease: "none" }, 1.82);
-    tl.to("#nm-cr1", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 1.82);
-    tl.fromTo("#nm-cr2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 2.02);
-    tl.to("#names-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 6.45);
+    tl.fromTo("#nm-a .nm-lg, #nm-a .nm-w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out" }, 0.95);
+    tl.fromTo("#nm-am .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.03 }, 1.2);
+    tl.fromTo("#nm-p .nm-lg, #nm-p .nm-w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out" }, 3.07);
+    tl.fromTo("#nm-pm .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.03 }, 3.32);
+    tl.fromTo("#nm-p .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.04 }, 3.52);
+    tl.fromTo("#nm-e .nm-w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power2.out" }, 3.92);
+    tl.fromTo("#nm-em .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.03 }, 4.12);
+    tl.fromTo("#nm-eye", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 1.86);
+    tl.fromTo("#nm-eyew", { scale: 1, transformOrigin: "50% 30%" }, { scale: 1.05, duration: 5.28, ease: "none" }, 1.86);
+    tl.to("#nm-cr1", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 1.86);
+    tl.fromTo("#nm-cr2", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 2.06);
+    tl.to("#names-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 6.44);
     window.__timelines["names"] = tl;
   </script>
 </template>

@@ -87,7 +87,7 @@ const LEAD = 0.06, TAIL = 0.1;
 const LINE = { hook: 1, founder: 2, lattice: 4, hardware: 5, money: 6, critics: 7, names: 8, question: 9 };
 // Holds after a line, so every number stays on screen for at least 3 s, and the script's
 // [long pause] before the open question.
-const HOLD = { hardware: 1.2, money: 0.2, names: 1.0, question: 0.6 };
+const HOLD = { hardware: 0.5, money: 0.2, names: 1.0, question: 0.6 };
 const V = Object.fromEntries(Object.keys(LINE).map((k) => [k, k === "hook" ? 0.05 : LEAD]));
 const w = (beat, word, k = 1) => r2(V[beat] + at(LINE[beat], word, k));
 const SCENES = [
@@ -290,7 +290,7 @@ const CUT = r2(w("hook", "headset") + 0.02); // the hook's hard cut, on "headset
 // cut. Longitudes are unwrapped so each move turns the short way. The turns are spread over at
 // least 1.9 s and the fast ones zoom out as they go (less movement on screen), and the globe is
 // drawn with motion blur whenever it moves more than a few pixels a frame.
-const HW = { but: G("hardware", "but"), fighter: G("hardware", "fighter"), cruise: G("hardware", "cruise"), built: G("hardware", "built") };
+const HW = { but: G("hardware", "but"), fighter: G("hardware", "fighter"), cruise: G("hardware", "cruise"), built: G("hardware", "built"), ohio: G("hardware", "Ohio"), balt: G("hardware", "Baltimore") };
 const ATL = [HW.built - 0.15, 325, 40, 640, 540, 1400, 1]; // the Atlantic: the US factories and Germany
 const PAC = [S.hardware.start + 0.7, 160, -22, 560, 540, 1200, 1]; // Australia, Sydney, above the captions
 const CAM = [
@@ -322,8 +322,8 @@ const LIT = {
 const PINS = [
   { id: "sydney", ll: PLACE.sydney, pulse: true, a: k01([[CUT + 0.2, 0], [CUT + 0.65, 1], [S.founder.start + 0.2, 1], [S.founder.start + 0.7, 0], [S.hardware.start + 0.3, 0], [S.hardware.start + 0.75, 1], [HW.but + 0.35, 1], [HW.but + 0.85, 0]]) },
   { id: "germany", ll: PLACE.germany, pulse: true, a: k01([[HW.cruise - 0.1, 0], [HW.cruise + 0.35, 1], [S.money.start + 0.2, 1], [S.money.start + 0.7, 0]]) },
-  { id: "ohio", ll: PLACE.ohio, pulse: false, a: k01([[HW.built - 0.25, 0], [HW.built + 0.2, 1], [S.money.start + 0.2, 1], [S.money.start + 0.7, 0]]) },
-  { id: "baltimore", ll: PLACE.baltimore, pulse: false, a: k01([[HW.built - 0.1, 0], [HW.built + 0.35, 1], [S.money.start + 0.2, 1], [S.money.start + 0.7, 0]]) },
+  { id: "ohio", ll: PLACE.ohio, pulse: false, a: k01([[HW.ohio - 0.25, 0], [HW.ohio + 0.2, 1], [S.money.start + 0.2, 1], [S.money.start + 0.7, 0]]) },
+  { id: "baltimore", ll: PLACE.baltimore, pulse: false, a: k01([[HW.balt - 0.25, 0], [HW.balt + 0.2, 1], [S.money.start + 0.2, 1], [S.money.start + 0.7, 0]]) },
 ];
 const ARCS = [{ from: PLACE.baltimore, to: PLACE.germany, p: k01([[HW.cruise - 0.6, 0], [HW.cruise + 0.45, 1]]), a: k01([[HW.cruise - 0.6, 0], [HW.cruise - 0.55, 1], [S.money.start + 0.2, 1], [S.money.start + 0.7, 0]]) }];
 {

@@ -40,16 +40,16 @@
     const tl = gsap.timeline({ paused: true });
     tl.to("#critics-all", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
     tl.to("#cs-wm", { opacity: 0.06, duration: 0.8, ease: "sine.inOut" }, 0.1);
-    tl.fromTo("#cs-wm", { x: 0 }, { x: -30, duration: 5.66, ease: "none" }, 0);
+    tl.fromTo("#cs-wm", { x: 0 }, { x: -30, duration: 5.37, ease: "none" }, 0);
     tl.set(["#cs-a .cs-m", "#cs-b .cs-m"], { opacity: 0 }, 0);
-    tl.to("#cs-a .cs-m", { opacity: 0.1, duration: 0.6, ease: "sine.inOut" }, -0.1);
-    tl.fromTo("#cs-ak", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 0.05);
-    tl.fromTo("#cs-at .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.035 }, 0.25);
-    tl.fromTo("#cs-rule", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 2.19);
-    tl.to("#cs-b .cs-m", { opacity: 0.1, duration: 0.6, ease: "sine.inOut" }, 2.49);
-    tl.fromTo("#cs-bk", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 2.59);
-    tl.fromTo("#cs-bt .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.045 }, 2.79);
-    tl.to("#critics-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 4.96);
+    tl.to("#cs-a .cs-m", { opacity: 0.1, duration: 0.6, ease: "sine.inOut" }, -0.24);
+    tl.fromTo("#cs-ak", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, -0.09);
+    tl.fromTo("#cs-at .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.035 }, 0.11);
+    tl.fromTo("#cs-rule", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 1.87);
+    tl.to("#cs-b .cs-m", { opacity: 0.1, duration: 0.6, ease: "sine.inOut" }, 2.17);
+    tl.fromTo("#cs-bk", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 2.27);
+    tl.fromTo("#cs-bt .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.045 }, 2.47);
+    tl.to("#critics-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 4.67);
     window.__timelines["critics"] = tl;
   </script>
 </template>

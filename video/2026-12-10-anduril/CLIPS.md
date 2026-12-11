@@ -1,12 +1,30 @@
 # Clip list: "What is Anduril?"
 
-Test cut 3: 63.0 s, 1080 × 1920, 30 fps. The voice is the brief's ElevenLabs script, read by
+Test cut 4: 65.3 s, 1080 × 1920, 30 fps. The voice is the brief's ElevenLabs script, read by
 Travis (eleven v4). Captions are burned in, word by word, in the lower third. **There is no music
 yet, and the hook's Ghost Shark shot is still to come** (see "Still needed").
 
 Eight beats and the end card, in the brief's order. The model beat is cut (see "Voice").
 Everything on screen is in Times New Roman (Tinos, the open font with the same letter widths,
 which the house already ships). Text is cream on navy, and gold marks the numbers.
+
+## What changed in test cut 4
+
+The note on cut 3: perfect, but the voice still sounds buggy; it cuts on some numbers and in
+the Baltimore part. Only the voice and the timing that follows it changed.
+
+- **The numbers.** Each line was cut out of the take at Whisper's word times, which run up to
+  0.6 s early. That clipped the tail of "$61 billion" at the end of the founder beat, and left
+  the end of "price" at the start of the critics line. Each line now starts and ends in the
+  silence between the paragraphs, measured in the take itself.
+- **Baltimore.** "in Ohio and near Baltimore" was cut as the brief allows, but the voice reads
+  "factories in Ohio" in one breath, so the cut fell in the middle of a word. The same was true
+  of "yes" ("drones, yes, but"). Both phrases are back. The globe now pins Ohio on "Ohio" and
+  Baltimore on "Baltimore".
+- **Pauses.** Only true silence is shortened now. Breaths and the soft ends of words are never
+  cut, and every cut is checked to fall in silence.
+- **Length.** The reel is 2.3 s longer, 65.3 s. The hardware beat's hold after the line is
+  shorter (0.5 s, was 1.2 s), since the voice itself now runs longer under the factories.
 
 ## What changed in test cut 3
 
@@ -106,20 +124,26 @@ renders are git-ignored: licensed media and trademarks in a public repository.
 
 ## Voice
 
-The take is 72.7 s. To bring the reel near the brief's 60 s, in the brief's own order:
+The take is 72.7 s. To bring the reel near the brief's 60 s:
 
-1. Pauses shortened: 0.28 s after a sentence, 0.18 s after a comma, a little more where the
-   script asks for a pause. No silence is added. Each cut falls at the quietest point of its
-   pause and is crossfaded over 20 ms (8 ms fades at the "yes" cut, where the next word is close).
-2. "yes" and "in Ohio and near Baltimore" cut, as the brief says to do first. The hardware line
-   now ends "built in its own factories"; the globe still pins both factories.
+1. Each line starts and ends in the silence between the script's paragraphs, found in the take
+   itself (quieter than −55 dBFS), keeping 0.08 s of it at each end. Whisper's word times run up
+   to 0.6 s early, so cutting on them clipped words.
+2. Pauses shortened: 0.2 s after a sentence, 0.12 s after a comma, a little more where the
+   script asks for a pause. Only true silence counts as pause, so breaths and the soft ends of
+   words stay whole. No silence is added. Each cut falls at the quietest point of its pause and
+   is crossfaded over 20 ms.
 3. Played 10% faster, pitch unchanged, with Rubber Band (ffmpeg's rubberband filter).
 4. The model beat cut ("It builds with its own money first, then sells."), the brief's cut "to
    get back to 60 seconds". It is still in `vo-03.wav`. Add `model: 3` to `LINE` in the build
-   to put it back (+2.96 s); it then needs its card.
+   to put it back (about +3 s); it then needs its card.
 
-That leaves 55.8 s of voice. The reel runs 63.0 s because of the end card (3 s) and short holds,
-so every number and line stays on screen long enough to read: the hardware globe (1.2 s), the
+The brief's first two cuts, "yes" and "in Ohio and near Baltimore", are **not** made. The take
+reads straight through both ("drones, yes, but" and "factories in Ohio") with no pause to cut
+in, so each cut clipped a word (test cut 3 made them; see the notes on it above).
+
+That leaves 58.7 s of voice. The reel runs 65.3 s because of the end card (3 s) and short holds,
+so every number and line stays on screen long enough to read: the hardware globe (0.5 s), the
 money beat (0.2 s), and the names (1.0 s) with the open question (0.6 s), which stand in for the
 brief's "[long pause]".
 
@@ -130,23 +154,24 @@ to the take** for "Anduril" and "Palantir" (the brief's pronunciation check).
 
 | Beat | Time | On screen | Visual |
 | --- | --- | --- | --- |
-| Hook | 0–5.5 s | "Why is the Oculus founder building AI underwater drones?", then the Australian flag with "Ghost Shark, Australia's US$1.1bn order" and the Anduril logo with "valued at $61bn" | The Oculus headset, large, toned navy and slate with gold highlights, over the Oculus logo, faint and large, labelled "The Oculus VR headset", with a slow push-in and the globe's horizon below. A hard cut on "headset" (2.4 s) turns the globe to Australia, lit gold, with Sydney pinned and pulsing; the question comes in on the cut. The Ghost Shark shot goes across the top when it arrives |
-| The founder | 5.5–18.7 s | "Palmer Luckey created Oculus". A 2014 → March 2017 → 2017 rail. Under it: the Oculus logo → the Meta logo, "Sold to Facebook in 2014", about $2bn, then the Anduril logo, "co-founded the same year", valued at $61bn. Beside the photo: "Out in March 2017", "Luckey: Facebook 'fired me'" and "Facebook (2018): his departure 'was not due to his political views'" | Luckey's photo, cut out and toned (the reel's only face), the globe turning to the US behind. Each dot lands on its year in the voice; $2bn and $61bn roll in on odometers; the two quotes come in on "He says" and "Facebook said" and stay up to the end of the beat |
-| Lattice | 18.7–26.2 s | "Lattice" · "AI software linking sensors, drones and weapons" · the US flag, "US Army agreement: up to $20bn (March 2026)" | A US Air Force photo of Lattice on a screen at an exercise, toned, across the top. A gold line links three photos as the voice names them: a Sentry tower (sensors), a Ghost-X drone (drones) and a Roadrunner (weapons). On "The US Army" the deal takes the title's place, $20bn rolls in, and the links give way to the globe, where the United States lights up |
-| The hardware | 26.2–32.3 s | Ghost Shark, underwater drones (Australia, US$1.1bn) · Fury, fighter drone (US Air Force) · Barracuda, cruise missiles · on the globe: Factories: Ohio (about $1bn), near Baltimore ($3.7bn) · Rheinmetall's logo with "Europe: partnership with Germany's Rheinmetall (June 2025)" | One line per product, on the voice's words. The globe turns to Australia (lit, Sydney pinned), then to the Atlantic as the Fury photo (US Air Force) comes in across the top on "fighter drones": the US lit, a gold line drawn to Germany on "cruise missiles", then both factories pinned |
-| The money | 32.3–43.2 s | Revenue: about $1bn (2024), $2.2bn (2025) · Valuation: $14bn (Aug 2024), $30.5bn (Jun 2025), $61bn (May 2026) · No IPO filing yet; Luckey: IPO "in the next few years" · "If it lists, watch:" the brief's three points · Talks at about $100bn reported by Reuters, not confirmed · Not investment advice | Two column charts, each to scale, the gold column's figure rolling in. Then the Pentagon (aerial photo, toned) across the top, "If it lists, watch:" and three lines numbered in large gold numerals, each lighting up on "profits", "dependence" and "price" |
-| Critics | 43.2–48.4 s | "Critics say" · "Drone crashes and test failures, reported in late 2025" · "Anduril's CEO says" · "Traditional rivals are 'fighting dirty'" | The two sides in the same layout, each under a large faint quotation mark, the Anduril logo faint and large behind them, the globe below. No product photo here: a picture of one product beside "crashes and test failures" would point at it |
-| The names | 48.4–55.1 s | Anduril: Aragorn's sword, "Flame of the West" · Palantir: Tolkien's seeing stones, AI software for the Pentagon · Partners since December 2024 · Erebor: Luckey's new bank · the Lonely Mountain in The Hobbit | A photo of a hobbit hole at Hobbiton, the films' set in New Zealand, toned warm, across the top; on "The Lord of the Rings" the Eye of Sauron (the GIF, from the films) fades in over it and stays to the end of the beat; the two logos in cream with their Tolkien meanings, each on the voice's words; then the partnership and Erebor |
-| Open question | 55.1–60.0 s | "Is AI defence the next tech boom?" · "And why does it keep borrowing from Tolkien?" · "Tell us in the comments" | Near black, as the brief asks, with the globe turning faintly behind; the two questions one after the other |
-| End card | 60.0–63.0 s | Logo, slogan, "Follow us for more · DM us to write for us", "Sources: TechCrunch, Reuters, WSJ, Semafor, Rheinmetall", "Information as of 10 December 2026", the credits | The cream ground wipes up from the bottom |
+| Hook | 0–5.4 s | "Why is the Oculus founder building AI underwater drones?", then the Australian flag with "Ghost Shark, Australia's US$1.1bn order" and the Anduril logo with "valued at $61bn" | The Oculus headset, large, toned navy and slate with gold highlights, over the Oculus logo, faint and large, labelled "The Oculus VR headset", with a slow push-in and the globe's horizon below. A hard cut on "headset" (2.4 s) turns the globe to Australia, lit gold, with Sydney pinned and pulsing; the question comes in on the cut. The Ghost Shark shot goes across the top when it arrives |
+| The founder | 5.4–19.3 s | "Palmer Luckey created Oculus". A 2014 → March 2017 → 2017 rail. Under it: the Oculus logo → the Meta logo, "Sold to Facebook in 2014", about $2bn, then the Anduril logo, "co-founded the same year", valued at $61bn. Beside the photo: "Out in March 2017", "Luckey: Facebook 'fired me'" and "Facebook (2018): his departure 'was not due to his political views'" | Luckey's photo, cut out and toned (the reel's only face), the globe turning to the US behind. Each dot lands on its year in the voice; $2bn and $61bn roll in on odometers; the two quotes come in on "He says" and "Facebook said" and stay up to the end of the beat |
+| Lattice | 19.3–27.1 s | "Lattice" · "AI software linking sensors, drones and weapons" · the US flag, "US Army agreement: up to $20bn (March 2026)" | A US Air Force photo of Lattice on a screen at an exercise, toned, across the top. A gold line links three photos as the voice names them: a Sentry tower (sensors), a Ghost-X drone (drones) and a Roadrunner (weapons). On "The US Army" the deal takes the title's place, $20bn rolls in, and the links give way to the globe, where the United States lights up |
+| The hardware | 27.1–35.0 s | Ghost Shark, underwater drones (Australia, US$1.1bn) · Fury, fighter drone (US Air Force) · Barracuda, cruise missiles · on the globe: Factories: Ohio (about $1bn), near Baltimore ($3.7bn) · Rheinmetall's logo with "Europe: partnership with Germany's Rheinmetall (June 2025)" | One line per product, on the voice's words. The globe turns to Australia (lit, Sydney pinned), then to the Atlantic as the Fury photo (US Air Force) comes in across the top on "fighter drones": the US lit, a gold line drawn to Germany on "cruise missiles", then Ohio and Baltimore pinned as the voice names them |
+| The money | 35.0–45.8 s | Revenue: about $1bn (2024), $2.2bn (2025) · Valuation: $14bn (Aug 2024), $30.5bn (Jun 2025), $61bn (May 2026) · No IPO filing yet; Luckey: IPO "in the next few years" · "If it lists, watch:" the brief's three points · Talks at about $100bn reported by Reuters, not confirmed · Not investment advice | Two column charts, each to scale, the gold column's figure rolling in. Then the Pentagon (aerial photo, toned) across the top, "If it lists, watch:" and three lines numbered in large gold numerals, each lighting up on "profits", "dependence" and "price" |
+| Critics | 45.8–50.6 s | "Critics say" · "Drone crashes and test failures, reported in late 2025" · "Anduril's CEO says" · "Traditional rivals are 'fighting dirty'" | The two sides in the same layout, each under a large faint quotation mark, the Anduril logo faint and large behind them, the globe below. No product photo here: a picture of one product beside "crashes and test failures" would point at it |
+| The names | 50.6–57.3 s | Anduril: Aragorn's sword, "Flame of the West" · Palantir: Tolkien's seeing stones, AI software for the Pentagon · Partners since December 2024 · Erebor: Luckey's new bank · the Lonely Mountain in The Hobbit | A photo of a hobbit hole at Hobbiton, the films' set in New Zealand, toned warm, across the top; on "The Lord of the Rings" the Eye of Sauron (the GIF, from the films) fades in over it and stays to the end of the beat; the two logos in cream with their Tolkien meanings, each on the voice's words; then the partnership and Erebor |
+| Open question | 57.3–62.3 s | "Is AI defence the next tech boom?" · "And why does it keep borrowing from Tolkien?" · "Tell us in the comments" | Near black, as the brief asks, with the globe turning faintly behind; the two questions one after the other |
+| End card | 62.3–65.3 s | Logo, slogan, "Follow us for more · DM us to write for us", "Sources: TechCrunch, Reuters, WSJ, Semafor, Rheinmetall", "Information as of 10 December 2026", the credits | The cream ground wipes up from the bottom |
 
 Captions run from the founder beat to the names beat. The hook's question and the open question
 are on screen in full, so they have no captions. Numbers in the captions are gold.
 
 ## Where the screen departs from the brief or the style guide
 
-- **Length: 63.0 s**, not 60 (see "Voice"). The quickest way to 60 s is a faster voice (1.15×)
-  or a new, shorter read. Cutting more of the script would lose content.
+- **Length: 65.3 s**, not 60 (see "Voice"). The cleanest way to 60 s is a new, shorter read.
+  A faster voice would need about 1.2×, which starts to sound hurried, and cutting more of the
+  script would lose content.
 - **More photos than the house's two or three shots**, as the notes on cut 1 asked ("always a
   visual", photos and logos, no plain screens). They are stills, not clips, and each beat still
   has its drawn part: the globe, the columns, the odometers.
@@ -193,8 +218,8 @@ are on screen in full, so they have no captions. Numbers in the captions are gol
   `PHOTO.ghost` (corner and end-card credit) in the build.
 - **Music**: a low, steady instrumental with no lyrics. Save it as `assets/audio/music-bed.wav`
   and re-run the build, which adds it on its own; it still needs ducking under the voice. Or add
-  music in Instagram when posting. The beats change at 5.5, 18.7, 26.2, 32.3, 43.2, 48.4, 55.1
-  and 60.0 s.
+  music in Instagram when posting. The beats change at 5.4, 19.3, 27.1, 35.0, 45.8, 50.6, 57.3
+  and 62.3 s.
 
 ## Photos and logos
 
@@ -230,7 +255,7 @@ the end card names the author and the licence. Every photo is credited in the co
   been made. If either has, update the hook, the money beat and the caption. "Not investment
   advice" stays on the money card.
 - [ ] Confirm on Anduril's own site that the company is named after Aragorn's sword.
-- [ ] 60 seconds: this cut is 63.0 s (see above). Every number stays on screen for at least 3 s.
+- [ ] 60 seconds: this cut is 65.3 s (see above). Every number stays on screen for at least 3 s.
 - [x] Times New Roman only (Tinos). Real photos only, credited; no AI-generated visuals. One face
   (Luckey, founder beat only). Still to come: the Ghost Shark shot.
 - [x] The critics' line and the CEO's reply are both on screen, in the same layout.

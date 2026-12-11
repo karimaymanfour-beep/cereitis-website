@@ -6,12 +6,19 @@
 
 What it does, in order:
   1. A high-pass at 60 Hz and light compression: the take is synthetic, so no denoising.
-  2. Splits the take into the script's paragraphs at the anchor words below.
-  3. Makes the brief's two cuts (CUT, SNIP): "yes" and "in Ohio and near Baltimore".
-  4. Shortens pauses: 0.28 s after a sentence, 0.18 s after a comma, and a little more after
+  2. Splits the take into the script's paragraphs at the anchor words below. Each line starts and
+     ends in the silence between the paragraphs, found in the take itself: Whisper's word times
+     run up to 0.6 s early, and cutting on them clipped "billion" and left the end of "price" at
+     the start of the critics line (the client's notes on cut 3).
+  3. The brief's two optional cuts ("yes" and "in Ohio and near Baltimore") are NOT made: the
+     take runs straight on through both ("drones, yes," and "factories in Ohio"), so neither can
+     be cut without clipping a word. The machinery stays (CUT, SNIP), empty.
+  4. Shortens pauses: 0.2 s after a sentence, 0.12 s after a comma, and a little more after
      the lines where the script asks for a [pause]. Pauses only ever get shorter: no silence is
-     added to the voice. Each cut falls where the take is quietest inside the pause (never
-     through a breath or a word's tail), and the two sides are crossfaded over 20 ms.
+     added to the voice. Only true silence counts as pause (below -55 dBFS; the synthetic take's
+     silence sits near -90): breaths and the soft ends of words ("s", "f", "n") are always kept
+     whole. Each cut falls where the take is quietest inside the pause, and the two sides are
+     crossfaded over 20 ms.
   5. Optional time-stretch (tempo > 1 = faster, pitch unchanged) to land the brief's length,
      with Rubber Band (ffmpeg's rubberband filter, "mixed" transients for speech): ffmpeg's
      atempo smeared some consonants.
@@ -38,17 +45,19 @@ ANCHORS = ["Why", "Palmer", "It builds", "Its core", "Underwater", "Revenue", "C
 # The brief: "If the read runs over 58 seconds, cut 'yes' and 'in Ohio and near Baltimore' first."
 # A phrase that ends its paragraph is cut from its first word to the paragraph's end; the cut falls
 # in the quietest 10 ms between the last kept word and the phrase (no voiced tail is kept).
-CUT = ["in ohio and near baltimore"]
+CUT = []  # was ["in ohio and near baltimore"]: see 3 above
 # Phrases inside a paragraph, as (word before, first word, last word, word after): "yes,".
-SNIP = [("drones", "yes", "yes", "but")]
+SNIP = []  # was [("drones", "yes", "yes", "but")]: see 3 above
 # Pauses the script asks for ([pause], [long pause] and the "..." beats), in seconds: at most
 # the take's own pause (a longer value leaves the take's pause as it is). The three things to
 # watch get a little air so each tick lands on its word.
-PAUSE_AFTER = {"2014.": 0.42, "wasn't.": 0.42, "years.": 0.42, "2025,": 0.3,
-               "things,": 0.3, "profits,": 0.26, "boom?": 0.4, "Stones.": 0.42}
-SENTENCE_PAUSE, COMMA_PAUSE, MIN_RUN = 0.28, 0.18, 0.2
+# Since test cut 4 these count only true silence: a breath or a word's soft end around a pause is
+# kept as well, so the pause heard is longer than the number (about 0.1 s).
+PAUSE_AFTER = {"2014.": 0.34, "wasn't.": 0.34, "years.": 0.34, "2025,": 0.22,
+               "things,": 0.22, "profits,": 0.2, "boom?": 0.32, "Stones.": 0.34}
+SENTENCE_PAUSE, COMMA_PAUSE, MIN_RUN = 0.2, 0.12, 0.15
 TARGET = -17.0
-SIL_DB = -40.0
+SIL_DB = -55.0  # silence: the take's pauses sit near -90 dBFS, its softest sounds above -55
 
 
 def ffmpeg_read(path, af=None):
@@ -149,13 +158,40 @@ for n, s in enumerate(starts):
                 snips.append((c0, c1))
                 ws = ws[:k + 1] + ws[m + 1:]
                 break
-    t0, t1 = ws[0]["start"], ws[-1]["end"]
-    while t0 > 0.01 and voiced(t0 - 0.01):
-        t0 -= 0.01
-    while hard_end is None and voiced(t1 + 0.01) and t1 < ws[-1]["end"] + 0.4:
-        t1 += 0.01
-    t1 = hard_end if hard_end is not None else min(len(clean) / SR, t1 + 0.12)
-    lines.append({"n": n + 1, "w": ws, "t0": max(0.0, t0 - 0.05), "t1": t1, "snips": snips})
+    lines.append({"n": n + 1, "w": ws, "snips": snips, "hard_end": hard_end})
+
+# Where each line starts and ends: in the longest stretch of silence between the paragraphs
+# (searched from the last word's start to just past the next line's first word, since Whisper
+# places words early), 0.08 s of it kept on each side. The first line starts and the last ends at
+# the take's own first and last sound.
+EDGE = 0.08
+
+
+def silent_runs(a, b):
+    runs, k = [], int(a * 100)
+    while k < int(b * 100):
+        if env_s[k] <= SIL_DB:
+            j = k
+            while j < min(int(b * 100), len(env_s)) and env_s[j] <= SIL_DB:
+                j += 1
+            runs.append((k / 100, j / 100))
+            k = j
+        else:
+            k += 1
+    return runs
+
+
+voiced_idx = np.where(env_s > SIL_DB)[0]
+lines[0]["t0"] = max(0.0, voiced_idx[0] / 100 - EDGE)
+lines[-1]["t1"] = min(len(clean) / SR, (voiced_idx[-1] + 1) / 100 + EDGE)
+for A, B in zip(lines, lines[1:]):
+    lo, hi = A["w"][-1]["start"], B["w"][0]["end"] + 0.8
+    gap = max(silent_runs(lo, hi), key=lambda r: r[1] - r[0], default=None)
+    if gap is None or gap[1] - gap[0] < 0.1:
+        sys.exit(f"no silence found between line {A['n']} and line {B['n']}")
+    A["t1"] = A["hard_end"] if A["hard_end"] is not None else gap[0] + EDGE
+    B["t0"] = gap[1] - EDGE
+    print(f"  between lines {A['n']} and {B['n']}: silence {gap[0]:.2f}-{gap[1]:.2f} s")
 
 # 3 · shorten pauses
 XF = int(0.008 * SR)  # the fade-in at a line's start

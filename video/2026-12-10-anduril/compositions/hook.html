@@ -60,18 +60,18 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     
-    tl.fromTo("#hk-oc", { scale: 1, transformOrigin: "50% 60%" }, { scale: 1.07, duration: 2.42, ease: "none" }, 0);
+    tl.fromTo("#hk-oc", { scale: 1, transformOrigin: "50% 60%" }, { scale: 1.07, duration: 2.37, ease: "none" }, 0);
     tl.fromTo("#hk-oc", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 0);
     tl.fromTo(["#hk-word","#hk-wordlogo","#hk-floor"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 0);
     tl.fromTo("#hk-lab", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.4);
     tl.set("#hk-b", { opacity: 0 }, 0);
-    tl.to("#hk-b", { opacity: 1, duration: 0.03, ease: "none" }, 2.42);
-    tl.to("#hk-a", { opacity: 0, duration: 0.03, ease: "none" }, 2.46);
+    tl.to("#hk-b", { opacity: 1, duration: 0.03, ease: "none" }, 2.37);
+    tl.to("#hk-a", { opacity: 0, duration: 0.03, ease: "none" }, 2.41);
     
-    tl.fromTo("#hk-q .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.045 }, 2.44);
-    tl.fromTo("#hk-s1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.72);
-    tl.fromTo("#hk-s2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.97);
-    tl.to("#hook-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 5.3);
+    tl.fromTo("#hk-q .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.045 }, 2.39);
+    tl.fromTo("#hk-s1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.67);
+    tl.fromTo("#hk-s2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.92);
+    tl.to("#hook-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 5.22);
     window.__timelines["hook"] = tl;
   </script>
 </template>
