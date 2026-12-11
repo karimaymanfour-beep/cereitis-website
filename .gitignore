@@ -16,3 +16,7 @@ video/**/assets/footage/*
 !video/**/assets/footage/placeholder-*
 video/**/assets/logos/
 video/**/data/*.csv
+
+# Python bytecode
+__pycache__/
+*.pyc
