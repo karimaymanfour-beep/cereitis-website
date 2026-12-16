@@ -6,6 +6,11 @@
     #energy-all { position: absolute; inset: 0; opacity: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-up { width: 0.42em; height: 0.7em; margin-left: 0.3em; color: var(--color-gold, #d9a955); vertical-align: -0.02em; }
+    .flag { display: inline-block; width: 1.12em; height: 0.84em; margin-right: 0.32em; vertical-align: -0.04em; box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.35); }
+    .ic { display: block; overflow: visible; }
+    .ic .s { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .ic .c { stroke: var(--color-cream, #f4f1ea); }
+    .ic .a { stroke: var(--color-gold, #d9a955); }
     .w { display: inline-block; }
     .ty { white-space: pre; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
@@ -26,28 +31,131 @@
     #en-h { position: absolute; left: 72px; right: 72px; top: 820px; display: flex; align-items: baseline; gap: 30px; font-family: "Tinos", "Times New Roman", serif; }
     #en-2 { font-weight: 700; font-size: 150px; line-height: 0.9; color: var(--color-gold, #d9a955); }
     #en-t { font-weight: 700; font-size: 70px; line-height: 1; color: var(--color-cream, #f4f1ea); }
-    #en-def { position: absolute; left: 72px; right: 72px; top: 1010px; font-family: "Tinos", "Times New Roman", serif; }
-    #en-def .k { display: block; margin-bottom: 16px; }
-    .en-d { display: inline-block; margin-right: 26px; font-size: 52px; line-height: 1.1; color: var(--color-cream, #f4f1ea); }
-    #en-bars { position: absolute; left: 72px; width: 936px; top: 1000px; }
-    #en-bars .k { display: block; margin-bottom: 22px; }
-    .en-row { position: relative; height: 150px; }
-    .en-v { position: absolute; left: 0; top: 0; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 72px; line-height: 1; color: var(--color-gold, #d9a955); }
-    .en-y { position: absolute; left: 190px; top: 26px; font-family: "Tinos", "Times New Roman", serif; font-size: 40px; line-height: 1; color: var(--color-cream, #f4f1ea); }
-    .en-track { position: absolute; left: 0; width: 936px; top: 92px; height: 26px; background: rgba(244, 241, 234, 0.14); }
-    .en-fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--color-gold, #d9a955); }
+    #en-def { position: absolute; left: 72px; right: 72px; top: 1004px; font-family: "Tinos", "Times New Roman", serif; }
+    #en-def .k { display: block; margin-bottom: 18px; }
+    .en-d { display: flex; align-items: center; gap: 28px; height: 84px; font-size: 54px; line-height: 1; color: var(--color-cream, #f4f1ea); }
+    .en-d .ic { width: 66px; height: 66px; flex: none; }
+    #en-grid { position: absolute; left: 72px; top: 1004px; width: 394px; height: 394px; }
+    .en-c { position: absolute; width: 34px; height: 34px; background: rgba(244, 241, 234, 0.07); box-shadow: inset 0 0 0 1.5px rgba(244, 241, 234, 0.26); }
+    .en-c i { position: absolute; inset: 0; background: var(--color-gold, #d9a955); opacity: 0; }
+    #en-lab { position: absolute; left: 530px; right: 72px; top: 1004px; font-family: "Tinos", "Times New Roman", serif; }
+    .en-tg { margin-top: 34px; }
+    .en-v { font-weight: 700; font-size: 104px; line-height: 1; color: var(--color-gold, #d9a955); }
+    .en-y { margin-top: 8px; font-size: 42px; line-height: 1; color: var(--color-cream, #f4f1ea); }
   </style>
   <div id="root" data-composition-id="energy" data-width="1080" data-height="1920">
     <div id="energy-all">
       <div id="en-band" class="band"></div>
       <div id="en-shade" data-layout-allow-occlusion></div>
       <div id="en-h"><p id="en-2">2</p><p id="en-t"><span class="w">Energy</span></p></div>
-      <div id="en-def"><p class="k">Supply must be</p><p id="en-d0" class="en-d">secure</p><p id="en-d1" class="en-d">sustainable</p><p id="en-d2" class="en-d">affordable</p></div>
-      <div id="en-bars"><p class="k">Renewables</p>
-        <div id="en-r0" class="en-row"><p id="en-v0" class="en-v">45%</p><p class="en-y">by 2028</p><div class="en-track"><div id="en-f0" class="en-fill" style="width:45%"></div></div></div>
-        <div id="en-r1" class="en-row"><p id="en-v1" class="en-v">50%</p><p class="en-y">by 2030</p><div class="en-track"><div id="en-f1" class="en-fill" style="width:50%"></div></div></div>
+      <div id="en-def"><p class="k">Supply must be</p><div id="en-d0" class="en-d"><svg id="en-i0" class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="28" width="36" height="26" rx="3" class="s c" pathLength="1" /><path d="M21 28 V21 A11 11 0 0 1 43 21 V28" class="s a" pathLength="1" /><path d="M32 37 V45" class="s a" pathLength="1" /></svg><p>secure</p></div><div id="en-d1" class="en-d"><svg id="en-i1" class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 51 C13 28 28 14 52 12 C52 36 37 51 13 51 Z" class="s c" pathLength="1" /><path d="M13 51 L38 26" class="s a" pathLength="1" /></svg><p>sustainable</p></div><div id="en-d2" class="en-d"><svg id="en-i2" class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M34 10 H54 V30 L30 54 L10 34 Z" class="s c" pathLength="1" /><circle cx="45" cy="19" r="4" class="s a" pathLength="1" /></svg><p>affordable</p></div></div>
+      <div id="en-grid" aria-label="100 cells: 45 filled for 2028, 50 for 2030">
+        <div class="en-c" style="left:0px; top:360px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:40px; top:360px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:80px; top:360px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:120px; top:360px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:160px; top:360px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:200px; top:360px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:240px; top:360px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:280px; top:360px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:320px; top:360px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:360px; top:360px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:0px; top:320px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:40px; top:320px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:80px; top:320px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:120px; top:320px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:160px; top:320px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:200px; top:320px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:240px; top:320px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:280px; top:320px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:320px; top:320px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:360px; top:320px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:0px; top:280px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:40px; top:280px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:80px; top:280px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:120px; top:280px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:160px; top:280px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:200px; top:280px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:240px; top:280px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:280px; top:280px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:320px; top:280px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:360px; top:280px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:0px; top:240px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:40px; top:240px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:80px; top:240px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:120px; top:240px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:160px; top:240px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:200px; top:240px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:240px; top:240px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:280px; top:240px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:320px; top:240px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:360px; top:240px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:0px; top:200px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:40px; top:200px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:80px; top:200px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:120px; top:200px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:160px; top:200px"><i class="en-f1"></i></div>
+        <div class="en-c" style="left:200px; top:200px"><i class="en-f2"></i></div>
+        <div class="en-c" style="left:240px; top:200px"><i class="en-f2"></i></div>
+        <div class="en-c" style="left:280px; top:200px"><i class="en-f2"></i></div>
+        <div class="en-c" style="left:320px; top:200px"><i class="en-f2"></i></div>
+        <div class="en-c" style="left:360px; top:200px"><i class="en-f2"></i></div>
+        <div class="en-c" style="left:0px; top:160px"></div>
+        <div class="en-c" style="left:40px; top:160px"></div>
+        <div class="en-c" style="left:80px; top:160px"></div>
+        <div class="en-c" style="left:120px; top:160px"></div>
+        <div class="en-c" style="left:160px; top:160px"></div>
+        <div class="en-c" style="left:200px; top:160px"></div>
+        <div class="en-c" style="left:240px; top:160px"></div>
+        <div class="en-c" style="left:280px; top:160px"></div>
+        <div class="en-c" style="left:320px; top:160px"></div>
+        <div class="en-c" style="left:360px; top:160px"></div>
+        <div class="en-c" style="left:0px; top:120px"></div>
+        <div class="en-c" style="left:40px; top:120px"></div>
+        <div class="en-c" style="left:80px; top:120px"></div>
+        <div class="en-c" style="left:120px; top:120px"></div>
+        <div class="en-c" style="left:160px; top:120px"></div>
+        <div class="en-c" style="left:200px; top:120px"></div>
+        <div class="en-c" style="left:240px; top:120px"></div>
+        <div class="en-c" style="left:280px; top:120px"></div>
+        <div class="en-c" style="left:320px; top:120px"></div>
+        <div class="en-c" style="left:360px; top:120px"></div>
+        <div class="en-c" style="left:0px; top:80px"></div>
+        <div class="en-c" style="left:40px; top:80px"></div>
+        <div class="en-c" style="left:80px; top:80px"></div>
+        <div class="en-c" style="left:120px; top:80px"></div>
+        <div class="en-c" style="left:160px; top:80px"></div>
+        <div class="en-c" style="left:200px; top:80px"></div>
+        <div class="en-c" style="left:240px; top:80px"></div>
+        <div class="en-c" style="left:280px; top:80px"></div>
+        <div class="en-c" style="left:320px; top:80px"></div>
+        <div class="en-c" style="left:360px; top:80px"></div>
+        <div class="en-c" style="left:0px; top:40px"></div>
+        <div class="en-c" style="left:40px; top:40px"></div>
+        <div class="en-c" style="left:80px; top:40px"></div>
+        <div class="en-c" style="left:120px; top:40px"></div>
+        <div class="en-c" style="left:160px; top:40px"></div>
+        <div class="en-c" style="left:200px; top:40px"></div>
+        <div class="en-c" style="left:240px; top:40px"></div>
+        <div class="en-c" style="left:280px; top:40px"></div>
+        <div class="en-c" style="left:320px; top:40px"></div>
+        <div class="en-c" style="left:360px; top:40px"></div>
+        <div class="en-c" style="left:0px; top:0px"></div>
+        <div class="en-c" style="left:40px; top:0px"></div>
+        <div class="en-c" style="left:80px; top:0px"></div>
+        <div class="en-c" style="left:120px; top:0px"></div>
+        <div class="en-c" style="left:160px; top:0px"></div>
+        <div class="en-c" style="left:200px; top:0px"></div>
+        <div class="en-c" style="left:240px; top:0px"></div>
+        <div class="en-c" style="left:280px; top:0px"></div>
+        <div class="en-c" style="left:320px; top:0px"></div>
+        <div class="en-c" style="left:360px; top:0px"></div>
       </div>
-      <p class="credit" data-layout-ignore>Map: Natural Earth</p>
+      <div id="en-lab"><p class="k">Renewables</p>
+        <div id="en-tg0" class="en-tg"><p class="en-v">45%</p><p class="en-y">by 2028</p></div>
+        <div id="en-tg1" class="en-tg"><p class="en-v">50%</p><p class="en-y">by 2030</p></div>
+      </div>
+      <p class="credit" data-layout-ignore>Photo: Egypt's Ministry of Communications (CC BY 4.0) · Map: Natural Earth</p>
     </div>
   </div>
   <script>
@@ -59,18 +167,24 @@
     tl.fromTo("#en-t .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.05 }, 0.37);
     tl.set("#en-def", { opacity: 0 }, 0);
     tl.fromTo("#en-def", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 3.09);
-    tl.set(".en-d", { opacity: 0.0 }, 0);
-    tl.fromTo("#en-d0", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 4.12);
-    tl.fromTo("#en-d1", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 4.82);
-    tl.fromTo("#en-d2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 5.89);
+    tl.set(".en-d p", { opacity: 0.0 }, 0);
+    tl.fromTo("#en-d0 p", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 4.12);
+    tl.fromTo("#en-d1 p", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 4.82);
+    tl.fromTo("#en-d2 p", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 5.89);
+    tl.fromTo("#en-i0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 4.02);
+    tl.fromTo("#en-i0 .s", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut", stagger: 0.1 }, 4.02);
+    tl.fromTo("#en-i1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 4.72);
+    tl.fromTo("#en-i1 .s", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut", stagger: 0.1 }, 4.72);
+    tl.fromTo("#en-i2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 5.79);
+    tl.fromTo("#en-i2 .s", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut", stagger: 0.1 }, 5.79);
     tl.to("#en-def", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 6.55);
-    tl.set("#en-bars", { opacity: 0 }, 0);
-    tl.fromTo("#en-bars", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 6.9);
-    tl.set(".en-row", { opacity: 0 }, 0);
-    tl.fromTo("#en-r0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 7.59);
-    tl.fromTo("#en-f0", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 7.69);
-    tl.fromTo("#en-r1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 9.45);
-    tl.fromTo("#en-f1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 9.55);
+    tl.set(["#en-grid", "#en-lab"], { opacity: 0 }, 0);
+    tl.fromTo(["#en-grid","#en-lab"], { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 6.9);
+    tl.set(".en-tg", { opacity: 0 }, 0);
+    tl.fromTo("#en-tg0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 7.59);
+    tl.fromTo("#en-tg1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 9.45);
+    tl.to(".en-f1", { opacity: 1, duration: 0.45, ease: "sine.inOut", stagger: 0.02 }, 7.69);
+    tl.to(".en-f2", { opacity: 1, duration: 0.45, ease: "sine.inOut", stagger: 0.08 }, 9.55);
     tl.to("#energy-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 12.63);
     window.__timelines["energy"] = tl;
   </script>

@@ -6,6 +6,11 @@
     #guests-all { position: absolute; inset: 0; opacity: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-up { width: 0.42em; height: 0.7em; margin-left: 0.3em; color: var(--color-gold, #d9a955); vertical-align: -0.02em; }
+    .flag { display: inline-block; width: 1.12em; height: 0.84em; margin-right: 0.32em; vertical-align: -0.04em; box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.35); }
+    .ic { display: block; overflow: visible; }
+    .ic .s { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .ic .c { stroke: var(--color-cream, #f4f1ea); }
+    .ic .a { stroke: var(--color-gold, #d9a955); }
     .w { display: inline-block; }
     .ty { white-space: pre; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
@@ -29,16 +34,18 @@
     #gu-za { position: absolute; left: 72px; right: 72px; top: 330px; font-family: "Tinos", "Times New Roman", serif; color: var(--color-cream, #f4f1ea); }
     #gu-za1 { font-weight: 700; font-size: 72px; line-height: 1.1; }
     #gu-za2 { margin-top: 14px; font-size: 46px; line-height: 1.2; color: rgba(244, 241, 234, 0.9); }
+    .gu-fl { position: relative; display: inline-block; width: 1.12em; height: 0.84em; margin-right: 0.32em; vertical-align: -0.04em; }
+    .gu-fl .flag { position: absolute; left: 0; top: 0; width: 100%; height: 100%; margin: 0; }
   </style>
   <div id="root" data-composition-id="guests" data-width="1080" data-height="1920">
     <div id="guests-all">
       <div id="gu-list">
         <p id="gu-h" class="k">Guests picked by the host</p>
         <div id="gu-rule"></div>
-        <p id="gu-1"><span id="gu-eg"><span class="ty">E</span><span class="ty">g</span><span class="ty">y</span><span class="ty">p</span><span class="ty">t</span></span><span class="ty">:</span><span class="ty"> </span><span class="ty">i</span><span class="ty">n</span><span class="ty">v</span><span class="ty">i</span><span class="ty">t</span><span class="ty">e</span><span class="ty">d</span></p>
-        <p id="gu-2"><span class="ty">a</span><span class="ty">l</span><span class="ty">o</span><span class="ty">n</span><span class="ty">g</span><span class="ty">s</span><span class="ty">i</span><span class="ty">d</span><span class="ty">e</span><span class="ty"> </span><span class="ty">K</span><span class="ty">e</span><span class="ty">n</span><span class="ty">y</span><span class="ty">a</span><span class="ty"> </span><span class="ty">a</span><span class="ty">n</span><span class="ty">d</span><span class="ty"> </span><span class="ty">N</span><span class="ty">i</span><span class="ty">g</span><span class="ty">e</span><span class="ty">r</span><span class="ty">i</span><span class="ty">a</span></p>
+        <p id="gu-1"><span id="gu-egf" class="gu-fl"><img class="flag" src="assets/flags/eg.svg" alt="Flag of Egypt" /></span><span id="gu-eg"><span class="ty">E</span><span class="ty">g</span><span class="ty">y</span><span class="ty">p</span><span class="ty">t</span></span><span class="ty">:</span><span class="ty"> </span><span class="ty">i</span><span class="ty">n</span><span class="ty">v</span><span class="ty">i</span><span class="ty">t</span><span class="ty">e</span><span class="ty">d</span></p>
+        <p id="gu-2"><span class="ty">a</span><span class="ty">l</span><span class="ty">o</span><span class="ty">n</span><span class="ty">g</span><span class="ty">s</span><span class="ty">i</span><span class="ty">d</span><span class="ty">e</span><span class="ty"> </span><span id="gu-kef" class="gu-fl"><img class="flag" src="assets/flags/ke.svg" alt="Flag of Kenya" /></span><span class="ty">K</span><span class="ty">e</span><span class="ty">n</span><span class="ty">y</span><span class="ty">a</span><span class="ty"> </span><span class="ty">a</span><span class="ty">n</span><span class="ty">d</span><span class="ty"> </span><span id="gu-ngf" class="gu-fl"><img class="flag" src="assets/flags/ng.svg" alt="Flag of Nigeria" /></span><span class="ty">N</span><span class="ty">i</span><span class="ty">g</span><span class="ty">e</span><span class="ty">r</span><span class="ty">i</span><span class="ty">a</span></p>
       </div>
-      <div id="gu-za"><p id="gu-za1">South Africa</p><p id="gu-za2"><span class="w">member</span> <span class="w">·</span> <span class="w">not</span> <span class="w">invited</span></p></div>
+      <div id="gu-za"><p id="gu-za1"><span class="gu-fl"><img id="gu-zaf" class="flag" src="assets/flags/za.svg" alt="Flag of South Africa" /><img id="gu-zag" class="flag" src="assets/flags/za-grey.svg" alt="Flag of South Africa" /></span>South Africa</p><p id="gu-za2"><span class="w">member</span> <span class="w">·</span> <span class="w">not</span> <span class="w">invited</span></p></div>
       <p class="credit" data-layout-ignore>Map: Natural Earth</p>
     </div>
   </div>
@@ -47,13 +54,18 @@
     tl.to("#guests-all", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
     tl.fromTo("#gu-h", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, -0.33);
     tl.fromTo("#gu-rule", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, -0.13);
+    tl.fromTo("#gu-egf", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 2.04);
     tl.fromTo("#gu-1 .ty", { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.045 }, 2.19);
     tl.to("#gu-eg", { color: "#D9A955", duration: 0.6, ease: "sine.inOut" }, 2.99);
     tl.fromTo("#gu-2 .ty", { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none", stagger: 0.022 }, 2.79);
+    tl.fromTo("#gu-kef", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 2.94);
+    tl.fromTo("#gu-ngf", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "sine.inOut" }, 3.16);
     tl.to("#gu-list", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 4.8);
     tl.set("#gu-za", { opacity: 0 }, 0);
     tl.fromTo("#gu-za", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 5.1);
     tl.fromTo("#gu-za2 .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.06 }, 5.91);
+    tl.set("#gu-zag", { opacity: 0 }, 0);
+    tl.fromTo("#gu-zag", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 6.41);
     tl.to("#guests-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 7.25);
     window.__timelines["guests"] = tl;
   </script>

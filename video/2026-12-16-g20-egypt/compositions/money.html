@@ -6,6 +6,11 @@
     #money-all { position: absolute; inset: 0; opacity: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-up { width: 0.42em; height: 0.7em; margin-left: 0.3em; color: var(--color-gold, #d9a955); vertical-align: -0.02em; }
+    .flag { display: inline-block; width: 1.12em; height: 0.84em; margin-right: 0.32em; vertical-align: -0.04em; box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.35); }
+    .ic { display: block; overflow: visible; }
+    .ic .s { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .ic .c { stroke: var(--color-cream, #f4f1ea); }
+    .ic .a { stroke: var(--color-gold, #d9a955); }
     .w { display: inline-block; }
     .ty { white-space: pre; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
@@ -26,19 +31,18 @@
     #mn-h { position: absolute; left: 72px; right: 72px; top: 900px; display: flex; align-items: baseline; gap: 30px; font-family: "Tinos", "Times New Roman", serif; }
     #mn-1 { font-weight: 700; font-size: 150px; line-height: 0.9; color: var(--color-gold, #d9a955); }
     #mn-t { font-weight: 700; font-size: 70px; line-height: 1; color: var(--color-cream, #f4f1ea); }
-    .mn-r { position: absolute; left: 72px; right: 72px; font-family: "Tinos", "Times New Roman", serif; font-size: 56px; line-height: 1; color: var(--color-cream, #f4f1ea); }
-    #mn-rule { position: absolute; left: 72px; width: 6px; top: 1080px; height: 270px; background: rgba(217, 169, 85, 0.6); }
+    .mn-r { position: absolute; left: 72px; right: 72px; height: 84px; display: flex; align-items: center; gap: 30px; font-family: "Tinos", "Times New Roman", serif; font-size: 56px; line-height: 1; color: var(--color-cream, #f4f1ea); }
+    .mn-r .ic { width: 76px; height: 76px; flex: none; }
   </style>
   <div id="root" data-composition-id="money" data-width="1080" data-height="1920">
     <div id="money-all">
       <div id="mn-band" class="band"></div>
       <div id="mn-shade" data-layout-allow-occlusion></div>
       <div id="mn-h"><p id="mn-1">1</p><p id="mn-t"><span class="w">The</span> <span class="w">cost</span> <span class="w">of</span> <span class="w">money</span></p></div>
-      <div id="mn-rule"></div>
-      <p id="mn-r0" class="mn-r" style="top:1096px; padding-left: 36px">Borrowing costs<svg class="glyph glyph-up" viewBox="0 0 60 100" aria-label="up"><path d="M30 0 L60 36 H40 V100 H20 V36 H0 Z" /></svg></p>
-      <p id="mn-r1" class="mn-r" style="top:1188px; padding-left: 36px">Debt<svg class="glyph glyph-up" viewBox="0 0 60 100" aria-label="up"><path d="M30 0 L60 36 H40 V100 H20 V36 H0 Z" /></svg></p>
-      <p id="mn-r2" class="mn-r" style="top:1280px; padding-left: 36px">Protectionism<svg class="glyph glyph-up" viewBox="0 0 60 100" aria-label="up"><path d="M30 0 L60 36 H40 V100 H20 V36 H0 Z" /></svg></p>
-      <p class="credit" data-layout-ignore>Map: Natural Earth</p>
+      <div id="mn-r0" class="mn-r" style="top:1080px"><svg id="mn-i0" class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" class="s c" pathLength="1" /><path d="M22.5 41.5 L41.5 22.5" class="s a" pathLength="1" /><circle cx="23.5" cy="23.5" r="4.2" class="s a" pathLength="1" /><circle cx="40.5" cy="40.5" r="4.2" class="s a" pathLength="1" /></svg><p>Borrowing costs<svg class="glyph glyph-up" viewBox="0 0 60 100" aria-label="up"><path d="M30 0 L60 36 H40 V100 H20 V36 H0 Z" /></svg></p></div>
+      <div id="mn-r1" class="mn-r" style="top:1184px"><svg id="mn-i1" class="ic" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="17" rx="20" ry="6" class="s a" pathLength="1" /><path d="M12 17 V27 A20 6 0 0 0 52 27 V17" class="s c" pathLength="1" /><path d="M12 27 V37 A20 6 0 0 0 52 37 V27" class="s c" pathLength="1" /><path d="M12 37 V47 A20 6 0 0 0 52 47 V37" class="s c" pathLength="1" /></svg><p>Debt<svg class="glyph glyph-up" viewBox="0 0 60 100" aria-label="up"><path d="M30 0 L60 36 H40 V100 H20 V36 H0 Z" /></svg></p></div>
+      <div id="mn-r2" class="mn-r" style="top:1288px"><svg id="mn-i2" class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="1.5" class="s c" pathLength="1" /><path d="M8 26 H56" class="s a" pathLength="1" /><path d="M8 38 H56" class="s a" pathLength="1" /><path d="M24 14 V26" class="s c" pathLength="1" /><path d="M40 14 V26" class="s c" pathLength="1" /><path d="M16 26 V38" class="s c" pathLength="1" /><path d="M32 26 V38" class="s c" pathLength="1" /><path d="M48 26 V38" class="s c" pathLength="1" /><path d="M24 38 V50" class="s c" pathLength="1" /><path d="M40 38 V50" class="s c" pathLength="1" /></svg><p>Protectionism<svg class="glyph glyph-up" viewBox="0 0 60 100" aria-label="up"><path d="M30 0 L60 36 H40 V100 H20 V36 H0 Z" /></svg></p></div>
+      <p class="credit" data-layout-ignore>Photo: Egypt's Ministry of Communications (CC BY 4.0) · Map: Natural Earth</p>
     </div>
   </div>
   <script>
@@ -48,10 +52,15 @@
     
     tl.fromTo("#mn-1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 0);
     tl.fromTo("#mn-t .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.05 }, 0.46);
-    tl.fromTo("#mn-rule", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.9, ease: "power2.inOut" }, 4);
     tl.fromTo("#mn-r0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 4.25);
     tl.fromTo("#mn-r1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.58);
     tl.fromTo("#mn-r2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 6.18);
+    tl.fromTo("#mn-i0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 4.25);
+    tl.fromTo("#mn-i0 .s", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.1 }, 4.25);
+    tl.fromTo("#mn-i1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 5.58);
+    tl.fromTo("#mn-i1 .s", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.1 }, 5.58);
+    tl.fromTo("#mn-i2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 6.18);
+    tl.fromTo("#mn-i2 .s", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.1 }, 6.18);
     tl.fromTo("#mn-r0 .glyph-up", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 4.55);
     tl.fromTo("#mn-r1 .glyph-up", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 5.88);
     tl.fromTo("#mn-r2 .glyph-up", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 6.48);

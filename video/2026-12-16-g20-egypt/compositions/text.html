@@ -6,6 +6,11 @@
     #text-all { position: absolute; inset: 0; opacity: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-up { width: 0.42em; height: 0.7em; margin-left: 0.3em; color: var(--color-gold, #d9a955); vertical-align: -0.02em; }
+    .flag { display: inline-block; width: 1.12em; height: 0.84em; margin-right: 0.32em; vertical-align: -0.04em; box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.35); }
+    .ic { display: block; overflow: visible; }
+    .ic .s { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .ic .c { stroke: var(--color-cream, #f4f1ea); }
+    .ic .a { stroke: var(--color-gold, #d9a955); }
     .w { display: inline-block; }
     .ty { white-space: pre; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
@@ -28,6 +33,7 @@
     .tx-hl { position: absolute; left: -12px; right: -12px; top: 4px; bottom: 0; background: var(--color-sand, #e8dac0); }
     .tx-r span.in { position: relative; }
     #tx-r0 b { color: var(--color-gold-dark, #9a6e2e); }
+    .tx-r .flag { box-shadow: 0 0 0 1px rgba(19, 33, 58, 0.3); }
     #tx-nav { top: 330px; font-size: 64px; }
     #tx-top { position: absolute; left: 0; right: 0; top: 0; height: 640px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0.8), rgba(19, 33, 58, 0.5) 70%, rgba(19, 33, 58, 0)); }
   </style>
@@ -36,8 +42,8 @@
       <div id="tx-card">
         <p id="tx-t">Doral Declaration</p>
         <div id="tx-rule"></div>
-        <p id="tx-r0" class="tx-r"><span id="tx-hl" class="tx-hl"></span><span class="in"><b>Egypt</b>: signed as guest</span></p>
-        <p id="tx-r1" class="tx-r"><span class="in">Brazil: not listed</span></p>
+        <p id="tx-r0" class="tx-r"><span id="tx-hl" class="tx-hl"></span><span class="in"><img class="flag" src="assets/flags/eg.svg" alt="Flag of Egypt" /><b>Egypt</b>: signed as guest</span></p>
+        <p id="tx-r1" class="tx-r"><span class="in"><img class="flag" src="assets/flags/br.svg" alt="Flag of Brazil" />Brazil: not listed</span></p>
       </div>
       <div id="tx-b">
         <div id="tx-top" data-layout-allow-occlusion></div>

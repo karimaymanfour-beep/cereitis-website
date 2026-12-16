@@ -6,6 +6,11 @@
     #cairo-all { position: absolute; inset: 0; opacity: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-up { width: 0.42em; height: 0.7em; margin-left: 0.3em; color: var(--color-gold, #d9a955); vertical-align: -0.02em; }
+    .flag { display: inline-block; width: 1.12em; height: 0.84em; margin-right: 0.32em; vertical-align: -0.04em; box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.35); }
+    .ic { display: block; overflow: visible; }
+    .ic .s { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .ic .c { stroke: var(--color-cream, #f4f1ea); }
+    .ic .a { stroke: var(--color-gold, #d9a955); }
     .w { display: inline-block; }
     .ty { white-space: pre; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
@@ -25,15 +30,18 @@
     #ca-shade { position: absolute; left: 0; right: 0; top: 820px; height: 1100px; background: linear-gradient(to bottom, rgba(19, 33, 58, 0), rgba(19, 33, 58, 0.82) 24%, rgba(19, 33, 58, 0.82) 100%); }
     #ca-q { top: 930px; font-size: 72px; }
     .ca-n { position: absolute; top: 1080px; font-family: "Tinos", "Times New Roman", serif; font-weight: 700; font-size: 260px; line-height: 1; color: var(--color-gold, #d9a955); }
+    .ca-i { position: absolute; top: 1150px; width: 120px; height: 120px; }
   </style>
   <div id="root" data-composition-id="cairo" data-width="1080" data-height="1920">
     <div id="cairo-all">
       <div id="ca-band" class="band"></div>
       <div id="ca-shade" data-layout-allow-occlusion></div>
       <h2 id="ca-q" class="h"><span class="w">What</span> <span class="w">did</span> <span class="w">Cairo</span> <span class="w">come</span> <span class="w">to</span> <span class="w">say?</span></h2>
-      <p id="ca-1" class="ca-n" style="left:200px">1</p>
-      <p id="ca-2" class="ca-n" style="left:700px">2</p>
-      <p class="credit" data-layout-ignore>Map: Natural Earth</p>
+      <p id="ca-1" class="ca-n" style="left:150px">1</p>
+      <div class="ca-i" style="left:318px"><svg id="ca-i1" class="ic" viewBox="0 0 64 64" role="img" aria-label="The cost of money"><circle cx="32" cy="32" r="25" class="s c" pathLength="1" /><path d="M22.5 41.5 L41.5 22.5" class="s a" pathLength="1" /><circle cx="23.5" cy="23.5" r="4.2" class="s a" pathLength="1" /><circle cx="40.5" cy="40.5" r="4.2" class="s a" pathLength="1" /></svg></div>
+      <p id="ca-2" class="ca-n" style="left:620px">2</p>
+      <div class="ca-i" style="left:790px"><svg id="ca-i2" class="ic" viewBox="0 0 64 64" role="img" aria-label="Energy"><path d="M37 5 L16 36 H30 L26 59 L48 26 H34 Z" class="s a" pathLength="1" /></svg></div>
+      <p class="credit" data-layout-ignore>Photo: Egypt's Ministry of Communications (CC BY 4.0) · Map: Natural Earth</p>
     </div>
   </div>
   <script>
@@ -44,6 +52,10 @@
     tl.fromTo("#ca-q .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.05 }, 0.19);
     tl.fromTo("#ca-1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 1.78);
     tl.fromTo("#ca-2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 1.98);
+    tl.fromTo("#ca-i1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 1.93);
+    tl.fromTo("#ca-i1 .s", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut", stagger: 0.1 }, 1.93);
+    tl.fromTo("#ca-i2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, 2.13);
+    tl.fromTo("#ca-i2 .s", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut", stagger: 0.1 }, 2.13);
     tl.to("#cairo-all", { opacity: 0, duration: 0.45, ease: "sine.inOut" }, 2.71);
     window.__timelines["cairo"] = tl;
   </script>

@@ -6,6 +6,11 @@
     #next-all { position: absolute; inset: 0; opacity: 0; }
     .glyph { display: inline-block; fill: currentColor; vertical-align: -0.04em; }
     .glyph-up { width: 0.42em; height: 0.7em; margin-left: 0.3em; color: var(--color-gold, #d9a955); vertical-align: -0.02em; }
+    .flag { display: inline-block; width: 1.12em; height: 0.84em; margin-right: 0.32em; vertical-align: -0.04em; box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.35); }
+    .ic { display: block; overflow: visible; }
+    .ic .s { fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+    .ic .c { stroke: var(--color-cream, #f4f1ea); }
+    .ic .a { stroke: var(--color-gold, #d9a955); }
     .w { display: inline-block; }
     .ty { white-space: pre; }
     .g { color: var(--color-gold, #d9a955); font-weight: 700; }
@@ -21,12 +26,14 @@
     .odo-size { visibility: hidden; }
     .odo-strip { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
     .odo-strip::before { content: attr(data-s); white-space: pre; display: block; line-height: var(--h); }
+    #nx-f { position: absolute; left: 72px; top: 286px; font-size: 76px; line-height: 1; }
     #nx-h { top: 380px; font-size: 64px; }
     #nx-q { top: 1250px; font-size: 70px; }
     #nx-shade { position: absolute; left: 0; right: 0; top: 1150px; bottom: 0; background: linear-gradient(to bottom, rgba(19, 33, 58, 0), rgba(19, 33, 58, 0.86) 24%, rgba(19, 33, 58, 0.9)); }
   </style>
   <div id="root" data-composition-id="next" data-width="1080" data-height="1920">
     <div id="next-all">
+      <p id="nx-f"><img class="flag" src="assets/flags/gb.svg" alt="Flag of United Kingdom" /></p>
       <h2 id="nx-h" class="h"><span class="w">Next:</span> <span class="w">United</span> <span class="w">Kingdom,</span> <span class="w"><span class="g">2027</span></span></h2>
       <div id="nx-shade" data-layout-allow-occlusion></div>
       <h2 id="nx-q" class="h"><span class="w">Will</span> <span class="w">Africa’s</span> <span class="w">finance</span> <span class="w">ask</span> <span class="w">make</span> <span class="w">the</span> <span class="w">agenda?</span></h2>
@@ -36,6 +43,7 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.to("#next-all", { opacity: 1, duration: 0.5, ease: "sine.inOut" }, 0.08);
+    tl.fromTo("#nx-f", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, -0.24);
     tl.fromTo("#nx-h .w", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out", stagger: 0.06 }, -0.04);
     tl.set("#nx-shade", { opacity: 0 }, 0);
     tl.fromTo("#nx-shade", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, 2.83);
