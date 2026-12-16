@@ -1,0 +1,149 @@
+/*
+ * Ceteris video kit: fonts and shared treatments for every scene.
+ * Values come from frame.md (the brand spec) and ../STYLE-GUIDE.md.
+ *
+ * Fonts
+ *   Anton  - hooks, headlines, big numbers, closing questions (always uppercase)
+ *   Tinos  - stands in for Times New Roman: same metrics, open licence, renders
+ *            the same on every machine. Subtitles, body text, labels, sources.
+ */
+
+@font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: block;
+  src: url("fonts/anton-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: block;
+  src: url("fonts/anton-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+@font-face { font-family: "Tinos"; font-style: normal; font-weight: 400; font-display: block;
+  src: url("fonts/tinos-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Tinos"; font-style: normal; font-weight: 400; font-display: block;
+  src: url("fonts/tinos-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Tinos"; font-style: italic; font-weight: 400; font-display: block;
+  src: url("fonts/tinos-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Tinos"; font-style: italic; font-weight: 400; font-display: block;
+  src: url("fonts/tinos-latin-ext-400-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Tinos"; font-style: normal; font-weight: 700; font-display: block;
+  src: url("fonts/tinos-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Tinos"; font-style: normal; font-weight: 700; font-display: block;
+  src: url("fonts/tinos-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Tinos"; font-style: italic; font-weight: 700; font-display: block;
+  src: url("fonts/tinos-latin-700-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Tinos"; font-style: italic; font-weight: 700; font-display: block;
+  src: url("fonts/tinos-latin-ext-700-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+/* ---- Footage: full-bleed, centred subject, slow push-in on the wrapper ---- */
+.cx-push {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.cx-push > img,
+.cx-push > video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1080px;
+  height: 1920px;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+/* Soft navy fade where text sits: footage bleeds into navy, no hard edge.
+   Many eased stops so the ramp does not band under H.264. */
+.cx-fade-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 960px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(19, 33, 58, 0) 0%,
+    rgba(19, 33, 58, 0.06) 12%,
+    rgba(19, 33, 58, 0.18) 24%,
+    rgba(19, 33, 58, 0.38) 36%,
+    rgba(19, 33, 58, 0.62) 48%,
+    rgba(19, 33, 58, 0.82) 60%,
+    rgba(19, 33, 58, 0.94) 72%,
+    rgba(19, 33, 58, 1) 84%,
+    rgba(19, 33, 58, 1) 100%
+  );
+}
+.cx-fade-bottom.is-tall {
+  height: 1220px;
+}
+
+/* ---- Text block: bottom-anchored inside the safe zone (72 px sides, 250 px bottom) ---- */
+.cx-block {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 250px;
+  color: #f4f1ea;
+}
+
+.cx-anton {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.cx-serif {
+  font-family: "Tinos", "Times New Roman", serif;
+}
+.cx-gold {
+  color: #d9a955;
+}
+
+/* One word per span so words can enter one by one. */
+.cx-w {
+  display: inline-block;
+}
+
+/* ---- Highlight: a gold marker band sweeps in left to right under 2-4 key words ----
+   .cx-hl-fill repeats the words in navy on a gold band; animating its clip-path
+   reveals band and navy text together, so the sweep and the colour stay in sync. */
+.cx-hl {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.cx-hl-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.12em;
+  right: -0.12em;
+  padding-left: 0.12em;
+  white-space: nowrap;
+  background: #d9a955;
+  color: #13213a;
+  /* start state; the sweep tweens to inset(6% 0% 2% 0%) */
+  clip-path: inset(6% 100% 2% 0%);
+}
+.cx-hl-fill.on-cream {
+  background: #e8dac0;
+}
+
+/* Per-shot photo/clip credit, under the logo, top right. */
+.cx-credit {
+  position: absolute;
+  right: 72px;
+  top: 292px;
+  font-family: "Tinos", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.2;
+  color: rgba(244, 241, 234, 0.82);
+  text-shadow: 0 1px 6px rgba(19, 33, 58, 0.55);
+  text-align: right;
+}

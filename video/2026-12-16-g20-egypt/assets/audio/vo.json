@@ -1,0 +1,1300 @@
+{
+ "tempo": 1.1,
+ "lufs_before": -24.1,
+ "gain_db": 7.1,
+ "lines": [
+  {
+   "n": 1,
+   "file": "assets/audio/vo-01.wav",
+   "dur": 4.645,
+   "source": [
+    0.04,
+    5.72
+   ],
+   "removed_silence_s": 0.57,
+   "text": "Egypt isn't a G20 member. So, why was President Al -Sisi in Miami?",
+   "words": [
+    {
+     "text": "Egypt",
+     "start": 0.0,
+     "end": 0.436
+    },
+    {
+     "text": "isn't",
+     "start": 0.436,
+     "end": 0.891
+    },
+    {
+     "text": "a",
+     "start": 0.891,
+     "end": 1.091
+    },
+    {
+     "text": "G20",
+     "start": 1.091,
+     "end": 1.455
+    },
+    {
+     "text": "member.",
+     "start": 1.455,
+     "end": 1.782
+    },
+    {
+     "text": "So,",
+     "start": 2.209,
+     "end": 2.427
+    },
+    {
+     "text": "why",
+     "start": 2.718,
+     "end": 2.791
+    },
+    {
+     "text": "was",
+     "start": 2.791,
+     "end": 3.009
+    },
+    {
+     "text": "President",
+     "start": 3.009,
+     "end": 3.373
+    },
+    {
+     "text": "Al",
+     "start": 3.373,
+     "end": 3.682
+    },
+    {
+     "text": "-Sisi",
+     "start": 3.682,
+     "end": 3.864
+    },
+    {
+     "text": "in",
+     "start": 3.864,
+     "end": 4.136
+    },
+    {
+     "text": "Miami?",
+     "start": 4.136,
+     "end": 4.5
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "file": "assets/audio/vo-02.wav",
+   "dur": 3.455,
+   "source": [
+    6.23,
+    10.28
+   ],
+   "removed_silence_s": 0.25,
+   "text": "21 seats. About 85 % of the world economy.",
+   "words": [
+    {
+     "text": "21",
+     "start": 0.1,
+     "end": 0.464
+    },
+    {
+     "text": "seats.",
+     "start": 0.464,
+     "end": 0.936
+    },
+    {
+     "text": "About",
+     "start": 1.218,
+     "end": 1.418
+    },
+    {
+     "text": "85",
+     "start": 1.418,
+     "end": 1.945
+    },
+    {
+     "text": "%",
+     "start": 1.945,
+     "end": 2.382
+    },
+    {
+     "text": "of",
+     "start": 2.382,
+     "end": 2.6
+    },
+    {
+     "text": "the",
+     "start": 2.6,
+     "end": 2.745
+    },
+    {
+     "text": "world",
+     "start": 2.745,
+     "end": 2.909
+    },
+    {
+     "text": "economy.",
+     "start": 2.909,
+     "end": 3.309
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "file": "assets/audio/vo-03.wav",
+   "dur": 7.291,
+   "source": [
+    10.69,
+    19.78
+   ],
+   "removed_silence_s": 1.07,
+   "text": "The host, Donald Trump, picked the guests. Egypt was one. South Africa, Africa's only member country, wasn't invited.",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.1,
+     "end": 0.209
+    },
+    {
+     "text": "host,",
+     "start": 0.209,
+     "end": 0.555
+    },
+    {
+     "text": "Donald",
+     "start": 0.864,
+     "end": 1.009
+    },
+    {
+     "text": "Trump,",
+     "start": 1.009,
+     "end": 1.445
+    },
+    {
+     "text": "picked",
+     "start": 1.573,
+     "end": 1.791
+    },
+    {
+     "text": "the",
+     "start": 1.791,
+     "end": 1.991
+    },
+    {
+     "text": "guests.",
+     "start": 1.991,
+     "end": 2.336
+    },
+    {
+     "text": "Egypt",
+     "start": 2.582,
+     "end": 2.927
+    },
+    {
+     "text": "was",
+     "start": 2.927,
+     "end": 3.145
+    },
+    {
+     "text": "one.",
+     "start": 3.145,
+     "end": 3.436
+    },
+    {
+     "text": "South",
+     "start": 3.736,
+     "end": 4.027
+    },
+    {
+     "text": "Africa,",
+     "start": 4.027,
+     "end": 4.445
+    },
+    {
+     "text": "Africa's",
+     "start": 4.727,
+     "end": 5.2
+    },
+    {
+     "text": "only",
+     "start": 5.2,
+     "end": 5.491
+    },
+    {
+     "text": "member",
+     "start": 5.491,
+     "end": 5.745
+    },
+    {
+     "text": "country,",
+     "start": 5.745,
+     "end": 6.127
+    },
+    {
+     "text": "wasn't",
+     "start": 6.455,
+     "end": 6.709
+    },
+    {
+     "text": "invited.",
+     "start": 6.709,
+     "end": 7.127
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "file": "assets/audio/vo-04.wav",
+   "dur": 2.745,
+   "source": [
+    20.11,
+    23.42
+   ],
+   "removed_silence_s": 0.29,
+   "text": "So, what did Cairo come to say? Two things.",
+   "words": [
+    {
+     "text": "So,",
+     "start": 0.082,
+     "end": 0.318
+    },
+    {
+     "text": "what",
+     "start": 0.482,
+     "end": 0.627
+    },
+    {
+     "text": "did",
+     "start": 0.627,
+     "end": 0.827
+    },
+    {
+     "text": "Cairo",
+     "start": 0.827,
+     "end": 1.082
+    },
+    {
+     "text": "come",
+     "start": 1.082,
+     "end": 1.3
+    },
+    {
+     "text": "to",
+     "start": 1.3,
+     "end": 1.464
+    },
+    {
+     "text": "say?",
+     "start": 1.464,
+     "end": 1.736
+    },
+    {
+     "text": "Two",
+     "start": 2.073,
+     "end": 2.255
+    },
+    {
+     "text": "things.",
+     "start": 2.255,
+     "end": 2.6
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "file": "assets/audio/vo-05.wav",
+   "dur": 7.045,
+   "source": [
+    23.8,
+    32.23
+   ],
+   "removed_silence_s": 0.68,
+   "text": "1. The cost of money. President Al -Sisi asked the G20 to act on high borrowing costs, rising debt, and protectionism.",
+   "words": [
+    {
+     "text": "1.",
+     "start": 0.0,
+     "end": 0.309
+    },
+    {
+     "text": "The",
+     "start": 0.518,
+     "end": 0.7
+    },
+    {
+     "text": "cost",
+     "start": 0.7,
+     "end": 0.9
+    },
+    {
+     "text": "of",
+     "start": 0.9,
+     "end": 1.155
+    },
+    {
+     "text": "money.",
+     "start": 1.155,
+     "end": 1.373
+    },
+    {
+     "text": "President",
+     "start": 1.645,
+     "end": 1.9
+    },
+    {
+     "text": "Al",
+     "start": 1.9,
+     "end": 2.136
+    },
+    {
+     "text": "-Sisi",
+     "start": 2.136,
+     "end": 2.409
+    },
+    {
+     "text": "asked",
+     "start": 2.409,
+     "end": 2.845
+    },
+    {
+     "text": "the",
+     "start": 2.845,
+     "end": 3.027
+    },
+    {
+     "text": "G20",
+     "start": 3.027,
+     "end": 3.391
+    },
+    {
+     "text": "to",
+     "start": 3.391,
+     "end": 3.664
+    },
+    {
+     "text": "act",
+     "start": 3.664,
+     "end": 3.864
+    },
+    {
+     "text": "on",
+     "start": 3.864,
+     "end": 4.027
+    },
+    {
+     "text": "high",
+     "start": 4.027,
+     "end": 4.336
+    },
+    {
+     "text": "borrowing",
+     "start": 4.336,
+     "end": 4.7
+    },
+    {
+     "text": "costs,",
+     "start": 4.7,
+     "end": 5.173
+    },
+    {
+     "text": "rising",
+     "start": 5.418,
+     "end": 5.673
+    },
+    {
+     "text": "debt,",
+     "start": 5.673,
+     "end": 5.964
+    },
+    {
+     "text": "and",
+     "start": 6.109,
+     "end": 6.273
+    },
+    {
+     "text": "protectionism.",
+     "start": 6.273,
+     "end": 7.018
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "file": "assets/audio/vo-06.wav",
+   "dur": 12.073,
+   "source": [
+    32.6,
+    47.3
+   ],
+   "removed_silence_s": 1.42,
+   "text": "2. Energy. Producing more isn't enough, he said. Supply must be secure, sustainable, and affordable. Egypt's targets, 45 % renewables by 2028, 50 % by 2030.",
+   "words": [
+    {
+     "text": "2.",
+     "start": 0.073,
+     "end": 0.309
+    },
+    {
+     "text": "Energy.",
+     "start": 0.609,
+     "end": 0.918
+    },
+    {
+     "text": "Producing",
+     "start": 1.191,
+     "end": 1.573
+    },
+    {
+     "text": "more",
+     "start": 1.573,
+     "end": 1.845
+    },
+    {
+     "text": "isn't",
+     "start": 1.845,
+     "end": 2.191
+    },
+    {
+     "text": "enough,",
+     "start": 2.191,
+     "end": 2.536
+    },
+    {
+     "text": "he",
+     "start": 2.645,
+     "end": 2.755
+    },
+    {
+     "text": "said.",
+     "start": 2.755,
+     "end": 2.973
+    },
+    {
+     "text": "Supply",
+     "start": 3.327,
+     "end": 3.709
+    },
+    {
+     "text": "must",
+     "start": 3.709,
+     "end": 3.945
+    },
+    {
+     "text": "be",
+     "start": 3.945,
+     "end": 4.164
+    },
+    {
+     "text": "secure,",
+     "start": 4.164,
+     "end": 4.545
+    },
+    {
+     "text": "sustainable,",
+     "start": 4.855,
+     "end": 5.327
+    },
+    {
+     "text": "and",
+     "start": 5.6,
+     "end": 5.927
+    },
+    {
+     "text": "affordable.",
+     "start": 5.927,
+     "end": 6.4
+    },
+    {
+     "text": "Egypt's",
+     "start": 6.4,
+     "end": 7.045
+    },
+    {
+     "text": "targets,",
+     "start": 7.045,
+     "end": 7.409
+    },
+    {
+     "text": "45",
+     "start": 7.727,
+     "end": 8.109
+    },
+    {
+     "text": "%",
+     "start": 8.109,
+     "end": 8.527
+    },
+    {
+     "text": "renewables",
+     "start": 8.527,
+     "end": 9.0
+    },
+    {
+     "text": "by",
+     "start": 9.0,
+     "end": 9.236
+    },
+    {
+     "text": "2028,",
+     "start": 9.236,
+     "end": 10.018
+    },
+    {
+     "text": "50",
+     "start": 10.382,
+     "end": 10.745
+    },
+    {
+     "text": "%",
+     "start": 10.745,
+     "end": 11.182
+    },
+    {
+     "text": "by",
+     "start": 11.182,
+     "end": 11.309
+    },
+    {
+     "text": "2030.",
+     "start": 11.309,
+     "end": 11.927
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "file": "assets/audio/vo-07.wav",
+   "dur": 6.945,
+   "source": [
+    47.64,
+    56.27
+   ],
+   "removed_silence_s": 0.99,
+   "text": "Then a pitch, Egypt as a regional energy hub. And on the Nile, dams on shared rivers must follow international law.",
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.182,
+     "end": 0.327
+    },
+    {
+     "text": "a",
+     "start": 0.327,
+     "end": 0.564
+    },
+    {
+     "text": "pitch,",
+     "start": 0.564,
+     "end": 0.855
+    },
+    {
+     "text": "Egypt",
+     "start": 1.073,
+     "end": 1.4
+    },
+    {
+     "text": "as",
+     "start": 1.4,
+     "end": 1.618
+    },
+    {
+     "text": "a",
+     "start": 1.618,
+     "end": 1.855
+    },
+    {
+     "text": "regional",
+     "start": 1.855,
+     "end": 2.127
+    },
+    {
+     "text": "energy",
+     "start": 2.127,
+     "end": 2.527
+    },
+    {
+     "text": "hub.",
+     "start": 2.527,
+     "end": 2.818
+    },
+    {
+     "text": "And",
+     "start": 3.036,
+     "end": 3.236
+    },
+    {
+     "text": "on",
+     "start": 3.236,
+     "end": 3.436
+    },
+    {
+     "text": "the",
+     "start": 3.436,
+     "end": 3.582
+    },
+    {
+     "text": "Nile,",
+     "start": 3.582,
+     "end": 3.818
+    },
+    {
+     "text": "dams",
+     "start": 4.045,
+     "end": 4.264
+    },
+    {
+     "text": "on",
+     "start": 4.264,
+     "end": 4.5
+    },
+    {
+     "text": "shared",
+     "start": 4.5,
+     "end": 4.827
+    },
+    {
+     "text": "rivers",
+     "start": 4.827,
+     "end": 5.173
+    },
+    {
+     "text": "must",
+     "start": 5.173,
+     "end": 5.518
+    },
+    {
+     "text": "follow",
+     "start": 5.518,
+     "end": 5.955
+    },
+    {
+     "text": "international",
+     "start": 5.955,
+     "end": 6.5
+    },
+    {
+     "text": "law.",
+     "start": 6.5,
+     "end": 6.9
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "file": "assets/audio/vo-08.wav",
+   "dur": 17.609,
+   "source": [
+    56.69,
+    78.19
+   ],
+   "removed_silence_s": 2.13,
+   "text": "The backdrop, Ethiopia's Grand Renaissance Dam, opened in 2025. Egypt wants a legally binding deal on how it's filled and run, and warns of drought and floods downstream. Ethiopia says 86 % of the Nile's water starts in its highlands, and it needs no one's permission to use it. Still no deal.",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.136,
+     "end": 0.209
+    },
+    {
+     "text": "backdrop,",
+     "start": 0.209,
+     "end": 0.609
+    },
+    {
+     "text": "Ethiopia's",
+     "start": 0.8,
+     "end": 1.6
+    },
+    {
+     "text": "Grand",
+     "start": 1.6,
+     "end": 1.8
+    },
+    {
+     "text": "Renaissance",
+     "start": 1.8,
+     "end": 2.182
+    },
+    {
+     "text": "Dam,",
+     "start": 2.182,
+     "end": 2.6
+    },
+    {
+     "text": "opened",
+     "start": 2.782,
+     "end": 3.036
+    },
+    {
+     "text": "in",
+     "start": 3.036,
+     "end": 3.218
+    },
+    {
+     "text": "2025.",
+     "start": 3.218,
+     "end": 3.927
+    },
+    {
+     "text": "Egypt",
+     "start": 4.391,
+     "end": 4.718
+    },
+    {
+     "text": "wants",
+     "start": 4.718,
+     "end": 4.955
+    },
+    {
+     "text": "a",
+     "start": 4.955,
+     "end": 5.264
+    },
+    {
+     "text": "legally",
+     "start": 5.264,
+     "end": 5.536
+    },
+    {
+     "text": "binding",
+     "start": 5.536,
+     "end": 5.9
+    },
+    {
+     "text": "deal",
+     "start": 5.9,
+     "end": 6.264
+    },
+    {
+     "text": "on",
+     "start": 6.264,
+     "end": 6.464
+    },
+    {
+     "text": "how",
+     "start": 6.464,
+     "end": 6.664
+    },
+    {
+     "text": "it's",
+     "start": 6.664,
+     "end": 6.882
+    },
+    {
+     "text": "filled",
+     "start": 6.882,
+     "end": 7.136
+    },
+    {
+     "text": "and",
+     "start": 7.136,
+     "end": 7.373
+    },
+    {
+     "text": "run,",
+     "start": 7.373,
+     "end": 7.682
+    },
+    {
+     "text": "and",
+     "start": 7.845,
+     "end": 8.209
+    },
+    {
+     "text": "warns",
+     "start": 8.209,
+     "end": 8.482
+    },
+    {
+     "text": "of",
+     "start": 8.482,
+     "end": 8.664
+    },
+    {
+     "text": "drought",
+     "start": 8.664,
+     "end": 8.936
+    },
+    {
+     "text": "and",
+     "start": 8.936,
+     "end": 9.282
+    },
+    {
+     "text": "floods",
+     "start": 9.282,
+     "end": 9.555
+    },
+    {
+     "text": "downstream.",
+     "start": 9.555,
+     "end": 10.136
+    },
+    {
+     "text": "Ethiopia",
+     "start": 10.136,
+     "end": 10.855
+    },
+    {
+     "text": "says",
+     "start": 10.855,
+     "end": 11.4
+    },
+    {
+     "text": "86",
+     "start": 11.4,
+     "end": 11.945
+    },
+    {
+     "text": "%",
+     "start": 11.945,
+     "end": 12.418
+    },
+    {
+     "text": "of",
+     "start": 12.418,
+     "end": 12.582
+    },
+    {
+     "text": "the",
+     "start": 12.582,
+     "end": 12.727
+    },
+    {
+     "text": "Nile's",
+     "start": 12.727,
+     "end": 13.073
+    },
+    {
+     "text": "water",
+     "start": 13.073,
+     "end": 13.236
+    },
+    {
+     "text": "starts",
+     "start": 13.236,
+     "end": 13.636
+    },
+    {
+     "text": "in",
+     "start": 13.636,
+     "end": 13.8
+    },
+    {
+     "text": "its",
+     "start": 13.8,
+     "end": 13.982
+    },
+    {
+     "text": "highlands,",
+     "start": 13.982,
+     "end": 14.364
+    },
+    {
+     "text": "and",
+     "start": 14.564,
+     "end": 14.673
+    },
+    {
+     "text": "it",
+     "start": 14.673,
+     "end": 14.782
+    },
+    {
+     "text": "needs",
+     "start": 14.782,
+     "end": 14.964
+    },
+    {
+     "text": "no",
+     "start": 14.964,
+     "end": 15.255
+    },
+    {
+     "text": "one's",
+     "start": 15.255,
+     "end": 15.564
+    },
+    {
+     "text": "permission",
+     "start": 15.564,
+     "end": 15.782
+    },
+    {
+     "text": "to",
+     "start": 15.782,
+     "end": 16.055
+    },
+    {
+     "text": "use",
+     "start": 16.055,
+     "end": 16.182
+    },
+    {
+     "text": "it.",
+     "start": 16.182,
+     "end": 16.427
+    },
+    {
+     "text": "Still",
+     "start": 16.545,
+     "end": 16.818
+    },
+    {
+     "text": "no",
+     "start": 16.818,
+     "end": 17.127
+    },
+    {
+     "text": "deal.",
+     "start": 17.127,
+     "end": 17.473
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "file": "assets/audio/vo-09.wav",
+   "dur": 3.618,
+   "source": [
+    78.72,
+    82.88
+   ],
+   "removed_silence_s": 0.18,
+   "text": "Between sessions. Bilateral talks, then dinner at Mar -a -Lago.",
+   "words": [
+    {
+     "text": "Between",
+     "start": 0.109,
+     "end": 0.364
+    },
+    {
+     "text": "sessions.",
+     "start": 0.364,
+     "end": 0.818
+    },
+    {
+     "text": "Bilateral",
+     "start": 1.218,
+     "end": 1.6
+    },
+    {
+     "text": "talks,",
+     "start": 1.6,
+     "end": 1.982
+    },
+    {
+     "text": "then",
+     "start": 2.291,
+     "end": 2.473
+    },
+    {
+     "text": "dinner",
+     "start": 2.473,
+     "end": 2.764
+    },
+    {
+     "text": "at",
+     "start": 2.764,
+     "end": 3.0
+    },
+    {
+     "text": "Mar",
+     "start": 3.0,
+     "end": 3.164
+    },
+    {
+     "text": "-a",
+     "start": 3.164,
+     "end": 3.255
+    },
+    {
+     "text": "-Lago.",
+     "start": 3.255,
+     "end": 3.473
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "file": "assets/audio/vo-10.wav",
+   "dur": 10.536,
+   "source": [
+    83.25,
+    95.85
+   ],
+   "removed_silence_s": 1.01,
+   "text": "The final text. The Doral Declaration. Egypt signed on as a guest. Brazil's name isn't on it. And a call for free navigation through Bab al -Mandab, the Red Sea route to Suez.",
+   "words": [
+    {
+     "text": "The",
+     "start": 0.118,
+     "end": 0.227
+    },
+    {
+     "text": "final",
+     "start": 0.227,
+     "end": 0.5
+    },
+    {
+     "text": "text.",
+     "start": 0.5,
+     "end": 0.918
+    },
+    {
+     "text": "The",
+     "start": 1.155,
+     "end": 1.282
+    },
+    {
+     "text": "Doral",
+     "start": 1.282,
+     "end": 1.627
+    },
+    {
+     "text": "Declaration.",
+     "start": 1.627,
+     "end": 2.064
+    },
+    {
+     "text": "Egypt",
+     "start": 2.564,
+     "end": 2.855
+    },
+    {
+     "text": "signed",
+     "start": 2.855,
+     "end": 3.127
+    },
+    {
+     "text": "on",
+     "start": 3.127,
+     "end": 3.418
+    },
+    {
+     "text": "as",
+     "start": 3.418,
+     "end": 3.545
+    },
+    {
+     "text": "a",
+     "start": 3.545,
+     "end": 3.691
+    },
+    {
+     "text": "guest.",
+     "start": 3.691,
+     "end": 3.945
+    },
+    {
+     "text": "Brazil's",
+     "start": 4.327,
+     "end": 4.818
+    },
+    {
+     "text": "name",
+     "start": 4.818,
+     "end": 4.982
+    },
+    {
+     "text": "isn't",
+     "start": 4.982,
+     "end": 5.364
+    },
+    {
+     "text": "on",
+     "start": 5.364,
+     "end": 5.527
+    },
+    {
+     "text": "it.",
+     "start": 5.527,
+     "end": 5.818
+    },
+    {
+     "text": "And",
+     "start": 5.973,
+     "end": 6.282
+    },
+    {
+     "text": "a",
+     "start": 6.282,
+     "end": 6.5
+    },
+    {
+     "text": "call",
+     "start": 6.5,
+     "end": 6.645
+    },
+    {
+     "text": "for",
+     "start": 6.645,
+     "end": 6.864
+    },
+    {
+     "text": "free",
+     "start": 6.864,
+     "end": 7.118
+    },
+    {
+     "text": "navigation",
+     "start": 7.118,
+     "end": 7.664
+    },
+    {
+     "text": "through",
+     "start": 7.664,
+     "end": 7.955
+    },
+    {
+     "text": "Bab",
+     "start": 7.955,
+     "end": 8.245
+    },
+    {
+     "text": "al",
+     "start": 8.245,
+     "end": 8.464
+    },
+    {
+     "text": "-Mandab,",
+     "start": 8.464,
+     "end": 8.864
+    },
+    {
+     "text": "the",
+     "start": 9.036,
+     "end": 9.145
+    },
+    {
+     "text": "Red",
+     "start": 9.145,
+     "end": 9.327
+    },
+    {
+     "text": "Sea",
+     "start": 9.327,
+     "end": 9.618
+    },
+    {
+     "text": "route",
+     "start": 9.618,
+     "end": 9.764
+    },
+    {
+     "text": "to",
+     "start": 9.764,
+     "end": 9.982
+    },
+    {
+     "text": "Suez.",
+     "start": 9.982,
+     "end": 10.309
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "file": "assets/audio/vo-11.wav",
+   "dur": 6.664,
+   "source": [
+    96.2,
+    104.44
+   ],
+   "removed_silence_s": 0.91,
+   "text": "Next up, the UK's G20 in 2027. Will Egypt's call for cheaper finance for Africa make the agenda?",
+   "words": [
+    {
+     "text": "Next",
+     "start": 0.0,
+     "end": 0.273
+    },
+    {
+     "text": "up,",
+     "start": 0.273,
+     "end": 0.527
+    },
+    {
+     "text": "the",
+     "start": 0.764,
+     "end": 0.818
+    },
+    {
+     "text": "UK's",
+     "start": 0.818,
+     "end": 1.364
+    },
+    {
+     "text": "G20",
+     "start": 1.364,
+     "end": 1.764
+    },
+    {
+     "text": "in",
+     "start": 1.764,
+     "end": 2.0
+    },
+    {
+     "text": "2027.",
+     "start": 2.0,
+     "end": 2.8
+    },
+    {
+     "text": "Will",
+     "start": 3.373,
+     "end": 3.5
+    },
+    {
+     "text": "Egypt's",
+     "start": 3.5,
+     "end": 4.027
+    },
+    {
+     "text": "call",
+     "start": 4.027,
+     "end": 4.173
+    },
+    {
+     "text": "for",
+     "start": 4.173,
+     "end": 4.373
+    },
+    {
+     "text": "cheaper",
+     "start": 4.373,
+     "end": 4.682
+    },
+    {
+     "text": "finance",
+     "start": 4.682,
+     "end": 5.136
+    },
+    {
+     "text": "for",
+     "start": 5.136,
+     "end": 5.355
+    },
+    {
+     "text": "Africa",
+     "start": 5.355,
+     "end": 5.736
+    },
+    {
+     "text": "make",
+     "start": 5.736,
+     "end": 6.009
+    },
+    {
+     "text": "the",
+     "start": 6.009,
+     "end": 6.173
+    },
+    {
+     "text": "agenda?",
+     "start": 6.173,
+     "end": 6.482
+    }
+   ]
+  }
+ ]
+}
